@@ -1,0 +1,127 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [desktop] › e2e/crawl-auth.spec.ts:7:1 › customer account routes (34.6s)
+  ✓  2 [desktop] › e2e/crawl-auth.spec.ts:17:1 › affiliate portal routes (1.1m)
+  ✘  3 [desktop] › e2e/crawl-auth.spec.ts:31:1 › admin routes (3.8m)
+  ✘  4 [desktop] › e2e/crawl-public.spec.ts:4:1 › public routes render at phone, tablet and desktop widths (1.8m)
+
+
+  1) [desktop] › e2e/crawl-auth.spec.ts:31:1 › admin routes ────────────────────────────────────────
+
+    Error: [/admin/teams] horizontal overflow 43px at 320px
+    [/admin/lead-workflow] horizontal overflow 11px at 320px
+    [/admin/system] suspicious text: undefined
+    [/admin/system] suspicious text: undefined
+    [/admin/system] suspicious text: undefined
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "[/admin/teams] horizontal overflow 43px at 320px",
+    +   "[/admin/lead-workflow] horizontal overflow 11px at 320px",
+    +   "[/admin/system] suspicious text: undefined",
+    +   "[/admin/system] suspicious text: undefined",
+    +   "[/admin/system] suspicious text: undefined",
+    + ]
+
+       at crawl.ts:37
+
+      35 |     }
+      36 |   }
+    > 37 |   expect(problems, problems.join('\n')).toEqual([]);
+         |                                         ^
+      38 | }
+      39 |
+        at crawl (/Users/mac/Desktop/loan/web/e2e/crawl.ts:37:41)
+        at /Users/mac/Desktop/loan/web/e2e/crawl-auth.spec.ts:40:3
+
+    Error Context: test-results/crawl-auth-admin-routes-desktop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-auth-admin-routes-desktop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/crawl-auth-admin-routes-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop] › e2e/crawl-public.spec.ts:4:1 › public routes render at phone, tablet and desktop widths 
+
+    Error: [/] GET /content/guides/home-loan-basics -> 404
+    [/] GET /content/guides/personal-loan-eligibility -> 404
+    [/] GET /content/guides/term-insurance-explained -> 404
+    [/] GET /content/guides/how-to-compare-loans -> 404
+    [/calculators/emi] horizontal overflow 35px at 320px
+    [/calculators/affordability] horizontal overflow 35px at 320px
+    [/calculators/balance-transfer] horizontal overflow 35px at 320px
+    [/calculators/term-cover] horizontal overflow 35px at 320px
+    [/calculators/repayment-schedule] horizontal overflow 167px at 320px
+    [/enquire/dev-instant-personal-loan] horizontal overflow 22px at 320px
+    [/] GET /content/guides/personal-loan-eligibility -> 404
+    [/] GET /content/guides/home-loan-basics -> 404
+    [/] GET /content/guides/how-to-compare-loans -> 404
+    [/] GET /content/guides/term-insurance-explained -> 404
+    [/] GET /content/guides/personal-loan-eligibility -> 404
+    [/] GET /content/guides/home-loan-basics -> 404
+    [/] GET /content/guides/how-to-compare-loans -> 404
+    [/] GET /content/guides/term-insurance-explained -> 404
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 20
+
+    - Array []
+    + Array [
+    +   "[/] GET /content/guides/home-loan-basics -> 404",
+    +   "[/] GET /content/guides/personal-loan-eligibility -> 404",
+    +   "[/] GET /content/guides/term-insurance-explained -> 404",
+    +   "[/] GET /content/guides/how-to-compare-loans -> 404",
+    +   "[/calculators/emi] horizontal overflow 35px at 320px",
+    +   "[/calculators/affordability] horizontal overflow 35px at 320px",
+    +   "[/calculators/balance-transfer] horizontal overflow 35px at 320px",
+    +   "[/calculators/term-cover] horizontal overflow 35px at 320px",
+    +   "[/calculators/repayment-schedule] horizontal overflow 167px at 320px",
+    +   "[/enquire/dev-instant-personal-loan] horizontal overflow 22px at 320px",
+    +   "[/] GET /content/guides/personal-loan-eligibility -> 404",
+    +   "[/] GET /content/guides/home-loan-basics -> 404",
+    +   "[/] GET /content/guides/how-to-compare-loans -> 404",
+    +   "[/] GET /content/guides/term-insurance-explained -> 404",
+    +   "[/] GET /content/guides/personal-loan-eligibility -> 404",
+    +   "[/] GET /content/guides/home-loan-basics -> 404",
+    +   "[/] GET /content/guides/how-to-compare-loans -> 404",
+    +   "[/] GET /content/guides/term-insurance-explained -> 404",
+    + ]
+
+       at crawl.ts:37
+
+      35 |     }
+      36 |   }
+    > 37 |   expect(problems, problems.join('\n')).toEqual([]);
+         |                                         ^
+      38 | }
+      39 |
+        at crawl (/Users/mac/Desktop/loan/web/e2e/crawl.ts:37:41)
+        at /Users/mac/Desktop/loan/web/e2e/crawl-public.spec.ts:7:3
+
+    Error Context: test-results/crawl-public-public-routes-49e7d-e-tablet-and-desktop-widths-desktop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/crawl-public-public-routes-49e7d-e-tablet-and-desktop-widths-desktop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/crawl-public-public-routes-49e7d-e-tablet-and-desktop-widths-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [desktop] › e2e/crawl-auth.spec.ts (5.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 failed
+    [desktop] › e2e/crawl-auth.spec.ts:31:1 › admin routes ─────────────────────────────────────────
+    [desktop] › e2e/crawl-public.spec.ts:4:1 › public routes render at phone, tablet and desktop widths 
+  2 passed (7.9m)

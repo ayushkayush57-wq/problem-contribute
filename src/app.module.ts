@@ -1,0 +1,136 @@
+import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { LoggerModule } from 'nestjs-pino';
+import pino from 'pino';
+import { randomUUID } from 'node:crypto';
+import { AppConfigModule } from './config/config.module';
+import { DatabaseModule } from './infrastructure/database/database.module';
+import { CryptoModule } from './common/crypto/crypto.module';
+import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
+import { PermissionsGuard } from './common/guards/permissions.guard';
+import { Env } from './config/env';
+import { APP_ENV } from './config/config.module';
+import { AccessControlModule } from './modules/access-control/access-control.module';
+import { AuditModule } from './modules/audit/audit.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { ConsentModule } from './modules/consent/consent.module';
+import { ApprovalsModule } from './modules/approvals/approvals.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
+import { FeatureFlagsModule } from './modules/feature-flags/feature-flags.module';
+import { SettingsModule } from './modules/settings/settings.module';
+import { JobsModule } from './infrastructure/jobs/jobs.module';
+import { CalculatorsModule } from './modules/calculators/calculators.module';
+import { PartnersModule } from './modules/partners/partners.module';
+import { ProductsModule } from './modules/products/products.module';
+import { IntegrationsModule } from './integrations/integrations.module';
+import { CustomersModule } from './modules/customers/customers.module';
+import { ApplicationsModule } from './modules/applications/applications.module';
+import { LeadsModule } from './modules/leads/leads.module';
+import { HooksModule } from './common/hooks/hooks.module';
+import { CampaignsModule } from './modules/campaigns/campaigns.module';
+import { PublishersModule } from './modules/publishers/publishers.module';
+import { TrackingModule } from './modules/tracking/tracking.module';
+import { CommissionsModule } from './modules/commissions/commissions.module';
+import { PayoutsModule } from './modules/payouts/payouts.module';
+import { FilesModule } from './common/files/files.module';
+import { CmsModule } from './modules/cms/cms.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
+import { SupportModule } from './modules/support/support.module';
+import { ImportsModule } from './modules/imports/imports.module';
+import { ExportsModule } from './modules/exports/exports.module';
+import { AnalyticsModule } from './modules/analytics/analytics.module';
+import { ObservabilityModule } from './infrastructure/observability/observability.module';
+import { RedisThrottlerStorage } from './infrastructure/ratelimit/redis-throttler.storage';
+import { RetentionModule } from './modules/retention/retention.module';
+import { HealthModule } from './modules/health/health.module';
+import { UsersModule } from './modules/users/users.module';
+
+@Module({
+  imports: [
+    AppConfigModule,
+    LoggerModule.forRoot({
+      pinoHttp: {
+        level: process.env.LOG_LEVEL ?? 'info',
+        genReqId: (req, res) => {
+          const incoming = req.headers['x-request-id'];
+          const id =
+            typeof incoming === 'string' && incoming.length <= 128 ? incoming : randomUUID();
+          res.setHeader('x-request-id', id);
+          return id;
+        },
+        redact: {
+          paths: [
+            'req.headers.authorization',
+            'req.headers.cookie',
+            'res.headers["set-cookie"]',
+            // route params can carry bearer-style values (signed file tokens); the URL itself is redacted below
+            'req.params',
+          ],
+          censor: '[REDACTED]',
+        },
+        serializers: {
+          // A signed file link is a bearer credential for the file: keep it out of access logs.
+          req: pino.stdSerializers.wrapRequestSerializer((r) => ({
+            ...r,
+            url:
+              typeof r.url === 'string'
+                ? r.url.replace(/(\/files\/)[^/?#]+/i, '$1[REDACTED]')
+                : r.url,
+          })),
+        },
+        autoLogging: { ignore: (req) => req.url?.includes('/health/') ?? false },
+      },
+    }),
+    ThrottlerModule.forRootAsync({
+      inject: [APP_ENV],
+      useFactory: (env: Env) => ({
+        throttlers: [{ ttl: 60_000, limit: env.THROTTLE_DEFAULT_PER_MINUTE }],
+        // shared counters across instances when Redis is configured; per-process otherwise
+        ...(env.REDIS_URL ? { storage: new RedisThrottlerStorage(env.REDIS_URL) } : {}),
+      }),
+    }),
+    DatabaseModule,
+    ObservabilityModule,
+    CryptoModule,
+    AuditModule,
+    AccessControlModule,
+    AuthModule,
+    UsersModule,
+    ConsentModule,
+    ApprovalsModule,
+    SettingsModule,
+    FeatureFlagsModule,
+    DashboardModule,
+    JobsModule,
+    HooksModule,
+    FilesModule,
+    IntegrationsModule,
+    CustomersModule,
+    ApplicationsModule,
+    LeadsModule,
+    PublishersModule,
+    CampaignsModule,
+    TrackingModule,
+    CommissionsModule,
+    PayoutsModule,
+    CmsModule,
+    NotificationsModule,
+    SupportModule,
+    ImportsModule,
+    ExportsModule,
+    AnalyticsModule,
+    RetentionModule,
+    CalculatorsModule,
+    PartnersModule,
+    ProductsModule,
+    HealthModule,
+  ],
+  // order matters: throttle -> authenticate -> authorize
+  providers: [
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: PermissionsGuard },
+  ],
+})
+export class AppModule {}

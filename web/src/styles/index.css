@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+/* Brand tokens (sampled from the supplied Fincaploan logo; refine in docs/ui-design-system.md). */
+:root {
+  --brand-blue: #0866d9;
+  --brand-blue-deep: #123b78;
+  --brand-navy: #102747;
+  --brand-green: #20c77a;
+  --brand-green-deep: #079b64;
+  --surface: #ffffff;
+  --surface-blue: #f2f7ff;
+  --surface-green: #edfbf3;
+  --text: #344054;
+  --text-muted: #667085;
+  --border: #e4eaf2;
+  --success: #067647;
+  --warning: #b54708;
+  --danger: #b42318;
+  --shadow-card: 0 1px 2px rgb(16 39 71 / 0.06), 0 4px 16px rgb(16 39 71 / 0.06);
+  --shadow-pop: 0 8px 32px rgb(16 39 71 / 0.14);
+}
+:root[data-theme='dark'] {
+  --surface: #0b1730;
+  --surface-blue: #112243;
+  --surface-green: #0e2a2a;
+  --text: #d0d9e8;
+  --text-muted: #98a4bb;
+  --border: #223557;
+}
+
+@theme inline {
+  --color-brand: var(--brand-blue);
+  --color-brand-deep: var(--brand-blue-deep);
+  --color-navy: var(--brand-navy);
+  --color-accent: var(--brand-green);
+  --color-accent-deep: var(--brand-green-deep);
+  --color-surface: var(--surface);
+  --color-surface-blue: var(--surface-blue);
+  --color-surface-green: var(--surface-green);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', system-ui, sans-serif;
+  --radius-card: 14px;
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--surface); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--brand-navy); letter-spacing: -0.01em; }
+:root[data-theme='dark'] h1, :root[data-theme='dark'] h2, :root[data-theme='dark'] h3, :root[data-theme='dark'] h4 { color: #fff; }
+:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+.skeleton { background: linear-gradient(90deg, var(--surface-blue) 25%, var(--border) 37%, var(--surface-blue) 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; border-radius: 8px; }
+@keyframes shimmer { 0% { background-position: 100% 0 } 100% { background-position: 0 0 } }

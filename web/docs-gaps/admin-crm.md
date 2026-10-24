@@ -1,0 +1,13 @@
+# admin-crm gaps (backend changes needed)
+- Staff names: leads/tickets/teams/events/notes carry bare UUIDs; UI shows short id + copy. Need `GET /admin/staff-options` (id, name, roles) usable without `users:view`, or embedded names (G3). Pickers fall back to a pasted UUID for roles without `users:view`.
+- Lead transitions: `GET /admin/lead-workflow/:vertical` needs `leads:configure`; agents without it get the documented default table (may drift from live DB table). Need a read endpoint for `leads:work`.
+- Customers: no search, detail, email or linked leads/applications; `status` ignored (G2).
+- Applications: list has only ids (no product/partner/customer names), search only by exact reference; no cancel info-request (G6).
+- Tickets: no search, requester name, priority change (G8). Follow-ups: only "mine", no team view (G5).
+- Teams: no rename/deactivate/delete team, no remove member, no delete rule (G7). Roles cannot be removed from users; users cannot be re-enabled/edited (G4).
+- Audit: no date range/text search, no actor names (G9). Verify is a full scan.
+- Webhook events: no detail/replay, cannot filter unprocessed (G11). Notification templates: no preview/test send (G14).
+- Feature flags: none defined; nothing reads them (G10).
+- Bulk lead status cannot carry evidence, so partner-reported statuses are not offered in bulk.
+- Lead detail links to /admin/publishers/:id, /admin/campaigns/:id and /admin/applications?q=<reference>; assumes admin-growth/this area expose those routes.
+- Settings pending-approval links go to /admin/approvals/:id (owned by admin-growth).

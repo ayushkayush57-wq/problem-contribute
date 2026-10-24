@@ -1,0 +1,147 @@
+import { z } from 'zod';
+
+const bool = z.enum(['true', 'false']).transform((v) => v === 'true');
+
+export const envSchema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
+  DATABASE_URL: z.string().url(),
+  CORS_ORIGINS: z
+    .string()
+    .default('')
+    .transform((v) =>
+      v
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    ),
+  SWAGGER_ENABLED: bool.default(false),
+  /** Run the job poller inside this process (api for dev; dedicated worker in prod). */
+  /** Shared rate-limit counters. Unset => per-process limits (fine for one instance, wrong for many). */
+  REDIS_URL: z.string().url().optional(),
+  WORKER_ENABLED: bool.default(false),
+  /** Number of proxy hops in front of the API (LB/CDN). 0 = trust nothing; wrong values break per-IP rate limits. */
+  TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
+  DB_POOL_MAX: z.coerce.number().int().min(1).max(200).default(10),
+  DB_STATEMENT_TIMEOUT_MS: z.coerce.number().int().min(1000).max(300_000).default(30_000),
+  SLOW_QUERY_MS: z.coerce.number().int().min(10).default(500),
+  JSON_BODY_LIMIT_KB: z.coerce.number().int().min(10).max(5000).default(200),
+  /** Bearer token for GET /metrics. Unset => the endpoint does not exist (404). */
+  METRICS_TOKEN: z.string().min(24).optional(),
+  /** `simulator` is dev/test only (rejected in production). `msg91` needs the MSG91_* variables below. */
+  SMS_PROVIDER: z.enum(['simulator', 'msg91']).default('simulator'),
+  /** MSG91 API key. Secret: set from the secrets manager, or mount a file and use MSG91_AUTH_KEY_FILE instead. */
+  MSG91_AUTH_KEY: z.string().min(16).optional(),
+  /** Path to a file holding the key (Docker/Kubernetes secret mount). Wins over MSG91_AUTH_KEY. */
+  MSG91_AUTH_KEY_FILE: z.string().min(1).optional(),
+  /** DLT-approved OTP template id registered in MSG91. */
+  MSG91_OTP_TEMPLATE_ID: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{6,64}$/)
+    .optional(),
+  /** Name of the template variable (##name##) that carries the code. */
+  MSG91_OTP_VARIABLE: z
+    .string()
+    .regex(/^[A-Za-z0-9_]{1,30}$/)
+    .default('otp'),
+  /** Optional template for free-text SMS notifications; without it only OTP SMS can be sent. */
+  MSG91_GENERIC_TEMPLATE_ID: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{6,64}$/)
+    .optional(),
+  MSG91_GENERIC_VARIABLE: z
+    .string()
+    .regex(/^[A-Za-z0-9_]{1,30}$/)
+    .default('message'),
+  MSG91_BASE_URL: z.string().url().default('https://control.msg91.com'),
+  SMS_HTTP_TIMEOUT_MS: z.coerce.number().int().min(1000).max(30_000).default(5000),
+  /** HMAC secret for payment-provider callbacks. Unset => callbacks are rejected (fail closed). */
+  PAYMENTS_WEBHOOK_SECRET: z.string().min(32).optional(),
+  STORAGE_DIR: z.string().default('.storage'),
+  FILE_URL_TTL_SECONDS: z.coerce.number().int().min(30).max(3600).default(300),
+  /** Page that accepts ?token=... and calls POST /auth/password-reset/confirm. */
+  PASSWORD_RESET_URL: z.string().url().optional(),
+  PUBLIC_BASE_URL: z.string().url().default('http://localhost:3000'),
+  /** In-process cache for the PUBLIC catalog (identical for all callers). 0 disables. */
+  CATALOG_CACHE_TTL_MS: z.coerce.number().int().min(0).max(60_000).default(5000),
+  /** Short in-process cache for hot configuration reads (settings, current consent text). 0 disables. */
+  CONFIG_CACHE_TTL_MS: z.coerce.number().int().min(0).max(60_000).default(3000),
+  JOB_BATCH_SIZE: z.coerce.number().int().min(1).max(500).default(50),
+  JOB_CONCURRENCY: z.coerce.number().int().min(1).max(100).default(10),
+  JOB_POLL_INTERVAL_MS: z.coerce.number().int().min(100).default(1000),
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 chars'),
+  /** base64 of 32 random bytes. Production: sourced from a secrets manager / KMS. */
+  ENCRYPTION_KEY: z.string().refine((v) => Buffer.from(v, 'base64').length === 32, {
+    message: 'ENCRYPTION_KEY must be base64 of exactly 32 bytes',
+  }),
+  /** Id stamped on everything encrypted with ENCRYPTION_KEY. Change it (and move the old key to RETIRED) when rotating. */
+  ENCRYPTION_KEY_ID: z
+    .string()
+    .regex(/^[a-z0-9_-]{1,16}$/)
+    .default('k1'),
+  /** Decrypt-only keys still needed for old data: "id:base64,id:base64". Remove after `pnpm rotate-keys` verifies clean. */
+  ENCRYPTION_KEYS_RETIRED: z.string().optional(),
+  /** Stable key for blind indexes (phone/email hashes). Set it separately so encryption-key rotation never changes hashes. */
+  BLIND_INDEX_KEY: z
+    .string()
+    .refine((v) => Buffer.from(v, 'base64').length === 32, {
+      message: 'BLIND_INDEX_KEY must be base64 of exactly 32 bytes',
+    })
+    .optional(),
+  ACCESS_TOKEN_TTL_SECONDS: z.coerce.number().int().min(60).max(3600).default(600),
+  REFRESH_TOKEN_TTL_SECONDS: z.coerce
+    .number()
+    .int()
+    .min(3600)
+    .default(60 * 60 * 24 * 7),
+  STEP_UP_WINDOW_SECONDS: z.coerce.number().int().min(30).max(900).default(300),
+  LOGIN_MAX_FAILURES: z.coerce.number().int().min(3).max(20).default(5),
+  LOGIN_LOCK_SECONDS: z.coerce.number().int().min(60).default(900),
+  THROTTLE_LOGIN_PER_MINUTE: z.coerce.number().int().min(1).default(10),
+  THROTTLE_DEFAULT_PER_MINUTE: z.coerce.number().int().min(1).default(120),
+});
+
+export type Env = z.infer<typeof envSchema>;
+
+export function validateEnv(raw: Record<string, unknown>): Env {
+  const parsed = envSchema.safeParse(raw);
+  if (!parsed.success) {
+    const issues = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
+    throw new Error(`Invalid environment: ${issues}`);
+  }
+  const env = parsed.data;
+  const smsProblems: string[] = [];
+  if (env.SMS_PROVIDER === 'msg91') {
+    if (!env.MSG91_AUTH_KEY && !env.MSG91_AUTH_KEY_FILE)
+      smsProblems.push('SMS_PROVIDER=msg91 needs MSG91_AUTH_KEY (or MSG91_AUTH_KEY_FILE)');
+    if (!env.MSG91_OTP_TEMPLATE_ID)
+      smsProblems.push('SMS_PROVIDER=msg91 needs MSG91_OTP_TEMPLATE_ID');
+    if (!env.MSG91_BASE_URL.startsWith('https://'))
+      smsProblems.push('MSG91_BASE_URL must be https (the API key travels in a header)');
+  }
+  if (smsProblems.length) throw new Error(`Invalid environment: ${smsProblems.join('; ')}`);
+  if (env.NODE_ENV === 'production') {
+    const problems: string[] = [];
+    if (env.SMS_PROVIDER === 'simulator')
+      problems.push(
+        'SMS_PROVIDER=simulator is not allowed in production (customer OTP login would be down); set SMS_PROVIDER=msg91',
+      );
+    if (env.SWAGGER_ENABLED) problems.push('SWAGGER_ENABLED must be false');
+    if (!env.PUBLIC_BASE_URL.startsWith('https://')) problems.push('PUBLIC_BASE_URL must be https');
+    if (env.CORS_ORIGINS.length === 0)
+      problems.push('CORS_ORIGINS must list the allowed web origins');
+    if (env.CORS_ORIGINS.some((o) => o === '*' || o.startsWith('http://')))
+      problems.push('CORS_ORIGINS must be explicit https origins');
+    if (/replace|changeme|example|secret-secret|test|dev/i.test(env.JWT_SECRET))
+      problems.push('JWT_SECRET looks like a placeholder');
+    const key = Buffer.from(env.ENCRYPTION_KEY, 'base64');
+    if (key.every((b) => b === key[0])) problems.push('ENCRYPTION_KEY has no entropy');
+    if (env.TRUST_PROXY < 1)
+      problems.push(
+        'TRUST_PROXY must be >= 1 behind a load balancer (otherwise every client shares one rate-limit bucket)',
+      );
+    if (problems.length) throw new Error(`Invalid production environment: ${problems.join('; ')}`);
+  }
+  return env;
+}

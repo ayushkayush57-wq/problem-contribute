@@ -1,0 +1,11 @@
+=== group core: e2e/a11y.spec.ts e2e/admin.spec.ts e2e/crawl-public.spec.ts e2e/crawl-auth.spec.ts e2e/growth.spec.ts e2e/public-and-customer.spec.ts e2e/workflows.spec.ts
+[core]   38 passed (12.0m)
+=== group content: e2e/flows-content.spec.ts
+[content]     Error: expect(locator).toBeVisible() failed
+[content]   1 failed
+[content]   9 passed (4.4m)
+=== group crm: e2e/flows-crm.spec.ts
+[crm]   6 passed (5.4m)
+=== group money: e2e/flows-money.spec.ts
+[money]   11 passed (7.1m)
+exit=1

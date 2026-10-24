@@ -1,0 +1,26 @@
+import type { RouteObject } from 'react-router-dom';
+import { RequireAuth } from '@/lib/auth/guards';
+import AccountLayout from './AccountLayout';
+
+
+/** Mounted at the root of the router (not inside PublicLayout). Customers only. */
+export const routes: RouteObject[] = [
+  {
+    path: '/account', element: <RequireAuth types={['CUSTOMER']} />,
+    children: [{
+      element: <AccountLayout />,
+      children: [
+        { index: true, lazy: () => import('./pages/Overview').then((m) => ({ Component: m.default })) },
+        { path: 'profile', lazy: () => import('./pages/Profile').then((m) => ({ Component: m.default })) },
+        { path: 'saved', lazy: () => import('./pages/Saved').then((m) => ({ Component: m.default })) },
+        { path: 'enquiries', lazy: () => import('./pages/Enquiries').then((m) => ({ Component: m.default })) },
+        { path: 'applications', lazy: () => import('./pages/Applications').then((m) => ({ Component: m.default })) },
+        { path: 'privacy', lazy: () => import('./pages/Privacy').then((m) => ({ Component: m.default })) },
+        { path: 'notifications', lazy: () => import('./pages/Notifications').then((m) => ({ Component: m.default })) },
+        { path: 'support', lazy: () => import('./pages/Support').then((m) => ({ Component: m.default })) },
+        { path: 'support/:id', lazy: () => import('./pages/Support').then((m) => ({ Component: m.default })) },
+        { path: 'security', lazy: () => import('./pages/Security').then((m) => ({ Component: m.default })) },
+      ],
+    }],
+  },
+];

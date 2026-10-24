@@ -1,0 +1,31 @@
+# TEMPLATE. Not exercised: it needs a registry, a cluster/host and environment secrets that do not exist yet.
+# Shape: build once -> staging (auto) -> smoke -> production (manual approval via the `production` environment's required reviewers) -> verify -> rollback on failure.
+name: deploy
+on:
+  workflow_run: { workflows: [ci], types: [completed], branches: [main] }
+permissions: { contents: read, id-token: write }
+
+jobs:
+  staging:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and push image (tag = commit sha)
+        run: echo "docker build --target runtime -t $REGISTRY/fin-api:${{ github.sha }} . && docker push ..."
+      - name: Run migrations (expand-only; the previous app version must keep working)
+        run: echo "docker run --rm --target tools ... prisma migrate deploy"
+      - name: Roll out api + worker
+        run: echo "deploy api and worker with the new image; wait for readiness"
+      - name: Smoke tests
+        run: echo "curl -f $STAGING_URL/api/v1/health/ready; run a lead-capture + calculator + catalog journey"
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production # configure required reviewers on this environment
+    steps:
+      - name: Same image digest as staging (never rebuild)
+        run: echo "promote $REGISTRY/fin-api:${{ github.sha }}"
+      - name: Migrate, roll out, verify, roll back automatically on failed verification
+        run: echo "see docs/operations/DEPLOYMENT.md"

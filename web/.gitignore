@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.local
+playwright-report
+test-results
+coverage
+*.tsbuildinfo
+e2e/.state.json
+e2e/.steps.json
+e2e/.state*.json

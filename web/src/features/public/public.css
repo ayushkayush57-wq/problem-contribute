@@ -1,0 +1,28 @@
+/* Public-site specific styles (kept out of the shared stylesheet). */
+.hero-bg { background:
+  radial-gradient(60% 60% at 85% 10%, rgb(32 199 122 / 0.14), transparent 60%),
+  radial-gradient(70% 70% at 10% 0%, rgb(8 102 217 / 0.16), transparent 60%),
+  linear-gradient(180deg, var(--surface-blue), var(--surface)); }
+.hover-lift { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.hover-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); border-color: color-mix(in srgb, var(--brand-blue) 35%, var(--border)); }
+.u-link { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 2px; transition: background-size .25s ease; }
+.u-link:hover, .u-link:focus-visible, .u-link[aria-current='page'] { background-size: 100% 2px; }
+@keyframes pub-fade-up { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+.pub-enter { animation: pub-fade-up .45s ease both; }
+@keyframes pub-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+.pub-float { animation: pub-float 7s ease-in-out infinite; }
+
+.rich { color: var(--text); line-height: 1.75; font-size: 1rem; overflow-wrap: anywhere; }
+.rich h1, .rich h2, .rich h3, .rich h4 { margin: 1.6em 0 .5em; line-height: 1.25; }
+.rich h1 { font-size: 1.9rem } .rich h2 { font-size: 1.5rem } .rich h3 { font-size: 1.25rem } .rich h4 { font-size: 1.1rem }
+.rich p { margin: .9em 0 }
+.rich ul, .rich ol { margin: .9em 0; padding-left: 1.4em } .rich ul { list-style: disc } .rich ol { list-style: decimal }
+.rich li { margin: .3em 0 }
+.rich a { color: var(--brand-blue); text-decoration: underline; text-underline-offset: 3px }
+.rich blockquote { border-left: 4px solid var(--brand-green); padding: .2em 1em; margin: 1.2em 0; color: var(--text-muted); background: var(--surface-blue); border-radius: 0 8px 8px 0 }
+.rich code { background: var(--surface-blue); padding: .1em .35em; border-radius: 4px; font-size: .9em }
+.rich pre { background: var(--brand-navy); color: #e6edf7; padding: 1em; border-radius: 10px; overflow-x: auto } .rich pre code { background: none; padding: 0 }
+.rich table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.2em 0; max-width: 100% }
+.rich th, .rich td { border: 1px solid var(--border); padding: .5em .75em; text-align: left } .rich th { background: var(--surface-blue) }
+.rich img { max-width: 100%; height: auto; border-radius: 10px }
+.rich hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0 }

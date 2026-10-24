@@ -1,0 +1,122 @@
+[
+  {
+    "scenario": "browse",
+    "connections": 64,
+    "durationSec": 20,
+    "requests": 29343,
+    "rps": 1467,
+    "throughputKBps": 3217,
+    "latencyMs": {
+      "p50": 36,
+      "p90": 55,
+      "p97_5": 114,
+      "p99": 249,
+      "max": 517
+    },
+    "errors": 0,
+    "timeouts": 0,
+    "non2xx": 0,
+    "status": {
+      "2xx": 29343,
+      "3xx": 0,
+      "4xx": 0,
+      "5xx": 0
+    }
+  },
+  {
+    "scenario": "calculators",
+    "connections": 64,
+    "durationSec": 20,
+    "requests": 28329,
+    "rps": 1416,
+    "throughputKBps": 1933,
+    "latencyMs": {
+      "p50": 44,
+      "p90": 53,
+      "p97_5": 55,
+      "p99": 74,
+      "max": 1261
+    },
+    "errors": 0,
+    "timeouts": 0,
+    "non2xx": 0,
+    "status": {
+      "2xx": 28329,
+      "3xx": 0,
+      "4xx": 0,
+      "5xx": 0
+    }
+  },
+  {
+    "scenario": "leadCapture",
+    "connections": 64,
+    "durationSec": 20,
+    "requests": 4543,
+    "rps": 227,
+    "throughputKBps": 243,
+    "latencyMs": {
+      "p50": 263,
+      "p90": 336,
+      "p97_5": 417,
+      "p99": 474,
+      "max": 928
+    },
+    "errors": 0,
+    "timeouts": 0,
+    "non2xx": 0,
+    "status": {
+      "2xx": 4543,
+      "3xx": 0,
+      "4xx": 0,
+      "5xx": 0
+    }
+  },
+  {
+    "scenario": "trackingRedirect",
+    "connections": 64,
+    "durationSec": 20,
+    "requests": 19644,
+    "rps": 982,
+    "throughputKBps": 1144,
+    "latencyMs": {
+      "p50": 50,
+      "p90": 135,
+      "p97_5": 157,
+      "p99": 174,
+      "max": 1809
+    },
+    "errors": 0,
+    "timeouts": 0,
+    "non2xx": 0,
+    "status": {
+      "2xx": 0,
+      "3xx": 19644,
+      "4xx": 0,
+      "5xx": 0
+    }
+  },
+  {
+    "scenario": "mixed",
+    "connections": 64,
+    "durationSec": 20,
+    "requests": 23048,
+    "rps": 1152,
+    "throughputKBps": 2185,
+    "latencyMs": {
+      "p50": 33,
+      "p90": 60,
+      "p97_5": 398,
+      "p99": 469,
+      "max": 1192
+    },
+    "errors": 0,
+    "timeouts": 0,
+    "non2xx": 0,
+    "status": {
+      "2xx": 20772,
+      "3xx": 2276,
+      "4xx": 0,
+      "5xx": 0
+    }
+  }
+]

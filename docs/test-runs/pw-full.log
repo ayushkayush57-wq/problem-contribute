@@ -1,0 +1,231 @@
+
+Running 65 tests using 1 worker
+
+  ✓   1 [desktop] › e2e/a11y.spec.ts:6:3 › a11y: / has no serious/critical WCAG A/AA violations (3.4s)
+  ✓   2 [desktop] › e2e/a11y.spec.ts:6:3 › a11y: /loans has no serious/critical WCAG A/AA violations (3.1s)
+  ✓   3 [desktop] › e2e/a11y.spec.ts:6:3 › a11y: /products/dev-instant-personal-loan has no serious/critical WCAG A/AA violations (3.0s)
+  ✓   4 [desktop] › e2e/a11y.spec.ts:6:3 › a11y: /calculators/emi has no serious/critical WCAG A/AA violations (3.6s)
+  ✓   5 [desktop] › e2e/a11y.spec.ts:6:3 › a11y: /compare?slugs=dev-instant-personal-loan,dev-salaried-flex-personal-loan has no serious/critical WCAG A/AA violations (3.0s)
+  ✓   6 [desktop] › e2e/a11y.spec.ts:6:3 › a11y: /enquire/dev-instant-personal-loan has no serious/critical WCAG A/AA violations (3.0s)
+  ✓   7 [desktop] › e2e/a11y.spec.ts:6:3 › a11y: /login has no serious/critical WCAG A/AA violations (3.1s)
+  ✓   8 [desktop] › e2e/a11y.spec.ts:6:3 › a11y: /faqs has no serious/critical WCAG A/AA violations (2.6s)
+  ✓   9 [desktop] › e2e/a11y.spec.ts:6:3 › a11y: /portal/login has no serious/critical WCAG A/AA violations (2.5s)
+  ✓  10 [desktop] › e2e/a11y.spec.ts:6:3 › a11y: /portal/register has no serious/critical WCAG A/AA violations (2.7s)
+  ✓  11 [desktop] › e2e/a11y.spec.ts:6:3 › a11y: /admin/login has no serious/critical WCAG A/AA violations (2.5s)
+  ✓  12 [desktop] › e2e/admin.spec.ts:10:1 › 5. admin creates a loan product draft via the real form (9.3s)
+  ✓  13 [desktop] › e2e/admin.spec.ts:28:1 › 6. admin uploads a partner CSV; uploader cannot commit, second admin can (1.2m)
+   ✓  14 [desktop] › e2e/admin.spec.ts:65:1 › 7b. insurance products CSV: template -> upload -> validation report (valid, invalid, duplicate) -> second admin commits -> DRAFT products exist (2.9m)
+  ✓  15 [desktop] › e2e/crawl-auth.spec.ts:7:1 › customer account routes (35.1s)
+  ✓  16 [desktop] › e2e/crawl-auth.spec.ts:17:1 › affiliate portal routes (2.5m)
+  ✓  17 [desktop] › e2e/crawl-auth.spec.ts:31:1 › admin routes (5.3m)
+  ✓  18 [desktop] › e2e/crawl-public.spec.ts:4:1 › public routes render at phone, tablet and desktop widths (2.0m)
+  ✓  19 [desktop] › e2e/flows-content.spec.ts:38:1 › CMS: author, draft -> submit -> 2nd admin approves -> 3rd admin publishes (step-up) -> public API + SPA root route; four-eyes refusals; unpublish; archive (41.5s)
+  ✓  20 [desktop] › e2e/flows-content.spec.ts:112:1 › CMS: FAQs create -> edit -> publish -> public -> unpublish (2.2s)
+  ✓  21 [desktop] › e2e/flows-content.spec.ts:139:1 › CMS: redirect create -> resolves through the SPA -> loop refused -> delete stops it (6.2s)
+  ✓  22 [desktop] › e2e/flows-content.spec.ts:189:1 › CMS: media upload (PNG + alt text) is served publicly; missing alt text and a fake PNG are refused (1.4s)
+  ✓  23 [desktop] › e2e/flows-content.spec.ts:215:1 › CMS: consent text publish (step-up) becomes the version shown at the /enquire consent step; identical text refused (11.9s)
+  ✘  24 [desktop] › e2e/flows-content.spec.ts:245:1 › roles & staff users: custom role create/edit/delete, user create + role assign + disable, all with step-up; limited staff sees only permitted nav and is refused elsewhere (1.4m)
+  -  25 [desktop] › e2e/flows-content.spec.ts:343:1 › settings: immediate change applies; approval-required change returns 202, appears in approvals, is applied after a second admin approves (step-up); feature flag set
+  -  26 [desktop] › e2e/flows-content.spec.ts:408:1 › exports: LEADS export completes via the worker; CSV has header, neutralises formula injection, and masks PII unless sensitive:view
+  -  27 [desktop] › e2e/flows-content.spec.ts:466:1 › teams & routing: create team, add member, create routing rule; notification template edit; retention preview (no purge)
+  -  28 [desktop] › e2e/flows-content.spec.ts:512:1 › reports: every report renders from GET /admin/reports/:name
+  ✘  29 [desktop] › e2e/flows-crm.spec.ts:29:1 › 1. leads: enquiry -> assign, note, contact, follow-up, status, reveal, partner options, submit, filters, bulk (4.1s)
+  -  30 [desktop] › e2e/flows-crm.spec.ts:191:1 › 2. applications: partner webhook -> staff + customer UI, documents, info request, status, cancel, isolation
+  -  31 [desktop] › e2e/flows-crm.spec.ts:305:1 › 3. partners admin: create, contract, review, 4-eyes approval, integration, offer, suspend/reinstate/archive vs public catalog
+  -  32 [desktop] › e2e/flows-crm.spec.ts:399:1 › 4. customer account: profile, consents, privacy request (staff start/export/complete), notification prefs, ticket loop, logout-all
+  -  33 [desktop] › e2e/flows-crm.spec.ts:507:1 › 5. affiliate portal: change password (wrong current keeps session), prefs, ticket, forgot/reset by emailed link
+  -  34 [desktop] › e2e/flows-crm.spec.ts:577:1 › 6. audit: the flows above are listed with their actor and the hash chain verifies
+  ✘  35 [desktop] › e2e/flows-money.spec.ts:26:1 › 1. campaign lifecycle: create, edit, assets, products, submit, send-back, resubmit, approve (SoD + step-up), pause/resume (0ms)
+  -  36 [desktop] › e2e/flows-money.sp  ✓  36 [desktop] › e2e/flows-money.spec.ts:103:1 › 2. participants: invite, accept in portal, approve with terms, reject; content review cycle; link list + revoke (23.5s)
+  ✓  37 [desktop] › e2e/flows-money.spec.ts:207:1 › 2b. remove participant, cancel the campaign (step-up) and archive it (7.0s)
+  ✓  38 [desktop] › e2e/flows-money.spec.ts:254:1 › 3. publisher admin actions: reject, suspend (links die), reactivate, terminate with reasons (34.3s)
+  ✓  39 [desktop] › e2e/flows-money.spec.ts:340:1 › 4a. money setup: settings (via approval), partner contract/integration/offer (1.7m)
+  ✘  40 [desktop] › e2e/flows-money.spec.ts:378:1 › 4b. enquiry via real tracking link -> signed partner events -> qualifying conversion and confirmed commission in the staff UI (8.4s)
+  -  41 [desktop] › e2e/flows-money.spec.ts:431:1 › 4c. webhook auth; manual validation: validate, reject with reason, UNDER_VALIDATION needs a rule; reverse a conversion (step-up)
+  -  42 [desktop] › e2e/flows-money.spec.ts:517:1 › 5. rules and adjustments are maker-checker: propose, SoD, approve (step-up), reject, cancel; the approved rule prices an UNDER_VALIDATION commission
+  -  43 [desktop] › e2e/flows-money.spec.ts:610:1 › 6a. payout: hold release, profile (wrong password keeps the session), verify, request, review -> approve (SoD) -> batch (SoD) -> provider PAID
+  -  44 [desktop] › e2e/flows-money.spec.ts:702:1 › 6b. payout reject and cancel paths release the reserved money
+  -  45 [desktop] › e2e/flows-money.spec.ts:745:1 › 7. finance: liability tiles and reconciliation match the ledger
+  ✓  46 [desktop] › e2e/growth.spec.ts:8:1 › 7-9. staff approves an affiliate; affiliate creates a permitted link; staff reviews campaign + finance (1.5m)
+  ✓  47 [desktop] › e2e/public-and-customer.spec.ts:7:3 › visitor journeys (real backend) › 1. visitor finds a loan product and opens its detail page (3.2s)
+  ✓  48 [desktop] › e2e/public-and-customer.spec.ts:17:3 › visitor journeys (real backend) › 2. visitor calculates an EMI using the backend calculator (2.0s)
+  ✓  49 [desktop] › e2e/public-and-customer.spec.ts:26:3 › visitor journeys (real backend) › 3. visitor submits a valid enquiry with consent (2.0s)
+  ✓  50 [desktop] › e2e/public-and-customer.spec.ts:36:3 › visitor journeys (real backend) › 3b. invalid mobile is rejected before submit (1.6s)
+  ✓  51 [desktop] › e2e/public-and-customer.spec.ts:46:3 › customer › 4. customer signs in with OTP and sees account pages (2.6s)
+  ✓  52 [desktop] › e2e/public-and-customer.spec.ts:64:3 › access control › 10a. anonymous visitors are redirected away from protected areas (3.3s)
+  ✓  53 [desktop] › e2e/public-and-customer.spec.ts:70:3 › access control › 10b. the API refuses protected data without a token (40ms)
+  ✘  54 [desktop] › e2e/workflows.spec.ts:7:1 › product lifecycle: draft -> submit -> second admin publishes (step-up) -> appears publicly -> archive (1.9m)
+  ✓  55 [desktop] › e2e/workflows.spec.ts:38:1 › tracking redirect /r/:code resolves to the stored landing page with fin_ref and records a click (48.6s)
+  ✓  56 [desktop] › e2e/workflows.spec.ts:76:1 › session expiry: a revoked session sends the user to login instead of showing stale data (27.7s)
+  ✘  57 [desktop] › e2e/workflows.spec.ts:85:1 › customer: save a product, create and see a support ticket; staff sees and replies to it (29.0s)
+  ✘  58 [desktop] › e2e/workflows.spec.ts:110:1 › staff: lead status transition through the UI only offers legal states; role creation needs step-up (1.1m)
+  ✓  59 [mobile] › e2e/public-and-customer.spec.ts:7:3 › visitor journeys (real backend) › 1. visitor finds a loan product and opens its detail page (2.0s)
+  ✓  60 [mobile] › e2e/public-and-customer.spec.ts:17:3 › visitor journeys (real backend) › 2. visitor calculates an EMI using the backend calculator (2.1s)
+  ✓  61 [mobile] › e2e/public-and-customer.spec.ts:26:3 › visitor journeys (real backend) › 3. visitor submits a valid enquiry with consent (1.9s)
+  ✓  62 [mobile] › e2e/public-and-customer.spec.ts:36:3 › visitor journeys (real backend) › 3b. invalid mobile is rejected before submit (1.9s)
+  ✓  63 [mobile] › e2e/public-and-customer.spec.ts:46:3 › customer › 4. customer signs in with OTP and sees account pages (2.8s)
+  ✓  64 [mobile] › e2e/public-and-customer.spec.ts:64:3 › access control › 10a. anonymous visitors are redirected away from protected areas (3.5s)
+  ✓  65 [mobile] › e2e/public-and-customer.spec.ts:70:3 › access control › 10b. the API refuses protected data without a token (52ms)
+
+
+  1) [desktop] › e2e/flows-content.spec.ts:512:1 › reports: every report renders from GET /admin/reports/:name 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('img', { name: /Chart of created/ })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('img', { name: /Chart of created/ }) with timeout 15000ms
+      - waiting for getByRole('img', { name: /Chart of created/ })
+
+
+      526 |   }
+      527 |   await A.goto('/admin/reports/leads?groupBy=category');
+    > 528 |   await expect(A.getByRole('img', { name: /Chart of created/ })).toBeVisible({ timeout: 15_000 });
+          |                                                                  ^
+      529 |   await A.goto('/admin/reports');
+      530 |   for (const name of names) await expect(A.getByRole('link', { name: new RegExp(name.replace(/-/g, '.'), 'i') }).first()).toBeVisible();
+      531 | });
+        at /Users/mac/Desktop/loan/web/e2e/flows-content.spec.ts:528:66
+
+    Error Context: ../../../../../tmp/fincaploan-e2e/f.pw/flows-content-reports-ever-59783-from-GET-admin-reports-name-desktop/error-context.md
+
+    Error Context: ../../../../../tmp/fincaploan-e2e/f.pw/flows-content-reports-ever-59783-from-GET-admin-reports-name-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/fincaploan-e2e/f.pw/flows-content-reports-ever-59783-from-GET-admin-reports-name-desktop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../../../tmp/fincaploan-e2e/f.pw/flows-content-reports-ever-59783-from-GET-admin-reports-name-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop] › e2e/flows-crm.spec.ts:29:1 › 1. leads: enquiry -> assign, note, contact, follow-up, status, reveal, partner options, submit, filters, bulk 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "CONSENT_VERIFIED"
+    Received: "ASSIGNED"
+
+      34 |   await anon.close();
+      35 |   const leadId = await leadByRef(A, ref); const noShareId = await leadByRef(A, refNoShare);
+    > 36 |   expect((await leadDetail(A, leadId)).status).toBe('CONSENT_VERIFIED');
+         |                                                ^
+      37 |
+      38 |   await staffLogin(page, STAFF);
+      39 |   // filters via URL and via the controls
+        at /Users/mac/Desktop/loan/web/e2e/flows-crm.spec.ts:36:48
+
+    Error Context: ../../../../../tmp/fincaploan-e2e/f.pw/flows-crm-1-leads-enquiry--6373e-options-submit-filters-bulk-desktop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/fincaploan-e2e/f.pw/flows-crm-1-leads-enquiry--6373e-options-submit-filters-bulk-desktop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../../../tmp/fincaploan-e2e/f.pw/flows-crm-1-leads-enquiry--6373e-options-submit-filters-bulk-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop] › e2e/flows-money.spec.ts:378:1 › 4b. enquiry via real tracking link -> signed partner events -> qualifying conversion and confirmed commission in the staff UI 
+
+    Error: /admin/leads/f11bb42c-4f7b-41c2-aac7-4094c5b4de4c/status -> 409 {"type":"about:blank","title":"Transition ASSIGNED -> CONSENT_VERIFIED is not allowed for LOAN leads","status":409,"code":"CONFLICT","correlationId":"58f99701-a9c6-4234-bcd6-04a0bfc71d1a","detail":"Transition ASSIGNED -> CONSENT_VERIFIED is not allowed for LOAN leads"}
+
+       at helpers.ts:87
+
+      85 |   return {
+      86 |     token,
+    > 87 |     post: async (path: string, body?: unknown) => { const r = await post(path, body ?? {}, token); if (r.status >= 400) throw new Error(`${path} -> ${r.status} ${JSON.stringify(r.body)}`); return r.body?.data; },
+         |                                                                                                                               ^
+      88 |     get: async (path: string) => { const r = await fetch(`${API}${path}`, { headers: { authorization: `Bearer ${token}` } }); if (!r.ok) throw new Error(`${path} -> ${r.status}`); return (await r.json()).data; },
+      89 |     put: async (path: string, body: unknown) => { const r = await fetch(`${API}${path}`, { method: 'PUT', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(body) }); if (!r.ok) throw new Error(`PUT ${path} -> ${r.status} ${await r.text()}`); return (await r.json()).data; },
+      90 |     stepUp: async () => { const r = await post('/auth/step-up', { code: await freshCode(u, secret) }, token); if (r.status !== 200) throw new Error('step-up failed'); },
+        at Object.post (/Users/mac/Desktop/loan/web/e2e/helpers.ts:87:127)
+        at advanceLead (/Users/mac/Desktop/loan/web/e2e/flows-money.spec.ts:336:71)
+        at partnerJourney (/Users/mac/Desktop/loan/web/e2e/flows-money.spec.ts:361:3)
+        at /Users/mac/Desktop/loan/web/e2e/flows-money.spec.ts:406:3
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/tmp/fincaploan-e2e/f.pw/.playwright-artifacts-2/traces/3b7729c6e48622f6e4ba-f4e37cc5dda83e8f93ca-recording18.trace'
+
+    Error: browserContext._wrapApiCall: Tracing is already stopping
+
+    Error: End of central directory record signature not found. Either not a zip file, or file is truncated.
+
+  4) [desktop] › e2e/workflows.spec.ts:7:1 › product lifecycle: draft -> submit -> second admin publishes (step-up) -> appears publicly -> archive 
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile '/tmp/fincaploan-e2e/f.pw/.playwright-artifacts-3/traces/26aa48cee8983222f549-48755db70ca5db3a502c-recording20.network' -> '/tmp/fincaploan-e2e/f.pw/.playwright-artifacts-3/traces/26aa48cee8983222f549-48755db70ca5db3a502c-recording20-pwnetcopy-1.network'
+
+      33 |   const gone = await p2.request.get(`${API}/products?q=${encodeURIComponent(name)}`);
+      34 |   expect((await gone.json()).data).toHaveLength(0);
+    > 35 |   await c1.close(); await c2.close();
+         |            ^
+      36 | });
+      37 |
+      38 | test('tracking redirect /r/:code resolves to the stored landing page with fin_ref and records a click', async ({ browser, request }) => {
+        at /Users/mac/Desktop/loan/web/e2e/workflows.spec.ts:35:12
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/tmp/fincaploan-e2e/f.pw/.playwright-artifacts-3/traces/26aa48cee8983222f549-48755db70ca5db3a502c-recording19.network'
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/fincaploan-e2e/f.pw/workflows-product-lifecycl-06d76--appears-publicly---archive-desktop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../../../tmp/fincaploan-e2e/f.pw/workflows-product-lifecycl-06d76--appears-publicly---archive-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [desktop] › e2e/workflows.spec.ts:85:1 › customer: save a product, create and see a support ticket; staff sees and replies to it 
+
+    Error: browserContext.close: ENOENT: no such file or directory, open '/tmp/fincaploan-e2e/f.pw/.playwright-artifacts-4/traces/resources/34c0aeae5eb8cc5b736aca2303909c7f.jsonl'
+
+    Error Context: ../../../../../tmp/fincaploan-e2e/f.pw/workflows-customer-save-a--5b221-taff-sees-and-replies-to-it-desktop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/fincaploan-e2e/f.pw/workflows-customer-save-a--5b221-taff-sees-and-replies-to-it-desktop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../../../tmp/fincaploan-e2e/f.pw/workflows-customer-save-a--5b221-taff-sees-and-replies-to-it-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [desktop] › e2e/workflows.spec.ts:110:1 › staff: lead status transition through the UI only offers legal states; role creation needs step-up 
+
+    Error: browserContext.close: ENOENT: no such file or directory, open '/tmp/fincaploan-e2e/f.pw/.playwright-artifacts-5/traces/26aa48cee8983222f549-7f97a7b51ff295470035.trace'
+
+    Error: ENOENT: no such file or directory, open '/tmp/fincaploan-e2e/f.pw/.playwright-artifacts-5/bd06733a66e3c99b91fc4aaa9a4aa8ed.zip'
+
+    Error Context: ../../../../../tmp/fincaploan-e2e/f.pw/workflows-staff-lead-statu-2e99b-role-creation-needs-step-up-desktop/error-context.md
+
+  Slow test file: [desktop] › e2e/crawl-auth.spec.ts (7.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  6 failed
+    [desktop] › e2e/flows-content.spec.ts:512:1 › reports: every report renders from GET /admin/reports/:name 
+    [desktop] › e2e/flows-crm.spec.ts:29:1 › 1. leads: enquiry -> assign, note, contact, follow-up, status, reveal, partner options, submit, filters, bulk 
+    [desktop] › e2e/flows-money.spec.ts:378:1 › 4b. enquiry via real tracking link -> signed partner events -> qualifying conversion and confirmed commission in the staff UI 
+    [desktop] › e2e/workflows.spec.ts:7:1 › product lifecycle: draft -> submit -> second admin publishes (step-up) -> appears publicly -> archive 
+    [desktop] › e2e/workflows.spec.ts:85:1 › customer: save a product, create and see a support ticket; staff sees and replies to it 
+    [desktop] › e2e/workflows.spec.ts:110:1 › staff: lead status transition through the UI only offers legal states; role creation needs step-up 
+  10 did not run
+  49 passed (28.3m)
+exit=1
+�────────────────────────────────
+    ../../../../../tmp/fincaploan-e2e/f.pw/workflows-staff-lead-statu-2e99b-role-creation-needs-step-up-desktop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../../../tmp/fincaploan-e2e/f.pw/workflows-staff-lead-statu-2e99b-role-creation-needs-step-up-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [desktop] › e2e/crawl-auth.spec.ts (7.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  5 failed
+    [desktop] › e2e/flows-content.spec.ts:245:1 › roles & staff users: custom role create/edit/delete, user create + role assign + disable, all with step-up; limited staff sees only permitted nav and is refused elsewhere 
+    [desktop] › e2e/flows-crm.spec.ts:29:1 › 1. leads: enquiry -> assign, note, contact, follow-up, status, reveal, partner options, submit, filters, bulk 
+    [desktop] › e2e/flows-money.spec.ts:26:1 › 1. campaign lifecycle: create, edit, assets, products, submit, send-back, resubmit, approve (SoD + step-up), pause/resume 
+    [desktop] › e2e/workflows.spec.ts:38:1 › tracking redirect /r/:code resolves to the stored landing page with fin_ref and records a click 
+    [desktop] › e2e/workflows.spec.ts:110:1 › staff: lead status transition through the UI only offers legal states; role creation needs step-up 
+  19 did not run
+  41 passed (27.8m)
+exit=1

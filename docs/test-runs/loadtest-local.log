@@ -1,0 +1,134 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+running browse...
+running calculators...
+running leadCapture...
+running trackingRedirect...
+running mixed...
+[
+  {
+    "scenario": "browse",
+    "connections": 64,
+    "durationSec": 20,
+    "requests": 26693,
+    "rps": 1335,
+    "throughputKBps": 2926,
+    "latencyMs": {
+      "p50": 39,
+      "p90": 64,
+      "p97_5": 169,
+      "p99": 295,
+      "max": 546
+    },
+    "errors": 0,
+    "timeouts": 0,
+    "non2xx": 0,
+    "status": {
+      "2xx": 26693,
+      "3xx": 0,
+      "4xx": 0,
+      "5xx": 0
+    }
+  },
+  {
+    "scenario": "calculators",
+    "connections": 64,
+    "durationSec": 20,
+    "requests": 25540,
+    "rps": 1277,
+    "throughputKBps": 1743,
+    "latencyMs": {
+      "p50": 48,
+      "p90": 58,
+      "p97_5": 65,
+      "p99": 73,
+      "max": 1625
+    },
+    "errors": 0,
+    "timeouts": 0,
+    "non2xx": 0,
+    "status": {
+      "2xx": 25540,
+      "3xx": 0,
+      "4xx": 0,
+      "5xx": 0
+    }
+  },
+  {
+    "scenario": "leadCapture",
+    "connections": 64,
+    "durationSec": 20,
+    "requests": 3974,
+    "rps": 199,
+    "throughputKBps": 212,
+    "latencyMs": {
+      "p50": 301,
+      "p90": 385,
+      "p97_5": 500,
+      "p99": 560,
+      "max": 1051
+    },
+    "errors": 0,
+    "timeouts": 0,
+    "non2xx": 0,
+    "status": {
+      "2xx": 3974,
+      "3xx": 0,
+      "4xx": 0,
+      "5xx": 0
+    }
+  },
+  {
+    "scenario": "trackingRedirect",
+    "connections": 64,
+    "durationSec": 20,
+    "requests": 16769,
+    "rps": 838,
+    "throughputKBps": 977,
+    "latencyMs": {
+      "p50": 63,
+      "p90": 146,
+      "p97_5": 185,
+      "p99": 229,
+      "max": 1935
+    },
+    "errors": 0,
+    "timeouts": 0,
+    "non2xx": 0,
+    "status": {
+      "2xx": 0,
+      "3xx": 16769,
+      "4xx": 0,
+      "5xx": 0
+    }
+  },
+  {
+    "scenario": "mixed",
+    "connections": 64,
+    "durationSec": 20,
+    "requests": 13706,
+    "rps": 685,
+    "throughputKBps": 1301,
+    "latencyMs": {
+      "p50": 42,
+      "p90": 146,
+      "p97_5": 535,
+      "p99": 1132,
+      "max": 2684
+    },
+    "errors": 0,
+    "timeouts": 0,
+    "non2xx": 0,
+    "status": {
+      "2xx": 12356,
+      "3xx": 1350,
+      "4xx": 0,
+      "5xx": 0
+    }
+  }
+]
+--- db side effects ---
+leads [{"count":"4713"}]
+clicks [{"count":"18174"}]
+jobs by status [{"status":"PENDING","count":"39"},{"status":"SUCCEEDED","count":"14084"},{"status":"RUNNING","count":"21"}]

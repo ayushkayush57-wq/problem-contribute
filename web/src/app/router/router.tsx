@@ -1,0 +1,32 @@
+import { Suspense, lazy } from 'react';
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
+import { RequireAuth } from '@/lib/auth/guards';
+import { PageSpinner } from '@/components/feedback/feedback';
+import { routes as publicRoutes } from '@/features/public/routes';
+import { routes as journeyRoutes } from '@/features/journeys/routes';
+import { PublicLayout } from '@/app/layouts/PublicLayout';
+import { routes as accountRoutes } from '@/features/account/routes';
+import { routes as portalRoutes } from '@/features/portal/routes';
+import { routes as catalogRoutes } from '@/features/admin-catalog/routes';
+import { routes as crmRoutes } from '@/features/admin-crm/routes';
+import { routes as growthRoutes } from '@/features/admin-growth/routes';
+
+const AdminLogin = lazy(() => import('@/features/auth/AdminLogin'));
+const AdminLayout = lazy(() => import('@/app/layouts/AdminLayout').then((m) => ({ default: m.AdminLayout })));
+const NotFound = lazy(() => import('@/features/auth/NotFound'));
+const S = (n: React.ReactNode) => <Suspense fallback={<PageSpinner />}>{n}</Suspense>;
+
+/** Each feature area owns a `routes.tsx` that exports RouteObject[] (lazy pages). Admin/portal/account trees are mounted under their own layout + guard here. */
+const routes: RouteObject[] = [
+  { element: <PublicLayout />, children: [...publicRoutes, ...journeyRoutes] },
+  { path: '/admin/login', element: S(<AdminLogin />) },
+  {
+    path: '/admin', element: <RequireAuth types={['STAFF']} />,
+    children: [{ element: S(<AdminLayout />), children: [...catalogRoutes, ...crmRoutes, ...growthRoutes] }],
+  },
+  ...portalRoutes,
+  ...accountRoutes,
+  { path: '/dashboard', element: <Navigate to="/account" replace /> },
+  { path: '*', element: S(<NotFound />) },
+];
+export const router = createBrowserRouter(routes);

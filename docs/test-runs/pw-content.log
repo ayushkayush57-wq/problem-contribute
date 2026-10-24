@@ -1,0 +1,15 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 [desktop] › e2e/flows-content.spec.ts:38:1 › CMS: author, draft -> submit -> 2nd admin approves -> 3rd admin publishes (step-up) -> public API + SPA root route; four-eyes refusals; unpublish; archive (38.1s)
+  ✓   2 [desktop] › e2e/flows-content.spec.ts:112:1 › CMS: FAQs create -> edit -> publish -> public -> unpublish (1.6s)
+  ✓   3 [desktop] › e2e/flows-content.spec.ts:139:1 › CMS: redirect create -> resolves through the SPA -> loop refused -> delete stops it (3.9s)
+  ✓   4 [desktop] › e2e/flows-content.spec.ts:189:1 › CMS: media upload (PNG + alt text) is served publicly; missing alt text and a fake PNG are refused (1.3s)
+  ✓   5 [desktop] › e2e/flows-content.spec.ts:215:1 › CMS: consent text publish (step-up) becomes the version shown at the /enquire consent step; identical text refused (10.2s)
+  ✓   6 [desktop] › e2e/flows-content.spec.ts:245:1 › roles & staff users: custom role create/edit/delete, user create + role assign + disable, all with step-up; limited staff sees only permitted nav and is refused elsewhere (1.1m)
+  ✓   7 [desktop] › e2e/flows-content.spec.ts:343:1 › settings: immediate change applies; approval-required change returns 202, appears in approvals, is applied after a second admin approves (step-up); feature flag set (30.8s)
+  ✓   8 [desktop] › e2e/flows-content.spec.ts:408:1 › exports: LEADS export completes via the worker; CSV has header, neutralises formula injection, and masks PII unless sensitive:view (10.4s)
+  ✓   9 [desktop] › e2e/flows-content.spec.ts:466:1 › teams & routing: create team, add member, create routing rule; notification template edit; retention preview (no purge) (3.7s)
+  ✓  10 [desktop] › e2e/flows-content.spec.ts:512:1 › reports: every report renders from GET /admin/reports/:name (8.5s)
+
+  10 passed (3.8m)

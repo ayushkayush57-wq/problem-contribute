@@ -1,0 +1,8 @@
+$ jest --selectProjects unit
+Running one project: unit
+
+Test Suites: 5 passed, 5 total
+Tests:       48 passed, 48 total
+Snapshots:   0 total
+Time:        8.532 s, estimated 10 s
+Ran all test suites.

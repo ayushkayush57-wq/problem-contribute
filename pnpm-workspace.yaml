@@ -1,0 +1,8 @@
+onlyBuiltDependencies:
+  - "@embedded-postgres/darwin-x64"
+  - "@prisma/engines"
+  - prisma
+overrides:
+  js-yaml: ">=5.4.1"
+  body-parser: ">=2.4.0"
+  multer: ">=2.5.0"

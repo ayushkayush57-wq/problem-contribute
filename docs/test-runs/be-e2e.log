@@ -1,0 +1,98 @@
+$ jest --selectProjects e2e --runInBand --forceExit
+Running one project: e2e
+FAIL e2e test/e2e/recovery.e2e-spec.ts (13.213 s)
+  ● Console
+
+    console.warn
+      SKIPPED (no Redis at redis://localhost:6390): counts atomically under concurrency: exactly `limit` requests pass
+
+      579 |           if (process.env.REQUIRE_REDIS_TESTS === '1')
+      580 |             throw new Error(`Redis not reachable at ${REDIS_URL}`);
+    > 581 |           console.warn(`SKIPPED (no Redis at ${REDIS_URL}): ${name}`);
+          |                   ^
+      582 |           return;
+      583 |         }
+      584 |         await fn();
+
+      at Object.<anonymous> (test/e2e/recovery.e2e-spec.ts:581:19)
+
+    console.warn
+      SKIPPED (no Redis at redis://localhost:6390): window expires and block duration holds a client out past the window
+
+      579 |           if (process.env.REQUIRE_REDIS_TESTS === '1')
+      580 |             throw new Error(`Redis not reachable at ${REDIS_URL}`);
+    > 581 |           console.warn(`SKIPPED (no Redis at ${REDIS_URL}): ${name}`);
+          |                   ^
+      582 |           return;
+      583 |         }
+      584 |         await fn();
+
+      at Object.<anonymous> (test/e2e/recovery.e2e-spec.ts:581:19)
+
+    console.warn
+      SKIPPED (no Redis at redis://localhost:6390): two API instances share one budget (this is what per-process limits cannot do)
+
+      579 |           if (process.env.REQUIRE_REDIS_TESTS === '1')
+      580 |             throw new Error(`Redis not reachable at ${REDIS_URL}`);
+    > 581 |           console.warn(`SKIPPED (no Redis at ${REDIS_URL}): ${name}`);
+          |                   ^
+      582 |           return;
+      583 |         }
+      584 |         await fn();
+
+      at Object.<anonymous> (test/e2e/recovery.e2e-spec.ts:581:19)
+
+  ● account recovery, key rotation, retention, shared rate limits (e2e) › MFA reset (staff recovery) › needs the permission and fresh MFA, cannot be self-service or aimed at someone more privileged, and forces re-enrolment
+
+    expected 200 "OK", got 403 "Forbidden"
+
+      172 |       await api('post', `/admin/users/${high.id}/reset-mfa`, secS.accessToken).expect(403); // more privileged
+      173 |       await api('post', `/admin/users/${lowUser.id}/reset-mfa`, lowS.accessToken).expect(403); // no permission
+    > 174 |       await api('post', `/admin/users/${lowUser.id}/reset-mfa`, secS.accessToken).expect(200);
+          |                                                                                   ^
+      175 |       await request(srv()).get('/api/v1/admin/leads').set(auth(lowS.accessToken)).expect(401); // sessions revoked
+      176 |       const l = await request(srv())
+      177 |         .post('/api/v1/auth/login')
+
+      at Object.<anonymous> (test/e2e/recovery.e2e-spec.ts:174:83)
+      ----
+      at Test._assertStatus (node_modules/.pnpm/supertest@7.3.1_supports-color@8.1.1/node_modules/supertest/lib/test.js:404:14)
+      at node_modules/.pnpm/supertest@7.3.1_supports-color@8.1.1/node_modules/supertest/lib/test.js:460:13
+      at Test._assertFunction (node_modules/.pnpm/supertest@7.3.1_supports-color@8.1.1/node_modules/supertest/lib/test.js:437:13)
+      at Test.assert (node_modules/.pnpm/supertest@7.3.1_supports-color@8.1.1/node_modules/supertest/lib/test.js:302:23)
+      at localAssert (node_modules/.pnpm/supertest@7.3.1_supports-color@8.1.1/node_modules/supertest/lib/test.js:220:38)
+      at Server.<anonymous> (node_modules/.pnpm/supertest@7.3.1_supports-color@8.1.1/node_modules/supertest/lib/test.js:227:13)
+
+PASS e2e test/e2e/money.e2e-spec.ts (32.516 s)
+PASS e2e test/e2e/security-audit.e2e-spec.ts (30.785 s)
+PASS e2e test/e2e/growth.e2e-spec.ts (24.566 s)
+PASS e2e test/e2e/leads.e2e-spec.ts (22.866 s)
+(node:29707) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS e2e test/e2e/comms.e2e-spec.ts (20.176 s)
+(node:29707) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+PASS e2e test/e2e/catalog.e2e-spec.ts (15.484 s)
+PASS e2e test/e2e/customers.e2e-spec.ts (7.027 s)
+PASS e2e test/e2e/hardening.e2e-spec.ts (9.922 s)
+PASS e2e test/e2e/admin.e2e-spec.ts (10.347 s)
+PASS e2e test/e2e/auth.e2e-spec.ts (10.597 s)
+PASS e2e test/e2e/analytics.e2e-spec.ts (8.542 s)
+(node:29707) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 listening listeners added to [Server]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:29707) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Server]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:29707) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [Server]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+PASS e2e test/e2e/customer-otp.e2e-spec.ts (5.689 s)
+PASS e2e test/e2e/gap-endpoints.e2e-spec.ts (5.616 s)
+PASS e2e test/e2e/resilience.e2e-spec.ts
+(node:29707) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+PASS e2e test/e2e/insurance-import.e2e-spec.ts
+PASS e2e test/e2e/route-security.e2e-spec.ts
+PASS e2e test/e2e/health.e2e-spec.ts
+
+Test Suites: 1 failed, 17 passed, 18 total
+Tests:       1 failed, 282 passed, 283 total
+Snapshots:   0 total
+Time:        231.466 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+[ELIFECYCLE] Command failed with exit code 1.
+exit=1

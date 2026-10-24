@@ -1,0 +1,13 @@
+
+Running 6 tests using 1 worker
+
+  ✓  1 [desktop] › e2e/flows-crm.spec.ts:29:1 › 1. leads: enquiry -> assign, note, contact, follow-up, status, reveal, partner options, submit, filters, bulk (21.7s)
+  ✓  2 [desktop] › e2e/flows-crm.spec.ts:191:1 › 2. applications: partner webhook -> staff + customer UI, documents, info request, status, cancel, isolation (14.7s)
+  ✓  3 [desktop] › e2e/flows-crm.spec.ts:305:1 › 3. partners admin: create, contract, review, 4-eyes approval, integration, offer, suspend/reinstate/archive vs public catalog (1.5m)
+  ✓  4 [desktop] › e2e/flows-crm.spec.ts:399:1 › 4. customer account: profile, consents, privacy request (staff start/export/complete), notification prefs, ticket loop, logout-all (47.3s)
+session after password change: kept
+  ✓  5 [desktop] › e2e/flows-crm.spec.ts:507:1 › 5. affiliate portal: change password (wrong current keeps session), prefs, ticket, forgot/reset by emailed link (18.1s)
+audit actions seen: application.info_requested, application.status_changed, approval.approved, approval.requested, auth.login, auth.password_changed, auth.password_reset, auth.password_reset_requested, auth.refresh_reuse_detected, bootstrap.super_admin_ensured, customer.profile_updated, customer.registered, document.download_url_issued, document.rejected, document.uploaded, document.verified, integration.activated, integration.configured, lead.assigned, lead.partner_submission_queued, lead.status_changed, partner.approved, partner.archived, partner.contract_added, partner.created, partner.event_applied, partner.offer_set, partner.pending_review, partner.suspended, pii.contact_revealed, pii.exported, privacy.access_completed, privacy.requested, product.created, product.published, product.submitted, publisher.active, publisher.approved, publisher.registered, publisher.under_review, publisher.verification_set, retention.purged, setting.changed, support.assigned, support.reply, support.status_changed, support.ticket_created, support.ticket_viewed
+  ✓  6 [desktop] › e2e/flows-crm.spec.ts:577:1 › 6. audit: the flows above are listed with their actor and the hash chain verifies (51.0s)
+
+  6 passed (5.4m)
