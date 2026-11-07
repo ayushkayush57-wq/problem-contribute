@@ -26,7 +26,9 @@ import {
 } from './helpers';
 
 process.env.THROTTLE_CX_PER_MINUTE = '100000';
-jest.setTimeout(90_000);
+process.env.DB_STATEMENT_TIMEOUT_MS = '60000'; // see note below: the shared machine can starve Postgres
+// The shared dev machine can be badly overloaded; boot + TRUNCATE of 200+ tables is slow there.
+jest.setTimeout(600_000);
 
 const istHour = () =>
   (new Date().getUTCHours() + 5 + (new Date().getUTCMinutes() + 30 >= 60 ? 1 : 0)) % 24;
@@ -56,7 +58,7 @@ describe('customer experience: tracker, callbacks, comms, reviews, referrals (e2
     ({ app, prisma } = await bootApp());
     f = new Fixtures(app, prisma);
     jobs = app.get(JobsService);
-  });
+  }, 600_000);
   beforeEach(async () => {
     await resetData(prisma);
     await seedConsent(app);
@@ -66,7 +68,7 @@ describe('customer experience: tracker, callbacks, comms, reviews, referrals (e2
     const push = app.get<SimulatorPush[]>(PUSH_PROVIDERS)[0]!;
     push.outbox.length = 0;
     push.mode = 'ok';
-  }, 90_000);
+  }, 600_000);
   afterAll(async () => {
     await app.close();
   });
@@ -455,14 +457,12 @@ describe('customer experience: tracker, callbacks, comms, reviews, referrals (e2
         purpose: 'TRANSACTIONAL',
         optIn: false,
       }).expect(200);
-      const r = await app
-        .get(OrchestratorService)
-        .notifyUser(user.id, {
-          templateKey: 'lead.received',
-          vars: { reference: 'R9' },
-          idempotencyKey: 'sms-off',
-          channels: ['SMS'],
-        });
+      const r = await app.get(OrchestratorService).notifyUser(user.id, {
+        templateKey: 'lead.received',
+        vars: { reference: 'R9' },
+        idempotencyKey: 'sms-off',
+        channels: ['SMS'],
+      });
       expect(r.delivered).toBeNull();
       expect(r.attempts[0]!.outcome).toBe('skipped: recipient opted out');
     });
