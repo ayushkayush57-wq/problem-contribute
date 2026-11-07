@@ -28,7 +28,7 @@ import { AuthUser } from '../../common/types/auth-user';
 import { LenderKind } from '../../generated/prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { AuditService } from '../audit/audit.service';
-import { slugify } from './discovery.service';
+import { DiscoveryService, slugify } from './discovery.service';
 
 const URL_OPTS = { protocols: ['https'], require_protocol: true };
 class LenderProfileDto {
@@ -79,6 +79,7 @@ export class LenderProfileAdminController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
+    private readonly discovery: DiscoveryService,
   ) {}
 
   @Get(':id')
@@ -115,6 +116,7 @@ export class LenderProfileAdminController {
       );
       return r;
     });
+    this.discovery.invalidate();
     return { data: p };
   }
 }

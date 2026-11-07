@@ -3,6 +3,7 @@ import { TtlCache } from '../../common/utils/ttl-cache';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { renderMarkdown } from '../cms/content.service';
+import { CatalogEvents } from '../../common/hooks/hooks.module';
 import { CatalogQueries } from '../products/catalog.public';
 
 export const slugify = (s: string): string =>
@@ -114,7 +115,16 @@ export class DiscoveryService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly catalog: CatalogQueries,
-  ) {}
+    events: CatalogEvents,
+  ) {
+    // Publish/unpublish and compliance switches must show up immediately, like the product cache.
+    events.onChange(() => this.cache.clear());
+  }
+
+  /** Called after a lender profile edit so the public page reflects it at once. */
+  invalidate(): void {
+    this.cache.clear();
+  }
 
   /** All visible products grouped by lender, with collision-safe slugs. */
   private lendersRaw(): Promise<LenderEntry[]> {
