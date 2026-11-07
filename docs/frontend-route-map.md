@@ -39,3 +39,7 @@ Navigation items are filtered by the permissions returned from `GET /admin/me`.
 
 ## Not SPA routes (proxied to the API at the public origin)
 `/api/*`, `/r/:code` (tracking redirect), `/sitemap.xml`, `/robots.txt`.
+
+## E4/E2 eligibility routes (added; see docs/e4-eligibility.md)
+Public: `/check-eligibility` (hub), `/check-eligibility/:category` (personal, home, lap, business, education, car, two-wheeler, gold, balance-transfer, credit-card), `/check-eligibility/results/:id?t=<token>`, `/check-eligibility/continue/:id/:slug?t=<token>` (sign-in + consents + start application), `/check-eligibility/resume?token=` (owner only after OTP).
+Admin (permission `eligibility:rules_view`; editing needs `rules_manage`): `/admin/eligibility`, `/admin/eligibility/:id`.

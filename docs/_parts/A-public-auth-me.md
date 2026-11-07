@@ -391,3 +391,16 @@ Body `{ channel:"EMAIL"|"SMS"|"WHATSAPP", category:"TRANSACTIONAL"|"MARKETING", 
 13. Sitemap lists `/category/{key}` for ALL active categories even if insurance distribution is off (UNVERIFIED impact), and uses frontend route conventions (`/products/{slug}`, `/category/{key}`) that the web app must implement.
 14. Terms: `GET /portal/terms` returns only version/note; no terms text, no privacy policy/ T&C endpoints other than CMS pages (create `PAGE` content with slugs like `privacy-policy`, `terms`).
 15. Response-shape inconsistency to wrap in an API client: raw auth responses vs `{data}`; `note` beside `data`; 501/health raw; empty 204s; 202 on lead create; 201 on some POSTs (`/me/consents`, `/me/privacy-requests`, document upload).
+
+---
+## E4/E2 addendum - eligibility, offers and application start (full contract: `docs/e4-eligibility.md`)
+
+Public (no auth, rate limited, `THROTTLE_ELIGIBILITY_PER_MINUTE` default 30/min/client):
+- `POST /eligibility` `{ profile, consents:[{purpose:'ELIGIBILITY_PROCESSING',version,granted:true}] }` -> 201 `{ data:{ id:'elg_...', accessToken, sponsored[], offers[], ineligible[], meta, ... } }`. Strict profile (PAN/phone/unknown keys -> 400); stale consent version -> 409 `{currentVersion}`. Money paise strings, rates bps.
+- `GET /eligibility/:publicId` with header `X-Eligibility-Token` -> same body without `accessToken`; wrong token / unknown / expired -> 404.
+
+Customer (`/me`, CUSTOMER only):
+- `GET /me/eligibility`, `GET /me/eligibility/:publicId` (own only, else 404).
+- `POST /me/eligibility/:publicId/claim` `{ token, consents:[ELIGIBILITY_PROCESSING] }` -> saves the result to the account.
+- `POST /me/applications/start` `{ eligibilityId, productSlug, consents:[LEAD_SUBMISSION, PARTNER_SHARING], clickId?, landingPage? }` -> 201 `{ draft, resumeToken|null, replayed }`; creates the Lead through `LeadsService.create` (idempotent) and an encrypted, expiring draft. 400 without PARTNER_SHARING, 422 for a NOT_ELIGIBLE offer, 409 on consent drift.
+- `GET /me/application-drafts`, `GET|PATCH /me/application-drafts/:id` (`stage` forward-only, `data` <= 32 KB), `POST /me/application-drafts/resume` `{ token }` (owner only, token stored hashed).

@@ -1,4 +1,5 @@
 import type { RouteObject } from 'react-router-dom';
+import { eligibilityRoutes } from './eligibility/routes';
 
 /** Mounted at the root inside PublicLayout. */
 export const routes: RouteObject[] = [
@@ -7,4 +8,5 @@ export const routes: RouteObject[] = [
   { path: 'enquire/:slug', lazy: () => import('./EnquiryPage').then((m) => ({ Component: m.default })) },
   { path: 'enquire', lazy: () => import('./EnquiryPage').then((m) => ({ Component: m.default })) },
   { path: 'login', lazy: () => import('./CustomerLogin').then((m) => ({ Component: m.default })) },
+  ...eligibilityRoutes,
 ];

@@ -165,7 +165,12 @@ import { SettingsService } from '../../src/modules/settings/settings.service';
 
 export async function seedConsent(app: INestApplication) {
   const c = app.get(ConsentService);
-  for (const purpose of ['LEAD_SUBMISSION', 'PARTNER_SHARING', 'MARKETING_COMMS']) {
+  for (const purpose of [
+    'LEAD_SUBMISSION',
+    'PARTNER_SHARING',
+    'MARKETING_COMMS',
+    'ELIGIBILITY_PROCESSING',
+  ]) {
     if (!(await c.currentVersion(purpose)))
       await c.publishVersion(purpose, `Test consent text for ${purpose} version one.`, new Date());
   }

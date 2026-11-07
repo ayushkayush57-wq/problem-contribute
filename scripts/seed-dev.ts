@@ -21,6 +21,7 @@ async function main(): Promise<void> {
     LEAD_SUBMISSION: 'I agree that my details may be used to process my enquiry and contact me about it.',
     PARTNER_SHARING: 'I agree that my details may be shared with the selected provider to process my enquiry.',
     MARKETING_COMMS: 'I agree to receive promotional communication. I can withdraw at any time.',
+    ELIGIBILITY_PROCESSING: 'I agree that the details I enter may be processed to check which loans I may be eligible for. This is not a credit check.',
   };
   for (const [purpose, text] of Object.entries(texts)) {
     if (!(await consent.currentVersion(purpose))) await consent.publishVersion(purpose, PLACEHOLDER + text, new Date());

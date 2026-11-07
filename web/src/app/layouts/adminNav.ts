@@ -11,6 +11,7 @@ export const ADMIN_NAV: NavGroup[] = [
     { label: 'Partners', to: '/admin/partners', perm: 'partners:view' },
     { label: 'Imports', to: '/admin/imports', perm: 'imports:manage' },
     { label: 'Exports', to: '/admin/exports', perm: 'data:export' },
+    { label: 'Eligibility rules', to: '/admin/eligibility', perm: 'eligibility:rules_view' },
   ] },
   { title: 'Customers & leads', icon: Users, items: [
     { label: 'Leads', to: '/admin/leads' },

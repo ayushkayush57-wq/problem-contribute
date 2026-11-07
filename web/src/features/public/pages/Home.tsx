@@ -30,7 +30,7 @@ function Hero() {
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-brand-deep"><SlidersHorizontal className="size-3.5" aria-hidden />Discover and compare financial products</p>
           <h1 className="mt-5 text-4xl font-extrabold leading-tight sm:text-5xl">Find the loan or cover that fits your plan</h1>
           <p className="mt-4 max-w-xl text-lg text-muted">Browse provider-supplied details side by side, check what you may need to qualify, and send one enquiry when you are ready. We show what providers publish, with the date it was last verified.</p>
-          <div className="mt-6 flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/loans">Explore loans<ArrowRight className="size-4" aria-hidden /></Link></Button><Button asChild variant="outline" size="lg"><Link to="/calculators/emi">Try the EMI calculator</Link></Button></div>
+          <div className="mt-6 flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/loans">Explore loans<ArrowRight className="size-4" aria-hidden /></Link></Button><Button asChild variant="outline" size="lg"><Link to="/calculators/emi">Try the EMI calculator</Link></Button><Button asChild variant="outline" size="lg"><Link to="/check-eligibility">Check your eligibility</Link></Button></div>
         </div>
         <motion.form initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} onSubmit={submit} className="rounded-3xl border border-line bg-surface p-6 shadow-pop" aria-label="Find a product">
           <h2 className="text-xl font-bold">What are you looking for?</h2>

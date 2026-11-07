@@ -314,3 +314,13 @@ G13. Inconsistent envelopes: `/auth/*` and `/audit-logs/verify` and `/health/*` 
 G14. Notifications: no template preview/test-send, no delete.
 G15. Dashboard sections silently vanish by permission (no `permissions` echo) - UI must null-check each section; sales_agent has no dashboard:view.
 G16. Cursor audit `order` param accepts only 'desc'; offsets elsewhere (no cursor) - deep paging OK but counts are exact `total`.
+
+---
+## E4 addendum - eligibility rules (admin; full contract: `docs/e4-eligibility.md`)
+
+Permissions (seeded): `eligibility:rules_view`, `eligibility:rules_manage`, `eligibility:rules_approve`.
+- `GET /admin/eligibility/rule-schema`, `GET /admin/eligibility/rules?productId&status&page&pageSize`, `GET /admin/eligibility/rules/:id`, `GET /admin/eligibility/rules/:id/diff?against=:otherId` (view).
+- `POST /admin/eligibility/products/:productId/rules` `{ rule?, note?, cloneFromId? }` -> 201 DRAFT; `PUT /admin/eligibility/rules/:id` (DRAFT only, 409 once submitted); `DELETE /admin/eligibility/rules/:id` (DRAFT only); `POST /admin/eligibility/rules/:id/submit` -> `{ approvalId }`; `POST /admin/eligibility/rules/:id/retire` -> `{ approvalId }` (manage).
+- Approval types `eligibility_rule.activate` / `eligibility_rule.retire` in `/admin/approvals` (decider needs `approvals:decide` + `eligibility:rules_approve`, differs from requester and from the draft's author; step-up).
+- `POST /admin/eligibility/sandbox` `{ rule, productId?, profile }`, `POST /admin/eligibility/replay/:publicId?mode=snapshot|current` (view; replay is audited).
+- New settings: `eligibility.ranking_weights`, `eligibility.default_foir_bps`, `eligibility.sponsored_slots`, `eligibility.anonymous_ttl_hours`, `eligibility.saved_ttl_days`, `eligibility.draft_ttl_days`.

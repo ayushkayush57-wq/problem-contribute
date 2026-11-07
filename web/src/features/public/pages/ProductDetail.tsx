@@ -16,6 +16,7 @@ import { Breadcrumbs, Container, Disclosure } from '../components/ui';
 import { amountRange, feeRange, rateRange, tenureText } from '../components/productFormat';
 import { categoryPath } from '../categories';
 import { rupeesToMinor } from '../filters';
+import { slugForCategoryKey } from '../../journeys/eligibility/config';
 import type { InsuranceDetails, LoanDetails, PublicProduct } from '../types';
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => <section className="rounded-2xl border border-line bg-surface p-6 shadow-card"><h2 className="mb-4 text-xl font-bold">{title}</h2>{children}</section>;
@@ -120,6 +121,7 @@ export default function ProductDetail() {
           <Card className="p-5">
             <p className="text-sm text-muted">Interested in this product?</p>
             <Link to={`/enquire/${p.slug}`} className="mt-3 flex h-12 items-center justify-center rounded-xl bg-gradient-to-r from-accent to-accent-deep px-5 font-semibold text-white shadow-card transition hover:brightness-105">{p.loan ? 'Check eligibility' : 'Enquire'}</Link>
+            {p.loan && slugForCategoryKey(p.category.key) && <Link to={`/check-eligibility/${slugForCategoryKey(p.category.key)}`} className="mt-3 flex min-h-11 items-center justify-center rounded-xl border border-line px-5 text-sm font-semibold text-navy transition hover:bg-surface-blue">See what you may qualify for (no credit check)</Link>}
             <p className="mt-3 text-xs text-muted">Sending an enquiry shares your details with us and the provider. It does not guarantee approval.</p>
             {p.lastVerifiedAt && <p className="mt-3 flex items-center gap-1 text-xs text-muted"><BadgeCheck className="size-4" aria-hidden />Last verified {formatDate(p.lastVerifiedAt)}</p>}
           </Card>
