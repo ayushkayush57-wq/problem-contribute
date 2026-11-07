@@ -11,10 +11,11 @@ import { categoriesOf, categoryPath, useCategories, type CategoryInfo } from '..
 import { FaqAccordion } from '../components/Accordion';
 import { ProductCard } from '../components/ProductCard';
 import { Seo } from '../components/Seo';
+import { useI18n } from '@/lib/i18n/I18nProvider';
 import { CardSkeletons, Container, Disclosure, INDICATIVE_NOTICE, SectionHead } from '../components/ui';
 
 function Hero() {
-  const nav = useNavigate(); const reduce = useReducedMotion();
+  const nav = useNavigate(); const reduce = useReducedMotion(); const { t } = useI18n();
   const { categories, insuranceEnabled } = useCategories(); const [chosen, setCat] = useState(''); const cat = chosen || categories[0]?.key || ''; const [amount, setAmount] = useState(''); const [city, setCity] = useState('');
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,26 +28,26 @@ function Hero() {
     <section className="hero-bg overflow-hidden">
       <Container className="grid items-center gap-10 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
         <div className="pub-enter">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-brand-deep"><SlidersHorizontal className="size-3.5" aria-hidden />Discover and compare financial products</p>
-          <h1 className="mt-5 text-4xl font-extrabold leading-tight sm:text-5xl">Find the loan or cover that fits your plan</h1>
-          <p className="mt-4 max-w-xl text-lg text-muted">Browse provider-supplied details side by side, check what you may need to qualify, and send one enquiry when you are ready. We show what providers publish, with the date it was last verified.</p>
-          <div className="mt-6 flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/loans">Explore loans<ArrowRight className="size-4" aria-hidden /></Link></Button><Button asChild variant="outline" size="lg"><Link to="/calculators/emi">Try the EMI calculator</Link></Button></div>
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-brand-deep"><SlidersHorizontal className="size-3.5" aria-hidden />{t('hero.badge')}</p>
+          <h1 className="mt-5 text-4xl font-extrabold leading-tight sm:text-5xl">{t('hero.title')}</h1>
+          <p className="mt-4 max-w-xl text-lg text-muted">{t('hero.body')}</p>
+          <div className="mt-6 flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/loans">{t('hero.explore')}<ArrowRight className="size-4" aria-hidden /></Link></Button><Button asChild variant="outline" size="lg"><Link to="/calculators/emi">{t('hero.tryEmi')}</Link></Button></div>
         </div>
         <motion.form initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} onSubmit={submit} className="rounded-3xl border border-line bg-surface p-6 shadow-pop" aria-label="Find a product">
-          <h2 className="text-xl font-bold">What are you looking for?</h2>
+          <h2 className="text-xl font-bold">{t('hero.formTitle')}</h2>
           <div className="mt-4 space-y-3">
-            <label className="block text-sm font-medium text-navy">Product type
+            <label className="block text-sm font-medium text-navy">{t('hero.productType')}
               <select value={cat} onChange={(e) => setCat(e.target.value)} className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm">
                 <optgroup label="Loans">{categoriesOf(categories, 'LOAN').map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}</optgroup>
                 {insuranceEnabled && <optgroup label="Insurance">{categoriesOf(categories, 'INSURANCE').map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}</optgroup>}
               </select></label>
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block text-sm font-medium text-navy">Amount (₹, optional)<input inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="e.g. 500000" className="mt-1 h-11 w-full rounded-xl border border-line px-3 text-sm" /></label>
-              <label className="block text-sm font-medium text-navy">City (optional)<input value={city} onChange={(e) => setCity(e.target.value)} placeholder="e.g. Pune" className="mt-1 h-11 w-full rounded-xl border border-line px-3 text-sm" /></label>
+              <label className="block text-sm font-medium text-navy">{t('hero.amount')}<input inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="e.g. 500000" className="mt-1 h-11 w-full rounded-xl border border-line px-3 text-sm" /></label>
+              <label className="block text-sm font-medium text-navy">{t('hero.city')}<input value={city} onChange={(e) => setCity(e.target.value)} placeholder="e.g. Pune" className="mt-1 h-11 w-full rounded-xl border border-line px-3 text-sm" /></label>
             </div>
-            <Button type="submit" variant="accent" size="lg" className="w-full"><Search className="size-4" aria-hidden />Show products</Button>
+            <Button type="submit" variant="accent" size="lg" className="w-full"><Search className="size-4" aria-hidden />{t('hero.show')}</Button>
           </div>
-          <p className="mt-3 text-xs text-muted">Amount applies to loans only. Nothing is submitted until you send an enquiry.</p>
+          <p className="mt-3 text-xs text-muted">{t('hero.note')}</p>
         </motion.form>
       </Container>
     </section>

@@ -10,6 +10,7 @@ import { routes as portalRoutes } from '@/features/portal/routes';
 import { routes as catalogRoutes } from '@/features/admin-catalog/routes';
 import { routes as crmRoutes } from '@/features/admin-crm/routes';
 import { routes as growthRoutes } from '@/features/admin-growth/routes';
+import { routes as seoAdminRoutes } from '@/features/admin-seo/routes';
 
 const AdminLogin = lazy(() => import('@/features/auth/AdminLogin'));
 const AdminLayout = lazy(() => import('@/app/layouts/AdminLayout').then((m) => ({ default: m.AdminLayout })));
@@ -22,7 +23,7 @@ const routes: RouteObject[] = [
   { path: '/admin/login', element: S(<AdminLogin />) },
   {
     path: '/admin', element: <RequireAuth types={['STAFF']} />,
-    children: [{ element: S(<AdminLayout />), children: [...catalogRoutes, ...crmRoutes, ...growthRoutes] }],
+    children: [{ element: S(<AdminLayout />), children: [...catalogRoutes, ...crmRoutes, ...growthRoutes, ...seoAdminRoutes] }],
   },
   ...portalRoutes,
   ...accountRoutes,

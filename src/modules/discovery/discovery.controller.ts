@@ -5,8 +5,10 @@ import { Public } from '../../common/decorators/auth.decorators';
 import { DiscoveryService } from './discovery.service';
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+/** Category keys may use underscores (personal_loan). */
+const KEY = /^[a-z0-9]+([-_][a-z0-9]+)*$/;
 class CategoryQuery {
-  @IsOptional() @Matches(SLUG) category?: string;
+  @IsOptional() @Matches(KEY) category?: string;
 }
 
 /** Public, cacheable, PII-free discovery data for lender, city and comparison pages. */
@@ -55,7 +57,7 @@ export class DiscoveryController {
   @Get('cities/:category/:city')
   @Header('Cache-Control', 'public, max-age=60, s-maxage=300')
   async city(@Param('category') category: string, @Param('city') city: string) {
-    const r = SLUG.test(category) && SLUG.test(city) ? await this.d.city(category, city) : null;
+    const r = KEY.test(category) && SLUG.test(city) ? await this.d.city(category, city) : null;
     if (!r) throw new NotFoundException();
     return r;
   }

@@ -6,6 +6,7 @@ import { ApiError } from '@/lib/api/client';
 import { AuthProvider } from '@/lib/auth/AuthProvider';
 import { StepUpProvider } from './StepUpProvider';
 import { ErrorBoundary } from '@/components/feedback/feedback';
+import { I18nProvider } from '@/lib/i18n/I18nProvider';
 
 export const mutationMessage = (e: unknown) => e instanceof ApiError ? e.message : 'Something went wrong. Please try again.';
 
@@ -22,7 +23,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <HelmetProvider>
       <QueryClientProvider client={qc}>
-        <ErrorBoundary><AuthProvider><StepUpProvider>{children}</StepUpProvider></AuthProvider></ErrorBoundary>
+        <ErrorBoundary><I18nProvider><AuthProvider><StepUpProvider>{children}</StepUpProvider></AuthProvider></I18nProvider></ErrorBoundary>
         <Toaster richColors closeButton position="top-right" />
       </QueryClientProvider>
     </HelmetProvider>

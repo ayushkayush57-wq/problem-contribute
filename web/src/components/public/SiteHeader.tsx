@@ -8,6 +8,8 @@ import { useAuth } from '@/lib/auth/AuthProvider';
 import { HeaderSearch } from './HeaderSearch';
 import { useCategories } from '@/features/public/categories';
 import { buildNav } from './nav';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import { useI18n } from '@/lib/i18n/I18nProvider';
 
 export function Logo({ className = 'h-9' }: { className?: string }) {
   return (
@@ -20,9 +22,10 @@ export function Logo({ className = 'h-9' }: { className?: string }) {
 function AccountButton({ onClick }: { onClick?: () => void }) {
   const { principal } = useAuth();
   const customer = principal?.type === 'CUSTOMER';
+  const { t } = useI18n();
   return (
     <Link to={customer ? '/account' : '/login'} onClick={onClick} className="inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand-deep px-4 text-sm font-semibold text-white shadow-card transition hover:brightness-110">
-      <User className="size-4" aria-hidden />{customer ? 'Account' : 'Login'}
+      <User className="size-4" aria-hidden />{customer ? t('header.account') : t('header.login')}
     </Link>
   );
 }
@@ -30,7 +33,8 @@ function AccountButton({ onClick }: { onClick?: () => void }) {
 export function SiteHeader() {
   const loc = useLocation();
   const { categories, insuranceEnabled } = useCategories();
-  const NAV = useMemo(() => buildNav(categories, insuranceEnabled), [categories, insuranceEnabled]);
+  const { t } = useI18n();
+  const NAV = useMemo(() => buildNav(categories, insuranceEnabled, t), [categories, insuranceEnabled, t]);
   const [open, setOpen] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);
   const bar = useRef<HTMLElement>(null);
@@ -49,7 +53,7 @@ export function SiteHeader() {
 
   return (
     <header ref={bar} className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur-md">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">Skip to content</a>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">{t('skip.content')}</a>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Logo />
         <nav aria-label="Primary" className="ml-4 hidden items-center gap-1 lg:flex">
@@ -62,7 +66,7 @@ export function SiteHeader() {
               {open === m.id && (
                 <div id={`mega-${m.id}`} className="pub-enter absolute left-0 right-0 top-16 border-b border-line bg-surface shadow-pop" onMouseEnter={() => enter(m.id)} onMouseLeave={leave}>
                   <div className="mx-auto grid max-w-7xl gap-8 px-8 py-6 lg:grid-cols-[240px_1fr]">
-                    <div><p className="font-display text-lg font-bold text-navy">{m.label}</p><p className="mt-1 text-sm text-muted">{m.intro}</p><Link to={m.to} className="u-link mt-3 inline-block text-sm font-semibold text-brand">View {m.label.toLowerCase()}</Link></div>
+                    <div><p className="font-display text-lg font-bold text-navy">{m.label}</p><p className="mt-1 text-sm text-muted">{m.intro}</p><Link to={m.to} className="u-link mt-3 inline-block text-sm font-semibold text-brand">{t('nav.view', { name: m.label })}</Link></div>
                     <ul className="grid gap-1 sm:grid-cols-2 xl:grid-cols-3">
                       {m.links.map((l) => (
                         <li key={l.to + l.label}><Link to={l.to} className="flex gap-3 rounded-xl p-3 transition hover:bg-surface-blue">
@@ -78,13 +82,15 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto hidden w-64 md:block xl:w-80"><HeaderSearch /></div>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <div className="hidden sm:block"><LanguageSwitcher /></div>
           <div className="hidden sm:block"><AccountButton /></div>
-          <button type="button" className="inline-flex size-10 items-center justify-center rounded-xl border border-line lg:hidden" aria-label="Open menu" onClick={() => setDrawer(true)}><Menu className="size-5" /></button>
+          <button type="button" className="inline-flex size-10 items-center justify-center rounded-xl border border-line lg:hidden" aria-label={t('header.openMenu')} onClick={() => setDrawer(true)}><Menu className="size-5" /></button>
         </div>
       </div>
-      <Modal open={drawer} onOpenChange={setDrawer} title="Menu" side className="max-w-sm">
+      <Modal open={drawer} onOpenChange={setDrawer} title={t('header.menu')} side className="max-w-sm">
         <div className="space-y-5">
           <HeaderSearch onDone={() => setDrawer(false)} />
+          <LanguageSwitcher />
           <AccountButton onClick={() => setDrawer(false)} />
           {NAV.map((m) => (
             <section key={m.id} aria-label={m.label}>

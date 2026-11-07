@@ -15,7 +15,7 @@ export const slugify = (s: string): string =>
 /** Calculator URL slugs (keep in sync with web/src/features/journeys/calc/defs.ts; the e2e sitemap test pins them). */
 export const CALCULATOR_SLUGS = [
   'emi',
-  'schedule',
+  'repayment-schedule',
   'affordability',
   'balance-transfer',
   'term-cover',

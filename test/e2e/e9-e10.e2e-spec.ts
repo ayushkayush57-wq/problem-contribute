@@ -407,7 +407,7 @@ describe('E9 content/SEO + E10 tools (e2e)', () => {
   describe('lenders, cities, comparisons, rates, sitemap', () => {
     async function seed() {
       const a = await admin();
-      const cat = await makeCategory(prisma, 'personal-loan');
+      const cat = await makeCategory(prisma, 'personal_loan');
       const p1 = await makePartner(prisma);
       const p2 = await makePartner(prisma);
       await prisma.partner.update({
@@ -467,14 +467,14 @@ describe('E9 content/SEO + E10 tools (e2e)', () => {
       expect(JSON.stringify(l.body)).not.toMatch(/internalNotes|contactEmail|ops@partner/);
       await api().get('/api/v1/lenders/ghost').expect(404);
 
-      const pune = await api().get('/api/v1/cities/personal-loan/pune').expect(200);
+      const pune = await api().get('/api/v1/cities/personal_loan/pune').expect(200);
       expect(pune.body.data.indexable).toBe(true);
       expect(pune.body.data.explicitCount).toBe(2);
-      const mumbai = await api().get('/api/v1/cities/personal-loan/mumbai').expect(200);
+      const mumbai = await api().get('/api/v1/cities/personal_loan/mumbai').expect(200);
       expect(mumbai.body.data.indexable).toBe(false); // only 1 explicit product: thin page => noindex
       expect(mumbai.body.data.nationalProducts).toHaveLength(1);
-      await api().get('/api/v1/cities/personal-loan/atlantis').expect(404);
-      const cities = await api().get('/api/v1/cities?category=personal-loan').expect(200);
+      await api().get('/api/v1/cities/personal_loan/atlantis').expect(404);
+      const cities = await api().get('/api/v1/cities?category=personal_loan').expect(200);
       expect(cities.body.data.find((c: { slug: string }) => c.slug === 'pune').indexable).toBe(
         true,
       );
@@ -489,7 +489,7 @@ describe('E9 content/SEO + E10 tools (e2e)', () => {
         .get('/api/v1/lender-comparisons/alpha-finance-vs-beta-credit?category=nope')
         .expect(404);
 
-      const rates = await api().get('/api/v1/rates/personal-loan').expect(200);
+      const rates = await api().get('/api/v1/rates/personal_loan').expect(200);
       expect(rates.body.data.lenders[0].lender.name).toBe('Alpha Finance');
       expect(rates.body.data.updatedOn).toBeTruthy();
       await api().get('/api/v1/rates/nope').expect(404);
@@ -497,14 +497,14 @@ describe('E9 content/SEO + E10 tools (e2e)', () => {
       const xml = (await api().get('/sitemap.xml').expect(200)).text;
       for (const frag of [
         '/lenders/alpha-finance',
-        '/loans/personal-loan/in/pune',
-        '/rates/personal-loan',
+        '/loans/personal_loan/in/pune',
+        '/rates/personal_loan',
         '/calculators/prepayment',
-        '/compare/alpha-finance-vs-beta-credit?category=personal-loan',
+        '/compare/alpha-finance-vs-beta-credit?category=personal_loan',
         '/glossary</loc>',
       ])
         expect(xml).toContain(frag);
-      expect(xml).not.toContain('/loans/personal-loan/in/mumbai');
+      expect(xml).not.toContain('/loans/personal_loan/in/mumbai');
       const robots = (await api().get('/robots.txt').expect(200)).text;
       expect(robots).toContain('Disallow: /account');
     });
@@ -546,13 +546,13 @@ describe('E9 content/SEO + E10 tools (e2e)', () => {
       const n = await rates.snapshotPublished('test');
       expect(n).toBe(3);
       expect(await rates.snapshotPublished('test')).toBe(0); // idempotent within the day
-      const h = await api().get('/api/v1/rates/history?category=personal-loan&days=30').expect(200);
+      const h = await api().get('/api/v1/rates/history?category=personal_loan&days=30').expect(200);
       expect(h.body.data.series).toHaveLength(1);
       expect(h.body.data.series[0]).toMatchObject({ minBps: 1100, maxBps: 2500 });
       await api()
-        .get('/api/v1/rates/history?category=personal-loan&lender=alpha-finance')
+        .get('/api/v1/rates/history?category=personal_loan&lender=alpha-finance')
         .expect(200);
-      await api().get('/api/v1/rates/history?category=personal-loan&lender=ghost').expect(404);
+      await api().get('/api/v1/rates/history?category=personal_loan&lender=ghost').expect(404);
       await api().get('/api/v1/rates/history').expect(400);
 
       const c1 = await customerLogin(app, newPhone());
@@ -569,7 +569,7 @@ describe('E9 content/SEO + E10 tools (e2e)', () => {
       await api()
         .post('/api/v1/me/price-alerts')
         .set(auth(c1.token))
-        .send({ productSlug: 'alpha-pl', categoryKey: 'personal-loan', thresholdBps: 25 })
+        .send({ productSlug: 'alpha-pl', categoryKey: 'personal_loan', thresholdBps: 25 })
         .expect(409);
       await api()
         .post('/api/v1/me/price-alerts')
@@ -589,7 +589,7 @@ describe('E9 content/SEO + E10 tools (e2e)', () => {
       const catAl = await api()
         .post('/api/v1/me/price-alerts')
         .set(auth(c1.token))
-        .send({ categoryKey: 'personal-loan', thresholdBps: 50 })
+        .send({ categoryKey: 'personal_loan', thresholdBps: 50 })
         .expect(201);
       await api()
         .post('/api/v1/me/price-alerts')

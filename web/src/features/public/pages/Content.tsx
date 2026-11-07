@@ -8,10 +8,12 @@ import { formatDate } from '@/lib/formatting';
 import { getContent, pk, resolveRedirect } from '../api';
 import { Seo } from '../components/Seo';
 import { Breadcrumbs, Container } from '../components/ui';
+import { useI18n } from '@/lib/i18n/I18nProvider';
 
 /** Renders a CMS page. `html` is sanitised server-side and is the only field injected as HTML. */
 export function CmsPage({ slug, fallbackTitle }: { slug: string; fallbackTitle?: string }) {
-  const q = useQuery({ queryKey: pk.content(slug), queryFn: () => getContent(slug), retry: false });
+  const { locale } = useI18n();
+  const q = useQuery({ queryKey: pk.content(slug, locale), queryFn: () => getContent(slug, locale), retry: false });
   const notFound = q.error instanceof ApiError && q.error.status === 404;
   if (q.isLoading) return <Container className="max-w-3xl py-10"><Skeleton className="mb-4 h-9 w-2/3" /><Skeleton className="mb-2 h-4" /><Skeleton className="mb-2 h-4" /><Skeleton className="h-4 w-1/2" /></Container>;
   if (notFound) return (
@@ -27,7 +29,7 @@ export function CmsPage({ slug, fallbackTitle }: { slug: string; fallbackTitle?:
     <Container className="max-w-3xl py-10">
       <Seo title={c.seo.title} description={c.seo.description} canonical={`/${c.slug}`} robots={c.seo.robots} ogImage={og} jsonLd={c.structuredData} />
       {c.breadcrumbs.length > 0 && <Breadcrumbs items={c.breadcrumbs.map((b) => ({ name: b.name, to: b.path }))} />}
-      <article>
+      <article lang={c.locale ?? 'en'}>
         <h1 className="text-3xl font-extrabold sm:text-4xl">{c.title}</h1>
         {c.excerpt && <p className="mt-3 text-lg text-muted">{c.excerpt}</p>}
         <p className="mt-3 text-sm text-muted">

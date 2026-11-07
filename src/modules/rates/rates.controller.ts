@@ -22,16 +22,17 @@ import { CatalogQueries } from '../products/catalog.public';
 import { RatesService } from './rates.service';
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const KEY = /^[a-z0-9]+([-_][a-z0-9]+)*$/;
 const MAX_ALERTS = 20;
 
 class HistoryQuery {
-  @Matches(SLUG) category!: string;
+  @Matches(KEY) category!: string;
   @IsOptional() @Matches(SLUG) lender?: string;
   @IsOptional() @Type(() => Number) @IsInt() @Min(7) @Max(730) days?: number;
 }
 class CreateAlertDto {
   @IsOptional() @Matches(SLUG) productSlug?: string;
-  @IsOptional() @Matches(SLUG) categoryKey?: string;
+  @IsOptional() @Matches(KEY) categoryKey?: string;
   /** Notify when the lowest advertised rate falls by at least this many basis points. */
   @IsInt() @Min(5) @Max(500) thresholdBps!: number;
   @IsOptional() @IsIn(['EMAIL', 'SMS', 'WHATSAPP', 'PUSH']) channel?:
@@ -56,7 +57,7 @@ export class RatesPublicController {
   @Get(':category')
   @Header('Cache-Control', 'public, max-age=300, s-maxage=900')
   async category(@Param('category') category: string) {
-    const r = SLUG.test(category) ? await this.rates.byCategory(category) : null;
+    const r = KEY.test(category) ? await this.rates.byCategory(category) : null;
     if (!r) throw new NotFoundException();
     return r;
   }
