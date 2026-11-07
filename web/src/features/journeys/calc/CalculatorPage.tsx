@@ -222,7 +222,7 @@ function Inner({ def }: { def: CalcDef }) {
         <Card className="p-5 sm:p-6" aria-live="polite" aria-busy={loading}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold">{t('calc.result')}</h2>
-            <div className="flex gap-2 no-print">
+            <div className="flex flex-wrap gap-2 no-print">
               <Button type="button" variant="outline" size="sm" onClick={copy}><Copy className="size-4" aria-hidden />{t('calc.share')}</Button>
               <Button type="button" variant="outline" size="sm" onClick={() => window.print()}><Printer className="size-4" aria-hidden />{t('calc.print')}</Button>
             </div>

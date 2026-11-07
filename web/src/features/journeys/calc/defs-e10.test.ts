@@ -36,16 +36,19 @@ describe('E10 calculator definitions', () => {
 
   it('loan comparison nests loans and drops a disabled third loan', () => {
     const { d, v } = defaults('loan-comparison');
-    const two = d.build({ ...v, c_principal: null, c_rate: null, c_tenure: null, c_fee: null, c_other: null }, L).body as { loans: unknown[] };
+    const two = d.build(v, L).body as { loans: unknown[] }; // loan C is off by default
     expect(two.loans).toHaveLength(2);
-    expect(d.build(v, L).body).toHaveProperty('loans.2.processingFeeBps');
+    const three = d.build({ ...v, c_principal: 1_000_000, c_rate: 10, c_tenure: 60, c_fee: 2, c_other: 0 }, L).body;
+    expect(three).toHaveProperty('loans.2.processingFeeBps', 200);
   });
 
   it('debt consolidation nests debts', () => {
     const { d, v } = defaults('debt-consolidation');
-    const body = d.build({ ...v, d2_balance: null, d2_rate: null, d2_months: null, d3_balance: null, d3_rate: null, d3_months: null }, L).body as { debts: unknown[]; newRateBps: number };
+    const body = d.build(v, L).body as { debts: unknown[]; newRateBps: number }; // debts 2 and 3 are off by default
     expect(body.debts).toHaveLength(1);
     expect(body.newRateBps).toBe(1300);
+    const all = d.build({ ...v, d2_balance: 200_000, d2_rate: 18, d2_months: 24 }, L).body as { debts: unknown[] };
+    expect(all.debts).toHaveLength(2);
   });
 
   it('EMI vs rent validates down payment and horizon against price and tenure', () => {
@@ -80,8 +83,7 @@ describe('share link round trip', () => {
   it('a switched-off optional section is carried as an empty param', () => {
     const { d, v } = defaults('loan-comparison');
     const fields = d.fields(L);
-    const off = { ...v, c_principal: null, c_rate: null, c_tenure: null, c_fee: null, c_other: null };
-    const p = paramsFromValues(fields, off);
+    const p = paramsFromValues(fields, v); // section C is off by default
     expect(p.c_principal).toBe('');
     expect(valuesFromParams(fields, new URLSearchParams(p)).c_principal).toBeNull();
   });

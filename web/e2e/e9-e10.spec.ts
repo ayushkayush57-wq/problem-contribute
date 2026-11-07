@@ -30,7 +30,7 @@ test('setup: seed glossary, city coverage, a published article with a Hindi tran
   const seeded = await api.post('/admin/glossary/seed-defaults');
   expect(seeded.total).toBeGreaterThanOrEqual(40);
   const partners = (await api.get('/admin/partners?pageSize=100')) as { id: string; type: string; displayName: string }[];
-  for (const p of partners.filter((x) => x.type === 'LENDER')) {
+  for (const p of partners) {
     const r = await fetch(`${API}/admin/lender-profiles/${p.id}`, { method: 'PATCH', headers: { 'content-type': 'application/json', authorization: `Bearer ${api.token}` }, body: JSON.stringify({ cities: ['Pune'], description: `${p.displayName} sample profile for end to end tests.`, customerCarePhone: '1800123456', grievanceOfficerName: 'Test Officer', grievanceOfficerEmail: 'grievance@example.test' }) });
     expect(r.status).toBe(200);
   }

@@ -24,13 +24,11 @@ export function Seo({ title, description, canonical, robots = 'index, follow', o
       {description && <meta name="description" content={description} />}
       <meta name="robots" content={robots} />
       {url && <link rel="canonical" href={url} />}
-      {alternates && base && (
-        <>
-          <link rel="alternate" hrefLang="en" href={withLang(base, 'en')} />
-          <link rel="alternate" hrefLang="hi" href={withLang(base, 'hi')} />
-          <link rel="alternate" hrefLang="x-default" href={withLang(base, 'en')} />
-        </>
-      )}
+      {alternates && base && [
+        <link key="en" rel="alternate" hrefLang="en" href={withLang(base, 'en')} />,
+        <link key="hi" rel="alternate" hrefLang="hi" href={withLang(base, 'hi')} />,
+        <link key="xd" rel="alternate" hrefLang="x-default" href={withLang(base, 'en')} />,
+      ]}
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:type" content="website" />
       <meta property="og:title" content={title} />

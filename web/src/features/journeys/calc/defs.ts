@@ -123,8 +123,9 @@ function tcFields(l: Limits): FieldDef[] {
 }
 
 // ------------------------------------------------------------------ E10 calculators (server returns a declarative `view`)
+/** Long unit text would overflow the fixed-width unit column at 320px, so it moves into the label ("Fee (% of loan)"). */
 const pct = (key: string, label: string, defaultValue: number, max = 30, sliderMax = max, unit = '%'): FieldDef =>
-  ({ key, label, kind: 'percent', min: 0, max, sliderMin: 0, sliderMax, step: 0.05, defaultValue, unit });
+  ({ key, label: unit === '%' ? label : `${label} (${unit})`, kind: 'percent', min: 0, max, sliderMin: 0, sliderMax, step: 0.05, defaultValue, unit: '%' });
 const zmoney = (key: string, label: string, l: Limits, defaultValue: number, sliderMax: number, step = 10_000): FieldDef =>
   ({ ...money(key, label, l, { defaultValue, sliderMax, step }), min: 0, sliderMin: 0 });
 const intF = (key: string, label: string, min: number, max: number, defaultValue: number, unit: string, sliderMax = max): FieldDef =>
@@ -229,8 +230,8 @@ const stepFields = (l: Limits): FieldDef[] => [
 ];
 const healthFields = (l: Limits): FieldDef[] => [
   select('tier', 'Where do you live?', [{ value: 1, label: 'Metro city' }, { value: 2, label: 'Tier-2 city' }, { value: 3, label: 'Smaller town' }], 1),
-  intF('adults', 'Adults to cover', 1, 6, 2, 'people'),
-  intF('children', 'Children to cover', 0, 6, 1, 'children'),
+  intF('adults', 'Adults to cover', 1, 6, 2, ''),
+  intF('children', 'Children to cover', 0, 6, 1, ''),
   intF('eldest', 'Age of the eldest member', 18, 90, 35, 'years', 80),
   zmoney('employer', 'Cover you already have (employer or other)', l, 500_000, 10_000_000, 100_000),
 ];
@@ -296,6 +297,7 @@ const EXTRA: CalcDef[] = [
 export const CALCULATORS: CalcDef[] = [...BASE, ...EXTRA];
 export const CALC_GROUP_ORDER: CalcGroup[] = ['loans', 'compare', 'property', 'tax', 'cover'];
 
-export const defaultValues = (fields: FieldDef[]): Values => Object.fromEntries(fields.map((f) => [f.key, f.optional ? null : f.defaultValue]));
+/** Optional fields and optional sections start switched off (null) so they are omitted from the request until enabled. */
+export const defaultValues = (fields: FieldDef[]): Values => Object.fromEntries(fields.map((f) => [f.key, f.optional || f.section?.optional ? null : f.defaultValue]));
 export const calcBySlug = (slug: string) => CALCULATORS.find((c) => c.slug === slug);
 export { DEFAULT_LIMITS };
