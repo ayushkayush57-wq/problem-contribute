@@ -7,7 +7,7 @@ import { quoteVerticalFor } from '@/features/insurance/components/QuoteEntry';
 import { Badge, Card, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { ApiError, post } from '@/lib/api/client';
 import { formatBps, formatDate, formatPaise } from '@/lib/formatting';
-import { getProduct, listProducts, pk } from '../api';
+import { getCategories, getProduct, listProducts, pk } from '../api';
 import { FaqAccordion } from '../components/Accordion';
 import { CompareButton } from '../components/CompareButton';
 import { ProductCard } from '../components/ProductCard';
@@ -15,9 +15,10 @@ import { SaveButton } from '../components/SaveButton';
 import { Seo } from '../components/Seo';
 import { Breadcrumbs, Container, Disclosure } from '../components/ui';
 import { amountRange, feeRange, rateRange, tenureText } from '../components/productFormat';
+import { CategoryDetailRows, CostIllustrationCard, CsrBlock, DisclosureLinks, Facts, FeesTable, LenderBlock, Panel, RateSlabTable, RidersTable, StaleWarning, TrustNote } from '../components/ProductSections';
 import { categoryPath } from '../categories';
 import { rupeesToMinor } from '../filters';
-import type { InsuranceDetails, LoanDetails, PublicProduct } from '../types';
+import type { CategoryField, InsuranceDetails, LoanDetails, PublicProduct } from '../types';
 import RequestCallback from '@/components/public/RequestCallback';
 import { aggregateRatingLd, getReviews, QaSection, ReviewsSection, rq } from '../components/ReviewsQa';
 
@@ -63,23 +64,94 @@ function MiniEmi({ loan }: { loan: LoanDetails }) {
   );
 }
 
-function LoanBody({ l, p }: { l: LoanDetails; p: PublicProduct }) {
+const yesNo = (v: boolean | null | undefined): string | null => (v === null || v === undefined ? null : v ? 'Yes' : 'No');
+const years = (a: number | null | undefined, b: number | null | undefined, unit = 'years') => (a != null || b != null ? `${a ?? '-'} to ${b ?? '-'} ${unit}` : null);
+const hours = (h: number | null | undefined) => (h == null ? null : h % 24 === 0 && h >= 24 ? `${h / 24} day${h === 24 ? '' : 's'}` : `${h} hour${h === 1 ? '' : 's'}`);
+const pct = (bps: number | null | undefined) => (bps == null ? null : formatBps(bps));
+
+function LoanBody({ l, p, fields }: { l: LoanDetails; p: PublicProduct; fields: CategoryField[] | undefined }) {
+  const apr = l.aprBps ?? null;
+  const aprRange = l.aprMinBps != null || l.aprMaxBps != null ? `${l.aprMinBps != null ? formatBps(l.aprMinBps) : '-'} to ${l.aprMaxBps != null ? formatBps(l.aprMaxBps) : '-'}` : null;
+  const fees = p.fees ?? [];
+  const slabs = p.rateSlabs ?? [];
+  const elig: [string, string | null | undefined][] = [
+    ['Age', years(l.minAge, l.maxAge)], ['Age at maturity', years(l.minAgeAtMaturity, l.maxAgeAtMaturity)],
+    ['Employment', l.employmentTypes.length ? l.employmentTypes.map(human).join(', ') : null],
+    ['Employer categories', l.employerCategories?.length ? l.employerCategories.join(', ') : null],
+    ['Minimum monthly income', l.minMonthlyIncomeMinor ? formatPaise(l.minMonthlyIncomeMinor) : null],
+    ['Minimum credit score', l.minCreditScore != null ? String(l.minCreditScore) : l.minScoreBand ?? null],
+    ['Work experience', l.minWorkExperienceMonths != null ? `${l.minWorkExperienceMonths} months` : null],
+    ['Business vintage', l.minBusinessVintageMonths != null ? `${l.minBusinessVintageMonths} months` : null],
+    ['Minimum annual turnover', l.minTurnoverMinor ? formatPaise(l.minTurnoverMinor) : null],
+    ['Available in', l.supportedCities.length ? l.supportedCities.join(', ') : 'Not restricted to specific cities (as listed)'],
+  ];
   return (<>
-    <Section title="Rates, amount and tenure"><Rows rows={[['Interest rate p.a.', rateRange(l)], ['APR', l.aprBps === null ? null : formatBps(l.aprBps)], ['Loan amount', amountRange(l.minAmountMinor, l.maxAmountMinor)], ['Tenure', tenureText(l.minTenureMonths, l.maxTenureMonths)], ['Repayment', l.repaymentFrequency ? human(l.repaymentFrequency) : null], ['Loan type', human(l.loanType)]]} /></Section>
-    <Section title="Eligibility"><Rows rows={[['Age', l.minAge !== null || l.maxAge !== null ? `${l.minAge ?? '-'} to ${l.maxAge ?? '-'} years` : null], ['Employment', l.employmentTypes.length ? l.employmentTypes.map(human).join(', ') : null], ['Minimum monthly income', l.minMonthlyIncomeMinor ? formatPaise(l.minMonthlyIncomeMinor) : null], ['Available in', l.supportedCities.length ? l.supportedCities.join(', ') : 'Not restricted to specific cities (as listed)']]} />{l.eligibilityNotes && <p className="mt-4 whitespace-pre-line text-sm">{l.eligibilityNotes}</p>}</Section>
-    <Section title="Fees and charges"><Rows rows={[['Processing fee', feeRange(l)], ['Other charges', l.otherCharges], ['Prepayment', l.prepaymentTerms], ['Foreclosure', l.foreclosureTerms]]} /></Section>
+    <Panel title="Rates, amount and tenure" id="rates">
+      <Facts rows={[
+        ['Interest rate p.a.', rateRange(l)], ['Rate type', l.rateType ? human(l.rateType) : null], ['Benchmark', l.benchmark ? `${l.benchmark}${l.spreadBps != null ? ` + ${formatBps(l.spreadBps)}` : ''}` : null],
+        ['APR (including fees)', apr !== null ? formatBps(apr) : aprRange], ['Loan amount', amountRange(l.minAmountMinor, l.maxAmountMinor)], ['Tenure', tenureText(l.minTenureMonths, l.maxTenureMonths)],
+        ['Maximum loan-to-value', pct(l.maxLtvBps)], ['Moratorium', l.moratoriumMonths != null ? `${l.moratoriumMonths} months` : null],
+        ['Repayment', l.repaymentFrequency ? human(l.repaymentFrequency) : null], ['Loan type', human(l.loanType)],
+      ]} />
+      {apr === null && !aprRange && <p className="mt-3 text-sm text-muted">APR (the yearly cost including fees) has not been supplied. Ask the lender for the all-in cost in the Key Fact Statement.</p>}
+    </Panel>
+    {p.costIllustration && <Panel title="What it could cost: an indicative illustration" id="cost"><CostIllustrationCard ill={p.costIllustration} aprBps={apr} /></Panel>}
+    {slabs.length > 0 && <Panel title="Indicative rates by profile" id="slabs" note="Rates depend on your credit profile and the lender's approval. Your actual rate may be different."><RateSlabTable slabs={slabs} /></Panel>}
+    <Panel title="Fees and charges" id="fees" note={fees.length ? 'GST is charged on top where shown.' : undefined}>
+      <FeesTable fees={fees} />
+      {(l.otherCharges || l.prepaymentTerms || l.foreclosureTerms || l.partPaymentRules || l.prepaymentPolicy || l.foreclosureChargeBps != null) && (
+        <div className="mt-4"><Facts hideMissing rows={[['Prepayment policy', l.prepaymentPolicy ? human(l.prepaymentPolicy) : null], ['Foreclosure charge', pct(l.foreclosureChargeBps)], ['Prepayment', l.prepaymentTerms], ['Foreclosure', l.foreclosureTerms], ['Part-payment', l.partPaymentRules], ['Other charges', l.otherCharges]]} /></div>)}
+      {fees.length === 0 && feeRange(l) && <p className="mt-3 text-sm">Processing fee (summary): <strong>{feeRange(l)}</strong></p>}
+    </Panel>
+    <Panel title="Eligibility" id="eligibility">
+      <Facts rows={elig} />
+      {l.eligibilityNotes && <p className="mt-4 whitespace-pre-line text-sm">{l.eligibilityNotes}</p>}
+      <p className="mt-3 text-xs text-muted">This is the lender's published eligibility. Meeting it does not guarantee approval.</p>
+    </Panel>
+    <Panel title="How it works" id="process">
+      <Facts hideMissing rows={[['Fully digital process', yesNo(l.digitalProcess)], ['Instant approval', yesNo(l.instant)], ['Pre-approved offers', yesNo(l.preApprovedAvailable)], ['Decision time', hours(l.expectedTatHours)], ['Disbursal time', hours(l.disbursalHours)], ['Top-up available', yesNo(l.topUpAvailable)], ['Balance transfer accepted', yesNo(l.balanceTransferEligible)]]} />
+    </Panel>
+    {(fields ?? []).some((f) => f.target === 'categoryDetails') && <Panel title="Details for this type of loan" id="details"><CategoryDetailRows details={l.categoryDetails} fields={fields} /></Panel>}
     {p.documentsRequired.length > 0 && <Documents docs={p.documentsRequired} />}
+    <Panel title="Lender disclosures" id="disclosures"><DisclosureLinks links={[{ label: 'Key Fact Statement (KFS)', href: l.kfsUrl }, { label: 'Sample loan agreement', href: l.sampleAgreementUrl }]} /></Panel>
   </>);
 }
-function InsBody({ i, p }: { i: InsuranceDetails; p: PublicProduct }) {
-  const addOns = i.addOns.map((a) => typeof a === 'string' ? a : a && typeof a === 'object' && 'name' in a ? String((a as { name: unknown }).name) : null).filter((x): x is string => !!x);
+
+const addOnLabel = (a: unknown): string | null => (typeof a === 'string' ? a : a && typeof a === 'object' ? String((a as { label?: unknown; name?: unknown }).label ?? (a as { name?: unknown }).name ?? '') || null : null);
+
+function InsBody({ i, p, fields }: { i: InsuranceDetails; p: PublicProduct; fields: CategoryField[] | undefined }) {
+  const addOns = i.addOns.map(addOnLabel).filter((x): x is string => !!x);
+  const riders = p.riders ?? [];
+  const premium = i.premiumFromMinor ? `${formatPaise(i.premiumFromMinor)} onwards (indicative, not a quote)` : null;
   return (<>
-    <Section title="Cover and terms"><Rows rows={[['Policy type', human(i.policyType)], ['Cover', amountRange(i.minCoverMinor, i.maxCoverMinor)], ['Entry age', i.minEntryAge !== null || i.maxEntryAge !== null ? `${i.minEntryAge ?? '-'} to ${i.maxEntryAge ?? '-'} years` : null], ['Policy term', tenureText(i.minTermYears, i.maxTermYears, 'years')], ['Premium frequency', i.premiumFrequencies.length ? i.premiumFrequencies.map(human).join(', ') : null], ['Waiting period', i.waitingPeriodDays === null ? null : `${i.waitingPeriodDays} days`], ['Co-pay', i.copayPercent === null ? null : `${i.copayPercent}%`], ['Deductible', i.deductibleMinor ? formatPaise(i.deductibleMinor) : null], ['Room rent limit', i.roomRentLimit]]} />
-      {i.premiumNote && <p className="mt-4 rounded-lg bg-surface-blue p-3 text-sm"><strong>Premium (indicative, not a quote):</strong> {i.premiumNote}</p>}</Section>
+    <Panel title="Cover and terms" id="cover">
+      <Facts rows={[
+        ['Policy type', human(i.policyType)], ['IRDAI UIN', i.uin ?? null], ['Cover', amountRange(i.minCoverMinor, i.maxCoverMinor)], ['Entry age', years(i.minEntryAge, i.maxEntryAge)], ['Policy term', tenureText(i.minTermYears, i.maxTermYears, 'years')],
+        ['Premium payment terms', i.premiumPaymentTerms?.length ? `${i.premiumPaymentTerms.join(', ')} years` : null], ['Payout options', i.payoutOptions?.length ? i.payoutOptions.map(human).join(', ') : null],
+        ['Premium frequency', i.premiumFrequencies.length ? i.premiumFrequencies.map(human).join(', ') : null], ['Free-look period', i.freeLookDays != null ? `${i.freeLookDays} days` : null], ['Renewability', i.lifelongRenewal === true ? 'Lifelong renewal' : i.lifelongRenewal === false ? 'Not lifelong' : null],
+      ]} />
+      {(premium || i.premiumNote) && (
+        <p className="mt-4 rounded-lg bg-surface-blue p-3 text-sm"><strong>Premium (indicative, not a quote):</strong> {premium ?? i.premiumNote}{premium && i.premiumNote ? ` ${i.premiumNote}` : ''}
+          {i.premiumSource ? <> Source: {i.premiumSource}{i.premiumAsOf ? `, as of ${formatDate(i.premiumAsOf)}` : ''}.</> : null}</p>)}
+    </Panel>
+    <Panel title="Claims record" id="claims"><CsrBlock product={p} /></Panel>
+    <Panel title="Network and benefits" id="benefits">
+      <Facts rows={[
+        ['Network hospitals (cashless)', i.networkHospitalCount != null ? i.networkHospitalCount.toLocaleString('en-IN') : null], ['Network garages (cashless)', i.networkGarageCount != null ? i.networkGarageCount.toLocaleString('en-IN') : null],
+        ['Room rent limit', i.roomRentLimit ?? i.roomRentLimitText ?? null], ['Co-pay', i.copayPercent === null ? null : `${i.copayPercent}%`], ['Deductible', i.deductibleMinor ? formatPaise(i.deductibleMinor) : null],
+        ['Initial waiting period', i.waitingPeriodDays === null ? null : `${i.waitingPeriodDays} days`], ['Pre-hospitalisation', i.preHospDays != null ? `${i.preHospDays} days` : null], ['Post-hospitalisation', i.postHospDays != null ? `${i.postHospDays} days` : null],
+        ['Day-care procedures', i.dayCareCount != null ? String(i.dayCareCount) : null], ['Restoration of sum insured', yesNo(i.restorationBenefit)], ['No-claim bonus', pct(i.noClaimBonusBps ?? i.ncbBps)], ['AYUSH treatment', yesNo(i.ayushCovered)],
+        ['OPD cover', yesNo(i.opdCovered)], ['Maternity cover', yesNo(i.maternityCovered)], ['Zero depreciation', yesNo(i.zeroDepAvailable)],
+        ['IDV range', i.idvMinMinor || i.idvMaxMinor ? amountRange(i.idvMinMinor ?? null, i.idvMaxMinor ?? null) : null], ['Trip type', i.tripType ? human(i.tripType) : null], ['Geography', i.geography?.length ? i.geography.join(', ') : null],
+      ]} />
+    </Panel>
+    {(fields ?? []).some((f) => f.target === 'categoryDetails') && <Panel title="Waiting periods and plan details" id="details"><CategoryDetailRows details={i.categoryDetails} fields={fields} /></Panel>}
+    {riders.length > 0 && <Panel title="Riders" id="riders"><RidersTable riders={riders} /></Panel>}
     {addOns.length > 0 && <Section title="Add-ons"><List items={addOns} /></Section>}
     {i.exclusions.length > 0 && <Section title="Exclusions"><List items={i.exclusions} /></Section>}
     {(i.claimProcess || i.renewalTerms) && <Section title="Claims and renewal"><Rows rows={[['Claim process', i.claimProcess], ['Renewal', i.renewalTerms]]} /></Section>}
     {p.documentsRequired.length > 0 && <Documents docs={p.documentsRequired} />}
+    <Panel title="Plan documents" id="disclosures"><DisclosureLinks links={[{ label: 'Brochure', href: i.brochureUrl }, { label: 'Policy wording', href: i.policyWordingUrl }]} /></Panel>
   </>);
 }
 const Documents = ({ docs }: { docs: string[] }) => <Section title="Documents required"><ul className="grid gap-2 sm:grid-cols-2">{docs.map((d) => <li key={d} className="flex items-center gap-2 text-sm"><FileText className="size-4 text-brand" aria-hidden />{human(d)}</li>)}</ul></Section>;
@@ -88,6 +160,7 @@ export default function ProductDetail() {
   const slug = useParams().slug ?? '';
   const q = useQuery({ queryKey: pk.product(slug), queryFn: () => getProduct(slug), retry: false });
   const reviewsForLd = useQuery({ queryKey: rq.reviews(slug, 5), queryFn: () => getReviews(slug, 5), enabled: !!q.data, retry: false });
+  const cats = useQuery({ queryKey: pk.categories, queryFn: getCategories, staleTime: 5 * 60_000 });
   const related = useQuery({ queryKey: ['public', 'related', q.data?.category.key], enabled: !!q.data, queryFn: () => listProducts({ category: q.data!.category.key, pageSize: 5 }) });
 
   if (q.isLoading) return <Container className="py-10"><Skeleton className="mb-4 h-10 w-1/2" /><Skeleton className="h-64" /></Container>;
@@ -96,6 +169,7 @@ export default function ProductDetail() {
   const p = q.data;
   const cat = { key: p.category.key, vertical: p.category.vertical };
   const ratingLd = aggregateRatingLd(p.name, reviewsForLd.data?.summary);
+  const fields: CategoryField[] | undefined = cats.data?.categories.find((c) => c.key === p.category.key)?.fields;
   const others = (related.data?.items ?? []).filter((r) => r.slug !== p.slug).slice(0, 3);
   const ld: unknown[] = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: window.location.origin + '/' }, { '@type': 'ListItem', position: 2, name: p.category.name, item: window.location.origin + categoryPath(cat) }, { '@type': 'ListItem', position: 3, name: p.name }] }];
   if (ratingLd) ld.push(ratingLd);
@@ -116,12 +190,15 @@ export default function ProductDetail() {
           </header>
           {p.benefits.length > 0 && <Section title="Key benefits"><List items={p.benefits} /></Section>}
           {p.description && <Section title="About this product"><p className="whitespace-pre-line text-sm leading-relaxed">{p.description}</p></Section>}
-          {p.loan ? <LoanBody l={p.loan} p={p} /> : p.insurance ? <InsBody i={p.insurance} p={p} /> : p.documentsRequired.length > 0 && <Documents docs={p.documentsRequired} />}
+          <StaleWarning lastVerifiedAt={p.lastVerifiedAt} />
+          {p.loan ? <LoanBody l={p.loan} p={p} fields={fields} /> : p.insurance ? <InsBody i={p.insurance} p={p} fields={fields} /> : p.documentsRequired.length > 0 && <Documents docs={p.documentsRequired} />}
           {p.attributes.length > 0 && <Section title={p.loan || p.insurance ? 'More details' : 'Details'}><Rows rows={p.attributes.map((a): [string, string] => [human(a.key), a.value === null ? '' : `${typeof a.value === 'boolean' ? (a.value ? 'Yes' : 'No') : String(a.value)}${a.unit ? ` ${a.unit}` : ''}`])} /></Section>}
           {p.faqs.length > 0 && <section><h2 className="mb-3 text-xl font-bold">Frequently asked questions</h2><FaqAccordion items={p.faqs.map((f, i) => ({ id: String(i), q: f.q, a: f.a }))} /></section>}
           <ReviewsSection slug={p.slug} />
           <QaSection slug={p.slug} />
           {p.disclaimers.length > 0 && <Section title="Disclaimers"><ul className="list-disc space-y-2 pl-5 text-sm">{p.disclaimers.map((d, i) => <li key={i}>{d}</li>)}</ul></Section>}
+          {(p.loan || p.insurance) && <LenderBlock provider={p.provider} kind={p.category.vertical} />}
+          <TrustNote />
           <Disclosure><Info className="mr-1 inline size-3.5" aria-hidden />{p.notice}{p.dataSource && <> Data source: {p.dataSource}.</>}{p.lastVerifiedAt && <> Last verified {formatDate(p.lastVerifiedAt)}.</>}</Disclosure>
         </div>
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">

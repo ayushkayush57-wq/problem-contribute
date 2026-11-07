@@ -13,73 +13,28 @@ import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { JobsService } from '../../infrastructure/jobs/jobs.service';
 import { AuditService } from '../audit/audit.service';
 import { SettingsService } from '../settings/settings.service';
-import {
-  CreateProductDto,
-  InsuranceDetailsDto,
-  LoanDetailsDto,
-  UpdateProductDto,
-} from './products.dto';
+import { buildCostIllustration, FeeInput } from './cost-illustration';
+import { missingRequired, resolveSchemaKey, validateCategoryDetails } from './category-schemas';
+import { assertRanges, feeRows, insData, loanData, riderRows, slabRows } from './product-mapping';
+import { CreateProductDto, InsurerStatDto, UpdateProductDto } from './products.dto';
+import { activateDraftSlabs, snapshotRates } from './rate-slabs';
 
 interface Ctx {
   ip?: string;
   requestId?: string;
 }
-const big = (n: number | undefined | null): bigint | null =>
-  n === undefined || n === null ? null : BigInt(n);
-
-const loanData = (d: LoanDetailsDto): Prisma.LoanProductDetailsCreateWithoutProductInput => ({
-  loanType: d.loanType,
-  minAmountMinor: big(d.minAmountMinor),
-  maxAmountMinor: big(d.maxAmountMinor),
-  minRateBps: d.minRateBps ?? null,
-  maxRateBps: d.maxRateBps ?? null,
-  aprBps: d.aprBps ?? null,
-  minTenureMonths: d.minTenureMonths ?? null,
-  maxTenureMonths: d.maxTenureMonths ?? null,
-  processingFeeBpsMin: d.processingFeeBpsMin ?? null,
-  processingFeeBpsMax: d.processingFeeBpsMax ?? null,
-  otherCharges: d.otherCharges ?? null,
-  minAge: d.minAge ?? null,
-  maxAge: d.maxAge ?? null,
-  employmentTypes: d.employmentTypes ?? [],
-  minMonthlyIncomeMinor: big(d.minMonthlyIncomeMinor),
-  supportedCities: d.supportedCities ?? [],
-  repaymentFrequency: d.repaymentFrequency ?? null,
-  prepaymentTerms: d.prepaymentTerms ?? null,
-  foreclosureTerms: d.foreclosureTerms ?? null,
-  eligibilityNotes: d.eligibilityNotes ?? null,
-  extra: (d.extra ?? {}) as Prisma.InputJsonValue,
-});
-const insData = (
-  d: InsuranceDetailsDto,
-): Prisma.InsuranceProductDetailsCreateWithoutProductInput => ({
-  policyType: d.policyType,
-  minCoverMinor: big(d.minCoverMinor),
-  maxCoverMinor: big(d.maxCoverMinor),
-  minEntryAge: d.minEntryAge ?? null,
-  maxEntryAge: d.maxEntryAge ?? null,
-  minTermYears: d.minTermYears ?? null,
-  maxTermYears: d.maxTermYears ?? null,
-  premiumFrequencies: d.premiumFrequencies ?? [],
-  premiumNote: d.premiumNote ?? null,
-  waitingPeriodDays: d.waitingPeriodDays ?? null,
-  copayPercent: d.copayPercent ?? null,
-  deductibleMinor: big(d.deductibleMinor),
-  roomRentLimit: d.roomRentLimit ?? null,
-  exclusions: d.exclusions ?? [],
-  addOns: (d.addOns ?? []) as Prisma.InputJsonValue,
-  claimProcess: d.claimProcess ?? null,
-  renewalTerms: d.renewalTerms ?? null,
-  extra: (d.extra ?? {}) as Prisma.InputJsonValue,
-});
 
 const FULL = {
   loan: true,
   insurance: true,
   attributes: true,
   category: true,
+  loanFees: { orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }] },
+  rateSlabs: { orderBy: [{ version: 'desc' }, { effectiveFrom: 'asc' }] },
+  riders: { orderBy: [{ sortOrder: 'asc' }, { key: 'asc' }] },
+  eligibilityRules: { orderBy: { version: 'desc' } },
   partner: { select: { id: true, publicId: true, displayName: true, type: true, status: true } },
-} as const;
+} satisfies Prisma.ProductInclude;
 
 @Injectable()
 export class ProductsService implements OnModuleInit {
@@ -142,7 +97,9 @@ export class ProductsService implements OnModuleInit {
   }
 
   async create(dto: CreateProductDto, actor: string, ctx: Ctx) {
-    await this.validateRefs(dto.categoryId, dto.partnerId, dto);
+    const cat = await this.validateRefs(dto.categoryId, dto.partnerId, dto);
+    const details = this.detailsFor(cat, dto.loan ?? dto.insurance);
+    assertRanges(dto);
     if (dto.slug && (await this.prisma.product.findUnique({ where: { slug: dto.slug } })))
       throw new ConflictException('Slug already in use');
     const slug = dto.slug ?? (await this.uniqueSlug(dto.name));
@@ -168,8 +125,8 @@ export class ProductsService implements OnModuleInit {
           updatedBy: actor,
           category: { connect: { id: dto.categoryId } },
           partner: { connect: { id: dto.partnerId } },
-          ...(dto.loan ? { loan: { create: loanData(dto.loan) } } : {}),
-          ...(dto.insurance ? { insurance: { create: insData(dto.insurance) } } : {}),
+          ...(dto.loan ? { loan: { create: loanData(dto.loan, details) } } : {}),
+          ...(dto.insurance ? { insurance: { create: insData(dto.insurance, details) } } : {}),
           attributes: {
             create: (dto.attributes ?? []).map((a) => ({
               key: a.key,
@@ -184,11 +141,15 @@ export class ProductsService implements OnModuleInit {
         },
         include: FULL,
       });
+      const extras = await this.writeChildren(tx, p.id, dto, actor, true);
+      const full = extras
+        ? await tx.product.findUniqueOrThrow({ where: { id: p.id }, include: FULL })
+        : p;
       await tx.productRevision.create({
         data: {
           productId: p.id,
           version: 1,
-          snapshot: this.snapshot(p),
+          snapshot: this.snapshot(full),
           changedBy: actor,
           reason: 'created',
         },
@@ -204,8 +165,53 @@ export class ProductsService implements OnModuleInit {
         },
         tx,
       );
-      return p;
+      return full;
     });
+  }
+
+  /** Validates `categoryDetails` against the category's typed schema (400 with readable messages). */
+  private detailsFor(
+    cat: { key: string; vertical: string },
+    d: { categoryDetails?: Record<string, unknown> } | undefined,
+  ): Record<string, unknown> {
+    const r = validateCategoryDetails(cat.key, cat.vertical, d?.categoryDetails);
+    if (!r.ok)
+      throw new BadRequestException({ message: 'Invalid category details', problems: r.errors });
+    return r.value;
+  }
+
+  /** Fees, rider and slab rows. Returns true when anything was written. */
+  private async writeChildren(
+    tx: Prisma.TransactionClient,
+    id: string,
+    dto: Pick<UpdateProductDto, 'fees' | 'riders' | 'rateSlabs'>,
+    actor: string,
+    isNew: boolean,
+  ): Promise<boolean> {
+    let wrote = false;
+    if (dto.fees) {
+      if (!isNew) await tx.loanProductFee.deleteMany({ where: { productId: id } });
+      await tx.loanProductFee.createMany({ data: feeRows(id, dto.fees) });
+      wrote = true;
+    }
+    if (dto.riders) {
+      if (!isNew) await tx.insuranceRider.deleteMany({ where: { productId: id } });
+      await tx.insuranceRider.createMany({ data: riderRows(id, dto.riders) });
+      wrote = true;
+    }
+    if (dto.rateSlabs) {
+      // Only the DRAFT version is editable; ACTIVE/RETIRED versions are history.
+      if (!isNew) await tx.loanRateSlab.deleteMany({ where: { productId: id, status: 'DRAFT' } });
+      const last = await tx.loanRateSlab.aggregate({
+        where: { productId: id },
+        _max: { version: true },
+      });
+      await tx.loanRateSlab.createMany({
+        data: slabRows(id, (last._max.version ?? 0) + 1, dto.rateSlabs, actor),
+      });
+      wrote = true;
+    }
+    return wrote;
   }
 
   async get(id: string) {
@@ -220,10 +226,15 @@ export class ProductsService implements OnModuleInit {
       throw new ConflictException(
         `Product is ${cur.status}; call /revise to edit a published product`,
       );
-    await this.validateRefs(cur.categoryId, cur.partnerId, {
+    const cat = await this.validateRefs(cur.categoryId, cur.partnerId, {
       loan: dto.loan ?? cur.loan,
       insurance: dto.insurance ?? cur.insurance,
     });
+    if ((dto.fees || dto.rateSlabs) && cat.vertical !== 'LOAN')
+      throw new BadRequestException('Fees and rate slabs apply to loan products only');
+    if (dto.riders && cat.vertical !== 'INSURANCE')
+      throw new BadRequestException('Riders apply to insurance products only');
+    assertRanges(dto);
     if (
       dto.slug &&
       dto.slug !== cur.slug &&
@@ -257,18 +268,23 @@ export class ProductsService implements OnModuleInit {
           publishAt: null,
         },
       });
-      if (dto.loan)
+      if (dto.loan) {
+        const d = loanData(dto.loan, this.detailsFor(cat, dto.loan));
         await tx.loanProductDetails.upsert({
           where: { productId: id },
-          update: loanData(dto.loan),
-          create: { ...loanData(dto.loan), product: { connect: { id } } },
+          update: d,
+          create: { ...d, product: { connect: { id } } },
         });
-      if (dto.insurance)
+      }
+      if (dto.insurance) {
+        const d = insData(dto.insurance, this.detailsFor(cat, dto.insurance));
         await tx.insuranceProductDetails.upsert({
           where: { productId: id },
-          update: insData(dto.insurance),
-          create: { ...insData(dto.insurance), product: { connect: { id } } },
+          update: d,
+          create: { ...d, product: { connect: { id } } },
         });
+      }
+      await this.writeChildren(tx, id, dto, actor, false);
       if (dto.attributes) {
         await tx.productAttribute.deleteMany({ where: { productId: id } });
         await tx.productAttribute.createMany({
@@ -327,8 +343,11 @@ export class ProductsService implements OnModuleInit {
     return this.get(id);
   }
 
-  /** Every rule here is re-checked at actual publication time, including for scheduled publishes. */
-  private async assertPublishable(id: string): Promise<void> {
+  /**
+   * Publish readiness. Every rule here is re-checked at actual publication time, including for scheduled publishes.
+   * Documented in docs/e1-catalog.md.
+   */
+  private async publishProblems(id: string): Promise<string[]> {
     const p = await this.get(id);
     const problems: string[] = [];
     if (p.partner.status !== 'APPROVED') problems.push('partner is not APPROVED');
@@ -340,19 +359,71 @@ export class ProductsService implements OnModuleInit {
         problems.push(`data older than ${maxAge} days; re-verify`);
     }
     if (p.disclaimers.length === 0) problems.push('at least one disclaimer is required');
-    if (
-      p.category.vertical === 'LOAN' &&
-      !(p.loan && (p.loan.maxAmountMinor !== null || p.loan.minRateBps !== null))
-    )
-      problems.push('loan details need an amount or rate');
+    const schemaKey = resolveSchemaKey(p.category.key, p.category.vertical);
+    if (p.category.vertical === 'LOAN') {
+      const l = p.loan;
+      if (!(l && (l.maxAmountMinor !== null || l.minRateBps !== null)))
+        problems.push('loan details need an amount or rate');
+      if (l) {
+        if (p.loanFees.length > 0 && l.aprBps === null && l.aprMinBps === null)
+          problems.push('APR (aprBps or aprMinBps) is required when fees are listed');
+        const fees: FeeInput[] = p.loanFees.map((f) => ({
+          kind: f.kind,
+          label: f.label,
+          flatMinor: f.flatMinor,
+          percentBps: f.percentBps,
+          minMinor: f.minMinor,
+          maxMinor: f.maxMinor,
+          gstApplicable: f.gstApplicable,
+        }));
+        if (!l.kfsUrl && !buildCostIllustration(l, fees))
+          problems.push(
+            'a Key Fact Statement URL (kfsUrl) or enough data for a cost illustration (a rate) is required',
+          );
+        if (l.rateType === 'FLOATING' && !l.benchmark)
+          problems.push('floating-rate loans need the benchmark (e.g. RLLR, EBLR, MCLR)');
+      }
+      for (const m of missingRequired(
+        p.category.key,
+        'LOAN',
+        (p.loan ?? {}) as Record<string, unknown>,
+        (p.loan?.categoryDetails ?? {}) as Record<string, unknown>,
+      ))
+        if (m !== 'Loan type code') problems.push(`${m} is required for this category`);
+    }
     if (p.category.vertical === 'INSURANCE') {
+      const i = p.insurance;
       if (!(await this.settings.get<boolean>('compliance.insurance_distribution_enabled')))
         problems.push('insurance distribution is not enabled (compliance switch)');
-      if (!p.insurance || p.insurance.exclusions.length === 0)
-        problems.push('insurance products must list exclusions');
+      if (!i || i.exclusions.length === 0) problems.push('insurance products must list exclusions');
+      if (i && (schemaKey === 'health' || schemaKey === 'term')) {
+        if (!i.uin) problems.push('the IRDAI UIN is required for health and term plans');
+        if (i.claimSettlementRatioBps !== null && (!i.csrSource || !i.csrYear))
+          problems.push('a claim settlement ratio must carry its year and source');
+      }
+      if (i && i.premiumFromMinor !== null && (!i.premiumSource || !i.premiumAsOf))
+        problems.push('an indicative premium needs its source and date');
+      for (const m of missingRequired(
+        p.category.key,
+        'INSURANCE',
+        (p.insurance ?? {}) as Record<string, unknown>,
+        (p.insurance?.categoryDetails ?? {}) as Record<string, unknown>,
+      ))
+        if (m !== 'Policy type code') problems.push(`${m} is required for this category`);
     }
+    return problems;
+  }
+
+  private async assertPublishable(id: string): Promise<void> {
+    const problems = await this.publishProblems(id);
     if (problems.length)
       throw new BadRequestException({ message: 'Product cannot be published', problems });
+  }
+
+  /** Same rules as publish, without publishing: drives the admin checklist. */
+  async readiness(id: string) {
+    const problems = await this.publishProblems(id);
+    return { ready: problems.length === 0, problems };
   }
 
   async publish(id: string, actor: string, publishAt: Date | undefined, ctx: Ctx) {
@@ -384,11 +455,15 @@ export class ProductsService implements OnModuleInit {
 
   private async doPublish(id: string, actor: string, ctx: Ctx) {
     await this.assertPublishable(id);
-    const r = await this.prisma.product.updateMany({
-      where: { id, status: 'IN_REVIEW' },
-      data: { status: 'PUBLISHED', publishedAt: new Date(), publishAt: null },
+    await this.prisma.$transaction(async (tx) => {
+      const r = await tx.product.updateMany({
+        where: { id, status: 'IN_REVIEW' },
+        data: { status: 'PUBLISHED', publishedAt: new Date(), publishAt: null },
+      });
+      if (r.count !== 1) throw new ConflictException('Product changed concurrently');
+      await activateDraftSlabs(tx, id, actor);
+      await snapshotRates(tx, id, 'publish');
     });
-    if (r.count !== 1) throw new ConflictException('Product changed concurrently');
     await this.audit.record({
       actorId: actor,
       action: 'product.published',
@@ -510,11 +585,64 @@ export class ProductsService implements OnModuleInit {
         },
         include: FULL,
       });
+      if (s.loanFees.length)
+        await tx.loanProductFee.createMany({
+          data: s.loanFees.map((f) => ({
+            productId: p.id,
+            kind: f.kind,
+            label: f.label,
+            flatMinor: f.flatMinor,
+            percentBps: f.percentBps,
+            minMinor: f.minMinor,
+            maxMinor: f.maxMinor,
+            gstApplicable: f.gstApplicable,
+            appliesWhen: f.appliesWhen,
+            platformFee: f.platformFee,
+            sortOrder: f.sortOrder,
+          })),
+        });
+      if (s.riders.length)
+        await tx.insuranceRider.createMany({
+          data: s.riders.map((r) => ({
+            productId: p.id,
+            key: r.key,
+            label: r.label,
+            description: r.description,
+            optional: r.optional,
+            premiumNote: r.premiumNote,
+            sortOrder: r.sortOrder,
+          })),
+        });
+      const liveSlabs = s.rateSlabs.filter((x) => x.status !== 'RETIRED');
+      if (liveSlabs.length)
+        await tx.loanRateSlab.createMany({
+          data: liveSlabs.map((x) => ({
+            productId: p.id,
+            version: 1,
+            status: 'DRAFT' as const,
+            effectiveFrom: x.effectiveFrom,
+            effectiveTo: x.effectiveTo,
+            minScore: x.minScore,
+            maxScore: x.maxScore,
+            minIncomeMinor: x.minIncomeMinor,
+            employerCategory: x.employerCategory,
+            minLtvBps: x.minLtvBps,
+            maxLtvBps: x.maxLtvBps,
+            minAmountMinor: x.minAmountMinor,
+            maxAmountMinor: x.maxAmountMinor,
+            minTenureMonths: x.minTenureMonths,
+            maxTenureMonths: x.maxTenureMonths,
+            rateBps: x.rateBps,
+            feeBps: x.feeBps,
+            createdBy: actor,
+          })),
+        });
+      const full = await tx.product.findUniqueOrThrow({ where: { id: p.id }, include: FULL });
       await tx.productRevision.create({
         data: {
           productId: p.id,
           version: 1,
-          snapshot: this.snapshot(p),
+          snapshot: this.snapshot(full),
           changedBy: actor,
           reason: `duplicated from ${s.slug}`,
         },
@@ -530,7 +658,7 @@ export class ProductsService implements OnModuleInit {
         },
         tx,
       );
-      return p;
+      return full;
     });
   }
 
@@ -564,6 +692,61 @@ export class ProductsService implements OnModuleInit {
       this.prisma.product.count({ where }),
     ]);
     return { data, meta: { page, pageSize, total } };
+  }
+
+  // ── insurer-level statistics (CSR with year + source) ──
+  async insurerStats(partnerId: string) {
+    return this.prisma.insurerStats.findMany({
+      where: { partnerId },
+      orderBy: [{ year: 'desc' }, { source: 'asc' }],
+    });
+  }
+
+  /** Upsert by (partner, year, source) so a re-entered figure replaces, not duplicates. */
+  async upsertInsurerStat(partnerId: string, dto: InsurerStatDto, actor: string, ctx: Ctx) {
+    const partner = await this.prisma.partner.findUnique({ where: { id: partnerId } });
+    if (!partner) throw new NotFoundException('Unknown partner');
+    if (!['INSURER', 'DISTRIBUTOR'].includes(partner.type))
+      throw new BadRequestException('Insurer statistics apply to INSURER partners');
+    const data = {
+      csrIndividualBps: dto.csrIndividualBps ?? null,
+      csrGroupBps: dto.csrGroupBps ?? null,
+      icrBps: dto.icrBps ?? null,
+      solvencyRatioBps: dto.solvencyRatioBps ?? null,
+      sourceUrl: dto.sourceUrl ?? null,
+      verifiedAt: dto.verifiedAt ?? null,
+      verifiedBy: dto.verifiedAt ? actor : null,
+    };
+    const row = await this.prisma.insurerStats.upsert({
+      where: { partnerId_year_source: { partnerId, year: dto.year, source: dto.source } },
+      update: data,
+      create: { partnerId, year: dto.year, source: dto.source, ...data },
+    });
+    await this.audit.record({
+      actorId: actor,
+      action: 'insurer_stats.upserted',
+      entityType: 'partner',
+      entityId: partnerId,
+      metadata: { year: dto.year, source: dto.source },
+      ...ctx,
+    });
+    this.catalogEvents.changed();
+    return row;
+  }
+
+  async deleteInsurerStat(id: string, actor: string, ctx: Ctx) {
+    const row = await this.prisma.insurerStats.findUnique({ where: { id } });
+    if (!row) throw new NotFoundException();
+    await this.prisma.insurerStats.delete({ where: { id } });
+    await this.audit.record({
+      actorId: actor,
+      action: 'insurer_stats.deleted',
+      entityType: 'partner',
+      entityId: row.partnerId,
+      metadata: { year: row.year, source: row.source },
+      ...ctx,
+    });
+    this.catalogEvents.changed();
   }
 
   revisions(productId: string) {

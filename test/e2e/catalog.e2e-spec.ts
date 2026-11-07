@@ -416,7 +416,12 @@ describe('partners, catalog, comparison, jobs (e2e)', () => {
             pm.token,
             loanBody(cat.id, partner.id, {
               name,
-              loan: { loanType: 'PERSONAL', minRateBps: minRate, maxAmountMinor: maxAmt },
+              loan: {
+                loanType: 'PERSONAL',
+                minRateBps: minRate,
+                maxAmountMinor: maxAmt,
+                kfsUrl: 'https://lender.example.test/kfs.pdf', // loans without a rate need a KFS link to publish
+              },
             }),
           ).expect(201)
         ).body.data;
@@ -468,7 +473,15 @@ describe('partners, catalog, comparison, jobs (e2e)', () => {
             pm.token,
             loanBody(categoryId, partner.id, {
               name,
-              loan: { loanType: 'PERSONAL', ...loan },
+              loan: {
+                loanType: 'PERSONAL',
+                kfsUrl: 'https://lender.example.test/kfs.pdf',
+                // home loans must declare the property types they finance (required category detail)
+                ...(categoryId === cat2.id
+                  ? { categoryDetails: { propertyTypes: ['READY'] } }
+                  : {}),
+                ...loan,
+              },
               attributes,
             }),
           ).expect(201)

@@ -1,5 +1,6 @@
 import { formatBps, formatPaiseCompact } from '@/lib/formatting';
-import type { InsuranceDetails, LoanDetails } from '../types';
+import { feeAmountText } from './catalogFormat';
+import type { InsuranceDetails, LoanDetails, PublicFee } from '../types';
 
 const range = (a: string | null, b: string | null) => a && b && a !== b ? `${a} - ${b}` : a ?? b ?? null;
 export const rateRange = (l: LoanDetails) => range(l.minRateBps === null ? null : formatBps(l.minRateBps), l.maxRateBps === null ? null : formatBps(l.maxRateBps));
@@ -12,15 +13,17 @@ export const feeRange = (l: LoanDetails) => range(l.processingFeeBpsMin === null
 export const ageRange = (min: number | null, max: number | null) => range(min === null ? null : String(min), max === null ? null : String(max));
 
 export interface Fact { label: string; value: string }
-/** Only fields actually returned by the API are included. */
-export function loanFacts(l: LoanDetails): Fact[] {
+const fyShort = (y: number) => `FY ${y}-${String((y + 1) % 100).padStart(2, '0')}`;
+/** Only fields actually returned by the API are included; APR shows "Ask lender" when not supplied (never a guess). */
+export function loanFacts(l: LoanDetails, fees: PublicFee[] = []): Fact[] {
   const out: Fact[] = [];
   const push = (label: string, value: string | null) => { if (value) out.push({ label, value }); };
+  const processing = fees.find((f) => f.kind === 'PROCESSING');
   push('Interest rate p.a.', rateRange(l));
+  push('APR', l.aprBps !== null ? formatBps(l.aprBps) : l.aprMinBps != null ? formatBps(l.aprMinBps) : 'Ask lender');
+  push('Processing fee', processing ? feeAmountText(processing) : feeRange(l));
   push('Loan amount', amountRange(l.minAmountMinor, l.maxAmountMinor));
   push('Tenure', tenureText(l.minTenureMonths, l.maxTenureMonths));
-  push('Processing fee', feeRange(l));
-  push('APR', l.aprBps === null ? null : formatBps(l.aprBps));
   push('Age', ageRange(l.minAge, l.maxAge));
   return out;
 }
@@ -28,6 +31,9 @@ export function insuranceFacts(i: InsuranceDetails): Fact[] {
   const out: Fact[] = [];
   const push = (label: string, value: string | null) => { if (value) out.push({ label, value }); };
   push('Cover', amountRange(i.minCoverMinor, i.maxCoverMinor));
+  push('Claim settlement ratio', i.claimSettlementRatioBps != null ? `${formatBps(i.claimSettlementRatioBps)}${i.csrYear ? ` (${fyShort(i.csrYear)})` : ''}` : 'Not supplied');
+  push('Network hospitals', i.networkHospitalCount != null ? i.networkHospitalCount.toLocaleString('en-IN') : null);
+  push('Network garages', i.networkGarageCount != null ? i.networkGarageCount.toLocaleString('en-IN') : null);
   push('Entry age', ageRange(i.minEntryAge, i.maxEntryAge));
   push('Policy term', tenureText(i.minTermYears, i.maxTermYears, 'years'));
   push('Waiting period', i.waitingPeriodDays === null ? null : `${i.waitingPeriodDays} days`);

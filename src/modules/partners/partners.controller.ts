@@ -22,9 +22,12 @@ import {
   IsEmail,
   IsEnum,
   IsInt,
+  IsNumber,
   IsObject,
   IsOptional,
   IsString,
+  IsUrl,
+  IsUUID,
   Length,
   Matches,
   Max,
@@ -39,12 +42,48 @@ import {
   RequireStepUp,
 } from '../../common/decorators/auth.decorators';
 import { AuthUser } from '../../common/types/auth-user';
-import { IntegrationMode, PartnerStatus, PartnerType } from '../../generated/prisma/client';
+import {
+  IntegrationMode,
+  LenderKind,
+  PartnerStatus,
+  PartnerType,
+} from '../../generated/prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { AccessControlService } from '../access-control/access-control.service';
 import { partnerView, PartnersService } from './partners.service';
 
-class CreatePartnerDto {
+/** Public lender profile (RBI/IRDAI disclosures). All optional; shown on product pages only when supplied. */
+class LenderProfileDto {
+  @IsOptional() @IsEnum(LenderKind) lenderKind?: LenderKind;
+  @IsOptional() @IsString() @MaxLength(60) rbiLicenceNo?: string;
+  @IsOptional() @IsString() @MaxLength(60) irdaiRegNo?: string;
+  @IsOptional() @IsString() @MaxLength(2000) description?: string;
+  @IsOptional()
+  @IsUrl({ protocols: ['https'], require_protocol: true })
+  @MaxLength(300)
+  websiteUrl?: string;
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(200)
+  @IsString({ each: true })
+  @MaxLength(60, { each: true })
+  cities?: string[];
+  @IsOptional() @IsString() @MaxLength(100) grievanceOfficerName?: string;
+  @IsOptional() @IsEmail() grievanceOfficerEmail?: string;
+  @IsOptional() @Matches(/^\+?[0-9 -]{6,20}$/) grievanceOfficerPhone?: string;
+  @IsOptional() @Matches(/^\+?[0-9 -]{4,20}$/) customerCarePhone?: string;
+  @IsOptional() @IsEmail() customerCareEmail?: string;
+  @IsOptional()
+  @IsUrl({ protocols: ['https'], require_protocol: true })
+  @MaxLength(300)
+  customerCareUrl?: string;
+  @IsOptional() @IsUUID() logoMediaId?: string;
+  @IsOptional() @IsNumber({ maxDecimalPlaces: 2 }) @Min(0) @Max(5) ratingValue?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(100000000) ratingCount?: number;
+  @IsOptional() @IsString() @MaxLength(200) ratingSource?: string;
+  @IsOptional() @Type(() => Date) @IsDate() ratingAsOf?: Date;
+}
+class CreatePartnerDto extends LenderProfileDto {
   @IsString() @Length(2, 200) legalName!: string;
   @IsString() @Length(2, 100) displayName!: string;
   @IsEnum(PartnerType) type!: PartnerType;
@@ -58,7 +97,7 @@ class CreatePartnerDto {
   coverage?: string[];
   @IsOptional() @IsString() @MaxLength(2000) internalNotes?: string;
 }
-class UpdatePartnerDto {
+class UpdatePartnerDto extends LenderProfileDto {
   @IsOptional() @IsString() @Length(2, 200) legalName?: string;
   @IsOptional() @IsString() @Length(2, 100) displayName?: string;
   @IsOptional() @IsString() @MaxLength(100) contactName?: string;

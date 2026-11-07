@@ -46,7 +46,47 @@ export const partnerView = {
   statusReason: true,
   createdAt: true,
   updatedAt: true,
+  logoMediaId: true,
+  lenderKind: true,
+  rbiLicenceNo: true,
+  irdaiRegNo: true,
+  description: true,
+  websiteUrl: true,
+  cities: true,
+  grievanceOfficerName: true,
+  grievanceOfficerEmail: true,
+  grievanceOfficerPhone: true,
+  customerCarePhone: true,
+  customerCareEmail: true,
+  customerCareUrl: true,
+  ratingValue: true,
+  ratingCount: true,
+  ratingSource: true,
+  ratingAsOf: true,
 } as const;
+
+type LenderProfile = Partial<
+  Pick<
+    Prisma.PartnerUncheckedCreateInput,
+    | 'logoMediaId'
+    | 'lenderKind'
+    | 'rbiLicenceNo'
+    | 'irdaiRegNo'
+    | 'description'
+    | 'websiteUrl'
+    | 'cities'
+    | 'grievanceOfficerName'
+    | 'grievanceOfficerEmail'
+    | 'grievanceOfficerPhone'
+    | 'customerCarePhone'
+    | 'customerCareEmail'
+    | 'customerCareUrl'
+    | 'ratingValue'
+    | 'ratingCount'
+    | 'ratingSource'
+    | 'ratingAsOf'
+  >
+>;
 
 @Injectable()
 export class PartnersService {
@@ -68,10 +108,11 @@ export class PartnersService {
       contactPhone?: string;
       coverage?: string[];
       internalNotes?: string;
-    },
+    } & LenderProfile,
     actor: string,
     ctx: Ctx,
   ) {
+    this.assertRating(data);
     return this.prisma.$transaction(async (tx) => {
       const p = await tx.partner.create({
         data: { ...data, coverage: data.coverage ?? [], publicId: publicId('prt') },
@@ -108,6 +149,12 @@ export class PartnersService {
   async update(id: string, data: Prisma.PartnerUpdateInput, actor: string, ctx: Ctx) {
     const cur = await this.mustFind(id);
     if (cur.status === 'ARCHIVED') throw new ConflictException('Archived partners are read-only');
+    const d = data as Record<string, unknown>;
+    this.assertRating({
+      ratingValue: d.ratingValue ?? cur.ratingValue,
+      ratingSource: d.ratingSource ?? cur.ratingSource,
+      ratingAsOf: d.ratingAsOf ?? cur.ratingAsOf,
+    });
     return this.prisma.$transaction(async (tx) => {
       const p = await tx.partner.update({ where: { id }, data, select: partnerView });
       await this.audit.record(
@@ -123,6 +170,16 @@ export class PartnersService {
       );
       return p;
     });
+  }
+
+  /** A rating is only publishable with its source and date (never an unattributed star score). */
+  private assertRating(d: {
+    ratingValue?: unknown;
+    ratingSource?: unknown;
+    ratingAsOf?: unknown;
+  }): void {
+    if (d.ratingValue !== undefined && d.ratingValue !== null && (!d.ratingSource || !d.ratingAsOf))
+      throw new BadRequestException('A rating needs ratingSource and ratingAsOf');
   }
 
   private async mustFind(id: string) {

@@ -352,3 +352,17 @@ StepUp routes: product publish/archive; partner approve/reject/suspend/reinstate
 5. Exports: no product/partner/import kinds; no cancel/delete; download-url response shape lives in signed-url service.
 6. CMS: no media list/delete; no author update/delete; no FAQ delete or FAQ-category list; FAQ publish has no stepUp/4-eyes; `ogImageMediaId` and `type` not editable after create; no content preview, no revision snapshot read/restore; no content "restore from archive"; redirect no reactivate/edit/pagination; consent versions have no admin list/GET (purposes undiscoverable); no admin endpoint to list content by slug/author; content list lacks author/reviewer names.
 7. Cross-cutting: no ETag/If-Match optimistic concurrency on edits (only `version` field informational); user IDs returned without names (needs a users lookup); no bulk endpoints; no standard field-level validation error shape (detail is a string array of messages like `"loan.loanType must be longer than or equal to 2 characters"`, so map via path prefix parsing).
+
+
+## 9. E1 update (PRD wave 1): typed catalogue depth. Full contract: `docs/e1-catalog.md`
+
+Changed or added contracts (everything above still holds unless stated here):
+
+- `GET /admin/product-categories/:id/field-schema` (`products:view`): typed field metadata for the category (sections, fields with label/type/unit/required/help/options). Drives the admin form and public labels.
+- Product `loan` / `insurance` blocks accept the wave-1 typed columns plus `categoryDetails` (strictly validated per category, 400 with `detail.problems[]`). New top-level arrays on create/update: `fees[]` (loan), `rateSlabs[]` (loan; replaces DRAFT slabs only, server assigns the next version), `riders[]` (insurance). Range violations are 400s with `detail.problems[]`.
+- `GET /admin/products/:id` also returns `loanFees`, `rateSlabs` (all versions), `riders`, `eligibilityRules` (read-only metadata).
+- `GET /admin/products/:id/readiness` (`products:view`) returns `{ ready, problems[] }` (same code path as publish).
+- Publish rules added: APR when fees exist; KFS URL or cost-illustration data for loans; benchmark for floating rate; required category fields; UIN for health/term; CSR needs year and source; premium needs source and date. On publish the DRAFT slab version goes ACTIVE (older versions RETIRED) and a `rate_snapshots` row is appended.
+- Insurer stats: `GET|PUT /admin/partners/:partnerId/insurer-stats` (PUT upserts on year + source; `partners:edit`), `DELETE /admin/insurer-stats/:id`.
+- Partner create/update accept the lender profile fields (`lenderKind, rbiLicenceNo, irdaiRegNo, description, websiteUrl, cities, grievanceOfficer*, customerCare*, logoMediaId, rating*`); a rating needs `ratingSource` and `ratingAsOf`.
+- Imports: PRODUCTS and INSURANCE_PRODUCTS templates gain optional trailing wave-1 columns (old files stay valid); new kind `RATE_SLABS` (see e1-catalog.md section 6; rupees for money columns; version must exceed the product's latest). `GET /admin/imports?kind=` accepts `RATE_SLABS`. Rollback response for RATE_SLABS: `{ archived: <slabs removed>, keptBecauseProgressed: 0, reopened }`.

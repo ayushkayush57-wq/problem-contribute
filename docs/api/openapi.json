@@ -4005,6 +4005,126 @@
         ]
       }
     },
+    "/api/v1/admin/product-categories/{id}/field-schema": {
+      "get": {
+        "operationId": "ProductsAdminController_fieldSchema_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "products-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/partners/{partnerId}/insurer-stats": {
+      "get": {
+        "operationId": "ProductsAdminController_insurerStats_v1",
+        "parameters": [
+          {
+            "name": "partnerId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "products-admin"
+        ]
+      },
+      "put": {
+        "operationId": "ProductsAdminController_upsertInsurerStat_v1",
+        "parameters": [
+          {
+            "name": "partnerId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InsurerStatDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "products-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/insurer-stats/{id}": {
+      "delete": {
+        "operationId": "ProductsAdminController_deleteInsurerStat_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "products-admin"
+        ]
+      }
+    },
     "/api/v1/admin/products": {
       "get": {
         "operationId": "ProductsAdminController_list_v1",
@@ -4100,6 +4220,34 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "products-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/products/{id}/readiness": {
+      "get": {
+        "operationId": "ProductsAdminController_readiness_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -7630,6 +7778,10 @@
         "properties": {}
       },
       "CategoryDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "InsurerStatDto": {
         "type": "object",
         "properties": {}
       },

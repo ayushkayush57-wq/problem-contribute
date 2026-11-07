@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   Param,
@@ -20,9 +21,12 @@ import {
 } from '../../common/decorators/auth.decorators';
 import { AuthUser } from '../../common/types/auth-user';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
+import { NotFoundException } from '@nestjs/common';
+import { describeCategory } from './category-schemas';
 import {
   CategoryDto,
   CreateProductDto,
+  InsurerStatDto,
   ProductListQuery,
   PublishDto,
   UpdateProductDto,
@@ -82,6 +86,45 @@ export class ProductsAdminController {
     };
   }
 
+  /** Typed field metadata (label, type, unit, required, help, options) for the category: the admin form and public pages render from this. */
+  @Get('product-categories/:id/field-schema')
+  @RequirePermissions('products:view')
+  async fieldSchema(@Param('id', ParseUUIDPipe) id: string) {
+    const c = await this.prisma.productCategory.findUnique({ where: { id } });
+    if (!c) throw new NotFoundException();
+    return { data: describeCategory(c.key, c.vertical) };
+  }
+
+  // ── insurer statistics ──
+  @Get('partners/:partnerId/insurer-stats')
+  @RequirePermissions('products:view')
+  async insurerStats(@Param('partnerId', ParseUUIDPipe) partnerId: string) {
+    return { data: await this.products.insurerStats(partnerId) };
+  }
+
+  @Put('partners/:partnerId/insurer-stats')
+  @RequirePermissions('partners:edit')
+  async upsertInsurerStat(
+    @Param('partnerId', ParseUUIDPipe) partnerId: string,
+    @Body() dto: InsurerStatDto,
+    @CurrentUser() u: AuthUser,
+    @ClientInfo() ci: ClientCtx,
+  ) {
+    return { data: await this.products.upsertInsurerStat(partnerId, dto, u.id, ci) };
+  }
+
+  @Delete('insurer-stats/:id')
+  @HttpCode(200)
+  @RequirePermissions('partners:edit')
+  async deleteInsurerStat(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() u: AuthUser,
+    @ClientInfo() ci: ClientCtx,
+  ) {
+    await this.products.deleteInsurerStat(id, u.id, ci);
+    return { data: { ok: true } };
+  }
+
   // ── products ──
   @Get('products')
   @RequirePermissions('products:view')
@@ -103,6 +146,13 @@ export class ProductsAdminController {
   @RequirePermissions('products:view')
   async one(@Param('id', ParseUUIDPipe) id: string) {
     return { data: await this.products.get(id) };
+  }
+
+  /** Publish checklist from the server rules (same code path as publish). */
+  @Get('products/:id/readiness')
+  @RequirePermissions('products:view')
+  async readiness(@Param('id', ParseUUIDPipe) id: string) {
+    return { data: await this.products.readiness(id) };
   }
 
   @Get('products/:id/revisions')

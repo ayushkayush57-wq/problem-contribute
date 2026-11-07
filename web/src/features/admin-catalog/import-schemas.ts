@@ -1,5 +1,5 @@
 /** Hardcoded from docs/_parts/C section 4: the backend exposes no column metadata endpoint. */
-export type ImportKind = 'PARTNERS' | 'PRODUCTS' | 'INSURANCE_PRODUCTS';
+export type ImportKind = 'PARTNERS' | 'PRODUCTS' | 'INSURANCE_PRODUCTS' | 'RATE_SLABS';
 export interface ImportColumn { name: string; required: boolean | string; rule: string; example: string }
 export interface ImportSchema { kind: ImportKind; label: string; templateFilename: string; summary: string; columns: ImportColumn[]; notes: string[]; extraColumnPattern?: RegExp; extraColumnsHint?: string }
 
@@ -49,7 +49,8 @@ export const IMPORT_SCHEMAS: Record<ImportKind, ImportSchema> = {
     notes: [
       'Loan categories must leave policyType, minCoverMinor and maxCoverMinor empty; insurance categories must leave loanType, minRateBps and maxRateBps empty.',
       'Categories with vertical OTHER cannot be imported meaningfully (rows fail at commit).',
-      'Not importable: description, benefits, FAQs, APR, fees, ages, cities, attributes, SEO fields, apply URL and other insurance fields.',
+      'The columns after waitingPeriodDays/exclusions in the template (rateType onwards) are optional wave-1 additions: files written for the older template still work. Fee columns create structured fee rows; percentages are decimal percent (1.5 = 1.50%).',
+      'Not importable: description, benefits, FAQs, cities, attributes, category-specific details (edit those in the product form), rate slabs (use the Rate slabs import), SEO fields, apply URL and insurance fields.',
       'Partner status and type compatibility are only checked at commit.',
     ],
   },
@@ -95,11 +96,59 @@ export const IMPORT_SCHEMAS: Record<ImportKind, ImportSchema> = {
       'Never fabricate premiums: premiumNote is indicative text, and premiums are not importable as numbers.',
       'Duplicates: the same partner and name (or slug) twice in the file is marked Duplicate; a name already used by the same partner, or a slug already in use, is Invalid.',
       'Text cells starting with = + - or @ are rejected (spreadsheet formula injection protection).',
-      'Not importable: FAQs, add-ons, free-form extra data. Finish those in the product editor.',
+      'The columns after lastVerifiedAt in the template (uin onwards) are optional wave-1 additions: older files still work. A CSR needs its year and source; an indicative premium needs its source and date.',
+      'Not importable: FAQs, add-ons, category-specific details, free-form extra data. Finish those in the product editor.',
       'Excel files are not accepted: in Excel or LibreOffice use File > Save As > CSV (UTF-8).',
     ],
   },
+  RATE_SLABS: {
+    kind: 'RATE_SLABS', label: 'Rate slabs', templateFilename: 'rate-slabs-import-template.csv',
+    summary: 'Loads a rate card (rates by customer profile) for existing loan products. Rows go live as soon as they are committed, effective from their date; the previous version of the product ends at that moment. Rollback removes the imported version and re-opens the previous one.',
+    columns: [
+      { name: 'productSlug', required: true, rule: 'Slug of an existing, non-archived LOAN product', example: 'example-personal-loan' },
+      { name: 'version', required: true, rule: 'Whole number higher than every slab version the product already has. All rows of one rate card share a version', example: '2' },
+      { name: 'effectiveFrom', required: true, rule: 'YYYY-MM-DD or ISO datetime with offset; may be in the future', example: '2026-04-01' },
+      { name: 'minScore', required: false, rule: 'Credit score 300 to 900; min <= max', example: '750' },
+      { name: 'maxScore', required: false, rule: 'Credit score 300 to 900', example: '900' },
+      { name: 'minIncome', required: false, rule: 'WHOLE RUPEES of monthly income (not paise)', example: '50000' },
+      { name: 'employerCategory', required: false, rule: 'Up to 60 characters', example: 'CAT_A' },
+      { name: 'minAmount', required: false, rule: 'WHOLE RUPEES; min <= max', example: '100000' },
+      { name: 'maxAmount', required: false, rule: 'WHOLE RUPEES', example: '2500000' },
+      { name: 'minTenure', required: false, rule: 'Months 1 to 480; min <= max', example: '12' },
+      { name: 'maxTenure', required: false, rule: 'Months 1 to 480', example: '60' },
+      { name: 'rateBps', required: true, rule: 'Integer bps, 0 to 10000 (10.50% = 1050)', example: '1050' },
+      { name: 'feeBps', required: false, rule: 'Integer bps processing fee for this slab', example: '100' },
+    ],
+    notes: [
+      'Unlike the product imports, money columns here are in whole rupees; the server converts them to paise.',
+      'Two rows of the same product, version and profile are marked Duplicate. A version that is not higher than the existing latest version is Invalid.',
+      'A rate snapshot is recorded for every product touched. Text cells starting with = + - or @ are rejected.',
+      'Needs a second person to commit (four-eyes) and can be rolled back.',
+    ],
+  },
 };
+
+const col = (name: string, rule: string, example = ''): ImportColumn => ({ name, required: false, rule, example });
+IMPORT_SCHEMAS.PRODUCTS.columns.push(
+  col('rateType', 'FIXED, FLOATING, REDUCING or FLAT; FLOATING needs benchmark', 'FIXED'), col('benchmark', 'e.g. RLLR, EBLR, MCLR'), col('spreadBps', 'Integer bps over the benchmark'),
+  col('aprBps', 'Integer bps; APR including fees (needed to publish when fees exist)', '1180'), col('aprMinBps', 'Integer bps; <= aprMaxBps'), col('aprMaxBps', 'Integer bps'),
+  col('minAge', 'Integer 18 to 100; <= maxAge'), col('maxAge', 'Integer 18 to 100'), col('minMonthlyIncomeMinor', 'Integer paise'), col('employmentTypes', 'Separate items with ;', 'SALARIED;SELF_EMPLOYED'),
+  col('minCreditScore', 'Integer 300 to 900'), col('minWorkExperienceMonths', 'Integer months'), col('minBusinessVintageMonths', 'Integer months'),
+  col('instant', 'true or false'), col('preApprovedAvailable', 'true or false'), col('digitalProcess', 'true or false'), col('expectedTatHours', 'Integer hours'), col('maxLtvBps', 'Integer bps, 0 to 10000'),
+  col('prepaymentPolicy', 'FREE, CHARGEABLE, LOCK_IN or NOT_ALLOWED'), col('foreclosureChargeBps', 'Integer bps'), col('moratoriumMonths', 'Integer months'), col('topUpAvailable', 'true or false'), col('balanceTransferEligible', 'true or false'),
+  col('kfsUrl', 'https:// URL. A KFS link or a rate is needed to publish', 'https://lender.example.test/kfs.pdf'), col('sampleAgreementUrl', 'https:// URL'),
+  col('fee_processing_pct', 'Decimal percent 0 to 100, e.g. 1.5. Creates a Processing fee row', '1.5'), col('fee_processing_min_minor', 'Integer paise; needs fee_processing_pct'), col('fee_processing_max_minor', 'Integer paise; needs fee_processing_pct'),
+  col('fee_prepayment_pct', 'Decimal percent'), col('fee_foreclosure_pct', 'Decimal percent'), col('fee_documentation_flat_minor', 'Integer paise'), col('fee_late_payment_flat_minor', 'Integer paise'), col('fee_bounce_flat_minor', 'Integer paise'),
+);
+IMPORT_SCHEMAS.INSURANCE_PRODUCTS.columns.push(
+  col('uin', 'IRDAI UIN, up to 60 characters (needed to publish health and term plans)'), col('claimSettlementRatioBps', 'Integer bps 0 to 10000. Needs csrYear and csrSource'), col('csrYear', 'Financial year start, 2000 to 2100'), col('csrSource', 'Where the ratio comes from'),
+  col('incurredClaimRatioBps', 'Integer bps'), col('solvencyRatioBps', 'Integer bps'), col('networkHospitalCount', 'Integer'), col('networkGarageCount', 'Integer'),
+  col('preHospDays', 'Integer days'), col('postHospDays', 'Integer days'), col('dayCareCount', 'Integer'), col('restorationBenefit', 'true or false'), col('ayushCovered', 'true or false'), col('opdCovered', 'true or false'),
+  col('maternityCovered', 'true or false'), col('lifelongRenewal', 'true or false'), col('freeLookDays', 'Integer days'), col('premiumPaymentTerms', 'Whole years separated by ;', '5;10'), col('payoutOptions', 'Separate items with ;'),
+  col('smokerDifferentiated', 'true or false'), col('tripType', 'Text'), col('geography', 'Separate items with ;'), col('idvMinMinor', 'Integer paise; <= idvMaxMinor'), col('idvMaxMinor', 'Integer paise'), col('zeroDepAvailable', 'true or false'),
+  col('ncbBps', 'Integer bps'), col('noClaimBonusBps', 'Integer bps'), col('premiumFromMinor', 'Indicative premium in paise. Needs premiumSource and premiumAsOf'), col('premiumSource', 'Where the premium figure comes from'), col('premiumAsOf', 'YYYY-MM-DD'),
+  col('brochureUrl', 'https:// URL'), col('policyWordingUrl', 'https:// URL'), col('riders', 'Rider labels separated by ;', 'Critical illness;Personal accident'),
+);
 export const requiredColumns = (k: ImportKind) => IMPORT_SCHEMAS[k].columns.filter((c) => c.required === true).map((c) => c.name);
 export const allColumns = (k: ImportKind) => IMPORT_SCHEMAS[k].columns.map((c) => c.name);
 export const expectedColumns = (k: ImportKind) => ({ required: requiredColumns(k), all: allColumns(k), extra: IMPORT_SCHEMAS[k].extraColumnPattern });

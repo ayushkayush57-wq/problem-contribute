@@ -24,7 +24,7 @@ export default function Imports() {
   const history = usePagedQuery<ImportJob>(qk.imports, '/admin/imports', { page: histPage, pageSize: 20 });
   return (
     <>
-      <PageHeader title="Imports" description="Bulk-create partners, products or insurance products from a CSV file. Uploads are always validated first; nothing is created until someone else commits." />
+      <PageHeader title="Imports" description="Bulk-create partners, products or insurance products, or load rate cards, from a CSV file. Uploads are always validated first; nothing is created until someone else commits." />
       <div className="space-y-5">
         <UploadStep kind={kind} setKind={setKind} onUploaded={setJobId} />
         {jobId && <JobPanel id={jobId} />}
@@ -63,7 +63,7 @@ function UploadStep({ kind, setKind, onUploaded }: { kind: ImportKind; setKind: 
             <label key={k} className={`cursor-pointer rounded-xl border px-4 py-2 text-sm ${kind === k ? 'border-brand bg-surface-blue font-semibold' : 'border-line'}`}>
               <input type="radio" name="kind" className="sr-only" checked={kind === k} onChange={() => { setKind(k); void scan(file, k); }} />{IMPORT_SCHEMAS[k].label}</label>))}
         </div>
-        <p className="mt-2 text-xs text-muted">The backend supports Partners, Products and Insurance products imports. {UNSUPPORTED_IMPORT_KINDS.join(', ')} are not supported.</p>
+        <p className="mt-2 text-xs text-muted">The backend supports Partners, Products, Insurance products and Rate slabs imports. {UNSUPPORTED_IMPORT_KINDS.join(', ')} are not supported.</p>
       </fieldset>
       <p className="mb-3 text-sm">{schema.summary}</p>
       <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -125,7 +125,7 @@ function JobPanel({ id }: { id: string }) {
   const inv = [qk.importJob(id), qk.imports, qk.importRows(id)];
   const commit = useAction(() => commitImport(id, skip), { silent: true, invalidate: inv, success: 'Commit requested. Waiting for the server to finish; results appear below.', onSuccess: () => { setConfirm(null); setCommitErr([]); } });
   const retry = useAction(() => retryImport(id), { invalidate: inv, success: 'Retrying failed rows' });
-  const rollback = useAction(() => rollbackImport(id), { invalidate: inv, success: (r) => `Rolled back: ${r.archived} archived, ${r.keptBecauseProgressed} kept (already progressed)`, onSuccess: () => setConfirm(null) });
+  const rollback = useAction(() => rollbackImport(id), { invalidate: inv, success: (r) => (r.reopened !== undefined ? `Rolled back: ${r.archived} rate slab(s) removed, ${r.reopened} previous slab(s) re-opened` : `Rolled back: ${r.archived} archived, ${r.keptBecauseProgressed} kept (already progressed)`), onSuccess: () => setConfirm(null) });
   const [dlErr, setDlErr] = useState<string | null>(null);
   if (job.isPending) return <Card className="p-5 text-sm text-muted" role="status">Loading import…</Card>;
   if (job.error) return <ErrorList items={messagesOf(job.error)} />;
@@ -140,7 +140,7 @@ function JobPanel({ id }: { id: string }) {
         {([['Total', j.totalRows], ['Valid', j.validRows], ['Invalid or duplicate', j.invalidRows], ['Applied', j.appliedRows], ['Failed', j.failedRows]] as const).map(([l, v]) => <div key={l} className="rounded-xl bg-surface-blue/60 p-3"><dt className="text-xs text-muted">{l}</dt><dd className="text-xl font-bold">{v}</dd></div>)}
       </dl>
       {j.status === 'COMPLETED' && (
-        <p role="status" className="mt-3 text-sm font-medium text-success">Server confirmed: import completed. {j.appliedRows} record(s) created as drafts{j.failedRows > 0 ? `, ${j.failedRows} row(s) failed (see errors below; you can retry them)` : ''}.</p>)}
+        <p role="status" className="mt-3 text-sm font-medium text-success">Server confirmed: import completed. {j.appliedRows} record(s) {j.kind === 'RATE_SLABS' ? 'applied and live from their effective dates' : 'created as drafts'}{j.failedRows > 0 ? `, ${j.failedRows} row(s) failed (see errors below; you can retry them)` : ''}.</p>)}
       {j.status === 'ROLLED_BACK' && <p role="status" className="mt-3 text-sm text-muted">This import was rolled back.</p>}
       {j.status === 'PREVIEW_READY' && (
         <Can perm="imports:commit"><div className="mt-4 space-y-3 rounded-xl border border-line p-4">
@@ -162,10 +162,10 @@ function JobPanel({ id }: { id: string }) {
       <HistoryList id={id} status={j.status} />
       <RowsTable id={id} />
       <ConfirmDialog open={confirm === 'commit'} onOpenChange={(o) => !o && setConfirm(null)} title="Commit this import?" confirmLabel="Commit" loading={commit.isPending}
-        body={<div className="space-y-2"><p>This creates {skip ? j.validRows : j.totalRows} record(s) as drafts. Each row is applied independently.</p><ErrorList items={commitErr} /></div>}
+        body={<div className="space-y-2"><p>{j.kind === 'RATE_SLABS' ? `This makes ${skip ? j.validRows : j.totalRows} rate slab(s) live from their effective dates and ends the previous version of each product.` : `This creates ${skip ? j.validRows : j.totalRows} record(s) as drafts.`} Each row is applied independently.</p><ErrorList items={commitErr} /></div>}
         onConfirm={() => commit.mutate(undefined, { onError: (e) => setCommitErr(messagesOf(e)) })} />
       <ConfirmDialog open={confirm === 'rollback'} onOpenChange={(o) => !o && setConfirm(null)} title="Roll back this import?" danger confirmLabel="Roll back" loading={rollback.isPending}
-        body="Records created by this import are archived only if they are still drafts; anything already progressed is kept. This cannot be undone." onConfirm={() => rollback.mutate(undefined)} />
+        body={j.kind === 'RATE_SLABS' ? 'The slabs created by this import are removed and the previous rate card version is re-opened. Rate snapshots already recorded stay as history. This cannot be undone.' : 'Records created by this import are archived only if they are still drafts; anything already progressed is kept. This cannot be undone.'} onConfirm={() => rollback.mutate(undefined)} />
     </Section>
   );
 }

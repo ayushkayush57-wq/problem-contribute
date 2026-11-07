@@ -1,31 +1,51 @@
 import { bpsToPercentText, commaToList, intOrNull, linesToList, listToLines, paiseToRupeeText, percentToBps, rupeesToPaiseInt } from './convert';
-import type { Product, Vertical } from './types';
+import { allFields, blockToForm, formToBlock, sectionsFor, type FieldValue } from './field-form';
+import type { CategoryFieldSchema, FeeKind, InsuranceRider, LoanFee, Product, RateSlab, Vertical } from './types';
 
 export interface AttrForm { key: string; kind: 'num' | 'text' | 'bool'; value: string; unit: string; source: string; verifiedAt: string }
-export interface LoanForm {
-  loanType: string; minAmount: string; maxAmount: string; minRate: string; maxRate: string; apr: string; minTenureMonths: string; maxTenureMonths: string; feeMin: string; feeMax: string;
-  otherCharges: string; minAge: string; maxAge: string; employmentTypes: string; minIncome: string; supportedCities: string; repaymentFrequency: string; prepaymentTerms: string; foreclosureTerms: string; eligibilityNotes: string; extra: string;
+export interface FeeForm { kind: FeeKind; label: string; mode: 'percent' | 'flat'; percent: string; flat: string; min: string; max: string; gst: boolean; appliesWhen: string; platform: boolean }
+export interface SlabForm {
+  effectiveFrom: string; effectiveTo: string; minScore: string; maxScore: string; minIncome: string; employerCategory: string; minLtv: string; maxLtv: string;
+  minAmount: string; maxAmount: string; minTenure: string; maxTenure: string; rate: string; fee: string;
 }
-export interface InsuranceForm {
-  policyType: string; minCover: string; maxCover: string; minEntryAge: string; maxEntryAge: string; minTermYears: string; maxTermYears: string; premiumFrequencies: string; premiumNote: string;
-  waitingPeriodDays: string; copayPercent: string; deductible: string; roomRentLimit: string; exclusions: string; addOns: string; claimProcess: string; renewalTerms: string; extra: string;
-}
+export interface RiderForm { key: string; label: string; description: string; optional: boolean; premiumNote: string }
 export interface ProductForm {
   categoryId: string; partnerId: string; name: string; slug: string; summary: string; description: string; benefits: string; sortOrder: string; dataSource: string; lastVerifiedAt: string;
   metaTitle: string; metaDescription: string; disclaimers: string; documentsRequired: string; partnerApplyUrl: string; faqs: { q: string; a: string }[]; attributes: AttrForm[];
-  loan: LoanForm; insurance: InsuranceForm;
+  /** Typed `loan` / `insurance` columns keyed by field key (rendered from the category field schema). */
+  core: Record<string, FieldValue>;
+  /** Per-category structured data keyed by field key. */
+  details: Record<string, FieldValue>;
+  fees: FeeForm[]; slabs: SlabForm[]; riders: RiderForm[];
+  /** Untyped `extra` JSON of the block, preserved untouched (no longer edited in the form). */
+  extraJson: string;
 }
 
-export const emptyLoan = (): LoanForm => ({ loanType: '', minAmount: '', maxAmount: '', minRate: '', maxRate: '', apr: '', minTenureMonths: '', maxTenureMonths: '', feeMin: '', feeMax: '', otherCharges: '', minAge: '', maxAge: '', employmentTypes: '', minIncome: '', supportedCities: '', repaymentFrequency: '', prepaymentTerms: '', foreclosureTerms: '', eligibilityNotes: '', extra: '' });
-export const emptyInsurance = (): InsuranceForm => ({ policyType: '', minCover: '', maxCover: '', minEntryAge: '', maxEntryAge: '', minTermYears: '', maxTermYears: '', premiumFrequencies: '', premiumNote: '', waitingPeriodDays: '', copayPercent: '', deductible: '', roomRentLimit: '', exclusions: '', addOns: '', claimProcess: '', renewalTerms: '', extra: '' });
-export const emptyProductForm = (): ProductForm => ({ categoryId: '', partnerId: '', name: '', slug: '', summary: '', description: '', benefits: '', sortOrder: '0', dataSource: '', lastVerifiedAt: '', metaTitle: '', metaDescription: '', disclaimers: '', documentsRequired: '', partnerApplyUrl: '', faqs: [], attributes: [], loan: emptyLoan(), insurance: emptyInsurance() });
+export const emptyFee = (): FeeForm => ({ kind: 'PROCESSING', label: '', mode: 'percent', percent: '', flat: '', min: '', max: '', gst: true, appliesWhen: '', platform: false });
+export const emptySlab = (): SlabForm => ({ effectiveFrom: '', effectiveTo: '', minScore: '', maxScore: '', minIncome: '', employerCategory: '', minLtv: '', maxLtv: '', minAmount: '', maxAmount: '', minTenure: '', maxTenure: '', rate: '', fee: '' });
+export const emptyRider = (): RiderForm => ({ key: '', label: '', description: '', optional: true, premiumNote: '' });
+export const emptyProductForm = (): ProductForm => ({
+  categoryId: '', partnerId: '', name: '', slug: '', summary: '', description: '', benefits: '', sortOrder: '0', dataSource: '', lastVerifiedAt: '', metaTitle: '', metaDescription: '', disclaimers: '',
+  documentsRequired: '', partnerApplyUrl: '', faqs: [], attributes: [], core: {}, details: {}, fees: [], slabs: [], riders: [], extraJson: '',
+});
 
 const s = (v: string | null | undefined) => v ?? '';
 const n = (v: number | null | undefined) => (v === null || v === undefined ? '' : String(v));
-const json = (v: unknown) => (v && typeof v === 'object' && Object.keys(v as object).length ? JSON.stringify(v, null, 2) : '');
 const dateOnly = (iso: string | null) => (iso ? iso.slice(0, 10) : '');
 
-export function productToForm(p: Product): ProductForm {
+export const feeToForm = (f: LoanFee): FeeForm => ({
+  kind: f.kind, label: f.label, mode: f.flatMinor !== null ? 'flat' : 'percent', percent: bpsToPercentText(f.percentBps), flat: paiseToRupeeText(f.flatMinor), min: paiseToRupeeText(f.minMinor), max: paiseToRupeeText(f.maxMinor),
+  gst: f.gstApplicable, appliesWhen: s(f.appliesWhen), platform: f.platformFee,
+});
+export const slabToForm = (x: RateSlab): SlabForm => ({
+  effectiveFrom: dateOnly(x.effectiveFrom), effectiveTo: dateOnly(x.effectiveTo), minScore: n(x.minScore), maxScore: n(x.maxScore), minIncome: paiseToRupeeText(x.minIncomeMinor), employerCategory: s(x.employerCategory),
+  minLtv: bpsToPercentText(x.minLtvBps), maxLtv: bpsToPercentText(x.maxLtvBps), minAmount: paiseToRupeeText(x.minAmountMinor), maxAmount: paiseToRupeeText(x.maxAmountMinor), minTenure: n(x.minTenureMonths), maxTenure: n(x.maxTenureMonths),
+  rate: bpsToPercentText(x.rateBps), fee: bpsToPercentText(x.feeBps),
+});
+export const riderToForm = (r: InsuranceRider): RiderForm => ({ key: r.key, label: r.label, description: s(r.description), optional: r.optional, premiumNote: s(r.premiumNote) });
+
+/** `schema` is required for products with a loan/insurance block (it defines which columns the form holds). */
+export function productToForm(p: Product, schema: CategoryFieldSchema | null): ProductForm {
   const f = emptyProductForm();
   Object.assign(f, {
     categoryId: p.categoryId, partnerId: p.partnerId, name: p.name, slug: p.slug, summary: s(p.summary), description: s(p.description), benefits: listToLines(p.benefits), sortOrder: String(p.sortOrder),
@@ -35,20 +55,26 @@ export function productToForm(p: Product): ProductForm {
       : a.valueBool !== null ? { key: a.key, kind: 'bool', value: String(a.valueBool), unit: s(a.unit), source: s(a.source), verifiedAt: dateOnly(a.verifiedAt) }
       : { key: a.key, kind: 'text', value: s(a.valueText), unit: s(a.unit), source: s(a.source), verifiedAt: dateOnly(a.verifiedAt) }),
   });
-  if (p.loan) {
-    const l = p.loan;
-    f.loan = { loanType: l.loanType, minAmount: paiseToRupeeText(l.minAmountMinor), maxAmount: paiseToRupeeText(l.maxAmountMinor), minRate: bpsToPercentText(l.minRateBps), maxRate: bpsToPercentText(l.maxRateBps), apr: bpsToPercentText(l.aprBps),
-      minTenureMonths: n(l.minTenureMonths), maxTenureMonths: n(l.maxTenureMonths), feeMin: bpsToPercentText(l.processingFeeBpsMin), feeMax: bpsToPercentText(l.processingFeeBpsMax), otherCharges: s(l.otherCharges),
-      minAge: n(l.minAge), maxAge: n(l.maxAge), employmentTypes: l.employmentTypes.join(', '), minIncome: paiseToRupeeText(l.minMonthlyIncomeMinor), supportedCities: l.supportedCities.join(', '),
-      repaymentFrequency: s(l.repaymentFrequency), prepaymentTerms: s(l.prepaymentTerms), foreclosureTerms: s(l.foreclosureTerms), eligibilityNotes: s(l.eligibilityNotes), extra: json(l.extra) };
+  const block = p.loan ?? p.insurance;
+  if (block && schema) {
+    const coreFields = sectionsFor(schema, p.loan ? 'loan' : 'insurance').flatMap((x) => x.fields);
+    f.core = blockToForm(coreFields, block as Record<string, unknown>);
+    f.details = blockToForm(sectionsFor(schema, 'categoryDetails').flatMap((x) => x.fields), (block.categoryDetails ?? {}) as Record<string, unknown>);
+    f.extraJson = block.extra && Object.keys(block.extra).length ? JSON.stringify(block.extra) : '';
   }
-  if (p.insurance) {
-    const i = p.insurance;
-    f.insurance = { policyType: i.policyType, minCover: paiseToRupeeText(i.minCoverMinor), maxCover: paiseToRupeeText(i.maxCoverMinor), minEntryAge: n(i.minEntryAge), maxEntryAge: n(i.maxEntryAge), minTermYears: n(i.minTermYears), maxTermYears: n(i.maxTermYears),
-      premiumFrequencies: i.premiumFrequencies.join(', '), premiumNote: s(i.premiumNote), waitingPeriodDays: n(i.waitingPeriodDays), copayPercent: n(i.copayPercent), deductible: paiseToRupeeText(i.deductibleMinor), roomRentLimit: s(i.roomRentLimit),
-      exclusions: listToLines(i.exclusions), addOns: i.addOns.length ? JSON.stringify(i.addOns, null, 2) : '', claimProcess: s(i.claimProcess), renewalTerms: s(i.renewalTerms), extra: json(i.extra) };
-  }
+  f.fees = (p.loanFees ?? []).map(feeToForm);
+  // only the DRAFT rate-card version is editable; live (ACTIVE) and RETIRED versions are history shown read-only
+  f.slabs = (p.rateSlabs ?? []).filter((x) => x.status === 'DRAFT').map(slabToForm);
+  f.riders = (p.riders ?? []).map(riderToForm);
   return f;
+}
+
+/** Form state for a freshly chosen category: empty fields plus the category's default type code. */
+export function blankBlocks(schema: CategoryFieldSchema): Pick<ProductForm, 'core' | 'details'> {
+  const core = blockToForm(sectionsFor(schema, schema.vertical === 'LOAN' ? 'loan' : 'insurance').flatMap((x) => x.fields), null);
+  const typeKey = schema.vertical === 'LOAN' ? 'loanType' : 'policyType';
+  if (schema.defaultType && typeKey in core) core[typeKey] = schema.defaultType;
+  return { core, details: blockToForm(sectionsFor(schema, 'categoryDetails').flatMap((x) => x.fields), null) };
 }
 
 export type FieldErrors = Record<string, string>;
@@ -65,22 +91,79 @@ function num(errs: FieldErrors, path: string, raw: string, conv: (x: string) => 
 const money = (e: FieldErrors, p: string, r: string, l: string) => num(e, p, r, rupeesToPaiseInt, 0, MONEY_MAX, l);
 const pct = (e: FieldErrors, p: string, r: string, maxBps: number, l: string) => num(e, p, r, percentToBps, 0, maxBps, l);
 const int = (e: FieldErrors, p: string, r: string, min: number, max: number, l: string) => num(e, p, r, intOrNull, min, max, l);
-function parseJson(e: FieldErrors, path: string, raw: string, kind: 'object' | 'array'): unknown {
-  if (!raw.trim()) return kind === 'array' ? [] : {};
-  try {
-    const v: unknown = JSON.parse(raw);
-    if (kind === 'array' ? !Array.isArray(v) : (typeof v !== 'object' || v === null || Array.isArray(v))) throw new Error();
-    return v;
-  } catch { e[path] = kind === 'array' ? 'Must be a JSON array' : 'Must be a JSON object'; return kind === 'array' ? [] : {}; }
-}
 const checkList = (e: FieldErrors, path: string, list: string[], maxItems: number, maxLen: number) => {
   if (list.length > maxItems) e[path] = `At most ${maxItems} entries`; else if (list.some((x) => x.length > maxLen)) e[path] = `Each entry must be at most ${maxLen} characters`;
 };
+const drop = (o: Record<string, unknown>) => { for (const k of Object.keys(o)) if (o[k] === null || o[k] === undefined) delete o[k]; return o; };
+
+export function buildFees(f: ProductForm, e: FieldErrors): Record<string, unknown>[] {
+  return f.fees.map((x, i) => {
+    const p = `fees.${i}`;
+    const label = x.label.trim();
+    if (label.length < 2 || label.length > 120) e[`${p}.label`] = 'Label must be 2 to 120 characters';
+    const o: Record<string, unknown> = { kind: x.kind, label, gstApplicable: x.gst, platformFee: x.platform, sortOrder: i };
+    if (x.mode === 'flat') {
+      const flat = money(e, `${p}.flat`, x.flat, 'Flat amount');
+      if (flat === null && !e[`${p}.flat`]) e[`${p}.flat`] = 'Enter an amount (0 for nil)';
+      o.flatMinor = flat;
+    } else {
+      const percent = pct(e, `${p}.percent`, x.percent, 10000, 'Percent');
+      if (percent === null && !e[`${p}.percent`]) e[`${p}.percent`] = 'Enter a percent (0 for nil)';
+      o.percentBps = percent;
+      const mn = money(e, `${p}.min`, x.min, 'Minimum'); const mx = money(e, `${p}.max`, x.max, 'Maximum');
+      if (mn !== null && mx !== null && mn > mx) e[`${p}.max`] = 'Maximum must be at least the minimum';
+      o.minMinor = mn; o.maxMinor = mx;
+    }
+    if (x.appliesWhen.trim()) { if (x.appliesWhen.length > 300) e[`${p}.appliesWhen`] = 'At most 300 characters'; o.appliesWhen = x.appliesWhen.trim(); }
+    return drop(o);
+  });
+}
+
+export function buildSlabs(f: ProductForm, e: FieldErrors): Record<string, unknown>[] {
+  return f.slabs.map((x, i) => {
+    const p = `slabs.${i}`;
+    if (!x.effectiveFrom) e[`${p}.effectiveFrom`] = 'Effective-from date is required';
+    else if (Number.isNaN(new Date(x.effectiveFrom).getTime())) e[`${p}.effectiveFrom`] = 'Invalid date';
+    if (x.effectiveTo && x.effectiveFrom && x.effectiveTo <= x.effectiveFrom) e[`${p}.effectiveTo`] = 'Must be after the effective-from date';
+    const rate = pct(e, `${p}.rate`, x.rate, 10000, 'Rate');
+    if (rate === null && !e[`${p}.rate`]) e[`${p}.rate`] = 'Rate is required';
+    const minScore = int(e, `${p}.minScore`, x.minScore, 300, 900, 'Min score'); const maxScore = int(e, `${p}.maxScore`, x.maxScore, 300, 900, 'Max score');
+    if (minScore !== null && maxScore !== null && minScore > maxScore) e[`${p}.maxScore`] = 'Max score must be at least the min score';
+    const minLtv = pct(e, `${p}.minLtv`, x.minLtv, 10000, 'Min LTV'); const maxLtv = pct(e, `${p}.maxLtv`, x.maxLtv, 10000, 'Max LTV');
+    if (minLtv !== null && maxLtv !== null && minLtv > maxLtv) e[`${p}.maxLtv`] = 'Max LTV must be at least the min LTV';
+    const minAmount = money(e, `${p}.minAmount`, x.minAmount, 'Min amount'); const maxAmount = money(e, `${p}.maxAmount`, x.maxAmount, 'Max amount');
+    if (minAmount !== null && maxAmount !== null && minAmount > maxAmount) e[`${p}.maxAmount`] = 'Max amount must be at least the min amount';
+    const minT = int(e, `${p}.minTenure`, x.minTenure, 1, 480, 'Min tenure'); const maxT = int(e, `${p}.maxTenure`, x.maxTenure, 1, 480, 'Max tenure');
+    if (minT !== null && maxT !== null && minT > maxT) e[`${p}.maxTenure`] = 'Max tenure must be at least the min tenure';
+    return drop({
+      effectiveFrom: x.effectiveFrom ? new Date(x.effectiveFrom).toISOString() : undefined, effectiveTo: x.effectiveTo ? new Date(x.effectiveTo).toISOString() : undefined,
+      minScore, maxScore, minIncomeMinor: money(e, `${p}.minIncome`, x.minIncome, 'Min income'), employerCategory: x.employerCategory.trim() || null,
+      minLtvBps: minLtv, maxLtvBps: maxLtv, minAmountMinor: minAmount, maxAmountMinor: maxAmount, minTenureMonths: minT, maxTenureMonths: maxT, rateBps: rate, feeBps: pct(e, `${p}.fee`, x.fee, 10000, 'Fee'),
+    });
+  });
+}
+
+export function buildRiders(f: ProductForm, e: FieldErrors): Record<string, unknown>[] {
+  const seen = new Set<string>();
+  return f.riders.map((x, i) => {
+    const p = `riders.${i}`;
+    const label = x.label.trim();
+    if (label.length < 2 || label.length > 120) e[`${p}.label`] = 'Label must be 2 to 120 characters';
+    // key auto-derives from the label when left blank
+    const key = (x.key.trim() || label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')).slice(0, 51);
+    if (!/^[a-z][a-z0-9_]{1,50}$/.test(key)) e[`${p}.key`] = 'Key: lowercase letters, digits, underscores, starting with a letter';
+    else if (seen.has(key)) e[`${p}.key`] = 'Duplicate key'; else seen.add(key);
+    return drop({ key, label, description: x.description.trim() || null, optional: x.optional, premiumNote: x.premiumNote.trim() || null, sortOrder: i });
+  });
+}
 
 export interface BuildResult { payload: Record<string, unknown>; errors: FieldErrors }
 
-/** Builds the API body. Loan/insurance blocks are always sent in full (PATCH overwrites every column). */
-export function buildProductPayload(f: ProductForm, vertical: Vertical | null, mode: 'create' | 'update'): BuildResult {
+/**
+ * Builds the API body. The loan/insurance block is always sent in full (PATCH overwrites every column), together with
+ * the full fee list (loan), the DRAFT rate slab set (loan) or the rider list (insurance).
+ */
+export function buildProductPayload(f: ProductForm, vertical: Vertical | null, mode: 'create' | 'update', schema: CategoryFieldSchema | null = null): BuildResult {
   const e: FieldErrors = {};
   const name = f.name.trim();
   if (name.length < 3 || name.length > 150) e.name = 'Name must be 3 to 150 characters';
@@ -137,51 +220,30 @@ export function buildProductPayload(f: ProductForm, vertical: Vertical | null, m
   if (mode === 'create') for (const k of ['summary', 'description', 'dataSource', 'metaTitle', 'metaDescription'] as const) if (payload[k] === '') delete payload[k];
   if (mode === 'create') { payload.categoryId = f.categoryId; payload.partnerId = f.partnerId; if (!f.categoryId) e.categoryId = 'Select a category'; if (!f.partnerId) e.partnerId = 'Select a partner'; }
 
-  if (vertical === 'LOAN') {
-    const l = f.loan; const p = 'loan.';
-    const lt = l.loanType.trim(); if (lt.length < 2 || lt.length > 60) e[`${p}loanType`] = 'Loan type must be 2 to 60 characters';
-    const cities = commaToList(l.supportedCities); checkList(e, `${p}supportedCities`, cities, 200, 300);
-    const emp = commaToList(l.employmentTypes); checkList(e, `${p}employmentTypes`, emp, 50, 300);
-    const minAmount = money(e, `${p}minAmount`, l.minAmount, 'Min amount'); const maxAmount = money(e, `${p}maxAmount`, l.maxAmount, 'Max amount');
-    if (minAmount !== null && maxAmount !== null && minAmount > maxAmount) e[`${p}maxAmount`] = 'Max amount must be at least the min amount';
-    const minRate = pct(e, `${p}minRate`, l.minRate, 10000, 'Min rate'); const maxRate = pct(e, `${p}maxRate`, l.maxRate, 10000, 'Max rate');
-    if (minRate !== null && maxRate !== null && minRate > maxRate) e[`${p}maxRate`] = 'Max rate must be at least the min rate';
-    const minT = int(e, `${p}minTenureMonths`, l.minTenureMonths, 1, 480, 'Min tenure'); const maxT = int(e, `${p}maxTenureMonths`, l.maxTenureMonths, 1, 480, 'Max tenure');
-    if (minT !== null && maxT !== null && minT > maxT) e[`${p}maxTenureMonths`] = 'Max tenure must be at least the min tenure';
-    const minAge = int(e, `${p}minAge`, l.minAge, 18, 100, 'Min age'); const maxAge = int(e, `${p}maxAge`, l.maxAge, 18, 100, 'Max age');
-    if (l.otherCharges.length > 1000) e[`${p}otherCharges`] = 'At most 1000 characters';
-    for (const k of ['prepaymentTerms', 'foreclosureTerms', 'eligibilityNotes'] as const) if (l[k].length > 2000) e[`${p}${k}`] = 'At most 2000 characters';
-    if (l.repaymentFrequency.length > 100) e[`${p}repaymentFrequency`] = 'At most 100 characters';
-    payload.loan = {
-      loanType: lt, minAmountMinor: minAmount, maxAmountMinor: maxAmount, minRateBps: minRate, maxRateBps: maxRate, aprBps: pct(e, `${p}apr`, l.apr, 10000, 'APR'),
-      minTenureMonths: minT, maxTenureMonths: maxT, processingFeeBpsMin: pct(e, `${p}feeMin`, l.feeMin, 2000, 'Min processing fee'), processingFeeBpsMax: pct(e, `${p}feeMax`, l.feeMax, 2000, 'Max processing fee'),
-      otherCharges: l.otherCharges, minAge, maxAge, employmentTypes: emp, minMonthlyIncomeMinor: money(e, `${p}minIncome`, l.minIncome, 'Min monthly income'), supportedCities: cities,
-      repaymentFrequency: l.repaymentFrequency, prepaymentTerms: l.prepaymentTerms, foreclosureTerms: l.foreclosureTerms, eligibilityNotes: l.eligibilityNotes, extra: parseJson(e, `${p}extra`, l.extra, 'object'),
-    };
-    stripNulls(payload.loan as Record<string, unknown>);
-  } else if (vertical === 'INSURANCE') {
-    const i = f.insurance; const p = 'insurance.';
-    const pt = i.policyType.trim(); if (pt.length < 2 || pt.length > 60) e[`${p}policyType`] = 'Policy type must be 2 to 60 characters';
-    const minCover = money(e, `${p}minCover`, i.minCover, 'Min cover'); const maxCover = money(e, `${p}maxCover`, i.maxCover, 'Max cover');
-    if (minCover !== null && maxCover !== null && minCover > maxCover) e[`${p}maxCover`] = 'Max cover must be at least the min cover';
-    const exclusions = linesToList(i.exclusions); checkList(e, `${p}exclusions`, exclusions, 100, 300);
-    const freq = commaToList(i.premiumFrequencies); checkList(e, `${p}premiumFrequencies`, freq, 12, 300);
-    if (i.premiumNote.length > 1000) e[`${p}premiumNote`] = 'At most 1000 characters';
-    if (i.roomRentLimit.length > 500) e[`${p}roomRentLimit`] = 'At most 500 characters';
-    if (i.claimProcess.length > 3000) e[`${p}claimProcess`] = 'At most 3000 characters';
-    if (i.renewalTerms.length > 2000) e[`${p}renewalTerms`] = 'At most 2000 characters';
-    payload.insurance = {
-      policyType: pt, minCoverMinor: minCover, maxCoverMinor: maxCover, minEntryAge: int(e, `${p}minEntryAge`, i.minEntryAge, 0, 100, 'Min entry age'), maxEntryAge: int(e, `${p}maxEntryAge`, i.maxEntryAge, 0, 100, 'Max entry age'),
-      minTermYears: int(e, `${p}minTermYears`, i.minTermYears, 1, 100, 'Min term'), maxTermYears: int(e, `${p}maxTermYears`, i.maxTermYears, 1, 100, 'Max term'), premiumFrequencies: freq, premiumNote: i.premiumNote,
-      waitingPeriodDays: int(e, `${p}waitingPeriodDays`, i.waitingPeriodDays, 0, 3650, 'Waiting period'), copayPercent: int(e, `${p}copayPercent`, i.copayPercent, 0, 100, 'Co-pay'),
-      deductibleMinor: money(e, `${p}deductible`, i.deductible, 'Deductible'), roomRentLimit: i.roomRentLimit, exclusions, addOns: parseJson(e, `${p}addOns`, i.addOns, 'array'), claimProcess: i.claimProcess, renewalTerms: i.renewalTerms, extra: parseJson(e, `${p}extra`, i.extra, 'object'),
-    };
-    stripNulls(payload.insurance as Record<string, unknown>);
+  if (vertical === 'LOAN' || vertical === 'INSURANCE') {
+    const isLoan = vertical === 'LOAN';
+    const prefix = isLoan ? 'loan' : 'insurance';
+    const typeKey = isLoan ? 'loanType' : 'policyType';
+    const coreFields = sectionsFor(schema, prefix).flatMap((x) => x.fields);
+    const detailFields = sectionsFor(schema, 'categoryDetails').flatMap((x) => x.fields);
+    const block = formToBlock(coreFields, f.core, e, 'core');
+    const type = typeof block[typeKey] === 'string' ? (block[typeKey] as string) : '';
+    if (type.length < 2 || type.length > 60) e[`core.${typeKey}`] = `${isLoan ? 'Loan' : 'Policy'} type code must be 2 to 60 characters`;
+    // cross-field sanity the server also enforces
+    const pair = (lo: string, hi: string, label: string) => { const a = block[lo]; const b = block[hi]; if (typeof a === 'number' && typeof b === 'number' && a > b) e[`core.${hi}`] = `${label}: upper value must be at least the lower value`; };
+    if (isLoan) {
+      pair('minAmountMinor', 'maxAmountMinor', 'Amount'); pair('minRateBps', 'maxRateBps', 'Rate'); pair('aprMinBps', 'aprMaxBps', 'APR'); pair('minTenureMonths', 'maxTenureMonths', 'Tenure'); pair('minAge', 'maxAge', 'Age'); pair('minAgeAtMaturity', 'maxAgeAtMaturity', 'Age at maturity'); pair('processingFeeBpsMin', 'processingFeeBpsMax', 'Processing fee');
+    } else {
+      pair('minCoverMinor', 'maxCoverMinor', 'Cover'); pair('minEntryAge', 'maxEntryAge', 'Entry age'); pair('minTermYears', 'maxTermYears', 'Term'); pair('idvMinMinor', 'idvMaxMinor', 'IDV');
+      if (block.claimSettlementRatioBps !== undefined && (!block.csrYear || !block.csrSource)) e['core.claimSettlementRatioBps'] = 'A claim settlement ratio needs its year and source';
+      if (block.premiumFromMinor !== undefined && (!block.premiumSource || !block.premiumAsOf)) e['core.premiumFromMinor'] = 'An indicative premium needs its source and date';
+    }
+    let extra: unknown = {};
+    if (f.extraJson.trim()) { try { extra = JSON.parse(f.extraJson); } catch { extra = {}; } }
+    payload[prefix] = { ...block, categoryDetails: formToBlock(detailFields, f.details, e, 'details'), extra };
+    if (isLoan) { payload.fees = buildFees(f, e); payload.rateSlabs = buildSlabs(f, e); } else payload.riders = buildRiders(f, e);
   }
   return { payload, errors: e };
 }
 
-/** Null optionals are dropped from the wire body (the server would reject `null` for typed DTO fields); the PATCH upsert still nulls omitted columns. */
-function stripNulls(o: Record<string, unknown>) {
-  for (const k of Object.keys(o)) if (o[k] === null || o[k] === '') delete o[k];
-}
+export { allFields, commaToList };

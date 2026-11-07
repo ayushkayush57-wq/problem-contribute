@@ -1,6 +1,6 @@
 # Frontend API inventory
 
-Base path `/api/v1` (URI versioning). Request/response contracts were extracted from DTOs and services into `docs/_parts/A..D-*.md` (authoritative, per route). This inventory groups all 265 routes by surface.
+Base path `/api/v1` (URI versioning). Request/response contracts were extracted from DTOs and services into `docs/_parts/A..D-*.md` (authoritative, per route). This inventory groups all 270 routes by surface.
 
 ## account (2)
 
@@ -9,7 +9,7 @@ Base path `/api/v1` (URI versioning). Request/response contracts were extracted 
 | GET | `/api/v1/account/notification-preferences` | CUSTOMER, AFFILIATE, INFLUENCER |
 | PUT | `/api/v1/account/notification-preferences` | CUSTOMER, AFFILIATE, INFLUENCER |
 
-## admin (189)
+## admin (194)
 
 | Method | Path | Access |
 |---|---|---|
@@ -97,6 +97,7 @@ Base path `/api/v1` (URI versioning). Request/response contracts were extracted 
 | POST | `/api/v1/admin/imports/:id/rollback` | Staff: `imports:commit` (+step-up) |
 | GET | `/api/v1/admin/imports/:id/rows` | Staff: `imports:manage` |
 | GET | `/api/v1/admin/imports/templates/:kind` | Staff: `imports:manage` |
+| DELETE | `/api/v1/admin/insurer-stats/:id` | Staff: `partners:edit` |
 | GET | `/api/v1/admin/integrations/health` | Staff: `integrations:view` |
 | GET | `/api/v1/admin/lead-workflow/:vertical` | Staff: `leads:configure` |
 | PUT | `/api/v1/admin/lead-workflow/:vertical` | Staff: `leads:configure` (+step-up) |
@@ -131,6 +132,8 @@ Base path `/api/v1` (URI versioning). Request/response contracts were extracted 
 | POST | `/api/v1/admin/partners/:id/reject` | Staff: `partners:approve` (+step-up) |
 | POST | `/api/v1/admin/partners/:id/submit-review` | Staff: `partners:edit` |
 | POST | `/api/v1/admin/partners/:id/suspend` | Staff: `partners:suspend` (+step-up) |
+| GET | `/api/v1/admin/partners/:partnerId/insurer-stats` | Staff: `products:view` |
+| PUT | `/api/v1/admin/partners/:partnerId/insurer-stats` | Staff: `partners:edit` |
 | POST | `/api/v1/admin/payout-batches` | Staff: `payouts:execute` (+step-up) |
 | GET | `/api/v1/admin/payout-profiles/:publisherId` | Staff: `payouts:verify_profile` |
 | POST | `/api/v1/admin/payout-profiles/:publisherId/verify` | Staff: `payouts:verify_profile` (+step-up) |
@@ -148,6 +151,7 @@ Base path `/api/v1` (URI versioning). Request/response contracts were extracted 
 | GET | `/api/v1/admin/product-categories` | Staff: `products:view` |
 | POST | `/api/v1/admin/product-categories` | Staff: `categories:manage` |
 | PUT | `/api/v1/admin/product-categories/:id` | Staff: `categories:manage` |
+| GET | `/api/v1/admin/product-categories/:id/field-schema` | Staff: `products:view` |
 | GET | `/api/v1/admin/products` | Staff: `products:view` |
 | POST | `/api/v1/admin/products` | Staff: `products:create` |
 | GET | `/api/v1/admin/products/:id` | Staff: `products:view` |
@@ -157,6 +161,7 @@ Base path `/api/v1` (URI versioning). Request/response contracts were extracted 
 | POST | `/api/v1/admin/products/:id/duplicate` | Staff: `products:create` |
 | POST | `/api/v1/admin/products/:id/enable` | Staff: `products:publish` |
 | POST | `/api/v1/admin/products/:id/publish` | Staff: `products:publish` (+step-up) |
+| GET | `/api/v1/admin/products/:id/readiness` | Staff: `products:view` |
 | POST | `/api/v1/admin/products/:id/revise` | Staff: `products:publish` |
 | GET | `/api/v1/admin/products/:id/revisions` | Staff: `products:view` |
 | POST | `/api/v1/admin/products/:id/submit` | Staff: `products:edit` |
