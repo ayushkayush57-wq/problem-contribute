@@ -37,6 +37,10 @@ export default function Overview() {
         <Tile to="/account/support" icon={<LifeBuoy />} label="Support tickets" value={tickets.data?.filter((t) => t.status !== 'CLOSED' && t.status !== 'RESOLVED').length} loading={tickets.isLoading} error={tickets.isError} />
       </div>
       {!!actionNeeded && <Card className="mt-5 border-amber-300 p-4 text-sm" role="status"><span className="font-semibold text-warning">Action needed:</span> you have {actionNeeded} document or information request{actionNeeded > 1 ? 's' : ''} waiting. <Link className="font-semibold text-brand hover:underline" to="/account/applications">Review applications</Link></Card>}
+      <Card className="mt-5 flex flex-wrap items-center justify-between gap-3 p-5 text-sm">
+        <div><p className="font-bold text-navy">Free credit score</p><p className="text-muted">Soft enquiry, no impact on your score. See your report, a what-if simulator and an improvement plan.</p></div>
+        <Link className="font-semibold text-brand hover:underline" to="/account/credit">Check my credit score</Link>
+      </Card>
       <Card className="mt-5 p-5 text-sm text-ink">
         <p>Looking for something new? <Link className="font-semibold text-brand hover:underline" to="/loans">Browse loans</Link> or try a <Link className="font-semibold text-brand hover:underline" to="/calculators">calculator</Link>.</p>
         <p className="mt-2 text-xs text-muted">Enquiries submitted through our website forms are not linked to your login, so they may not appear in “My enquiries”.</p>

@@ -8,7 +8,7 @@ import logo from '@/assets/logos/fincaploan-logo-full.png';
 
 const NAV = [
   ['/account', 'Overview', true], ['/account/profile', 'Profile'], ['/account/saved', 'Saved products'], ['/account/enquiries', 'My enquiries'],
-  ['/account/applications', 'Applications'], ['/account/privacy', 'Consents & privacy'], ['/account/notifications', 'Notifications'],
+  ['/account/applications', 'Applications'], ['/account/credit', 'Credit score'], ['/account/privacy', 'Consents & privacy'], ['/account/notifications', 'Notifications'],
   ['/account/support', 'Support'], ['/account/security', 'Security'],
 ] as const;
 

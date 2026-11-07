@@ -66,3 +66,19 @@ Validated at boot by `src/config/env.ts` (zod). A bad value stops the process wi
 The SMS provider key is the one third-party credential read from the environment (or a mounted secret file) because the OTP path has no per-partner row to hang a `secretRef` on. Other third-party credentials (email, lenders, insurers, payment rail) are **not** environment variables of this codebase: a partner integration stores a `secretRef` pointing at the secrets manager, and adapters resolve it at call time.
 
 | `DEV_STAFF_PASSWORD_ONLY` | `false` | Local development only. `true` lets staff sign in with email + password alone and skips step-up (no authenticator code). Logged as `auth.login_dev_password_only`. **Boot fails in production if true.** |
+
+## Credit bureau, KYC, Account Aggregator, e-sign, e-mandate (E5/E6)
+
+Each family has an adapter switch. `simulator` is dev/test only and **rejected at boot in production**; `http_generic` is a production-shaped JSON/HTTPS skeleton (see `docs/e5-credit.md`, `docs/e6-kyc.md`). Keys are secrets: set from the secrets manager or mount a file and use the `_FILE` variant (the file wins). Base URLs must be https.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `CREDIT_BUREAU_PROVIDER` / `CREDIT_BUREAU_NAME` | simulator / CIBIL | Adapter and bureau label (CIBIL, EXPERIAN, EQUIFAX, CRIF) |
+| `CREDIT_BUREAU_BASE_URL`, `CREDIT_BUREAU_API_KEY` (`_FILE`) | unset | Required for `http_generic` |
+| `KYC_PROVIDER`, `KYC_BASE_URL`, `KYC_API_KEY` (`_FILE`) | simulator | DigiLocker, PAN, video KYC, bank penny-drop |
+| `AA_PROVIDER`, `AA_BASE_URL`, `AA_API_KEY` (`_FILE`) | simulator | Account Aggregator |
+| `ESIGN_PROVIDER`, `ESIGN_BASE_URL`, `ESIGN_API_KEY` (`_FILE`) | simulator | e-Sign |
+| `MANDATE_PROVIDER`, `MANDATE_BASE_URL`, `MANDATE_API_KEY` (`_FILE`) | simulator | e-NACH / UPI AutoPay |
+| `VENDOR_HTTP_TIMEOUT_MS` | 8000 | Hard timeout for these vendor calls (one attempt, no retry) |
+| `KYC_WEBHOOK_SECRET` | unset | **Secret** (>= 24 chars). HMAC secret for `POST /webhooks/kyc/:provider`. Required in production; dev/test use a built-in dev secret |
+| `THROTTLE_CREDIT_PULL_PER_MINUTE` | 5 | Per-client limit on `POST /me/credit/report` |

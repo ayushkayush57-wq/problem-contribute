@@ -45,6 +45,9 @@ import { RedisThrottlerStorage } from './infrastructure/ratelimit/redis-throttle
 import { RetentionModule } from './modules/retention/retention.module';
 import { HealthModule } from './modules/health/health.module';
 import { UsersModule } from './modules/users/users.module';
+import { VendorPortsModule } from './integrations/vendor-ports.module';
+import { CreditModule } from './modules/credit/credit.module';
+import { ApplicationJourneyModule } from './modules/application-journey/application-journey.module';
 
 @Module({
   imports: [
@@ -106,6 +109,7 @@ import { UsersModule } from './modules/users/users.module';
     HooksModule,
     FilesModule,
     IntegrationsModule,
+    VendorPortsModule,
     CustomersModule,
     ApplicationsModule,
     LeadsModule,
@@ -124,6 +128,8 @@ import { UsersModule } from './modules/users/users.module';
     CalculatorsModule,
     PartnersModule,
     ProductsModule,
+    CreditModule,
+    ApplicationJourneyModule,
     HealthModule,
   ],
   // order matters: throttle -> authenticate -> authorize
