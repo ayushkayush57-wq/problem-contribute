@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Copy, Eye, Plus, Repeat, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ErrorState } from '@/components/feedback/feedback';
@@ -9,7 +9,8 @@ import { Badge, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { Button } from '@/components/ui/button';
 import { formatDate } from '@/lib/formatting';
 import { compareProducts, listProducts, pk } from '../api';
-import { classifyRow, formatCell, MAX_COMPARE, MIN_COMPARE, parseSlugs, setTray, summariseRows } from '../compare';
+import { classifyRow, formatCell, groupRows, MAX_COMPARE, MIN_COMPARE, parseSlugs, setTray, summariseRows } from '../compare';
+import { StaleWarning } from '../components/ProductSections';
 import { Seo } from '../components/Seo';
 import { Breadcrumbs, Container, Disclosure } from '../components/ui';
 
@@ -74,6 +75,7 @@ export default function ComparePage() {
                   <th key={p.slug} scope="col" className="border-b border-line bg-surface p-3 text-left align-top">
                     <Link to={`/products/${p.slug}`} className="u-link font-bold text-navy hover:text-brand">{p.name}</Link>
                     <div className="text-xs font-normal text-muted">{p.provider}</div>
+                    {p.freshness?.stale && <div className="mt-1 font-normal"><StaleWarning lastVerifiedAt={p.freshness.lastVerifiedAt} compact /></div>}
                     <div className="mt-2 flex gap-1">
                       <button type="button" className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-1 text-xs hover:bg-surface-blue" onClick={() => setPicker({ replace: p.slug })}><Repeat className="size-3" aria-hidden />Replace</button>
                       <button type="button" className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-1 text-xs hover:bg-surface-blue" onClick={() => setSlugs(slugs.filter((s) => s !== p.slug))} aria-label={`Remove ${p.name}`}><X className="size-3" aria-hidden />Remove</button>
@@ -84,15 +86,20 @@ export default function ComparePage() {
             </thead>
             <tbody>
               {shown.length === 0 && <tr><td colSpan={data.products.length + 1} className="p-6 text-center text-muted">These products have no differing rows.</td></tr>}
-              {shown.map((r) => { const kind = classifyRow(r); return (
-                <tr key={r.key} className={kind === 'different' ? 'bg-amber-50/60' : ''}>
-                  <th scope="row" className="border-b border-line p-3 text-left font-medium text-navy">{r.label}{kind === 'different' && <Badge tone="warning" className="ml-2">Differs</Badge>}{kind === 'common' && <Badge tone="neutral" className="ml-2">Same</Badge>}</th>
-                  {data.products.map((p) => { const c = r.cells.find((x) => x.slug === p.slug); return (
-                    <td key={p.slug} className="border-b border-line p-3 align-top">
-                      {c && c.available ? <span className="font-semibold">{formatCell(r.format, c)}</span> : <span className="text-muted">Not supplied</span>}
-                      {c?.verifiedAt && <div className="text-xs text-muted">Verified {formatDate(c.verifiedAt)}</div>}
-                    </td>); })}
-                </tr>); })}
+              {groupRows(shown).map((g) => (
+                <Fragment key={g.group ?? 'ungrouped'}>
+                  {g.group && <tr><th scope="colgroup" colSpan={data.products.length + 1} className="border-b border-line bg-surface-blue/70 p-2 text-left text-xs font-bold uppercase tracking-wide text-navy">{g.group}</th></tr>}
+                  {g.rows.map((r) => { const kind = classifyRow(r); return (
+                    <tr key={r.key} className={kind === 'different' ? 'bg-amber-50/60' : ''}>
+                      <th scope="row" className="border-b border-line p-3 text-left font-medium text-navy">{r.label}{kind === 'different' && <Badge tone="warning" className="ml-2">Differs</Badge>}{kind === 'common' && <Badge tone="neutral" className="ml-2">Same</Badge>}</th>
+                      {data.products.map((p) => { const c = r.cells.find((x) => x.slug === p.slug); return (
+                        <td key={p.slug} className="border-b border-line p-3 align-top">
+                          {c && c.available ? <span className="font-semibold">{formatCell(r.format, c)}</span> : <span className="text-muted">Not supplied</span>}
+                          {c?.available && c.source && r.key.startsWith('csr') && <div className="text-xs text-muted">Source: {c.source}</div>}
+                          {c?.verifiedAt && <div className="text-xs text-muted">Verified {formatDate(c.verifiedAt)}</div>}
+                        </td>); })}
+                    </tr>); })}
+                </Fragment>))}
             </tbody>
           </table>
         </div>

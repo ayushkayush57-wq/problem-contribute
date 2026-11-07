@@ -33,7 +33,7 @@ class CommitDto {
   @IsOptional() @IsBoolean() skipInvalid?: boolean;
 }
 class ListQuery {
-  @IsOptional() @IsIn(['PARTNERS', 'PRODUCTS', 'INSURANCE_PRODUCTS']) kind?: string;
+  @IsOptional() @IsIn(['PARTNERS', 'PRODUCTS', 'INSURANCE_PRODUCTS', 'RATE_SLABS']) kind?: string;
   @IsOptional()
   @IsIn([
     'UPLOADED',

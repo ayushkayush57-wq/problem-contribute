@@ -366,7 +366,7 @@ describe('INSURANCE_PRODUCTS import (e2e)', () => {
       .get('/api/v1/admin/imports/templates/products')
       .set(auth(up.token))
       .expect(200);
-    expect(t.text.split('\n')[0]).toBe(
+    expect(t.text.split('\n')[0]).toContain(
       'categoryKey,partnerPublicId,name,slug,summary,dataSource,lastVerifiedAt,disclaimers,documentsRequired,loanType,minAmountMinor,maxAmountMinor,minRateBps,maxRateBps,minTenureMonths,maxTenureMonths,policyType,minCoverMinor,maxCoverMinor,waitingPeriodDays,exclusions',
     );
     const agent = await f.staff(['sales_agent']);

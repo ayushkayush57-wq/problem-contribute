@@ -10,6 +10,7 @@ import {
 import { parse } from 'csv-parse';
 import { z } from 'zod';
 import { csvRow } from '../../common/utils/csv';
+import { CatalogEvents } from '../../common/hooks/hooks.module';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { JobsService } from '../../infrastructure/jobs/jobs.service';
@@ -18,16 +19,33 @@ import { AuditService } from '../audit/audit.service';
 import { PartnersService } from '../partners/partners.service';
 import { ProductsService } from '../products/products.service';
 import { randomBytes } from 'node:crypto';
+import { retireOlderSlabs, snapshotRates } from '../products/rate-slabs';
 import {
   ATTR_COLUMN,
   formulaErrors,
   INSURANCE_EXAMPLE,
+  INSURANCE_EXTRA_HEADERS,
   INSURANCE_HEADERS,
+  insuranceExtraProblems,
   INSURANCE_REQUIRED,
   INSURANCE_SCHEMA,
   MAX_ATTR_COLUMNS,
   parseAttributes,
 } from './insurance-import';
+import {
+  hasLoanExtras,
+  loanExtraBody,
+  loanExtraProblems,
+  LOAN_EXTRA_HEADERS,
+  LOAN_EXTRA_SHAPE,
+} from './loan-import';
+import {
+  RATE_SLAB_EXAMPLE,
+  RATE_SLAB_HEADERS,
+  RATE_SLAB_REQUIRED,
+  RATE_SLAB_SCHEMA,
+  slabKey,
+} from './rate-slabs-import';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_ROWS = 5000;
@@ -109,6 +127,7 @@ const PRODUCT_SCHEMA = z
     maxCoverMinor: num(0, 10_000_000_000_000),
     waitingPeriodDays: num(0, 3650),
     exclusions: list,
+    ...LOAN_EXTRA_SHAPE,
   })
   .strict();
 
@@ -183,6 +202,10 @@ const TEMPLATES: Record<string, { headers: string[]; example: string[] }> = {
   },
 };
 
+TEMPLATES.PRODUCTS!.headers.push(...LOAN_EXTRA_HEADERS);
+TEMPLATES.PRODUCTS!.example.push(...LOAN_EXTRA_HEADERS.map(() => ''));
+TEMPLATES.RATE_SLABS = { headers: [...RATE_SLAB_HEADERS], example: RATE_SLAB_EXAMPLE };
+
 TEMPLATES.INSURANCE_PRODUCTS = {
   headers: [...INSURANCE_HEADERS],
   example: INSURANCE_EXAMPLE,
@@ -192,6 +215,7 @@ const REQUIRED: Record<string, string[]> = {
   PARTNERS: ['legalName', 'displayName', 'type'],
   PRODUCTS: ['categoryKey', 'partnerPublicId', 'name', 'dataSource', 'lastVerifiedAt'],
   INSURANCE_PRODUCTS: INSURANCE_REQUIRED,
+  RATE_SLABS: RATE_SLAB_REQUIRED,
 };
 
 function headerProblem(kind: string, got: string[]): string | null {
@@ -220,6 +244,7 @@ export class ImportsService implements OnModuleInit {
     private readonly audit: AuditService,
     private readonly partners: PartnersService,
     private readonly products: ProductsService,
+    private readonly catalogEvents: CatalogEvents,
     @Inject(STORAGE_PORT) private readonly storage: StoragePort,
   ) {}
 
@@ -434,6 +459,7 @@ export class ImportsService implements OnModuleInit {
     raw: Record<string, string>,
   ): Promise<{ errors: string[]; data: unknown; keys?: string[] }> {
     if (kind === 'INSURANCE_PRODUCTS') return this.validateInsuranceRow(raw);
+    if (kind === 'RATE_SLABS') return this.validateSlabRow(raw);
     const schema = kind === 'PARTNERS' ? PARTNER_SCHEMA : PRODUCT_SCHEMA;
     const parsed = schema.safeParse(raw);
     if (!parsed.success)
@@ -465,8 +491,12 @@ export class ImportsService implements OnModuleInit {
       errors.push('policyType is required for insurance categories');
     if (cat?.vertical === 'LOAN' && (d.policyType || d.minCoverMinor || d.maxCoverMinor))
       errors.push('insurance columns must be empty for loan categories');
-    if (cat?.vertical === 'INSURANCE' && (d.loanType || d.minRateBps || d.maxRateBps))
+    if (
+      cat?.vertical === 'INSURANCE' &&
+      (d.loanType || d.minRateBps || d.maxRateBps || hasLoanExtras(d))
+    )
       errors.push('loan columns must be empty for insurance categories');
+    if (cat?.vertical === 'LOAN') errors.push(...loanExtraProblems(d));
     if (d.slug && (await this.prisma.product.findUnique({ where: { slug: d.slug as string } })))
       errors.push('slug already in use');
     if (
@@ -499,6 +529,7 @@ export class ImportsService implements OnModuleInit {
       errors.push(...parsed.error.issues.map((i) => `${i.path.join('.') || 'row'}: ${i.message}`));
     if (!parsed.success || errors.length) return { errors, data: raw };
     const d = parsed.data;
+    errors.push(...insuranceExtraProblems(d));
     const [cat, partner] = await Promise.all([
       this.prisma.productCategory.findUnique({ where: { key: d.categoryKey } }),
       this.prisma.partner.findUnique({ where: { publicId: d.partnerPublicId } }),
@@ -534,6 +565,36 @@ export class ImportsService implements OnModuleInit {
     const keys = [`${d.partnerPublicId}|${d.name.toLowerCase()}`];
     if (d.slug) keys.push(`slug|${d.slug}`);
     return { errors, data: { ...d, attributes }, keys };
+  }
+
+  private async validateSlabRow(
+    raw: Record<string, string>,
+  ): Promise<{ errors: string[]; data: unknown; keys?: string[] }> {
+    const errors = formulaErrors(raw);
+    const parsed = RATE_SLAB_SCHEMA.safeParse(raw);
+    if (!parsed.success)
+      errors.push(...parsed.error.issues.map((i) => `${i.path.join('.') || 'row'}: ${i.message}`));
+    if (!parsed.success || errors.length) return { errors, data: raw };
+    const d = parsed.data;
+    const product = await this.prisma.product.findUnique({
+      where: { slug: d.productSlug },
+      include: { category: { select: { vertical: true } } },
+    });
+    if (!product) errors.push(`productSlug: unknown product "${d.productSlug}"`);
+    else {
+      if (product.category.vertical !== 'LOAN')
+        errors.push('productSlug: rate slabs apply to loan products only');
+      if (product.status === 'ARCHIVED') errors.push('productSlug: product is archived');
+      const latest = await this.prisma.loanRateSlab.aggregate({
+        where: { productId: product.id },
+        _max: { version: true },
+      });
+      if (latest._max.version !== null && d.version <= latest._max.version)
+        errors.push(
+          `version: ${d.version} is not higher than the product's latest slab version (${latest._max.version})`,
+        );
+    }
+    return { errors, data: d, keys: [slabKey(d)] };
   }
 
   // ───────────── commit ─────────────
@@ -580,6 +641,7 @@ export class ImportsService implements OnModuleInit {
             job.kind,
             row.data as Record<string, unknown>,
             job.createdBy,
+            job.committedBy ?? job.createdBy,
           );
           await this.prisma.importRow.update({
             where: { id: row.id },
@@ -602,6 +664,7 @@ export class ImportsService implements OnModuleInit {
         data: { appliedRows: applied, failedRows: failed },
       }); // progress
     }
+    if (job.kind === 'RATE_SLABS') await this.snapshotSlabProducts(jobId);
     await this.prisma.importJob.update({ where: { id: jobId }, data: { status: 'COMPLETED' } });
     const done = await this.prisma.importJob.findUnique({ where: { id: jobId } });
     await this.audit.record({
@@ -613,11 +676,62 @@ export class ImportsService implements OnModuleInit {
     });
   }
 
+  /** One immutable rate_snapshots row per product touched by a rate-card import (not one per slab row). */
+  private async snapshotSlabProducts(jobId: string): Promise<void> {
+    const rows = await this.prisma.importRow.findMany({
+      where: { jobId, status: 'APPLIED', entityId: { not: null } },
+      select: { entityId: true },
+    });
+    const slabs = await this.prisma.loanRateSlab.findMany({
+      where: { id: { in: rows.map((r) => r.entityId!) } },
+      select: { productId: true },
+    });
+    for (const productId of new Set(slabs.map((s) => s.productId)))
+      await this.prisma.$transaction((tx) =>
+        snapshotRates(tx, productId, `rate_slabs_import:${jobId}`),
+      );
+    this.catalogEvents.changed();
+  }
+
+  private async applySlabRow(d: Record<string, unknown>, actorId: string, approverId: string) {
+    const product = await this.prisma.product.findUniqueOrThrow({
+      where: { slug: d.productSlug as string },
+    });
+    const from = new Date(d.effectiveFrom as string);
+    const rupees = (v: unknown): bigint | null => (typeof v === 'number' ? BigInt(v) * 100n : null);
+    return this.prisma.$transaction(async (tx) => {
+      const slab = await tx.loanRateSlab.create({
+        data: {
+          productId: product.id,
+          version: d.version as number,
+          status: 'ACTIVE',
+          effectiveFrom: from,
+          minScore: (d.minScore as number | undefined) ?? null,
+          maxScore: (d.maxScore as number | undefined) ?? null,
+          minIncomeMinor: rupees(d.minIncome),
+          employerCategory: (d.employerCategory as string | undefined) ?? null,
+          minAmountMinor: rupees(d.minAmount),
+          maxAmountMinor: rupees(d.maxAmount),
+          minTenureMonths: (d.minTenure as number | undefined) ?? null,
+          maxTenureMonths: (d.maxTenure as number | undefined) ?? null,
+          rateBps: d.rateBps as number,
+          feeBps: (d.feeBps as number | undefined) ?? null,
+          createdBy: actorId,
+          approvedBy: approverId,
+        },
+      });
+      await retireOlderSlabs(tx, product.id, d.version as number, from);
+      return slab.id;
+    });
+  }
+
   private async applyRow(
     kind: string,
     d: Record<string, unknown>,
     actorId: string,
+    approverId: string = actorId,
   ): Promise<string> {
+    if (kind === 'RATE_SLABS') return this.applySlabRow(d, actorId, approverId);
     if (kind === 'PARTNERS') {
       const p = await this.partners.create(
         {
@@ -659,12 +773,17 @@ export class ImportsService implements OnModuleInit {
         'exclusions',
         'claimProcess',
         'renewalTerms',
+        ...INSURANCE_EXTRA_HEADERS.filter((h) => h !== 'riders'),
       ];
       const insurance: Record<string, unknown> = {};
       const base: Record<string, unknown> = {};
       for (const [k, v] of Object.entries(rest))
         (insuranceKeys.includes(k) ? insurance : base)[k] = v;
       const verified = new Date(lastVerifiedAt as string);
+      if (typeof insurance.premiumAsOf === 'string')
+        insurance.premiumAsOf = new Date(insurance.premiumAsOf);
+      const riderLabels = (base.riders as string[] | undefined) ?? [];
+      delete base.riders;
       const p = await this.products.create(
         {
           ...base,
@@ -672,6 +791,19 @@ export class ImportsService implements OnModuleInit {
           partnerId: partner.id,
           lastVerifiedAt: verified,
           insurance,
+          ...(riderLabels.length
+            ? {
+                riders: riderLabels.map((label, i) => ({
+                  key:
+                    label
+                      .toLowerCase()
+                      .replace(/[^a-z0-9]+/g, '_')
+                      .replace(/^_+|_+$/g, '')
+                      .slice(0, 50) || `rider_${i + 1}`,
+                  label,
+                })),
+              }
+            : {}),
           attributes: ((attributes as Record<string, unknown>[]) ?? []).map((a) => ({
             ...a,
             source: String(d.dataSource).slice(0, 300),
@@ -683,6 +815,7 @@ export class ImportsService implements OnModuleInit {
       );
       return p.id;
     }
+    const extras = cat.vertical === 'LOAN' ? loanExtraBody(d) : { loan: {}, fees: [] };
     const body = {
       categoryId: cat.id,
       partnerId: partner.id,
@@ -703,7 +836,9 @@ export class ImportsService implements OnModuleInit {
               maxRateBps: d.maxRateBps as number | undefined,
               minTenureMonths: d.minTenureMonths as number | undefined,
               maxTenureMonths: d.maxTenureMonths as number | undefined,
+              ...extras.loan,
             },
+            ...(extras.fees.length ? { fees: extras.fees } : {}),
           }
         : {
             insurance: {
@@ -750,6 +885,7 @@ export class ImportsService implements OnModuleInit {
     });
     let archived = 0,
       kept = 0;
+    if (job.kind === 'RATE_SLABS') return this.rollbackSlabs(job.id, actorId, rows);
     for (const r of rows) {
       if (job.kind !== 'PARTNERS') {
         const p = await this.prisma.product.findUnique({ where: { id: r.entityId! } });
@@ -774,6 +910,45 @@ export class ImportsService implements OnModuleInit {
       metadata: { archived, keptBecauseProgressed: kept },
     });
     return { archived, keptBecauseProgressed: kept };
+  }
+
+  /**
+   * Rate-card rollback: deletes the slabs this import created and re-opens the version they replaced
+   * (only where the replaced slab ended exactly when the rolled-back slab started). Already-written
+   * rate_snapshots are immutable history and stay.
+   */
+  private async rollbackSlabs(jobId: string, actorId: string, rows: { entityId: string | null }[]) {
+    const slabs = await this.prisma.loanRateSlab.findMany({
+      where: { id: { in: rows.map((r) => r.entityId!) } },
+    });
+    let removed = 0;
+    let reopened = 0;
+    await this.prisma.$transaction(async (tx) => {
+      for (const s of slabs) {
+        await tx.loanRateSlab.delete({ where: { id: s.id } });
+        removed++;
+        const prev = await tx.loanRateSlab.updateMany({
+          where: {
+            productId: s.productId,
+            version: { lt: s.version },
+            status: { in: ['ACTIVE', 'RETIRED'] },
+            effectiveTo: s.effectiveFrom,
+          },
+          data: { status: 'ACTIVE', effectiveTo: null },
+        });
+        reopened += prev.count;
+      }
+    });
+    await this.prisma.importJob.update({ where: { id: jobId }, data: { status: 'ROLLED_BACK' } });
+    this.catalogEvents.changed();
+    await this.audit.record({
+      actorId,
+      action: 'import.rolled_back',
+      entityType: 'import',
+      entityId: jobId,
+      metadata: { slabsRemoved: removed, previousSlabsReopened: reopened },
+    });
+    return { archived: removed, keptBecauseProgressed: 0, reopened };
   }
 
   /** row,status,errors first (stable for existing consumers), then the original cells so the file can be fixed and re-uploaded. */

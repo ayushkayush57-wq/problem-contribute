@@ -1,7 +1,7 @@
 import { get, http, page, post, put, patch, del } from '@/lib/api/client';
 import type {
   Author, ContentPage, ContentRow, ExportJob, FaqItem, ImportHistoryEntry, ImportJob, ImportRow, Integration, MediaItem, Partner, PartnerContract, PartnerDetail, PartnerOffer,
-  Product, ProductCategory, ProductRevision, ProductRow, Redirect, SignedUrl,
+  CategoryFieldSchema, InsurerStat, Product, ProductCategory, ProductRevision, ProductRow, Redirect, ServerReadiness, SignedUrl,
 } from './types';
 
 export const qk = {
@@ -10,6 +10,9 @@ export const qk = {
   revisions: (id: string) => ['catalog', 'product', id, 'revisions'] as const,
   categories: ['catalog', 'categories'] as const,
   partners: ['catalog', 'partners'] as const,
+  fieldSchema: (categoryId: string) => ['catalog', 'field-schema', categoryId] as const,
+  readiness: (id: string) => ['catalog', 'product', id, 'readiness'] as const,
+  insurerStats: (partnerId: string) => ['catalog', 'partner', partnerId, 'insurer-stats'] as const,
   partner: (id: string) => ['catalog', 'partner', id] as const,
   imports: ['catalog', 'imports'] as const,
   importJob: (id: string) => ['catalog', 'import', id] as const,
@@ -34,7 +37,10 @@ export const createProduct = (body: unknown) => post<Product>(`${A}/products`, b
 export const updateProduct = (id: string, body: unknown) => patch<Product>(`${A}/products/${id}`, body);
 export const productAction = (id: string, action: 'submit' | 'publish' | 'revise' | 'enable' | 'disable' | 'archive' | 'duplicate', body?: unknown) => post<Product>(`${A}/products/${id}/${action}`, body);
 
+export const getReadiness = (id: string) => get<ServerReadiness>(`${A}/products/${id}/readiness`);
+
 /* categories */
+export const getFieldSchema = (categoryId: string) => get<CategoryFieldSchema>(`${A}/product-categories/${categoryId}/field-schema`);
 export const listCategories = () => get<ProductCategory[]>(`${A}/product-categories`);
 export const createCategory = (body: unknown) => post<ProductCategory>(`${A}/product-categories`, body);
 export const updateCategory = (id: string, body: unknown) => put<ProductCategory>(`${A}/product-categories/${id}`, body);
@@ -51,6 +57,11 @@ export const activateIntegration = (id: string, kind: string) => post<Integratio
 export const deactivateIntegration = (id: string, kind: string) => del<{ ok: boolean }>(`${A}/partners/${id}/integrations/${encodeURIComponent(kind)}/activate`);
 export const putOffer = (id: string, productId: string, body: unknown) => put<PartnerOffer>(`${A}/partners/${id}/products/${productId}`, body);
 
+/* insurer-level statistics (CSR with year and source) */
+export const listInsurerStats = (partnerId: string) => get<InsurerStat[]>(`${A}/partners/${partnerId}/insurer-stats`);
+export const upsertInsurerStat = (partnerId: string, body: unknown) => put<InsurerStat>(`${A}/partners/${partnerId}/insurer-stats`, body);
+export const deleteInsurerStat = (id: string) => del<{ ok: boolean }>(`${A}/insurer-stats/${id}`);
+
 /* imports */
 export const getImportHistory = (id: string) => get<ImportHistoryEntry[]>(`${A}/imports/${id}/history`);
 export const getImport = (id: string) => get<ImportJob>(`${A}/imports/${id}`);
@@ -62,7 +73,7 @@ export async function uploadImport(file: File, kind: string): Promise<{ id: stri
 }
 export const commitImport = (id: string, skipInvalid: boolean) => post<{ ok: boolean }>(`${A}/imports/${id}/commit`, { skipInvalid });
 export const retryImport = (id: string) => post<{ ok: boolean }>(`${A}/imports/${id}/retry-failed`);
-export const rollbackImport = (id: string) => post<{ archived: number; keptBecauseProgressed: number }>(`${A}/imports/${id}/rollback`);
+export const rollbackImport = (id: string) => post<{ archived: number; keptBecauseProgressed: number; reopened?: number }>(`${A}/imports/${id}/rollback`);
 
 /** Authenticated blob download (template / errors.csv), saved client-side with a chosen filename. */
 export async function downloadBlob(url: string, filename: string): Promise<void> {

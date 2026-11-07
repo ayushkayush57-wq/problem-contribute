@@ -82,6 +82,10 @@ describe('frontend-gap endpoints (e2e)', () => {
           attributes: [
             { key: 'foreclosure', label: 'Foreclosure charge', unit: '%', comparable: true },
           ],
+          // E1: typed field labels from the shared category metadata
+          fields: expect.arrayContaining([
+            expect.objectContaining({ key: 'loanType', label: expect.any(String), target: 'loan' }),
+          ]),
         },
       ]);
       expect(JSON.stringify(r.body)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-|old_cat|term_life/);

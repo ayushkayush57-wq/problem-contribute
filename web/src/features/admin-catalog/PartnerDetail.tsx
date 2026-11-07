@@ -10,6 +10,7 @@ import { Can } from '@/lib/auth/guards';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { formatDate } from '@/lib/formatting';
 import { activateIntegration, addContract, deactivateIntegration, getPartner, partnerAction, putIntegration, putOffer, qk } from './api';
+import { InsurerStatsSection, LenderProfileSection } from './LenderProfile';
 import { PartnerFormModal } from './Partners';
 import { mapServerMessages, messagesOf } from './server-errors';
 import { ErrorList, FormGrid, Note, Section, toIso, useAction } from './ui';
@@ -57,6 +58,8 @@ function Body({ p }: { p: PD }) {
           {p.status === 'ARCHIVED' && <div className="mt-3"><Note>Archived partners are read-only.</Note></div>}
           <div className="mt-3"><Note>Approve, reject, suspend, reinstate and archive ask for step-up (TOTP). There is no route back to Draft from Rejected.</Note></div>
         </Section>
+        <LenderProfileSection p={p} />
+        {(p.type === 'INSURER' || p.type === 'DISTRIBUTOR') && <InsurerStatsSection p={p} />}
         <ContractsSection p={p} />
         <IntegrationsSection p={p} />
         <OffersSection p={p} />

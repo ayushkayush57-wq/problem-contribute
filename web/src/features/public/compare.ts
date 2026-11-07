@@ -23,6 +23,17 @@ export function summariseRows(rows: CompareRow[]) {
   return s;
 }
 
+/** Groups consecutive rows by their `group` heading (rows without one stay in a nameless group). */
+export function groupRows<T extends { group?: string | null }>(rows: T[]): { group: string | null; rows: T[] }[] {
+  const out: { group: string | null; rows: T[] }[] = [];
+  for (const r of rows) {
+    const g = r.group ?? null;
+    const last = out[out.length - 1];
+    if (last && last.group === g) last.rows.push(r); else out.push({ group: g, rows: [r] });
+  }
+  return out;
+}
+
 export function formatCell(format: CompareFormat, cell: CompareCell): string {
   if (!cell.available || cell.value === null || cell.value === undefined) return 'Not supplied';
   const v = cell.value;
@@ -32,6 +43,9 @@ export function formatCell(format: CompareFormat, cell: CompareCell): string {
     case 'months': return `${v} ${v === 1 ? 'month' : 'months'}`;
     case 'percent': return `${v}%`;
     case 'days': return `${v} days`;
+    case 'hours': return `${v} ${v === 1 ? 'hour' : 'hours'}`;
+    case 'years': return `${v} ${v === 1 ? 'year' : 'years'}`;
+    case 'boolean': return v === true || v === 'true' ? 'Yes' : v === false || v === 'false' ? 'No' : String(v);
     case 'list': return Array.isArray(v) ? (v.length ? v.join(', ') : 'None listed') : String(v);
     case 'number': case 'text': default: return typeof v === 'boolean' ? (v ? 'Yes' : 'No') : Array.isArray(v) ? v.join(', ') : String(v);
   }

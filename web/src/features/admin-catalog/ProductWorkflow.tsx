@@ -9,14 +9,29 @@ import { ConfirmDialog, StatusBadge } from '@/components/admin/kit';
 import { Can } from '@/lib/auth/guards';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { formatBps, formatDate, formatPaise } from '@/lib/formatting';
-import { getRevisions, productAction, qk } from './api';
+import { getFieldSchema, getReadiness, getRevisions, productAction, qk } from './api';
+import { missingRequiredFields } from './field-form';
 import { checkReadiness, isReady } from './readiness';
 import { messagesOf, publishProblems } from './server-errors';
 import { ErrorList, Note, Section, shortId, toIso, useAction } from './ui';
 import type { Product } from './types';
 
+const asNum = (v: unknown): number | null => (typeof v === 'number' ? v : null);
+const asStr = (v: unknown): string | null => (typeof v === 'string' ? v : null);
+
 export function ReadinessChecklist({ product }: { product: Product }) {
-  const items = checkReadiness({ ...product, loan: product.loan, insurance: product.insurance, partner: product.partner });
+  const typed = product.category.vertical === 'LOAN' || product.category.vertical === 'INSURANCE';
+  const sq = useQuery({ queryKey: qk.fieldSchema(product.categoryId), queryFn: () => getFieldSchema(product.categoryId), enabled: typed });
+  const server = useQuery({ queryKey: qk.readiness(product.id), queryFn: () => getReadiness(product.id) });
+  const l = product.loan; const ins = product.insurance;
+  const block = (l ?? ins) as Record<string, unknown> | null;
+  const items = checkReadiness({
+    partner: product.partner, dataSource: product.dataSource, lastVerifiedAt: product.lastVerifiedAt, disclaimers: product.disclaimers,
+    loan: l ? { maxAmountMinor: l.maxAmountMinor, minRateBps: l.minRateBps, maxRateBps: l.maxRateBps, loanType: l.loanType, aprBps: l.aprBps, aprMinBps: asNum(l.aprMinBps), kfsUrl: asStr(l.kfsUrl), rateType: asStr(l.rateType), benchmark: asStr(l.benchmark) } : null,
+    feeCount: l ? (product.loanFees?.length ?? 0) : undefined,
+    insurance: ins ? { exclusions: ins.exclusions, policyType: ins.policyType, uin: asStr(ins.uin), claimSettlementRatioBps: asNum(ins.claimSettlementRatioBps), csrYear: asNum(ins.csrYear), csrSource: asStr(ins.csrSource), premiumFromMinor: asStr(ins.premiumFromMinor), premiumSource: asStr(ins.premiumSource), premiumAsOf: asStr(ins.premiumAsOf) } : null,
+    missingRequired: sq.data ? missingRequiredFields(sq.data, block, (block?.categoryDetails ?? null) as Record<string, unknown> | null) : undefined,
+  });
   return (
     <div>
       <ul className="space-y-1.5 text-sm">
@@ -26,7 +41,13 @@ export function ReadinessChecklist({ product }: { product: Product }) {
             <span className="min-w-0 break-words"><span className="sr-only">{i.advisory ? 'Advisory: ' : i.ok ? 'Passed: ' : 'Failing: '}</span>{i.label}{i.detail && <span className="block text-xs text-muted">{i.detail}</span>}</span>
           </li>))}
       </ul>
-      <p className="mt-3 text-xs text-muted">{isReady(items) ? 'All checks pass.' : 'Some checks fail.'} This replicates the server rules (age limit assumes the default of 90 days); the server decides on publish.</p>
+      <p className="mt-3 text-xs text-muted">{isReady(items) ? 'All checks pass.' : 'Some checks fail.'} This quick check mirrors the server rules (age limit assumes the default of 90 days).</p>
+      <div className="mt-3 border-t border-line pt-3" aria-live="polite">
+        <p className="text-xs font-semibold text-navy">Server check (authoritative)</p>
+        {server.isPending ? <p className="text-xs text-muted">Checking…</p> : server.error ? <p role="alert" className="text-xs text-danger">Could not run the server check.</p>
+          : server.data.ready ? <p className="text-xs text-success">The server reports this product ready to publish.</p>
+          : <ul className="mt-1 list-disc pl-5 text-xs text-danger">{server.data.problems.map((p, k) => <li key={k}>{p}</li>)}</ul>}
+      </div>
     </div>
   );
 }
@@ -113,10 +134,14 @@ export function PreviewCard({ product }: { product: Product }) {
             <div><dt className="text-xs text-muted">Amount</dt><dd>{formatPaise(l.minAmountMinor)} to {formatPaise(l.maxAmountMinor)}</dd></div>
             <div><dt className="text-xs text-muted">Interest rate</dt><dd>{formatBps(l.minRateBps)} to {formatBps(l.maxRateBps)}</dd></div>
             <div><dt className="text-xs text-muted">Tenure</dt><dd>{l.minTenureMonths ?? '—'} to {l.maxTenureMonths ?? '—'} months</dd></div>
+            <div><dt className="text-xs text-muted">APR</dt><dd>{l.aprBps != null ? formatBps(l.aprBps) : 'Not supplied'}</dd></div>
+            <div><dt className="text-xs text-muted">Fees listed</dt><dd>{product.loanFees?.length ?? 0}</dd></div>
           </>}
           {i && <>
             <div><dt className="text-xs text-muted">Cover</dt><dd>{formatPaise(i.minCoverMinor)} to {formatPaise(i.maxCoverMinor)}</dd></div>
             <div><dt className="text-xs text-muted">Waiting period</dt><dd>{i.waitingPeriodDays ?? '—'} days</dd></div>
+            <div><dt className="text-xs text-muted">IRDAI UIN</dt><dd>{typeof i.uin === 'string' && i.uin ? i.uin : 'Not supplied'}</dd></div>
+            <div><dt className="text-xs text-muted">Riders</dt><dd>{product.riders?.length ?? 0}</dd></div>
           </>}
           {product.attributes.map((a) => <div key={a.key}><dt className="text-xs text-muted">{a.key}</dt><dd>{String(a.valueNum ?? a.valueText ?? a.valueBool ?? '—')} {a.unit ?? ''}</dd></div>)}
         </dl>

@@ -391,3 +391,17 @@ Body `{ channel:"EMAIL"|"SMS"|"WHATSAPP", category:"TRANSACTIONAL"|"MARKETING", 
 13. Sitemap lists `/category/{key}` for ALL active categories even if insurance distribution is off (UNVERIFIED impact), and uses frontend route conventions (`/products/{slug}`, `/category/{key}`) that the web app must implement.
 14. Terms: `GET /portal/terms` returns only version/note; no terms text, no privacy policy/ T&C endpoints other than CMS pages (create `PAGE` content with slugs like `privacy-policy`, `terms`).
 15. Response-shape inconsistency to wrap in an API client: raw auth responses vs `{data}`; `note` beside `data`; 501/health raw; empty 204s; 202 on lead create; 201 on some POSTs (`/me/consents`, `/me/privacy-requests`, document upload).
+
+
+## E1 update (PRD wave 1): public catalogue shape additions. Full contract: `docs/e1-catalog.md`
+
+`GET /products`, `GET /products/:slug` (PublicProduct) add, on top of the schema above (all additive; `null` = not supplied):
+
+- `loan` / `insurance`: every wave-1 typed column (`rateType, benchmark, spreadBps, aprMinBps, aprMaxBps, maxLtvBps, prepaymentPolicy, kfsUrl, sampleAgreementUrl, categoryDetails, ...` for loans; `uin, claimSettlementRatioBps, csrYear, csrSource, networkHospitalCount, riders-related flags, premiumFromMinor + premiumSource + premiumAsOf, brochureUrl, policyWordingUrl, categoryDetails, ...` for insurance).
+- `fees[]`, `rateSlabs[]` (ACTIVE and in force only), `costIllustration` (loans; `null` without a rate; always `indicative: true` with a label), `riders[]`, `insurerStats[]` (year, CSR/ICR/solvency, source, sourceUrl).
+- `provider`: now `{ id, name, kind, logoUrl, rbiLicenceNo, irdaiRegNo, description, websiteUrl, cities, grievanceOfficer, customerCare, rating }` (no private contact data).
+- `freshness`: `{ lastVerifiedAt, ageDays, stale, staleAfterDays }` (stale after 90 days).
+
+`GET /categories`: each category adds `fields[]` (`key, label, type, unit, target, options`) for labelling typed values.
+
+`POST /comparisons`: rows add `group`, formats `boolean | hours | years`, and many more rows (fees by kind, APR range, eligibility, process flags, CSR with per-cell source, network, benefits, riders, category-specific `detail_*` rows). `products[]` adds `freshness`.

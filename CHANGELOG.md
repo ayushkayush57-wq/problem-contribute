@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased - E1 catalogue depth (PRD wave 1)
+
+- Typed loan and insurance catalogue: category-driven field schema (`GET /admin/product-categories/:id/field-schema`), validated `categoryDetails` per category, structured fees, versioned rate slabs, riders, insurer CSR rows with year and source, lender profile on partners, indicative all-in cost illustration, publish readiness endpoint and extended publish rules. Rate slab feed import kind `RATE_SLABS`; product import templates gain optional wave-1 columns. Admin form is category-driven; public product, listing and compare pages render the new data with stale-data warnings. See `docs/e1-catalog.md`.
+
 ## Unreleased — web frontend
 
 - New `web/` app: public site (catalog, detail, compare, calculators, enquiry, CMS), customer account, affiliate/influencer portal, staff admin (catalog, imports, CMS, CRM, growth, finance, operations). See `docs/frontend-*.md`.

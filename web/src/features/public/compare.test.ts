@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { _resetTrayForTests, classifyRow, formatCell, nextTray, parseSlugs, summariseRows, type TrayItem } from './compare';
+import { _resetTrayForTests, classifyRow, formatCell, groupRows, nextTray, parseSlugs, summariseRows, type TrayItem } from './compare';
 import type { CompareCell } from './types';
 
 const cell = (slug: string, value: CompareCell['value'], available = true): CompareCell => ({ slug, available, value, source: null, verifiedAt: null });
@@ -16,6 +16,23 @@ describe('formatCell', () => {
   it('not supplied', () => expect(formatCell('bps', cell('a', null, false))).toBe('Not supplied'));
   it('bps', () => expect(formatCell('bps', cell('a', 1050))).toBe('10.5%'));
   it('months/list', () => { expect(formatCell('months', cell('a', 12))).toBe('12 months'); expect(formatCell('list', cell('a', ['A', 'B']))).toBe('A, B'); });
+});
+describe('formatCell (E1 formats)', () => {
+  it('booleans, hours, years; list rows and not-supplied stay honest', () => {
+    expect(formatCell('boolean', cell('a', true))).toBe('Yes');
+    expect(formatCell('boolean', cell('a', false))).toBe('No');
+    expect(formatCell('boolean', cell('a', null, false))).toBe('Not supplied');
+    expect(formatCell('hours', cell('a', 24))).toBe('24 hours');
+    expect(formatCell('hours', cell('a', 1))).toBe('1 hour');
+    expect(formatCell('years', cell('a', 65))).toBe('65 years');
+    expect(formatCell('text', cell('a', '0.50% + GST'))).toBe('0.50% + GST');
+  });
+});
+describe('groupRows', () => {
+  it('keeps order and starts a new group when the heading changes', () => {
+    const g = groupRows([{ key: 'a', group: 'Rate' }, { key: 'b', group: 'Rate' }, { key: 'c', group: 'Fees' }, { key: 'd', group: null }, { key: 'e' }]);
+    expect(g.map((x) => [x.group, x.rows.map((r) => r.key)])).toEqual([['Rate', ['a', 'b']], ['Fees', ['c']], [null, ['d', 'e']]]);
+  });
 });
 describe('tray', () => {
   beforeEach(() => { sessionStorage.clear(); _resetTrayForTests(); });
