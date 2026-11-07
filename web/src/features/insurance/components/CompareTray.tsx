@@ -32,7 +32,7 @@ export function CompareTray({ quotes, addOns, onRemove, onClear }: Props) {
           <Button size="sm" disabled={quotes.length < 2} onClick={() => setOpen(true)}>{quotes.length < 2 ? 'Add one more to compare' : 'Compare now'}</Button>
         </div>
       </div>
-      <Modal open={open} onOpenChange={setOpen} title="Compare plans" description="Values are shown exactly as the insurer or catalogue supplied them. Where nothing was supplied we say so rather than guess." className="max-w-5xl">
+      <Modal open={open} onOpenChange={setOpen} title="Compare plans" description="Values are shown exactly as the insurer or catalogue supplied them. Where nothing was supplied we say so rather than guess." className="max-h-[90vh] max-w-5xl overflow-y-auto">
         {anySim && <p className="mb-3"><Badge tone="warning">Simulated quote</Badge> <span className="text-xs text-muted">Premiums here are development simulations, not verified rates.</span></p>}
         <div className="max-h-[70vh] overflow-auto">
           <table className="w-full min-w-[34rem] border-collapse text-left text-sm">

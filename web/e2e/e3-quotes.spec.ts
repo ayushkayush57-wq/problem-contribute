@@ -1,6 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect as baseExpect, test, type Page } from '@playwright/test';
 import { randomMobile } from './helpers';
+
+// Results arrive from live polling and server-side re-queries: give assertions more than the 5 s default.
+const expect = baseExpect.configure({ timeout: 20_000 });
 
 /** Needs the dev quote insurers: `pnpm seed:dev-quotes` (the e2e stack script runs it). */
 
@@ -41,6 +44,7 @@ test.describe('E3 insurance quotes', () => {
     await page.goto('/insurance');
     await page.getByRole('link', { name: /Health insurance/ }).first().click();
     await expect(page).toHaveURL(/\/insurance\/quote\/health$/);
+    await expect(page.getByRole('heading', { name: 'Health insurance: get quotes' })).toBeVisible(); // lazy route has rendered
     await expectA11y(page);
 
     // step 1: validation then members

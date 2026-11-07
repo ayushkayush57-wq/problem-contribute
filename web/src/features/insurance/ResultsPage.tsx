@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { CheckCircle2, Headset, SlidersHorizontal } from 'lucide-react';
@@ -28,7 +28,8 @@ export default function ResultsPage() {
 function Results({ vertical, publicId }: { vertical: keyof typeof VERTICAL_DEFS; publicId: string }) {
   const def = VERTICAL_DEFS[vertical];
   const [sp, setSp] = useSearchParams();
-  const filters = useMemo(() => filtersFromParams(sp), [sp]);
+  // local state is the source of truth so controls respond instantly; the URL mirrors it for sharing/reload
+  const [filters, setFiltersLocal] = useState<ResultFilters>(() => filtersFromParams(sp));
   const token = loadToken(publicId);
   const [addOns, setAddOns] = useState<Map<string, ReadonlySet<string>>>(new Map());
   const [compared, setCompared] = useState<Quote[]>([]);
@@ -48,7 +49,10 @@ function Results({ vertical, publicId }: { vertical: keyof typeof VERTICAL_DEFS;
   const data = q.data;
   useEffect(() => { if (done) doneHeading.current?.focus(); }, [done]);
 
-  const setFilters = (f: ResultFilters) => setSp(filtersToParams(f), { replace: true });
+  const setFilters = (f: ResultFilters) => {
+    setFiltersLocal(f);
+    setSp(filtersToParams(f), { replace: true });
+  };
   const selectedFor = (x: Quote): ReadonlySet<string> => addOns.get(x.id) ?? defaultSelected(x);
   const toggleAddOn = (x: Quote, key: string) => {
     const s = new Set(selectedFor(x));

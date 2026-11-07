@@ -67,7 +67,7 @@ export function SelectDialog({ open, onClose, publicId, token, quote, addOns, on
   const total = quote ? repricePaise(quote, addOns).total : null;
 
   return (
-    <Modal open={open} onOpenChange={(o) => { if (!o && !send.isPending) onClose(); }} title={advisor ? 'Talk to an advisor' : 'Continue with this plan'}
+    <Modal open={open} className="max-h-[90vh] overflow-y-auto" onOpenChange={(o) => { if (!o && !send.isPending) onClose(); }} title={advisor ? 'Talk to an advisor' : 'Continue with this plan'}
       description={advisor ? 'Leave your details and an advisor will call you. No plan is chosen.' : 'Confirm your details. We pass your selection to the insurer only as described below.'}>
       {quote && (
         <div className="mb-4 rounded-xl bg-surface-blue p-3 text-sm">
