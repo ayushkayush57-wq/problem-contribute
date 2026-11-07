@@ -25,6 +25,16 @@ export const ADMIN_NAV: NavGroup[] = [
     { label: 'Campaigns', to: '/admin/campaigns', perm: 'campaigns:view' },
     { label: 'Conversions', to: '/admin/conversions', perm: 'conversions:view' },
     { label: 'Attribution', to: '/admin/attribution', perm: 'conversions:view' },
+    { label: 'Analytics', to: '/admin/analytics', perm: 'reports:view' },
+    { label: 'Experiments', to: '/admin/experiments', perm: 'experiments:manage' },
+  ] },
+  { title: 'Partner operations', icon: Handshake, items: [
+    { label: 'Overview & SLA', to: '/admin/partner-ops', perm: 'partners:portal_manage' },
+    { label: 'Portal users', to: '/admin/partner-ops/users', perm: 'partners:portal_manage' },
+    { label: 'API keys', to: '/admin/partner-ops/keys', perm: 'partners:portal_manage' },
+    { label: 'Rate feeds', to: '/admin/partner-ops/feeds', perm: 'feeds:manage' },
+    { label: 'Invoices', to: '/admin/partner-ops/invoices', perm: 'partners:portal_manage' },
+    { label: 'Reconciliation', to: '/admin/partner-ops/recon', perm: 'partners:portal_manage' },
   ] },
   { title: 'Finance', icon: Wallet, items: [
     { label: 'Commissions', to: '/admin/commissions', perm: 'commissions:view' },

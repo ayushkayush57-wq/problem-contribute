@@ -18,5 +18,10 @@ describe('RequireAuth', () => {
   it('sends anonymous users to the matching login', () => { setup({ status: 'anonymous', principal: null }, ['STAFF']); expect(screen.getByText('admin login')).toBeInTheDocument(); });
   it('sends the wrong principal type to login rather than showing the page', () => { setup({ status: 'authenticated', principal: { type: 'CUSTOMER' } }, ['STAFF']); expect(screen.getByText('admin login')).toBeInTheDocument(); });
   it('shows Forbidden when the permission is missing', () => { setup({ status: 'authenticated', principal: { type: 'STAFF' }, staff: {}, can: () => false }, ['STAFF'], 'x:y'); expect(screen.getByRole('alert')).toHaveTextContent(/don’t have access/); });
+  it('sends anonymous partner-area visitors to the partner login', () => {
+    auth.value = { status: 'anonymous', principal: null };
+    render(<MemoryRouter initialEntries={['/p']}><Routes><Route element={<RequireAuth types={['PARTNER']} />}><Route path="/p" element={<p>partner page</p>} /></Route><Route path="/partner/login" element={<p>partner login</p>} /></Routes></MemoryRouter>);
+    expect(screen.getByText('partner login')).toBeInTheDocument();
+  });
   it('renders the page when allowed', () => { setup({ status: 'authenticated', principal: { type: 'STAFF' }, staff: {}, can: () => true }, ['STAFF'], 'x:y'); expect(screen.getByText('secret page')).toBeInTheDocument(); });
 });

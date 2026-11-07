@@ -35,7 +35,13 @@ Guarded (AFFILIATE, INFLUENCER): `/portal/dashboard`, `verification`, `campaigns
 | Operations | `teams`, `lead-workflow`, `notifications`, `integrations`, `system`, `settings`, `maintenance` |
 | Security | `users`, `roles`, `audit` |
 
+| Growth (E16) | `analytics`, `experiments` |
+| Partner operations (E12) | `partner-ops`, `partner-ops/users`, `partner-ops/keys`, `partner-ops/feeds`, `partner-ops/invoices`, `partner-ops/recon` |
+
 Navigation items are filtered by the permissions returned from `GET /admin/me`.
+
+## Partner portal (`/partner/*`, PARTNER principal, password + TOTP)
+`/partner/login`; guarded: `dashboard`, `leads`, `leads/:ref`, `sla`, `products`, `feeds`, `integration` (API keys + webhook console), `invoices`, `statements`, `team`. Affiliate portal additions: `/portal/insights` (daily report + creatives), `/portal/postback`.
 
 ## Not SPA routes (proxied to the API at the public origin)
 `/api/*`, `/r/:code` (tracking redirect), `/sitemap.xml`, `/robots.txt`.

@@ -19,6 +19,8 @@ import { AuditService } from '../audit/audit.service';
 import { classify, ClickBuffer } from './click-buffer.service';
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const;
+/** Affiliate sub-IDs: opaque publisher tags kept in the link's utm JSON and echoed on the landing URL and postbacks. */
+const SUB_KEYS = ['sub1', 'sub2', 'sub3'] as const;
 const UTM_VALUE = /^[A-Za-z0-9_.-]{1,60}$/;
 const MAX_LINKS_PER_PARTICIPANT = 50;
 const B62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
@@ -110,7 +112,7 @@ export class TrackingService {
       throw new ConflictException('Link limit reached');
     const utm: Record<string, string> = {};
     for (const [k, v] of Object.entries(d.utm ?? {})) {
-      if (!(UTM_KEYS as readonly string[]).includes(k) || !UTM_VALUE.test(v))
+      if (![...UTM_KEYS, ...SUB_KEYS].includes(k as never) || !UTM_VALUE.test(v))
         throw new BadRequestException(`Invalid UTM parameter ${k}`);
       utm[k] = v;
     }

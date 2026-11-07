@@ -10,7 +10,7 @@ import { AuthService } from './auth.service';
 
 const TTL_MS = 30 * 60_000;
 const MAX_PER_HOUR = 3;
-const RESETTABLE = ['STAFF', 'AFFILIATE', 'INFLUENCER'] as const;
+const RESETTABLE = ['STAFF', 'AFFILIATE', 'INFLUENCER', 'PARTNER'] as const;
 
 @Injectable()
 export class AccountRecoveryService {
