@@ -371,12 +371,26 @@ export class ContentService implements OnModuleInit {
   }
 
   // ───────────── public ─────────────
-  async publicBySlug(slug: string) {
-    const p = await this.prisma.contentPage.findFirst({
+  async publicBySlug(slug: string, locale?: string) {
+    const page = await this.prisma.contentPage.findFirst({
       where: { slug, status: 'PUBLISHED' },
-      include: { author: { select: { name: true, slug: true, bio: true, credentials: true } } },
+      include: {
+        author: { select: { name: true, slug: true, bio: true, credentials: true } },
+        translations:
+          locale && locale !== 'en' ? { where: { locale, status: 'PUBLISHED' }, take: 1 } : false,
+      },
     });
-    if (!p) return null;
+    if (!page) return null;
+    // A PUBLISHED translation overlays the text fields; absent -> the default-language page (served with locale 'en').
+    const tr = Array.isArray(page.translations) ? page.translations[0] : undefined;
+    const p = tr
+      ? {
+          ...page,
+          title: tr.title,
+          excerpt: tr.excerpt ?? page.excerpt,
+          bodyMarkdown: tr.bodyMarkdown,
+        }
+      : page;
     const crumbs: { name: string; path: string }[] = [{ name: 'Home', path: '/' }];
     if (p.parentSlug) {
       const parent = await this.prisma.contentPage.findFirst({
@@ -392,9 +406,15 @@ export class ContentService implements OnModuleInit {
           select: { slug: true, title: true },
         })
       : [];
+    const available = await this.prisma.contentTranslation.findMany({
+      where: { contentPageId: page.id, status: 'PUBLISHED' },
+      select: { locale: true },
+    });
     return {
       slug: p.slug,
       type: p.type,
+      locale: tr ? tr.locale : 'en',
+      availableLocales: ['en', ...available.map((a) => a.locale)],
       title: p.title,
       excerpt: p.excerpt,
       html: renderMarkdown(p.bodyMarkdown),
@@ -420,7 +440,14 @@ export class ContentService implements OnModuleInit {
   }
 
   /** Public listing: only PUBLISHED, indexable pages; no body, no internal ids or review metadata. */
-  async publicList(q: { type?: ContentType; q?: string; page?: number; pageSize?: number }) {
+  async publicList(q: {
+    type?: ContentType;
+    q?: string;
+    author?: string;
+    category?: string;
+    page?: number;
+    pageSize?: number;
+  }) {
     const page = q.page ?? 1;
     const pageSize = q.pageSize ?? 20;
     const where: Prisma.ContentPageWhereInput = {
@@ -428,8 +455,12 @@ export class ContentService implements OnModuleInit {
       noindex: false,
       ...(q.type ? { type: q.type } : {}),
       ...(q.q ? { title: { contains: q.q, mode: 'insensitive' } } : {}),
+      ...(q.author ? { author: { slug: q.author } } : {}),
+      // "Category" in the CMS is the parent page: pages whose parentSlug is that category page.
+      ...(q.category ? { parentSlug: q.category } : {}),
     };
-    const [rows, total] = await Promise.all([
+    const base: Prisma.ContentPageWhereInput = { status: 'PUBLISHED', noindex: false };
+    const [rows, total, types, authors, parents] = await Promise.all([
       this.prisma.contentPage.findMany({
         where,
         orderBy: [{ publishedAt: { sort: 'desc', nulls: 'last' } }, { slug: 'asc' }],
@@ -441,11 +472,29 @@ export class ContentService implements OnModuleInit {
           excerpt: true,
           type: true,
           publishedAt: true,
-          author: { select: { name: true } },
+          parentSlug: true,
+          author: { select: { name: true, slug: true } },
         },
       }),
       this.prisma.contentPage.count({ where }),
+      this.prisma.contentPage.groupBy({ by: ['type'], where: base, _count: { _all: true } }),
+      this.prisma.author.findMany({
+        where: { pages: { some: base } },
+        select: { slug: true, name: true, credentials: true },
+        orderBy: { name: 'asc' },
+      }),
+      this.prisma.contentPage.groupBy({
+        by: ['parentSlug'],
+        where: { ...base, parentSlug: { not: null } },
+        _count: { _all: true },
+      }),
     ]);
+    const parentPages = parents.length
+      ? await this.prisma.contentPage.findMany({
+          where: { slug: { in: parents.map((x) => x.parentSlug!) }, status: 'PUBLISHED' },
+          select: { slug: true, title: true },
+        })
+      : [];
     return {
       data: rows.map((r) => ({
         slug: r.slug,
@@ -453,9 +502,23 @@ export class ContentService implements OnModuleInit {
         excerpt: r.excerpt,
         type: r.type,
         publishedAt: r.publishedAt,
-        author: r.author ? { name: r.author.name } : null,
+        category: r.parentSlug,
+        author: r.author ? { name: r.author.name, slug: r.author.slug } : null,
       })),
-      meta: { page, pageSize, total },
+      meta: {
+        page,
+        pageSize,
+        total,
+        facets: {
+          types: types.map((t) => ({ type: t.type, count: t._count._all })),
+          authors,
+          categories: parentPages.map((c) => ({
+            slug: c.slug,
+            title: c.title,
+            count: parents.find((x) => x.parentSlug === c.slug)?._count._all ?? 0,
+          })),
+        },
+      },
     };
   }
 
