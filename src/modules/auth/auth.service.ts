@@ -101,6 +101,41 @@ export class AuthService {
     return { mfaToken, mfa: user.mfa.length > 0 ? 'VERIFY' : 'ENROLL' };
   }
 
+  /**
+   * Step 1 for lender / insurer portal users. Same mechanism as staff: password then TOTP (/auth/mfa/*), because partner
+   * users see customer lead data. The dev "password only" shortcut is deliberately NOT honoured here.
+   */
+  async partnerLogin(
+    email: string,
+    password: string,
+    ci: ClientCtx,
+  ): Promise<{ mfaToken: string; mfa: 'ENROLL' | 'VERIFY' }> {
+    const user = await this.prisma.user.findFirst({
+      where: { email: email.toLowerCase(), type: 'PARTNER' },
+      include: {
+        mfa: { where: { type: 'TOTP', confirmedAt: { not: null } } },
+        partnerUsers: { where: { disabledAt: null }, include: { partner: true } },
+      },
+    });
+    this.dummyHash ??= this.hashPassword('dummy-password-for-timing');
+    const ok = await verify(user?.passwordHash ?? (await this.dummyHash), password).catch(
+      () => false,
+    );
+    const locked = !!user && user.lockedUntil !== null && user.lockedUntil > new Date();
+    const member = user?.partnerUsers.find((m) => m.partner.status === 'APPROVED');
+    if (!user || !ok || locked || user.status !== 'ACTIVE' || !member) {
+      if (user && !locked && user.status === 'ACTIVE') await this.registerFailure(user.id);
+      await this.event(locked ? 'LOGIN_LOCKED' : 'LOGIN_FAILED', ci, user?.id, email);
+      throw new UnauthorizedException('Invalid credentials');
+    }
+    await this.event('LOGIN_PASSWORD_OK', ci, user.id, email);
+    const mfaToken = await this.jwt.signAsync(
+      { sub: user.id, use: 'mfa' } satisfies MfaTokenClaims,
+      { expiresIn: MFA_TOKEN_TTL },
+    );
+    return { mfaToken, mfa: user.mfa.length > 0 ? 'VERIFY' : 'ENROLL' };
+  }
+
   /** Re-authentication for sensitive self-service changes (e.g. payout details). Counts failures toward lockout. */
   async confirmPassword(userId: string, password: string, ci: ClientCtx): Promise<void> {
     const u = await this.prisma.user.findUniqueOrThrow({ where: { id: userId } });

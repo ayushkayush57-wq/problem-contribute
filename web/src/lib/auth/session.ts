@@ -1,7 +1,7 @@
 import { API_BASE, http, installAuthBridge } from '@/lib/api/client';
 import axios from 'axios';
 
-export type PrincipalType = 'STAFF' | 'CUSTOMER' | 'AFFILIATE' | 'INFLUENCER';
+export type PrincipalType = 'STAFF' | 'CUSTOMER' | 'AFFILIATE' | 'INFLUENCER' | 'PARTNER';
 export interface Principal { id: string; type: PrincipalType; mfaAt: number | null }
 
 interface Claims { sub: string; typ: PrincipalType; mfa: number | null; exp: number }

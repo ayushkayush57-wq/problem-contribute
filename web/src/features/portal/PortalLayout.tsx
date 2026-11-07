@@ -17,6 +17,8 @@ const NAV = [
   { to: '/portal/links', label: 'Tracking links', icon: Link2 },
   { to: '/portal/content', label: 'Content', icon: PenSquare },
   { to: '/portal/leads', label: 'Leads report', icon: Users },
+  { to: '/portal/insights', label: 'Daily report & creatives', icon: LayoutDashboard },
+  { to: '/portal/postback', label: 'Postback', icon: Link2 },
   { to: '/portal/commissions', label: 'Commissions', icon: Percent },
   { to: '/portal/payouts', label: 'Balance & payouts', icon: Banknote },
   { to: '/portal/verification', label: 'Verification', icon: BadgeCheck },

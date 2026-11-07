@@ -4,7 +4,7 @@ import type { PrincipalType } from './session';
 import { PageSpinner } from '@/components/feedback/feedback';
 import { ShieldAlert } from 'lucide-react';
 
-const LOGIN: Record<PrincipalType, string> = { STAFF: '/admin/login', CUSTOMER: '/login', AFFILIATE: '/portal/login', INFLUENCER: '/portal/login' };
+const LOGIN: Record<PrincipalType, string> = { STAFF: '/admin/login', CUSTOMER: '/login', AFFILIATE: '/portal/login', INFLUENCER: '/portal/login', PARTNER: '/partner/login' };
 /** UX gate only. Every API call is re-authorised by the backend. */
 export function RequireAuth({ types, permission }: { types: PrincipalType[]; permission?: string | string[] }) {
   const { status, principal, can, staff } = useAuth();

@@ -8,7 +8,7 @@ import { Modal } from '@/components/ui/dialog';
 import { ConfirmDialog, StatusBadge } from '@/components/admin/kit';
 import { formatDate } from '@/lib/formatting';
 import { createLink, fetchCampaigns, fetchLinks, fetchMe, fetchQrSvg, qk, revokeLink } from '../api';
-import { UTM_KEYS, cleanUtm, linkState, validateExpiry, validateUtm } from '../logic';
+import { SUB_KEYS, UTM_KEYS, cleanUtm, linkState, validateExpiry, validateUtm } from '../logic';
 import type { TrackingLink } from '../types';
 import { CopyButton, PortalHeader, QueryView, shortId } from '../ui';
 
@@ -52,6 +52,9 @@ function Generator() {
         <fieldset className="sm:col-span-2"><legend className="mb-2 text-sm font-medium text-navy">UTM parameters (optional)</legend>
           <p className="mb-2 text-xs text-muted">Letters, digits, dot, dash, underscore; up to 60 characters. Source and campaign default to your partner ID and the campaign code.</p>
           <div className="grid gap-3 sm:grid-cols-3">{UTM_KEYS.map((k) => <TextField key={k} label={k} value={utm[k] ?? ''} maxLength={60} error={utmErrs[k]} onChange={(e) => setUtm((u) => ({ ...u, [k]: e.target.value }))} />)}</div></fieldset>
+        <fieldset className="sm:col-span-2"><legend className="mb-2 text-sm font-medium text-navy">Sub-IDs (optional)</legend>
+          <p className="mb-2 text-xs text-muted">Your own tags, for example the creative or placement. They are added to the landing URL and returned in postbacks so you can see what converted.</p>
+          <div className="grid gap-3 sm:grid-cols-3">{SUB_KEYS.map((k) => <TextField key={k} label={k} value={utm[k] ?? ''} maxLength={60} error={utmErrs[k]} onChange={(e) => setUtm((u) => ({ ...u, [k]: e.target.value }))} />)}</div></fieldset>
         {m.isError && <p role="alert" className="text-sm text-danger sm:col-span-2">{m.error.message}</p>}
         <div className="sm:col-span-2"><Button type="submit" loading={m.isPending} disabled={!canGen || (touched && !valid)}>Create link</Button></div>
       </form>

@@ -3,10 +3,12 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import { AppProviders } from '@/app/providers/AppProviders';
 import { router } from '@/app/router/router';
+import { initAnalytics } from '@/lib/analytics';
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import './styles/index.css';
 
+initAnalytics(router); // consent-gated route views; a no-op until the visitor accepts analytics cookies
 createRoot(document.getElementById('root')!).render(
   <StrictMode><AppProviders><RouterProvider router={router} /></AppProviders></StrictMode>,
 );

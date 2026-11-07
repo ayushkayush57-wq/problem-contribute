@@ -1,13 +1,15 @@
 import type { Category, Channel, NotificationPref, PortalCampaign, PublisherStatus, Summary, ConversionType } from './types';
 
 export const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const;
+/** Affiliate sub-IDs: opaque tags echoed back on the landing URL and in postbacks. */
+export const SUB_KEYS = ['sub1', 'sub2', 'sub3'] as const;
 export const UTM_RE = /^[A-Za-z0-9_.-]{1,60}$/;
 
 /** Returns an error per offending key. Empty values are ignored (they are simply not sent). */
 export function validateUtm(values: Record<string, string>): Record<string, string> {
   const errs: Record<string, string> = {};
   for (const [k, v] of Object.entries(values)) {
-    if (!(UTM_KEYS as readonly string[]).includes(k)) { errs[k] = 'Not an allowed UTM parameter'; continue; }
+    if (![...UTM_KEYS, ...SUB_KEYS].includes(k as never)) { errs[k] = 'Not an allowed UTM parameter'; continue; }
     const t = v.trim();
     if (t && !UTM_RE.test(t)) errs[k] = 'Use 1-60 letters, digits, dot, dash or underscore';
   }

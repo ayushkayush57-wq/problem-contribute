@@ -44,10 +44,12 @@ describe('route security inventory (e2e)', () => {
         'GET /api/v1/content',
         'GET /api/v1/content/*slug',
         'GET /api/v1/faqs',
+        'GET /api/v1/experiments/:key/assignment',
         'GET /api/v1/files/:token',
         'GET /api/v1/health/live',
         'GET /api/v1/health/ready',
         'GET /api/v1/media/:id',
+        'GET /api/v1/partner/api/v1/leads',
         'GET /api/v1/portal/terms',
         'GET /api/v1/products',
         'GET /api/v1/products/:slug',
@@ -71,7 +73,10 @@ describe('route security inventory (e2e)', () => {
         'POST /api/v1/comparisons',
         'POST /api/v1/customer/auth/otp/request',
         'POST /api/v1/customer/auth/otp/verify',
+        'POST /api/v1/events',
         'POST /api/v1/leads',
+        'POST /api/v1/partner/api/v1/leads/:ref/status',
+        'POST /api/v1/partner/auth/login',
         'POST /api/v1/portal/auth/login',
         'POST /api/v1/portal/register',
         'POST /api/v1/webhooks/partners/:partnerPublicId/events',
@@ -128,6 +133,19 @@ describe('route security inventory (e2e)', () => {
       expect([key(r), r.userTypes]).toEqual([key(r), ['CUSTOMER']]);
   });
 
+  it('partner portal routes are bound to the PARTNER principal; machine API is key-authenticated', () => {
+    const open = new Set([
+      'POST /api/v1/partner/auth/login',
+      'GET /api/v1/partner/api/v1/leads',
+      'POST /api/v1/partner/api/v1/leads/:ref/status',
+    ]);
+    const mine = routes.filter((x) => x.path.startsWith('/api/v1/partner') && !open.has(key(x)));
+    expect(mine.length).toBeGreaterThan(20);
+    for (const r of mine) expect([key(r), r.userTypes]).toEqual([key(r), ['PARTNER']]);
+    for (const r of routes.filter((x) => x.path.startsWith('/api/v1/admin/partner-ops')))
+      expect([key(r), r.permissions.length > 0]).toEqual([key(r), true]);
+  });
+
   it('money, privilege and compliance actions require fresh MFA', () => {
     const mustStepUp = [
       /^POST \/api\/v1\/admin\/payouts\/:id\/approve$/,
@@ -153,6 +171,8 @@ describe('route security inventory (e2e)', () => {
       /^POST \/api\/v1\/admin\/imports\/:id\/(commit|rollback)$/,
       /^PUT \/api\/v1\/admin\/feature-flags\/:key$/,
       /^POST \/api\/v1\/admin\/publishers\/:id\/(approve|activate|suspend|terminate)$/,
+      /^POST \/api\/v1\/admin\/partners\/:id\/users$/,
+      /^POST \/api\/v1\/admin\/partner-ops\/(api-keys|feeds\/:id\/apply|invoices\/:id\/(request-issue|status))/,
     ];
     const missing = routes.filter((r) => mustStepUp.some((re) => re.test(key(r))) && !r.stepUp);
     expect(missing.map(key)).toEqual([]);

@@ -20,6 +20,6 @@ import { PartnerWebhookService } from './partner-webhook.service';
     PartnerWebhookService,
     LeadJobs,
   ],
-  exports: [LeadsService, AssignmentService, PartnerRoutingService],
+  exports: [LeadsService, AssignmentService, PartnerRoutingService, PartnerWebhookService],
 })
 export class LeadsModule {}

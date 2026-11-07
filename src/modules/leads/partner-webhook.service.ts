@@ -50,6 +50,11 @@ export interface PartnerEvent {
   reason?: string;
   /** Outcome amount in paise (e.g. disbursed amount); basis for percentage commissions. */
   amountMinor?: number;
+  /** Free-text evidence (e.g. sanction letter reference) stored on the lead event. */
+  evidence?: string;
+  /** Channel that carried the event (WEBHOOK | PORTAL | API_KEY) and, for the portal, the acting user; audit only. */
+  via?: string;
+  actorRef?: string;
 }
 
 @Injectable()
@@ -116,6 +121,29 @@ export class PartnerWebhookService {
         return { result: 'DUPLICATE' };
       throw e;
     }
+    return this.process(partnerId, ev);
+  }
+
+  /**
+   * Re-applies a stored event (webhook console "replay"). The state machine makes this safe: progress never moves
+   * backwards, so a replay of something already applied is STALE, and one that previously failed can now apply.
+   */
+  async replay(
+    partnerId: string,
+    eventId: string,
+  ): Promise<{ result: 'APPLIED' | 'STALE' | 'IGNORED' }> {
+    const row = await this.prisma.webhookEvent.findUnique({
+      where: { source_eventId: { source: `partner:${partnerId}`, eventId } },
+    });
+    if (!row) throw new BadRequestException('Unknown event');
+    return this.process(partnerId, row.payload as unknown as PartnerEvent);
+  }
+
+  private async process(
+    partnerId: string,
+    ev: PartnerEvent,
+  ): Promise<{ result: 'APPLIED' | 'STALE' | 'IGNORED' }> {
+    const source = `partner:${partnerId}`;
     const finish = async (result: 'APPLIED' | 'STALE' | 'IGNORED') => {
       await this.prisma.webhookEvent.update({
         where: { source_eventId: { source, eventId: ev.eventId } },
@@ -156,7 +184,13 @@ export class PartnerWebhookService {
         to,
         provenance: 'PARTNER',
         reason: ev.reason ?? (to === 'REJECTED_BY_PARTNER' ? 'Rejected by partner' : undefined),
-        metadata: { eventId: ev.eventId, partnerRef: ev.partnerRef ?? null },
+        evidence: ev.evidence,
+        metadata: {
+          eventId: ev.eventId,
+          partnerRef: ev.partnerRef ?? null,
+          via: ev.via ?? 'WEBHOOK',
+          actorRef: ev.actorRef ?? null,
+        },
         tx,
         skipWorkflow: true,
       });
@@ -206,6 +240,7 @@ export class PartnerWebhookService {
       leadRef: b.leadRef.slice(0, 40),
       partnerRef: typeof b.partnerRef === 'string' ? b.partnerRef.slice(0, 100) : undefined,
       reason: typeof b.reason === 'string' ? b.reason.slice(0, 300) : undefined,
+      evidence: typeof b.evidence === 'string' ? b.evidence.slice(0, 500) : undefined,
       amountMinor:
         Number.isSafeInteger(b.amountMinor) &&
         (b.amountMinor as number) > 0 &&

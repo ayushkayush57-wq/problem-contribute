@@ -13,6 +13,8 @@ interface AuthCtx {
   staffMfaEnroll: (mfaToken: string) => Promise<{ secret: string; otpauthUrl: string }>;
   staffMfaVerify: (mfaToken: string, code: string) => Promise<void>;
   portalLogin: (email: string, password: string) => Promise<void>;
+  /** Lender / insurer portal step 1; continue with staffMfaEnroll / staffMfaVerify (same TOTP endpoints). */
+  partnerLogin: (email: string, password: string) => Promise<{ mfaToken: string; mfa: 'ENROLL' | 'VERIFY' }>;
   customerOtpRequest: (phone: string) => Promise<{ expiresInSeconds: number }>;
   customerOtpVerify: (phone: string, code: string, name?: string) => Promise<{ isNew: boolean }>;
   logout: () => Promise<void>;
@@ -59,6 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     staffMfaEnroll: async (mfaToken) => (await http.post('/auth/mfa/enroll', { mfaToken }, { skipAuthRefresh: true } as never)).data,
     staffMfaVerify: async (mfaToken, code) => { qc.clear(); adoptTokenResponse((await http.post('/auth/mfa/verify', { mfaToken, code }, { skipAuthRefresh: true } as never)).data); },
     portalLogin: async (email, password) => { qc.clear(); adoptTokenResponse((await http.post('/portal/auth/login', { email, password }, { skipAuthRefresh: true } as never)).data); },
+    partnerLogin: async (email, password) => (await http.post('/partner/auth/login', { email, password }, { skipAuthRefresh: true } as never)).data,
     customerOtpRequest: (phone) => post('/customer/auth/otp/request', { phone }),
     customerOtpVerify: async (phone, code, name) => {
       qc.clear();
