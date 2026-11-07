@@ -23,6 +23,10 @@ import {
 import { APP_ENV } from '../config/config.module';
 import { Env } from '../config/env';
 import { Msg91Sms } from './sms/msg91.sms';
+import { PUSH_PROVIDERS, PushPort, WhatsAppPort } from './ports';
+import { WhatsAppCloudAdapter } from './messaging/whatsapp.cloud';
+import { WebPushAdapter } from './messaging/webpush';
+import { NullPush, NullWhatsApp, SimulatorPush } from './messaging/simulators';
 
 /** The only SMS adapter selection point. Credentials come from the environment or a mounted secret file, never from code/DB. */
 export function buildSmsProviders(env: Env, simulator: SimulatorSms): SmsPort[] {
@@ -44,6 +48,46 @@ export function buildSmsProviders(env: Env, simulator: SimulatorSms): SmsPort[] 
     ];
   }
   return [simulator]; // dev/test only; validateEnv rejects this in production
+}
+
+/** WhatsApp selection point: cloud adapter, simulator (dev/test only) or none (channel disabled). */
+export function buildWhatsAppProviders(env: Env): WhatsAppPort[] {
+  if (env.WHATSAPP_PROVIDER === 'cloud') {
+    const token = env.WHATSAPP_ACCESS_TOKEN_FILE
+      ? readFileSync(env.WHATSAPP_ACCESS_TOKEN_FILE, 'utf8').trim()
+      : env.WHATSAPP_ACCESS_TOKEN;
+    if (!token || !env.WHATSAPP_PHONE_NUMBER_ID)
+      throw new Error('WhatsApp Cloud API is not fully configured');
+    return [
+      new WhatsAppCloudAdapter({
+        accessToken: token,
+        phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID,
+        baseUrl: env.WHATSAPP_API_BASE,
+        timeoutMs: env.SMS_HTTP_TIMEOUT_MS,
+      }),
+    ];
+  }
+  if (env.WHATSAPP_PROVIDER === 'none') return [new NullWhatsApp()];
+  return [new SimulatorWhatsApp('sim-wa-primary', env)];
+}
+
+export function buildPushProviders(env: Env, sim: SimulatorPush): PushPort[] {
+  if (env.PUSH_PROVIDER === 'webpush') {
+    const pem = env.VAPID_PRIVATE_KEY_FILE
+      ? readFileSync(env.VAPID_PRIVATE_KEY_FILE, 'utf8')
+      : env.VAPID_PRIVATE_KEY;
+    if (!pem || !env.VAPID_PUBLIC_KEY) throw new Error('Web Push is not fully configured');
+    return [
+      new WebPushAdapter({
+        publicKey: env.VAPID_PUBLIC_KEY,
+        privateKeyPem: pem.replace(/\\n/g, '\n'),
+        subject: env.VAPID_SUBJECT,
+        timeoutMs: env.SMS_HTTP_TIMEOUT_MS,
+      }),
+    ];
+  }
+  if (env.PUSH_PROVIDER === 'none') return [new NullPush()];
+  return [sim];
 }
 
 export const LEAD_ADAPTERS = Symbol('LEAD_ADAPTERS');
@@ -76,7 +120,13 @@ export const LEAD_ADAPTERS = Symbol('LEAD_ADAPTERS');
     {
       provide: WHATSAPP_PROVIDERS,
       inject: [APP_ENV],
-      useFactory: (env: Env) => [new SimulatorWhatsApp('sim-wa-primary', env)],
+      useFactory: buildWhatsAppProviders,
+    },
+    SimulatorPush,
+    {
+      provide: PUSH_PROVIDERS,
+      inject: [APP_ENV, SimulatorPush],
+      useFactory: buildPushProviders,
     },
     {
       provide: SMS_PROVIDERS,
@@ -92,6 +142,8 @@ export const LEAD_ADAPTERS = Symbol('LEAD_ADAPTERS');
   exports: [
     EMAIL_PROVIDERS,
     WHATSAPP_PROVIDERS,
+    PUSH_PROVIDERS,
+    SimulatorPush,
     SMS_PROVIDERS,
     PAYMENT_PORT,
     SimulatorPayments,

@@ -48,6 +48,7 @@ import { UsersModule } from './modules/users/users.module';
 import { PartnerPortalModule } from './modules/partner-portal/partner-portal.module';
 import { ProductAnalyticsModule } from './modules/product-analytics/product-analytics.module';
 import { PostbacksModule } from './modules/postbacks/postbacks.module';
+import { CxModule } from './modules/cx/cx.module';
 
 @Module({
   imports: [
@@ -127,6 +128,7 @@ import { PostbacksModule } from './modules/postbacks/postbacks.module';
     CalculatorsModule,
     PartnersModule,
     ProductsModule,
+    CxModule,
     HealthModule,
     PartnerPortalModule,
     ProductAnalyticsModule,

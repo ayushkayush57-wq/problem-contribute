@@ -1,5 +1,6 @@
 import { del, get, http, patch, post, put, type Envelope } from '@/lib/api/client';
-import type { Me, MyApplication, MyLead, NotifPref, PrivacyRequest, PrivacyType, SavedProductRef, TicketCategory, TicketDetail, TicketRow, UserConsent } from './types';
+import type { MyApplicationSummary } from './types-cx';
+import type { Me, MyLead, NotifPref, PrivacyRequest, PrivacyType, SavedProductRef, TicketCategory, TicketDetail, TicketRow, UserConsent } from './types';
 
 export const acc = {
   me: ['account', 'me'] as const, consents: ['account', 'consents'] as const, privacy: ['account', 'privacy'] as const,
@@ -20,7 +21,7 @@ export const unsave = (slug: string) => del(`/me/saved-products/${encodeURICompo
 export interface SavedProductCard { slug: string; name: string; summary: string | null; category: { name: string }; provider: { name: string }; loan?: { minRateBps: number | null; maxAmountMinor: string | null } }
 export const getProductCard = (slug: string) => get<SavedProductCard>(`/products/${encodeURIComponent(slug)}`);
 export const getMyLeads = () => get<MyLead[]>('/me/leads');
-export const getMyApplications = () => get<MyApplication[]>('/me/applications');
+export const getMyApplications = () => get<MyApplicationSummary[]>('/me/applications');
 export async function uploadDocument(appId: string, docType: string, file: File) {
   const fd = new FormData(); fd.append('file', file);
   const r = await http.post<Envelope<{ docType: string; status: string }>>(`/me/applications/${appId}/documents/${encodeURIComponent(docType)}`, fd, { timeout: 60_000 });

@@ -17,6 +17,8 @@ import { amountRange, feeRange, rateRange, tenureText } from '../components/prod
 import { categoryPath } from '../categories';
 import { rupeesToMinor } from '../filters';
 import type { InsuranceDetails, LoanDetails, PublicProduct } from '../types';
+import RequestCallback from '@/components/public/RequestCallback';
+import { aggregateRatingLd, getReviews, QaSection, ReviewsSection, rq } from '../components/ReviewsQa';
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => <section className="rounded-2xl border border-line bg-surface p-6 shadow-card"><h2 className="mb-4 text-xl font-bold">{title}</h2>{children}</section>;
 function Rows({ rows }: { rows: [string, string | null | undefined][] }) {
@@ -84,6 +86,7 @@ const Documents = ({ docs }: { docs: string[] }) => <Section title="Documents re
 export default function ProductDetail() {
   const slug = useParams().slug ?? '';
   const q = useQuery({ queryKey: pk.product(slug), queryFn: () => getProduct(slug), retry: false });
+  const reviewsForLd = useQuery({ queryKey: rq.reviews(slug, 5), queryFn: () => getReviews(slug, 5), enabled: !!q.data, retry: false });
   const related = useQuery({ queryKey: ['public', 'related', q.data?.category.key], enabled: !!q.data, queryFn: () => listProducts({ category: q.data!.category.key, pageSize: 5 }) });
 
   if (q.isLoading) return <Container className="py-10"><Skeleton className="mb-4 h-10 w-1/2" /><Skeleton className="h-64" /></Container>;
@@ -91,8 +94,10 @@ export default function ProductDetail() {
   if (q.isError || !q.data) return <Container className="py-16"><ErrorState error={q.error} onRetry={() => void q.refetch()} /></Container>;
   const p = q.data;
   const cat = { key: p.category.key, vertical: p.category.vertical };
+  const ratingLd = aggregateRatingLd(p.name, reviewsForLd.data?.summary);
   const others = (related.data?.items ?? []).filter((r) => r.slug !== p.slug).slice(0, 3);
   const ld: unknown[] = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: window.location.origin + '/' }, { '@type': 'ListItem', position: 2, name: p.category.name, item: window.location.origin + categoryPath(cat) }, { '@type': 'ListItem', position: 3, name: p.name }] }];
+  if (ratingLd) ld.push(ratingLd);
   if (p.faqs.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 
   return (
@@ -113,6 +118,8 @@ export default function ProductDetail() {
           {p.loan ? <LoanBody l={p.loan} p={p} /> : p.insurance ? <InsBody i={p.insurance} p={p} /> : p.documentsRequired.length > 0 && <Documents docs={p.documentsRequired} />}
           {p.attributes.length > 0 && <Section title={p.loan || p.insurance ? 'More details' : 'Details'}><Rows rows={p.attributes.map((a): [string, string] => [human(a.key), a.value === null ? '' : `${typeof a.value === 'boolean' ? (a.value ? 'Yes' : 'No') : String(a.value)}${a.unit ? ` ${a.unit}` : ''}`])} /></Section>}
           {p.faqs.length > 0 && <section><h2 className="mb-3 text-xl font-bold">Frequently asked questions</h2><FaqAccordion items={p.faqs.map((f, i) => ({ id: String(i), q: f.q, a: f.a }))} /></section>}
+          <ReviewsSection slug={p.slug} />
+          <QaSection slug={p.slug} />
           {p.disclaimers.length > 0 && <Section title="Disclaimers"><ul className="list-disc space-y-2 pl-5 text-sm">{p.disclaimers.map((d, i) => <li key={i}>{d}</li>)}</ul></Section>}
           <Disclosure><Info className="mr-1 inline size-3.5" aria-hidden />{p.notice}{p.dataSource && <> Data source: {p.dataSource}.</>}{p.lastVerifiedAt && <> Last verified {formatDate(p.lastVerifiedAt)}.</>}</Disclosure>
         </div>
@@ -123,6 +130,7 @@ export default function ProductDetail() {
             <p className="mt-3 text-xs text-muted">Sending an enquiry shares your details with us and the provider. It does not guarantee approval.</p>
             {p.lastVerifiedAt && <p className="mt-3 flex items-center gap-1 text-xs text-muted"><BadgeCheck className="size-4" aria-hidden />Last verified {formatDate(p.lastVerifiedAt)}</p>}
           </Card>
+          <Card className="p-5"><p className="text-sm font-semibold text-navy">Prefer to talk?</p><RequestCallback className="mt-2 w-full" productSlug={p.slug} topic={p.category.vertical === 'INSURANCE' ? 'INSURANCE_ENQUIRY' : 'LOAN_ENQUIRY'} /></Card>
           {p.loan && <MiniEmi loan={p.loan} />}
         </aside>
       </div>

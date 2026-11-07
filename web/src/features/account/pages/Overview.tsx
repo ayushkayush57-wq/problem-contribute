@@ -5,6 +5,7 @@ import { Card, Skeleton } from '@/components/ui/primitives';
 import { ErrorState } from '@/components/feedback/feedback';
 import { acc, getMe, getMyApplications, getMyLeads, getSaved, listTickets } from '../api';
 import { isClosed } from '../logic';
+import { cx, getTasks } from '../api-cx';
 import { Page } from './common';
 
 function Tile({ to, icon, label, value, loading, error }: { to: string; icon: React.ReactNode; label: string; value: string | number | undefined; loading: boolean; error: boolean }) {
@@ -25,6 +26,7 @@ export default function Overview() {
   const leads = useQuery({ queryKey: acc.leads, queryFn: getMyLeads });
   const saved = useQuery({ queryKey: acc.saved, queryFn: getSaved });
   const tickets = useQuery({ queryKey: acc.tickets, queryFn: listTickets });
+  const tasks = useQuery({ queryKey: cx.tasks, queryFn: getTasks });
   const active = apps.data?.filter((a) => !isClosed(a.status)).length;
   const actionNeeded = apps.data?.reduce((n, a) => n + a.openRequests.length + a.documents.filter((d) => d.status === 'REQUESTED' || d.status === 'REJECTED' || d.status === 'INFECTED').length, 0);
   return (
@@ -36,7 +38,15 @@ export default function Overview() {
         <Tile to="/account/saved" icon={<Bookmark />} label="Saved products" value={saved.data?.length} loading={saved.isLoading} error={saved.isError} />
         <Tile to="/account/support" icon={<LifeBuoy />} label="Support tickets" value={tickets.data?.filter((t) => t.status !== 'CLOSED' && t.status !== 'RESOLVED').length} loading={tickets.isLoading} error={tickets.isError} />
       </div>
-      {!!actionNeeded && <Card className="mt-5 border-amber-300 p-4 text-sm" role="status"><span className="font-semibold text-warning">Action needed:</span> you have {actionNeeded} document or information request{actionNeeded > 1 ? 's' : ''} waiting. <Link className="font-semibold text-brand hover:underline" to="/account/applications">Review applications</Link></Card>}
+      <section aria-labelledby="tasks-h" className="mt-5">
+        <h2 id="tasks-h" className="mb-2 text-base font-bold text-navy">Your to-do list</h2>
+        {tasks.isLoading ? <Skeleton className="h-16 rounded-xl" /> : tasks.isError ? <ErrorState compact error={tasks.error} onRetry={() => tasks.refetch()} />
+          : tasks.data?.length ? (
+            <Card className="divide-y divide-line border-amber-300 p-0">
+              <ul>{tasks.data.map((t, i) => <li key={`${t.link}-${i}`}><Link to={t.link} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm hover:bg-surface-blue/50"><span><span className="font-semibold text-navy">{t.title}</span>{t.detail && <span className="block text-xs text-muted">{t.detail}</span>}</span><span className="text-xs font-semibold text-brand">Open</span></Link></li>)}</ul>
+            </Card>)
+            : <Card className="p-4 text-sm text-muted">{actionNeeded === 0 || actionNeeded === undefined ? 'Nothing needs your attention right now.' : 'Open your applications to see what is needed.'}</Card>}
+      </section>
       <Card className="mt-5 p-5 text-sm text-ink">
         <p>Looking for something new? <Link className="font-semibold text-brand hover:underline" to="/loans">Browse loans</Link> or try a <Link className="font-semibold text-brand hover:underline" to="/calculators">calculator</Link>.</p>
         <p className="mt-2 text-xs text-muted">Enquiries submitted through our website forms are not linked to your login, so they may not appear in “My enquiries”.</p>

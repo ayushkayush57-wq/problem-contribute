@@ -1,3 +1,4 @@
+import RequestCallback from '@/components/public/RequestCallback';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -173,6 +174,7 @@ function Shell({ title, children }: { title: string; children: React.ReactNode }
       <Helmet><title>{`${title} · Fincaploan`}</title><meta name="robots" content="noindex,follow" /></Helmet>
       <h1 className="mb-4 text-2xl font-extrabold">{title}</h1>
       {children}
+      <div className="mt-6 flex flex-wrap items-center gap-3 rounded-xl bg-surface-blue p-4 text-sm"><span>Would you rather talk to someone?</span><RequestCallback topic="ELIGIBILITY_HELP" /></div>
     </div>
   );
 }
