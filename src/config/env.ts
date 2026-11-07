@@ -78,6 +78,17 @@ export const envSchema = z.object({
   VAPID_PRIVATE_KEY: z.string().min(40).optional(),
   VAPID_PRIVATE_KEY_FILE: z.string().min(1).optional(),
   VAPID_SUBJECT: z.string().min(8).default('mailto:support@fincaploan.example'),
+  /**
+   * Insurance quote adapters. `simulator` (synthetic premiums) is dev/test only and rejected in production;
+   * unset means simulator outside production and live inside it.
+   */
+  INSURANCE_QUOTE_ADAPTERS: z.enum(['simulator', 'live']).default('simulator'),
+  /** Per-insurer deadline for a live quote fan-out. Slower insurers are reported as "did not respond". */
+  QUOTE_FANOUT_TIMEOUT_MS: z.coerce.number().int().min(300).max(30_000).default(6000),
+  /** Identical quote requests are answered from cache for this long (seconds). 0 disables. */
+  QUOTE_CACHE_TTL_SECONDS: z.coerce.number().int().min(0).max(3600).default(300),
+  /** How long a quote stays valid (and selectable). */
+  QUOTE_VALIDITY_MINUTES: z.coerce.number().int().min(5).max(1440).default(60),
   /** HMAC secret for payment-provider callbacks. Unset => callbacks are rejected (fail closed). */
   PAYMENTS_WEBHOOK_SECRET: z.string().min(32).optional(),
   STORAGE_DIR: z.string().default('.storage'),
@@ -142,6 +153,9 @@ export function validateEnv(input: Record<string, unknown>): Env {
     throw new Error(`Invalid environment: ${issues}`);
   }
   const env = parsed.data;
+  // Unset in production means "live"; an explicit simulator in production is rejected below.
+  if (raw.INSURANCE_QUOTE_ADAPTERS === undefined && env.NODE_ENV === 'production')
+    env.INSURANCE_QUOTE_ADAPTERS = 'live';
   const smsProblems: string[] = [];
   if (env.SMS_PROVIDER === 'msg91') {
     if (!env.MSG91_AUTH_KEY && !env.MSG91_AUTH_KEY_FILE)
@@ -179,6 +193,10 @@ export function validateEnv(input: Record<string, unknown>): Env {
     if (env.SMS_PROVIDER === 'simulator')
       problems.push(
         'SMS_PROVIDER=simulator is not allowed in production (customer OTP login would be down); set SMS_PROVIDER=msg91',
+      );
+    if (env.INSURANCE_QUOTE_ADAPTERS === 'simulator')
+      problems.push(
+        'INSURANCE_QUOTE_ADAPTERS=simulator is not allowed in production (synthetic premiums must never reach customers); set INSURANCE_QUOTE_ADAPTERS=live',
       );
     if (env.SWAGGER_ENABLED) problems.push('SWAGGER_ENABLED must be false');
     if (env.DEV_STAFF_PASSWORD_ONLY)

@@ -44,6 +44,10 @@ Validated at boot by `src/config/env.ts` (zod). A bad value stops the process wi
 ## Integrations / storage
 | Variable | Default | Notes |
 |---|---|---|
+| `INSURANCE_QUOTE_ADAPTERS` | simulator (dev/test), live (production) | `simulator` serves synthetic premiums and is **rejected at boot in production**. See `docs/e3-quotes.md`. |
+| `QUOTE_FANOUT_TIMEOUT_MS`, `QUOTE_CACHE_TTL_SECONDS`, `QUOTE_VALIDITY_MINUTES` | 6000 / 300 / 60 | Per-insurer quote deadline; identical-request cache; quote validity. |
+| `THROTTLE_QUOTE_PER_MINUTE`, `THROTTLE_QUOTE_READ_PER_MINUTE` | 20 / 240 | Quote create/select and read rate limits (read lazily). |
+| `QUOTE_SECRET_<REF>` | (unset) | **Secret.** Credential for the quote integration whose `secretRef` is `<REF>` (upper-cased, non-alphanumerics become `_`). |
 | `SMS_PROVIDER` | simulator | `simulator` (dev/test only, **rejected at boot in production**) or `msg91`. Customer OTP login needs a real provider in production. |
 | `MSG91_AUTH_KEY` | (unset) | **Secret.** MSG91 API key (>= 16 chars), sent only in the `authkey` request header. Required when `SMS_PROVIDER=msg91` unless `MSG91_AUTH_KEY_FILE` is set. Inject from the secrets manager; never commit it. |
 | `MSG91_AUTH_KEY_FILE` | (unset) | Path of a mounted secret file holding the key (Docker/Kubernetes secret). Wins over `MSG91_AUTH_KEY`. |

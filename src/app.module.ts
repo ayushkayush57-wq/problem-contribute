@@ -49,6 +49,7 @@ import { PartnerPortalModule } from './modules/partner-portal/partner-portal.mod
 import { ProductAnalyticsModule } from './modules/product-analytics/product-analytics.module';
 import { PostbacksModule } from './modules/postbacks/postbacks.module';
 import { CxModule } from './modules/cx/cx.module';
+import { InsuranceQuotesModule } from './modules/insurance-quotes/insurance-quotes.module';
 
 @Module({
   imports: [
@@ -67,6 +68,8 @@ import { CxModule } from './modules/cx/cx.module';
           paths: [
             'req.headers.authorization',
             'req.headers.cookie',
+            // per-quote bearer token (see insurance-quotes): never log it
+            'req.headers["x-quote-token"]',
             'res.headers["set-cookie"]',
             // route params can carry bearer-style values (signed file tokens); the URL itself is redacted below
             'req.params',
@@ -133,6 +136,7 @@ import { CxModule } from './modules/cx/cx.module';
     PartnerPortalModule,
     ProductAnalyticsModule,
     PostbacksModule,
+    InsuranceQuotesModule,
   ],
   // order matters: throttle -> authenticate -> authorize
   providers: [

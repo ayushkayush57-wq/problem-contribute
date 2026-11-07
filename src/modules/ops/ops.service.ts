@@ -17,6 +17,7 @@ import {
   PUSH_PROVIDERS,
   PushPort,
 } from '../../integrations/ports';
+import { QuoteAdapterRegistry } from '../../integrations/insurance-quotes/registry';
 import { ClickBuffer } from '../tracking/click-buffer.service';
 
 export type Health = 'HEALTHY' | 'DEGRADED' | 'DOWN' | 'IDLE' | 'DISABLED';
@@ -34,6 +35,7 @@ export class OpsService {
     @Inject(PUSH_PROVIDERS) private readonly push: PushPort[],
     @Inject(PAYMENT_PORT) private readonly payments: PaymentPort,
     @Inject(SCANNER_PORT) private readonly scanner: MalwareScannerPort,
+    private readonly quoteAdapters: QuoteAdapterRegistry,
   ) {}
 
   /** Health per partner integration from the last 24h of real delivery outcomes. */
@@ -158,6 +160,10 @@ export class OpsService {
         simulator: this.scanner.provider === 'simulator',
       },
       { kind: 'storage', provider: 'local-disk', simulator: false },
+      ...this.quoteAdapters
+        .list()
+        .filter((a) => a.active)
+        .map((a) => ({ kind: 'insurance-quote', provider: a.key, simulator: a.simulator })),
     ];
     const prod = this.env.NODE_ENV === 'production';
     const warnings: string[] = [];

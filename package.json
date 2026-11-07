@@ -28,7 +28,8 @@
     "loadtest": "node scripts/loadtest.mjs",
     "backup-drill": "ts-node scripts/backup-drill.ts",
     "rotate-keys": "ts-node scripts/rotate-keys.ts",
-    "seed:dev-catalog": "ts-node scripts/seed-dev-catalog.ts"
+    "seed:dev-catalog": "ts-node scripts/seed-dev-catalog.ts",
+    "seed:dev-quotes": "ts-node scripts/seed-dev-quotes.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.7",
