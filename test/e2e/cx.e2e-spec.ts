@@ -15,7 +15,6 @@ import {
 import { OrchestratorService } from '../../src/modules/notifications/orchestrator.service';
 import { Fixtures } from './fixtures';
 import {
-  auth,
   bootApp,
   consentsAll,
   customerLogin,

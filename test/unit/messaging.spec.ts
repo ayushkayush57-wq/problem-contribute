@@ -29,7 +29,6 @@ describe('WhatsAppCloudAdapter (mocked HTTP)', () => {
     const r = await a.sendTemplate(
       '9876543210',
       { templateName: 'lead_received_v1', language: 'en', variables: ['R1'] },
-      { idempotencyKey: 'k' },
     );
     expect(r.providerRef).toBe('wamid.ABC');
     expect(calls[0]!.url).toBe('https://graph.example/v21.0/12345/messages');
@@ -61,7 +60,7 @@ describe('WhatsAppCloudAdapter (mocked HTTP)', () => {
       },
       fake,
     );
-    await expect(a.send('9876543210', 'hi', { idempotencyKey: 'k' })).rejects.toThrow(
+    await expect(a.send('9876543210', 'hi')).rejects.toThrow(
       /responded 400$/,
     );
   });
