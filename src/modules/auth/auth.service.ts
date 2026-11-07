@@ -65,7 +65,7 @@ export class AuthService {
     email: string,
     password: string,
     ci: ClientCtx,
-  ): Promise<{ mfaToken: string; mfa: 'ENROLL' | 'VERIFY' }> {
+  ): Promise<{ mfaToken: string; mfa: 'ENROLL' | 'VERIFY' } | { issued: Issued }> {
     const user = await this.prisma.user.findFirst({
       where: { email: email.toLowerCase(), type: 'STAFF' },
       include: { mfa: { where: { type: 'TOTP', confirmedAt: { not: null } } } },
@@ -83,6 +83,17 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
     await this.event('LOGIN_PASSWORD_OK', ci, user.id, email);
+    if (this.env.DEV_STAFF_PASSWORD_ONLY) {
+      // Local development convenience only (env validation refuses this flag in production). Audited as such.
+      await this.prisma.user.update({
+        where: { id: user.id },
+        data: { failedAttempts: 0, lockedUntil: null, lastLoginAt: new Date() },
+      });
+      const issued = await this.createSession(user.id, user.type, ci, randomUUID(), new Date());
+      await this.event('LOGIN_SUCCESS', ci, user.id, email);
+      await this.audit.record({ actorId: user.id, action: 'auth.login_dev_password_only', ...ci });
+      return { issued };
+    }
     const mfaToken = await this.jwt.signAsync(
       { sub: user.id, use: 'mfa' } satisfies MfaTokenClaims,
       { expiresIn: MFA_TOKEN_TTL },

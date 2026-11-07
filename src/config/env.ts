@@ -21,6 +21,8 @@ export const envSchema = z.object({
   /** Shared rate-limit counters. Unset => per-process limits (fine for one instance, wrong for many). */
   REDIS_URL: z.string().url().optional(),
   WORKER_ENABLED: bool.default(false),
+  /** LOCAL DEVELOPMENT ONLY: staff sign in with email + password, no authenticator, and step-up is skipped. Refused at boot in production. */
+  DEV_STAFF_PASSWORD_ONLY: bool.default(false),
   /** Number of proxy hops in front of the API (LB/CDN). 0 = trust nothing; wrong values break per-IP rate limits. */
   TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
   DB_POOL_MAX: z.coerce.number().int().min(1).max(200).default(10),
@@ -128,6 +130,8 @@ export function validateEnv(raw: Record<string, unknown>): Env {
         'SMS_PROVIDER=simulator is not allowed in production (customer OTP login would be down); set SMS_PROVIDER=msg91',
       );
     if (env.SWAGGER_ENABLED) problems.push('SWAGGER_ENABLED must be false');
+    if (env.DEV_STAFF_PASSWORD_ONLY)
+      problems.push('DEV_STAFF_PASSWORD_ONLY must be false (staff MFA is mandatory in production)');
     if (!env.PUBLIC_BASE_URL.startsWith('https://')) problems.push('PUBLIC_BASE_URL must be https');
     if (env.CORS_ORIGINS.length === 0)
       problems.push('CORS_ORIGINS must list the allowed web origins');

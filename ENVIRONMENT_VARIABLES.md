@@ -64,3 +64,5 @@ Validated at boot by `src/config/env.ts` (zod). A bad value stops the process wi
 | `JOB_BATCH_SIZE` / `JOB_CONCURRENCY` / `JOB_POLL_INTERVAL_MS` | 50 / 10 / 1000 | Worker tuning; idle polling interval only applies when the queue is empty. |
 
 The SMS provider key is the one third-party credential read from the environment (or a mounted secret file) because the OTP path has no per-partner row to hang a `secretRef` on. Other third-party credentials (email, lenders, insurers, payment rail) are **not** environment variables of this codebase: a partner integration stores a `secretRef` pointing at the secrets manager, and adapters resolve it at call time.
+
+| `DEV_STAFF_PASSWORD_ONLY` | `false` | Local development only. `true` lets staff sign in with email + password alone and skips step-up (no authenticator code). Logged as `auth.login_dev_password_only`. **Boot fails in production if true.** |

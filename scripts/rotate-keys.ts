@@ -29,6 +29,14 @@ export const ENCRYPTED_COLUMNS: Target[] = [
   { table: 'payout_profiles', column: 'details_encrypted' },
   { table: 'notification_logs', column: 'to_encrypted' },
   { table: 'notification_logs', column: 'vars_encrypted' },
+  { table: 'eligibility_requests', column: 'inputs_encrypted' },
+  { table: 'insurance_quote_requests', column: 'inputs_encrypted' },
+  { table: 'loan_application_drafts', column: 'draft_encrypted' },
+  { table: 'credit_reports', column: 'payload_encrypted' },
+  { table: 'kyc_records', column: 'payload_encrypted' },
+  { table: 'callback_requests', column: 'phone_encrypted' },
+  { table: 'account_aggregator_consents', column: 'handle_encrypted' },
+  { table: 'push_subscriptions', column: 'keys_encrypted' },
 ];
 
 const BATCH = 500;

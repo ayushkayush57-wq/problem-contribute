@@ -26,7 +26,7 @@ export default function AdminLogin() {
         <img src={symbol} alt="Fincaploan" className="mx-auto mb-4 h-12" />
         <h1 className="text-center text-xl font-extrabold">Staff sign in</h1>
         {step.kind === 'creds' && (
-          <form className="mt-6 space-y-4" onSubmit={(e) => { e.preventDefault(); void run(async () => { const r = await staffLogin(email, password); setPassword(''); if (r.mfa === 'ENROLL') { const en = await staffMfaEnroll(r.mfaToken); setStep({ kind: 'enroll', mfaToken: r.mfaToken, secret: en.secret, url: en.otpauthUrl }); } else setStep({ kind: 'verify', mfaToken: r.mfaToken }); }); }}>
+          <form className="mt-6 space-y-4" onSubmit={(e) => { e.preventDefault(); void run(async () => { const r = await staffLogin(email, password); setPassword(''); if (r.mfa === 'NONE') { done(); return; } if (r.mfa === 'ENROLL') { const en = await staffMfaEnroll(r.mfaToken); setStep({ kind: 'enroll', mfaToken: r.mfaToken, secret: en.secret, url: en.otpauthUrl }); } else setStep({ kind: 'verify', mfaToken: r.mfaToken }); }); }}>
             <TextField label="Work email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
             <TextField label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
             {err && <p role="alert" className="text-sm text-danger">{err}</p>}

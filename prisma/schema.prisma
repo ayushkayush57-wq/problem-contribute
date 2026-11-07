@@ -26,6 +26,7 @@ enum UserType {
   AFFILIATE
   INFLUENCER
   SERVICE
+  PARTNER
 }
 
 enum UserStatus {
@@ -53,6 +54,9 @@ model User {
   mfa       MfaFactor[]
   customer  Customer?
   publisher Publisher?
+
+  partnerUsers       PartnerUser[]
+  inAppNotifications InAppNotification[]
 
   @@map("users")
 }
@@ -333,6 +337,9 @@ model ProductCategory {
   products Product[]
   leads    Lead[]
 
+  eligibilityRequests    EligibilityRequest[]
+  insuranceQuoteRequests InsuranceQuoteRequest[]
+
   @@map("product_categories")
 }
 
@@ -360,6 +367,36 @@ model Partner {
   integrations PartnerIntegration[]
   products     Product[]
   offers       PartnerProduct[]
+
+  // --- PRD wave 1: public lender profile (all nullable) ---
+  logoMediaId           String?     @map("logo_media_id") @db.Uuid
+  lenderKind            LenderKind? @map("lender_kind")
+  rbiLicenceNo          String?     @map("rbi_licence_no")
+  irdaiRegNo            String?     @map("irdai_reg_no")
+  description           String?
+  websiteUrl            String?     @map("website_url")
+  cities                String[]    @default([])
+  grievanceOfficerName  String?     @map("grievance_officer_name")
+  grievanceOfficerEmail String?     @map("grievance_officer_email")
+  grievanceOfficerPhone String?     @map("grievance_officer_phone")
+  customerCarePhone     String?     @map("customer_care_phone")
+  customerCareEmail     String?     @map("customer_care_email")
+  customerCareUrl       String?     @map("customer_care_url")
+  ratingValue           Decimal?    @map("rating_value") @db.Decimal(3, 2)
+  ratingCount           Int?        @map("rating_count")
+  ratingSource          String?     @map("rating_source")
+  ratingAsOf            DateTime?   @map("rating_as_of") @db.Timestamptz
+
+  insurerStats    InsurerStats[]
+  insuranceQuotes InsuranceQuote[]
+  reviews         Review[]
+  partnerUsers    PartnerUser[]
+  apiKeys         PartnerApiKey[]
+  slaPolicy       PartnerSlaPolicy?
+  invoices        PartnerInvoice[]
+  statements      PartnerStatement[]
+  feedRuns        RateFeedRun[]
+  rateSnapshots   RateSnapshot[]
 
   @@index([type, status])
   @@map("partners")
@@ -451,6 +488,18 @@ model Product {
   offers     PartnerProduct[]
   leads      Lead[]
 
+  loanFees          LoanProductFee[]
+  rateSlabs         LoanRateSlab[]
+  eligibilityRules  ProductEligibilityRule[]
+  riders            InsuranceRider[]
+  eligibilityOffers EligibilityOffer[]
+  applicationDrafts LoanApplicationDraft[]
+  insuranceQuotes   InsuranceQuote[]
+  reviews           Review[]
+  questions         ProductQuestion[]
+  priceAlerts       PriceAlert[]
+  rateSnapshots     RateSnapshot[]
+
   @@index([status, enabled, categoryId])
   @@index([partnerId])
   @@map("products")
@@ -458,56 +507,123 @@ model Product {
 
 /// Missing = NULL, never zero. Amounts in paise (minor units); rates in basis points.
 model LoanProductDetails {
-  productId             String   @id @map("product_id") @db.Uuid
-  loanType              String   @map("loan_type")
-  minAmountMinor        BigInt?  @map("min_amount_minor")
-  maxAmountMinor        BigInt?  @map("max_amount_minor")
-  minRateBps            Int?     @map("min_rate_bps")
-  maxRateBps            Int?     @map("max_rate_bps")
-  aprBps                Int?     @map("apr_bps")
-  minTenureMonths       Int?     @map("min_tenure_months")
-  maxTenureMonths       Int?     @map("max_tenure_months")
-  processingFeeBpsMin   Int?     @map("processing_fee_bps_min")
-  processingFeeBpsMax   Int?     @map("processing_fee_bps_max")
-  otherCharges          String?  @map("other_charges")
-  minAge                Int?     @map("min_age")
-  maxAge                Int?     @map("max_age")
-  employmentTypes       String[] @default([]) @map("employment_types")
-  minMonthlyIncomeMinor BigInt?  @map("min_monthly_income_minor")
-  supportedCities       String[] @default([]) @map("supported_cities")
-  repaymentFrequency    String?  @map("repayment_frequency")
-  prepaymentTerms       String?  @map("prepayment_terms")
-  foreclosureTerms      String?  @map("foreclosure_terms")
-  eligibilityNotes      String?  @map("eligibility_notes")
+  productId                String            @id @map("product_id") @db.Uuid
+  loanType                 String            @map("loan_type")
+  minAmountMinor           BigInt?           @map("min_amount_minor")
+  maxAmountMinor           BigInt?           @map("max_amount_minor")
+  minRateBps               Int?              @map("min_rate_bps")
+  maxRateBps               Int?              @map("max_rate_bps")
+  aprBps                   Int?              @map("apr_bps")
+  minTenureMonths          Int?              @map("min_tenure_months")
+  maxTenureMonths          Int?              @map("max_tenure_months")
+  processingFeeBpsMin      Int?              @map("processing_fee_bps_min")
+  processingFeeBpsMax      Int?              @map("processing_fee_bps_max")
+  otherCharges             String?           @map("other_charges")
+  minAge                   Int?              @map("min_age")
+  maxAge                   Int?              @map("max_age")
+  employmentTypes          String[]          @default([]) @map("employment_types")
+  minMonthlyIncomeMinor    BigInt?           @map("min_monthly_income_minor")
+  supportedCities          String[]          @default([]) @map("supported_cities")
+  repaymentFrequency       String?           @map("repayment_frequency")
+  prepaymentTerms          String?           @map("prepayment_terms")
+  foreclosureTerms         String?           @map("foreclosure_terms")
+  eligibilityNotes         String?           @map("eligibility_notes")
   /// Per-loan-type extras (e.g. LTV for gold loans, property type for LAP)
-  extra                 Json     @default("{}")
-  product               Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  extra                    Json              @default("{}")
+  // --- PRD wave 1: catalogue depth (all nullable/defaulted) ---
+  rateType                 LoanRateType?     @map("rate_type")
+  benchmark                String?
+  spreadBps                Int?              @map("spread_bps")
+  aprMinBps                Int?              @map("apr_min_bps")
+  aprMaxBps                Int?              @map("apr_max_bps")
+  minAgeAtMaturity         Int?              @map("min_age_at_maturity")
+  maxAgeAtMaturity         Int?              @map("max_age_at_maturity")
+  minWorkExperienceMonths  Int?              @map("min_work_experience_months")
+  minBusinessVintageMonths Int?              @map("min_business_vintage_months")
+  minTurnoverMinor         BigInt?           @map("min_turnover_minor")
+  minCreditScore           Int?              @map("min_credit_score")
+  minScoreBand             String?           @map("min_score_band")
+  employerCategories       String[]          @default([]) @map("employer_categories")
+  instant                  Boolean?
+  preApprovedAvailable     Boolean?          @map("pre_approved_available")
+  digitalProcess           Boolean?          @map("digital_process")
+  expectedTatHours         Int?              @map("expected_tat_hours")
+  disbursalHours           Int?              @map("disbursal_hours")
+  maxLtvBps                Int?              @map("max_ltv_bps")
+  prepaymentPolicy         PrepaymentPolicy? @map("prepayment_policy")
+  foreclosureChargeBps     Int?              @map("foreclosure_charge_bps")
+  partPaymentRules         String?           @map("part_payment_rules")
+  moratoriumMonths         Int?              @map("moratorium_months")
+  topUpAvailable           Boolean?          @map("top_up_available")
+  balanceTransferEligible  Boolean?          @map("balance_transfer_eligible")
+  segmentFlags             String[]          @default([]) @map("segment_flags")
+  kfsUrl                   String?           @map("kfs_url")
+  sampleAgreementUrl       String?           @map("sample_agreement_url")
+  /// Per-category structured data (gold purity, LAP property types, ...) validated in application code.
+  categoryDetails          Json              @default("{}") @map("category_details")
+  product                  Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@map("loan_product_details")
 }
 
 model InsuranceProductDetails {
-  productId          String   @id @map("product_id") @db.Uuid
-  policyType         String   @map("policy_type")
-  minCoverMinor      BigInt?  @map("min_cover_minor")
-  maxCoverMinor      BigInt?  @map("max_cover_minor")
-  minEntryAge        Int?     @map("min_entry_age")
-  maxEntryAge        Int?     @map("max_entry_age")
-  minTermYears       Int?     @map("min_term_years")
-  maxTermYears       Int?     @map("max_term_years")
-  premiumFrequencies String[] @default([]) @map("premium_frequencies")
+  productId               String    @id @map("product_id") @db.Uuid
+  policyType              String    @map("policy_type")
+  minCoverMinor           BigInt?   @map("min_cover_minor")
+  maxCoverMinor           BigInt?   @map("max_cover_minor")
+  minEntryAge             Int?      @map("min_entry_age")
+  maxEntryAge             Int?      @map("max_entry_age")
+  minTermYears            Int?      @map("min_term_years")
+  maxTermYears            Int?      @map("max_term_years")
+  premiumFrequencies      String[]  @default([]) @map("premium_frequencies")
   /// Indicative only. Never presented as a quote.
-  premiumNote        String?  @map("premium_note")
-  waitingPeriodDays  Int?     @map("waiting_period_days")
-  copayPercent       Int?     @map("copay_percent")
-  deductibleMinor    BigInt?  @map("deductible_minor")
-  roomRentLimit      String?  @map("room_rent_limit")
-  exclusions         String[] @default([])
-  addOns             Json     @default("[]") @map("add_ons")
-  claimProcess       String?  @map("claim_process")
-  renewalTerms       String?  @map("renewal_terms")
-  extra              Json     @default("{}")
-  product            Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  premiumNote             String?   @map("premium_note")
+  waitingPeriodDays       Int?      @map("waiting_period_days")
+  copayPercent            Int?      @map("copay_percent")
+  deductibleMinor         BigInt?   @map("deductible_minor")
+  roomRentLimit           String?   @map("room_rent_limit")
+  exclusions              String[]  @default([])
+  addOns                  Json      @default("[]") @map("add_ons")
+  claimProcess            String?   @map("claim_process")
+  renewalTerms            String?   @map("renewal_terms")
+  extra                   Json      @default("{}")
+  // --- PRD wave 1: insurance depth (all nullable/defaulted) ---
+  uin                     String?
+  claimSettlementRatioBps Int?      @map("claim_settlement_ratio_bps")
+  csrYear                 Int?      @map("csr_year")
+  csrSource               String?   @map("csr_source")
+  incurredClaimRatioBps   Int?      @map("incurred_claim_ratio_bps")
+  solvencyRatioBps        Int?      @map("solvency_ratio_bps")
+  networkHospitalCount    Int?      @map("network_hospital_count")
+  networkGarageCount      Int?      @map("network_garage_count")
+  roomRentLimitText       String?   @map("room_rent_limit_text")
+  ncbBps                  Int?      @map("ncb_bps")
+  noClaimBonusBps         Int?      @map("no_claim_bonus_bps")
+  restorationBenefit      Boolean?  @map("restoration_benefit")
+  preHospDays             Int?      @map("pre_hosp_days")
+  postHospDays            Int?      @map("post_hosp_days")
+  dayCareCount            Int?      @map("day_care_count")
+  ayushCovered            Boolean?  @map("ayush_covered")
+  opdCovered              Boolean?  @map("opd_covered")
+  maternityCovered        Boolean?  @map("maternity_covered")
+  lifelongRenewal         Boolean?  @map("lifelong_renewal")
+  freeLookDays            Int?      @map("free_look_days")
+  minPolicyTermYears      Int?      @map("min_policy_term_years")
+  premiumPaymentTerms     Int[]     @default([]) @map("premium_payment_terms")
+  payoutOptions           String[]  @default([]) @map("payout_options")
+  smokerDifferentiated    Boolean?  @map("smoker_differentiated")
+  tripType                String?   @map("trip_type")
+  geography               String[]  @default([])
+  idvMinMinor             BigInt?   @map("idv_min_minor")
+  idvMaxMinor             BigInt?   @map("idv_max_minor")
+  zeroDepAvailable        Boolean?  @map("zero_dep_available")
+  premiumFromMinor        BigInt?   @map("premium_from_minor")
+  premiumSource           String?   @map("premium_source")
+  premiumAsOf             DateTime? @map("premium_as_of") @db.Timestamptz
+  brochureUrl             String?   @map("brochure_url")
+  policyWordingUrl        String?   @map("policy_wording_url")
+  categoryDetails         Json      @default("{}") @map("category_details")
+  product                 Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@map("insurance_product_details")
 }
@@ -581,6 +697,24 @@ model Customer {
   applications    Application[]
   privacyRequests PrivacyRequest[]
   saved           SavedProduct[]
+
+  eligibilityRequests    EligibilityRequest[]
+  applicationDrafts      LoanApplicationDraft[]
+  creditConsents         CreditConsent[]
+  creditReports          CreditReport[]
+  creditScoreSnapshots   CreditScoreSnapshot[]
+  creditAlerts           CreditAlert[]
+  kycRecords             KycRecord[]
+  aaConsents             AccountAggregatorConsent[]
+  insuranceQuoteRequests InsuranceQuoteRequest[]
+  callbackRequests       CallbackRequest[]
+  channelOptIns          ChannelOptIn[]
+  pushSubscriptions      PushSubscription[]
+  reviews                Review[]
+  questions              ProductQuestion[]
+  priceAlerts            PriceAlert[]
+  referralsMade          Referral[]                 @relation("ReferralReferrer")
+  referredBy             Referral?                  @relation("ReferralReferred")
 
   @@map("customers")
 }
@@ -767,6 +901,9 @@ model Lead {
   attributionRecord AttributionRecord?
   conversionEvents  ConversionEvent[]
 
+  eligibilityRequests EligibilityRequest[]
+  callbackRequests    CallbackRequest[]
+
   @@index([status, assignedUserId])
   @@index([phoneHash, categoryId, createdAt])
   @@index([createdAt])
@@ -942,6 +1079,11 @@ model Application {
   events       ApplicationEvent[]
   documents    ApplicationDocument[]
   infoRequests ApplicationInfoRequest[]
+
+  kycRecords      KycRecord[]
+  esignRequests   ESignRequest[]
+  mandateRequests MandateRequest[]
+  reviews         Review[]
 
   @@index([status, createdAt])
   @@index([customerId])
@@ -1595,6 +1737,8 @@ model ContentPage {
   author    Author?           @relation(fields: [authorId], references: [id])
   revisions ContentRevision[]
 
+  translations ContentTranslation[]
+
   @@index([status, type])
   @@index([status, publishAt])
   @@map("content_pages")
@@ -1837,4 +1981,1069 @@ model PasswordResetToken {
   @@index([userId, createdAt])
   @@index([expiresAt])
   @@map("password_reset_tokens")
+}
+
+// ============================================================================
+// PRD wave 1 (migration prd_wave1): additive data model for catalogue depth,
+// eligibility, credit, KYC/AA, insurance quotes, CX, partner portal, content, analytics.
+// PII (phones, PAN, DOB, income, report payloads) is AES-GCM encrypted in *Encrypted
+// columns; lookups use HMAC blind-index *Hash columns. Money is BigInt paise, rates are Int bps.
+// ============================================================================
+
+// ---------- 1. Loan catalogue depth ----------
+
+enum LoanRateType {
+  FIXED
+  FLOATING
+  REDUCING
+  FLAT
+}
+
+enum PrepaymentPolicy {
+  FREE
+  CHARGEABLE
+  LOCK_IN
+  NOT_ALLOWED
+}
+
+enum LoanFeeKind {
+  PROCESSING
+  PREPAYMENT
+  FORECLOSURE
+  PART_PAYMENT
+  LATE_PAYMENT
+  BOUNCE
+  CONVERSION
+  STAMP_DUTY
+  LEGAL
+  VALUATION
+  DOCUMENTATION
+  INSURANCE
+  CERSAI
+  OTHER
+}
+
+enum RuleStatus {
+  DRAFT
+  ACTIVE
+  RETIRED
+}
+
+enum SlabStatus {
+  DRAFT
+  ACTIVE
+  RETIRED
+}
+
+model LoanProductFee {
+  id            String      @id @default(uuid(7)) @db.Uuid
+  productId     String      @map("product_id") @db.Uuid
+  kind          LoanFeeKind
+  label         String
+  flatMinor     BigInt?     @map("flat_minor")
+  percentBps    Int?        @map("percent_bps")
+  minMinor      BigInt?     @map("min_minor")
+  maxMinor      BigInt?     @map("max_minor")
+  gstApplicable Boolean     @default(true) @map("gst_applicable")
+  /// Free text condition, e.g. "on prepayment within 12 months".
+  appliesWhen   String?     @map("applies_when")
+  /// True when the fee is charged by the platform rather than the lender (must be disclosed separately).
+  platformFee   Boolean     @default(false) @map("platform_fee")
+  sortOrder     Int         @default(0) @map("sort_order")
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+  product       Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, kind])
+  @@map("loan_product_fees")
+}
+
+/// Versioned risk-based pricing grid. A slab applies when every non-null dimension matches.
+model LoanRateSlab {
+  id               String     @id @default(uuid(7)) @db.Uuid
+  productId        String     @map("product_id") @db.Uuid
+  version          Int        @default(1)
+  status           SlabStatus @default(DRAFT)
+  effectiveFrom    DateTime   @map("effective_from") @db.Timestamptz
+  effectiveTo      DateTime?  @map("effective_to") @db.Timestamptz
+  minScore         Int?       @map("min_score")
+  maxScore         Int?       @map("max_score")
+  minIncomeMinor   BigInt?    @map("min_income_minor")
+  employerCategory String?    @map("employer_category")
+  minLtvBps        Int?       @map("min_ltv_bps")
+  maxLtvBps        Int?       @map("max_ltv_bps")
+  minAmountMinor   BigInt?    @map("min_amount_minor")
+  maxAmountMinor   BigInt?    @map("max_amount_minor")
+  minTenureMonths  Int?       @map("min_tenure_months")
+  maxTenureMonths  Int?       @map("max_tenure_months")
+  rateBps          Int        @map("rate_bps")
+  feeBps           Int?       @map("fee_bps")
+  createdBy        String?    @map("created_by") @db.Uuid
+  approvedBy       String?    @map("approved_by") @db.Uuid
+  createdAt        DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime   @updatedAt @map("updated_at") @db.Timestamptz
+  product          Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, status, effectiveFrom])
+  @@map("loan_rate_slabs")
+}
+
+/// Versioned eligibility rule. Non-DRAFT versions are immutable (DB trigger) so past decisions can be replayed.
+model ProductEligibilityRule {
+  id            String             @id @default(uuid(7)) @db.Uuid
+  productId     String             @map("product_id") @db.Uuid
+  version       Int
+  status        RuleStatus         @default(DRAFT)
+  effectiveFrom DateTime?          @map("effective_from") @db.Timestamptz
+  /// Rule engine document (format owned by the eligibility service).
+  rule          Json
+  note          String?
+  createdBy     String?            @map("created_by") @db.Uuid
+  approvedBy    String?            @map("approved_by") @db.Uuid
+  approvedAt    DateTime?          @map("approved_at") @db.Timestamptz
+  createdAt     DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+  product       Product            @relation(fields: [productId], references: [id])
+  offers        EligibilityOffer[]
+
+  @@unique([productId, version])
+  @@index([productId, status])
+  @@map("product_eligibility_rules")
+}
+
+// ---------- 2. Lender profile ----------
+
+enum LenderKind {
+  BANK
+  NBFC
+  FINTECH
+  HFC
+  INSURER
+  OTHER
+}
+
+// ---------- 3. Insurance depth ----------
+
+model InsuranceRider {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  productId   String   @map("product_id") @db.Uuid
+  key         String
+  label       String
+  description String?
+  optional    Boolean  @default(true)
+  premiumNote String?  @map("premium_note")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, key])
+  @@map("insurance_riders")
+}
+
+/// Dated, sourced insurer statistics so claim settlement ratio is never an unattributed number.
+model InsurerStats {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  partnerId        String    @map("partner_id") @db.Uuid
+  /// Financial year start, e.g. 2024 for FY2024-25.
+  year             Int
+  csrIndividualBps Int?      @map("csr_individual_bps")
+  csrGroupBps      Int?      @map("csr_group_bps")
+  icrBps           Int?      @map("icr_bps")
+  solvencyRatioBps Int?      @map("solvency_ratio_bps")
+  source           String
+  sourceUrl        String?   @map("source_url")
+  verifiedAt       DateTime? @map("verified_at") @db.Timestamptz
+  verifiedBy       String?   @map("verified_by") @db.Uuid
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  partner          Partner   @relation(fields: [partnerId], references: [id])
+
+  @@unique([partnerId, year, source])
+  @@map("insurer_stats")
+}
+
+// ---------- 4. Eligibility / offers ----------
+
+enum EligibilityRequestStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  EXPIRED
+}
+
+enum EligibilityVerdict {
+  ELIGIBLE
+  MAYBE
+  NOT_ELIGIBLE
+}
+
+model EligibilityRequest {
+  id                   String                   @id @default(uuid(7)) @db.Uuid
+  publicId             String                   @unique @map("public_id")
+  customerId           String?                  @map("customer_id") @db.Uuid
+  leadId               String?                  @map("lead_id") @db.Uuid
+  vertical             Vertical
+  categoryId           String?                  @map("category_id") @db.Uuid
+  /// Full applicant inputs (income, DOB, PAN-derived data...) as an AES-GCM envelope.
+  inputsEncrypted      String                   @map("inputs_encrypted")
+  /// Non-PII bands for analytics only.
+  incomeBand           String?                  @map("income_band")
+  ageBand              String?                  @map("age_band")
+  scoreBand            String?                  @map("score_band")
+  cityTier             String?                  @map("city_tier")
+  requestedAmountMinor BigInt?                  @map("requested_amount_minor")
+  consentRecordId      String?                  @map("consent_record_id") @db.Uuid
+  creditConsentId      String?                  @map("credit_consent_id") @db.Uuid
+  status               EligibilityRequestStatus @default(PENDING)
+  expiresAt            DateTime                 @map("expires_at") @db.Timestamptz
+  ip                   String?
+  userAgent            String?                  @map("user_agent")
+  createdAt            DateTime                 @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt            DateTime                 @updatedAt @map("updated_at") @db.Timestamptz
+  customer             Customer?                @relation(fields: [customerId], references: [id])
+  lead                 Lead?                    @relation(fields: [leadId], references: [id])
+  category             ProductCategory?         @relation(fields: [categoryId], references: [id])
+  offers               EligibilityOffer[]
+
+  @@index([customerId, createdAt])
+  @@index([leadId])
+  @@index([status, createdAt])
+  @@index([expiresAt])
+  @@map("eligibility_requests")
+}
+
+/// Immutable result of one rule evaluation (append-only) so every shown offer is reproducible.
+model EligibilityOffer {
+  id                    String                  @id @default(uuid(7)) @db.Uuid
+  requestId             String                  @map("request_id") @db.Uuid
+  productId             String                  @map("product_id") @db.Uuid
+  status                EligibilityVerdict
+  /// [{code, message, passed}] explaining the verdict
+  reasons               Json                    @default("[]")
+  indicativeAmountMinor BigInt?                 @map("indicative_amount_minor")
+  indicativeRateBps     Int?                    @map("indicative_rate_bps")
+  indicativeAprBps      Int?                    @map("indicative_apr_bps")
+  indicativeEmiMinor    BigInt?                 @map("indicative_emi_minor")
+  tenureMonths          Int?                    @map("tenure_months")
+  matchScore            Int?                    @map("match_score")
+  rank                  Int?
+  sponsored             Boolean                 @default(false)
+  ruleVersionId         String?                 @map("rule_version_id") @db.Uuid
+  computedAt            DateTime                @default(now()) @map("computed_at") @db.Timestamptz
+  request               EligibilityRequest      @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  product               Product                 @relation(fields: [productId], references: [id])
+  ruleVersion           ProductEligibilityRule? @relation(fields: [ruleVersionId], references: [id])
+  drafts                LoanApplicationDraft[]
+
+  @@index([requestId, rank])
+  @@index([productId, computedAt])
+  @@map("eligibility_offers")
+}
+
+enum DraftStage {
+  OFFER_SELECTED
+  DETAILS
+  KYC
+  DOCUMENTS
+  REVIEW
+  SUBMITTED
+  ABANDONED
+}
+
+model LoanApplicationDraft {
+  id              String            @id @default(uuid(7)) @db.Uuid
+  publicId        String            @unique @map("public_id")
+  customerId      String            @map("customer_id") @db.Uuid
+  productId       String            @map("product_id") @db.Uuid
+  offerId         String?           @map("offer_id") @db.Uuid
+  stage           DraftStage        @default(OFFER_SELECTED)
+  draftEncrypted  String?           @map("draft_encrypted")
+  /// sha256 of the resume token sent via SMS/email; the token itself is never stored.
+  resumeTokenHash String?           @unique @map("resume_token_hash")
+  applicationId   String?           @map("application_id") @db.Uuid
+  expiresAt       DateTime          @map("expires_at") @db.Timestamptz
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  customer        Customer          @relation(fields: [customerId], references: [id])
+  product         Product           @relation(fields: [productId], references: [id])
+  offer           EligibilityOffer? @relation(fields: [offerId], references: [id])
+
+  @@index([customerId, stage])
+  @@index([expiresAt])
+  @@map("loan_application_drafts")
+}
+
+// ---------- 5. Credit report ----------
+
+enum CreditBureau {
+  CIBIL
+  EXPERIAN
+  EQUIFAX
+  CRIF
+}
+
+enum CreditProviderMode {
+  SIMULATOR
+  LIVE
+}
+
+model CreditConsent {
+  id          String         @id @default(uuid(7)) @db.Uuid
+  customerId  String         @map("customer_id") @db.Uuid
+  bureau      CreditBureau
+  purpose     String
+  textVersion String         @map("text_version")
+  grantedAt   DateTime       @default(now()) @map("granted_at") @db.Timestamptz
+  withdrawnAt DateTime?      @map("withdrawn_at") @db.Timestamptz
+  ip          String?
+  userAgent   String?        @map("user_agent")
+  /// Evidence of what was shown/agreed (consent text hash, checkbox ids...).
+  artefact    Json           @default("{}")
+  customer    Customer       @relation(fields: [customerId], references: [id])
+  reports     CreditReport[]
+
+  @@index([customerId, bureau, grantedAt])
+  @@map("credit_consents")
+}
+
+model CreditReport {
+  id               String             @id @default(uuid(7)) @db.Uuid
+  publicId         String             @unique @map("public_id")
+  customerId       String             @map("customer_id") @db.Uuid
+  consentId        String             @map("consent_id") @db.Uuid
+  bureau           CreditBureau
+  mode             CreditProviderMode @default(SIMULATOR)
+  score            Int?
+  scoreBand        String?            @map("score_band")
+  /// Full bureau payload (tradelines, enquiries, PAN...) AES-GCM encrypted.
+  payloadEncrypted String             @map("payload_encrypted")
+  /// Derived, non-identifying score factors for display.
+  factors          Json               @default("[]")
+  softPull         Boolean            @default(true) @map("soft_pull")
+  fetchedAt        DateTime           @default(now()) @map("fetched_at") @db.Timestamptz
+  expiresAt        DateTime           @map("expires_at") @db.Timestamptz
+  customer         Customer           @relation(fields: [customerId], references: [id])
+  consent          CreditConsent      @relation(fields: [consentId], references: [id])
+
+  @@index([customerId, bureau, fetchedAt])
+  @@index([expiresAt])
+  @@map("credit_reports")
+}
+
+/// Append-only score history for monitoring charts.
+model CreditScoreSnapshot {
+  id         String       @id @default(uuid(7)) @db.Uuid
+  customerId String       @map("customer_id") @db.Uuid
+  bureau     CreditBureau
+  score      Int
+  at         DateTime     @default(now()) @db.Timestamptz
+  customer   Customer     @relation(fields: [customerId], references: [id])
+
+  @@index([customerId, at])
+  @@map("credit_score_snapshots")
+}
+
+model CreditAlert {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  customerId String    @map("customer_id") @db.Uuid
+  kind       String
+  payload    Json      @default("{}")
+  readAt     DateTime? @map("read_at") @db.Timestamptz
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  customer   Customer  @relation(fields: [customerId], references: [id])
+
+  @@index([customerId, readAt, createdAt])
+  @@map("credit_alerts")
+}
+
+// ---------- 6. KYC / AA / e-sign / e-mandate ----------
+
+enum KycKind {
+  PAN
+  AADHAAR_XML
+  DIGILOCKER
+  VIDEO_KYC
+  BANK_PENNYDROP
+}
+
+enum KycStatus {
+  PENDING
+  IN_PROGRESS
+  VERIFIED
+  FAILED
+  EXPIRED
+}
+
+model KycRecord {
+  id               String       @id @default(uuid(7)) @db.Uuid
+  applicationId    String?      @map("application_id") @db.Uuid
+  customerId       String       @map("customer_id") @db.Uuid
+  kind             KycKind
+  status           KycStatus    @default(PENDING)
+  providerRef      String?      @map("provider_ref")
+  /// Display-safe summary only (masked PAN "ABCxxxx1Z", name match score...). Never raw identifiers.
+  maskedSummary    Json         @default("{}") @map("masked_summary")
+  payloadEncrypted String?      @map("payload_encrypted")
+  failureReason    String?      @map("failure_reason")
+  verifiedAt       DateTime?    @map("verified_at") @db.Timestamptz
+  expiresAt        DateTime?    @map("expires_at") @db.Timestamptz
+  createdAt        DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime     @updatedAt @map("updated_at") @db.Timestamptz
+  application      Application? @relation(fields: [applicationId], references: [id])
+  customer         Customer     @relation(fields: [customerId], references: [id])
+
+  @@index([customerId, kind, status])
+  @@index([applicationId])
+  @@index([status, createdAt])
+  @@map("kyc_records")
+}
+
+enum AaConsentStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+  REVOKED
+  EXPIRED
+}
+
+model AccountAggregatorConsent {
+  id              String                  @id @default(uuid(7)) @db.Uuid
+  customerId      String                  @map("customer_id") @db.Uuid
+  applicationId   String?                 @map("application_id") @db.Uuid
+  /// AA handle (e.g. name@aa) is PII: stored encrypted, with its blind index.
+  handleEncrypted String                  @map("handle_encrypted")
+  handleHash      String                  @map("handle_hash")
+  consentId       String?                 @unique @map("consent_id")
+  status          AaConsentStatus         @default(PENDING)
+  purposeCode     String                  @map("purpose_code")
+  fiTypes         String[]                @default([]) @map("fi_types")
+  fetchFrom       DateTime?               @map("fetch_from") @db.Timestamptz
+  fetchTo         DateTime?               @map("fetch_to") @db.Timestamptz
+  createdAt       DateTime                @default(now()) @map("created_at") @db.Timestamptz
+  revokedAt       DateTime?               @map("revoked_at") @db.Timestamptz
+  customer        Customer                @relation(fields: [customerId], references: [id])
+  analyses        BankStatementAnalysis[]
+
+  @@index([customerId, status])
+  @@index([handleHash])
+  @@map("account_aggregator_consents")
+}
+
+model BankStatementAnalysis {
+  id        String                   @id @default(uuid(7)) @db.Uuid
+  consentId String                   @map("consent_id") @db.Uuid
+  /// {monthlyIncomeMinor, emiObligationMinor, bounceCount, avgBalanceMinor, ...} derived figures only.
+  summary   Json
+  fetchedAt DateTime                 @default(now()) @map("fetched_at") @db.Timestamptz
+  consent   AccountAggregatorConsent @relation(fields: [consentId], references: [id])
+
+  @@index([consentId, fetchedAt])
+  @@map("bank_statement_analyses")
+}
+
+enum SignStatus {
+  PENDING
+  SENT
+  SIGNED
+  DECLINED
+  EXPIRED
+  FAILED
+}
+
+model ESignRequest {
+  id            String      @id @default(uuid(7)) @db.Uuid
+  applicationId String      @map("application_id") @db.Uuid
+  provider      String
+  status        SignStatus  @default(PENDING)
+  documentRef   String?     @map("document_ref")
+  providerRef   String?     @map("provider_ref")
+  signedAt      DateTime?   @map("signed_at") @db.Timestamptz
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+  application   Application @relation(fields: [applicationId], references: [id])
+
+  @@index([applicationId, status])
+  @@map("esign_requests")
+}
+
+enum MandateKind {
+  ENACH
+  UPI_AUTOPAY
+}
+
+enum MandateStatus {
+  PENDING
+  REGISTERED
+  ACTIVE
+  FAILED
+  CANCELLED
+}
+
+model MandateRequest {
+  id             String        @id @default(uuid(7)) @db.Uuid
+  applicationId  String        @map("application_id") @db.Uuid
+  kind           MandateKind
+  status         MandateStatus @default(PENDING)
+  /// Display-safe bank label, e.g. "HDFC xxxx1234".
+  bankMasked     String?       @map("bank_masked")
+  providerRef    String?       @map("provider_ref")
+  maxAmountMinor BigInt?       @map("max_amount_minor")
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+  application    Application   @relation(fields: [applicationId], references: [id])
+
+  @@index([applicationId, status])
+  @@map("mandate_requests")
+}
+
+// ---------- 7. Insurance quotes ----------
+
+enum QuoteRequestStatus {
+  PENDING
+  QUOTED
+  PARTIAL
+  FAILED
+  EXPIRED
+}
+
+enum QuoteStatus {
+  PENDING
+  QUOTED
+  DECLINED
+  REFERRED
+  ERROR
+  EXPIRED
+}
+
+model InsuranceQuoteRequest {
+  id              String             @id @default(uuid(7)) @db.Uuid
+  publicId        String             @unique @map("public_id")
+  vertical        Vertical           @default(INSURANCE)
+  categoryId      String?            @map("category_id") @db.Uuid
+  customerId      String?            @map("customer_id") @db.Uuid
+  inputsEncrypted String             @map("inputs_encrypted")
+  ageBand         String?            @map("age_band")
+  cityTier        String?            @map("city_tier")
+  coverBand       String?            @map("cover_band")
+  consentRecordId String?            @map("consent_record_id") @db.Uuid
+  status          QuoteRequestStatus @default(PENDING)
+  expiresAt       DateTime           @map("expires_at") @db.Timestamptz
+  ip              String?
+  userAgent       String?            @map("user_agent")
+  createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+  category        ProductCategory?   @relation(fields: [categoryId], references: [id])
+  customer        Customer?          @relation(fields: [customerId], references: [id])
+  quotes          InsuranceQuote[]
+
+  @@index([customerId, createdAt])
+  @@index([status, createdAt])
+  @@index([expiresAt])
+  @@map("insurance_quote_requests")
+}
+
+model InsuranceQuote {
+  id               String                @id @default(uuid(7)) @db.Uuid
+  requestId        String                @map("request_id") @db.Uuid
+  productId        String?               @map("product_id") @db.Uuid
+  insurerPartnerId String                @map("insurer_partner_id") @db.Uuid
+  status           QuoteStatus           @default(PENDING)
+  premiumMinor     BigInt?               @map("premium_minor")
+  sumInsuredMinor  BigInt?               @map("sum_insured_minor")
+  termYears        Int?                  @map("term_years")
+  /// {basePremium, gst, riders:[...], discounts:[...]}
+  breakdown        Json                  @default("{}")
+  /// Canonical feature list normalised across insurers for side-by-side comparison.
+  features         Json                  @default("{}")
+  responseRef      String?               @map("response_ref")
+  adapterKey       String                @map("adapter_key")
+  simulated        Boolean               @default(true)
+  quotedAt         DateTime?             @map("quoted_at") @db.Timestamptz
+  expiresAt        DateTime?             @map("expires_at") @db.Timestamptz
+  createdAt        DateTime              @default(now()) @map("created_at") @db.Timestamptz
+  request          InsuranceQuoteRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  product          Product?              @relation(fields: [productId], references: [id])
+  insurer          Partner               @relation(fields: [insurerPartnerId], references: [id])
+
+  @@index([requestId, status])
+  @@index([insurerPartnerId])
+  @@index([productId])
+  @@map("insurance_quotes")
+}
+
+// ---------- 8. Customer experience ----------
+
+enum CallbackStatus {
+  QUEUED
+  SCHEDULED
+  ATTEMPTED
+  DONE
+  CANCELLED
+}
+
+model CallbackRequest {
+  id                String         @id @default(uuid(7)) @db.Uuid
+  publicId          String         @unique @map("public_id")
+  customerId        String?        @map("customer_id") @db.Uuid
+  leadId            String?        @map("lead_id") @db.Uuid
+  phoneEncrypted    String         @map("phone_encrypted")
+  phoneHash         String         @map("phone_hash")
+  phoneLast4        String         @map("phone_last4")
+  preferredLanguage String?        @map("preferred_language")
+  windowStart       DateTime?      @map("window_start") @db.Timestamptz
+  windowEnd         DateTime?      @map("window_end") @db.Timestamptz
+  topic             String?
+  status            CallbackStatus @default(QUEUED)
+  attempts          Int            @default(0)
+  assignedUserId    String?        @map("assigned_user_id") @db.Uuid
+  consentRecordId   String?        @map("consent_record_id") @db.Uuid
+  notes             String?
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+  customer          Customer?      @relation(fields: [customerId], references: [id])
+  lead              Lead?          @relation(fields: [leadId], references: [id])
+
+  @@index([status, windowStart])
+  @@index([assignedUserId, status])
+  @@index([phoneHash, createdAt])
+  @@index([customerId])
+  @@map("callback_requests")
+}
+
+enum OptInChannel {
+  WHATSAPP
+  SMS
+  EMAIL
+  PUSH
+  VOICE
+}
+
+model ChannelOptIn {
+  id         String       @id @default(uuid(7)) @db.Uuid
+  userId     String?      @map("user_id") @db.Uuid
+  customerId String?      @map("customer_id") @db.Uuid
+  channel    OptInChannel
+  /// TRANSACTIONAL | MARKETING | REMINDERS | CREDIT_ALERTS ...
+  purpose    String
+  optedInAt  DateTime     @default(now()) @map("opted_in_at") @db.Timestamptz
+  optedOutAt DateTime?    @map("opted_out_at") @db.Timestamptz
+  source     String
+  proof      Json         @default("{}")
+  customer   Customer?    @relation(fields: [customerId], references: [id])
+
+  @@index([customerId, channel, purpose])
+  @@index([userId, channel, purpose])
+  @@map("channel_opt_ins")
+}
+
+model PushSubscription {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  customerId    String    @map("customer_id") @db.Uuid
+  /// sha256 of the push endpoint URL (dedupe key); the endpoint itself lives in keysEncrypted.
+  endpointHash  String    @unique @map("endpoint_hash")
+  keysEncrypted String    @map("keys_encrypted")
+  userAgent     String?   @map("user_agent")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  lastUsedAt    DateTime? @map("last_used_at") @db.Timestamptz
+  revokedAt     DateTime? @map("revoked_at") @db.Timestamptz
+  customer      Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@map("push_subscriptions")
+}
+
+model InAppNotification {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  kind      String
+  title     String
+  body      String?
+  link      String?
+  readAt    DateTime? @map("read_at") @db.Timestamptz
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+  @@map("in_app_notifications")
+}
+
+enum ModerationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Review {
+  id               String           @id @default(uuid(7)) @db.Uuid
+  publicId         String           @unique @map("public_id")
+  customerId       String           @map("customer_id") @db.Uuid
+  applicationId    String?          @map("application_id") @db.Uuid
+  /// Opaque reference for insurance policies bought off-platform/post-sale.
+  policyRef        String?          @map("policy_ref")
+  productId        String?          @map("product_id") @db.Uuid
+  partnerId        String?          @map("partner_id") @db.Uuid
+  rating           Int
+  title            String?
+  body             String?
+  status           ModerationStatus @default(PENDING)
+  verifiedPurchase Boolean          @default(false) @map("verified_purchase")
+  moderatedBy      String?          @map("moderated_by") @db.Uuid
+  moderatedAt      DateTime?        @map("moderated_at") @db.Timestamptz
+  rejectionReason  String?          @map("rejection_reason")
+  partnerReply     String?          @map("partner_reply")
+  partnerRepliedBy String?          @map("partner_replied_by") @db.Uuid
+  partnerRepliedAt DateTime?        @map("partner_replied_at") @db.Timestamptz
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+  customer         Customer         @relation(fields: [customerId], references: [id])
+  application      Application?     @relation(fields: [applicationId], references: [id])
+  product          Product?         @relation(fields: [productId], references: [id])
+  partner          Partner?         @relation(fields: [partnerId], references: [id])
+
+  @@index([productId, status, createdAt])
+  @@index([partnerId, status, createdAt])
+  @@index([status, createdAt])
+  @@index([customerId])
+  @@map("reviews")
+}
+
+model ProductQuestion {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  publicId    String           @unique @map("public_id")
+  productId   String           @map("product_id") @db.Uuid
+  askedBy     String?          @map("asked_by") @db.Uuid
+  body        String
+  status      ModerationStatus @default(PENDING)
+  moderatedBy String?          @map("moderated_by") @db.Uuid
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  product     Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customer    Customer?        @relation(fields: [askedBy], references: [id])
+  answers     ProductAnswer[]
+
+  @@index([productId, status, createdAt])
+  @@index([status, createdAt])
+  @@map("product_questions")
+}
+
+model ProductAnswer {
+  id             String           @id @default(uuid(7)) @db.Uuid
+  questionId     String           @map("question_id") @db.Uuid
+  body           String
+  /// PARTNER | STAFF
+  answeredByType String           @map("answered_by_type")
+  answeredBy     String?          @map("answered_by") @db.Uuid
+  partnerId      String?          @map("partner_id") @db.Uuid
+  status         ModerationStatus @default(PENDING)
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  question       ProductQuestion  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId, status])
+  @@map("product_answers")
+}
+
+model PriceAlert {
+  id             String       @id @default(uuid(7)) @db.Uuid
+  customerId     String       @map("customer_id") @db.Uuid
+  productId      String?      @map("product_id") @db.Uuid
+  categoryId     String?      @map("category_id") @db.Uuid
+  /// Notify when the watched rate/premium drops by at least this many bps.
+  thresholdBps   Int          @map("threshold_bps")
+  channel        OptInChannel @default(EMAIL)
+  active         Boolean      @default(true)
+  lastNotifiedAt DateTime?    @map("last_notified_at") @db.Timestamptz
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  customer       Customer     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  product        Product?     @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([customerId, active])
+  @@index([productId, active])
+  @@map("price_alerts")
+}
+
+enum ReferralStatus {
+  INVITED
+  SIGNED_UP
+  QUALIFIED
+  REWARDED
+  REJECTED
+}
+
+model Referral {
+  id                 String         @id @default(uuid(7)) @db.Uuid
+  referrerCustomerId String         @map("referrer_customer_id") @db.Uuid
+  code               String         @unique
+  referredCustomerId String?        @unique @map("referred_customer_id") @db.Uuid
+  status             ReferralStatus @default(INVITED)
+  rewardMinor        BigInt?        @map("reward_minor")
+  createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+  referrer           Customer       @relation("ReferralReferrer", fields: [referrerCustomerId], references: [id])
+  referred           Customer?      @relation("ReferralReferred", fields: [referredCustomerId], references: [id])
+
+  @@index([referrerCustomerId, status])
+  @@map("referrals")
+}
+
+// ---------- 9. Partner portal ----------
+
+enum PartnerUserRole {
+  OWNER
+  ADMIN
+  OPS
+  VIEWER
+}
+
+model PartnerUser {
+  id         String          @id @default(uuid(7)) @db.Uuid
+  userId     String          @map("user_id") @db.Uuid
+  partnerId  String          @map("partner_id") @db.Uuid
+  role       PartnerUserRole @default(VIEWER)
+  createdBy  String?         @map("created_by") @db.Uuid
+  createdAt  DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  disabledAt DateTime?       @map("disabled_at") @db.Timestamptz
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  partner    Partner         @relation(fields: [partnerId], references: [id])
+
+  @@unique([userId, partnerId])
+  @@index([partnerId, role])
+  @@map("partner_users")
+}
+
+model PartnerApiKey {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  partnerId  String    @map("partner_id") @db.Uuid
+  name       String
+  /// Public, non-secret key prefix shown in the UI and used for lookup.
+  prefix     String    @unique
+  /// sha256 of the full key; the key is shown once at creation.
+  hash       String    @unique
+  scopes     String[]  @default([])
+  createdBy  String?   @map("created_by") @db.Uuid
+  expiresAt  DateTime? @map("expires_at") @db.Timestamptz
+  lastUsedAt DateTime? @map("last_used_at") @db.Timestamptz
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  partner    Partner   @relation(fields: [partnerId], references: [id])
+
+  @@index([partnerId, revokedAt])
+  @@map("partner_api_keys")
+}
+
+model PartnerSlaPolicy {
+  id                 String   @id @default(uuid(7)) @db.Uuid
+  partnerId          String   @unique @map("partner_id") @db.Uuid
+  firstResponseHours Int?     @map("first_response_hours")
+  decisionHours      Int?     @map("decision_hours")
+  dailyLeadCap       Int?     @map("daily_lead_cap")
+  monthlyLeadCap     Int?     @map("monthly_lead_cap")
+  /// Extra caps/terms owned by the partner-portal service.
+  caps               Json     @default("{}")
+  updatedBy          String?  @map("updated_by") @db.Uuid
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  partner            Partner  @relation(fields: [partnerId], references: [id])
+
+  @@map("partner_sla_policies")
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PAID
+  DISPUTED
+  VOID
+}
+
+model PartnerInvoice {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  publicId    String        @unique @map("public_id")
+  partnerId   String        @map("partner_id") @db.Uuid
+  /// Billing month, "YYYY-MM".
+  period      String
+  status      InvoiceStatus @default(DRAFT)
+  amountMinor BigInt        @default(0) @map("amount_minor")
+  gstMinor    BigInt        @default(0) @map("gst_minor")
+  lines       Json          @default("[]")
+  issuedAt    DateTime?     @map("issued_at") @db.Timestamptz
+  paidAt      DateTime?     @map("paid_at") @db.Timestamptz
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+  partner     Partner       @relation(fields: [partnerId], references: [id])
+
+  @@unique([partnerId, period])
+  @@index([status, period])
+  @@map("partner_invoices")
+}
+
+enum ReconStatus {
+  UPLOADED
+  MATCHING
+  MATCHED
+  MISMATCHED
+  RESOLVED
+}
+
+model PartnerStatement {
+  id              String      @id @default(uuid(7)) @db.Uuid
+  partnerId       String      @map("partner_id") @db.Uuid
+  period          String
+  uploadedFileRef String      @map("uploaded_file_ref")
+  reconStatus     ReconStatus @default(UPLOADED) @map("recon_status")
+  summary         Json        @default("{}")
+  uploadedBy      String?     @map("uploaded_by") @db.Uuid
+  createdAt       DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+  partner         Partner     @relation(fields: [partnerId], references: [id])
+
+  @@index([partnerId, period])
+  @@index([reconStatus])
+  @@map("partner_statements")
+}
+
+enum FeedRunStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  PARTIAL
+  FAILED
+}
+
+model RateFeedRun {
+  id         String        @id @default(uuid(7)) @db.Uuid
+  partnerId  String        @map("partner_id") @db.Uuid
+  /// RATES | FEES | PRODUCTS | AVAILABILITY
+  kind       String
+  status     FeedRunStatus @default(PENDING)
+  rowsOk     Int           @default(0) @map("rows_ok")
+  rowsFailed Int           @default(0) @map("rows_failed")
+  fileRef    String?       @map("file_ref")
+  errors     Json          @default("[]")
+  createdBy  String?       @map("created_by") @db.Uuid
+  createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  finishedAt DateTime?     @map("finished_at") @db.Timestamptz
+  partner    Partner       @relation(fields: [partnerId], references: [id])
+
+  @@index([partnerId, createdAt])
+  @@index([status, createdAt])
+  @@map("rate_feed_runs")
+}
+
+// ---------- 10. Content / SEO ----------
+
+enum TranslationStatus {
+  DRAFT
+  REVIEW
+  PUBLISHED
+}
+
+model GlossaryTerm {
+  id         String            @id @default(uuid(7)) @db.Uuid
+  slug       String
+  locale     String            @default("en")
+  term       String
+  definition String
+  status     TranslationStatus @default(DRAFT)
+  createdBy  String?           @map("created_by") @db.Uuid
+  updatedBy  String?           @map("updated_by") @db.Uuid
+  createdAt  DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([slug, locale])
+  @@index([status, locale])
+  @@map("glossary_terms")
+}
+
+model ContentTranslation {
+  id            String            @id @default(uuid(7)) @db.Uuid
+  contentPageId String            @map("content_page_id") @db.Uuid
+  locale        String
+  title         String
+  excerpt       String?
+  bodyMarkdown  String            @map("body_markdown")
+  status        TranslationStatus @default(DRAFT)
+  createdBy     String?           @map("created_by") @db.Uuid
+  updatedBy     String?           @map("updated_by") @db.Uuid
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  contentPage   ContentPage       @relation(fields: [contentPageId], references: [id], onDelete: Cascade)
+
+  @@unique([contentPageId, locale])
+  @@index([locale, status])
+  @@map("content_translations")
+}
+
+/// Append-only rate history for charts.
+model RateSnapshot {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  productId  String?  @map("product_id") @db.Uuid
+  partnerId  String?  @map("partner_id") @db.Uuid
+  categoryId String?  @map("category_id") @db.Uuid
+  rateMinBps Int?     @map("rate_min_bps")
+  rateMaxBps Int?     @map("rate_max_bps")
+  capturedAt DateTime @default(now()) @map("captured_at") @db.Timestamptz
+  source     String
+  product    Product? @relation(fields: [productId], references: [id])
+  partner    Partner? @relation(fields: [partnerId], references: [id])
+
+  @@index([productId, capturedAt])
+  @@index([partnerId, capturedAt])
+  @@index([categoryId, capturedAt])
+  @@map("rate_snapshots")
+}
+
+// ---------- 11. Analytics / experiments ----------
+
+/// Product analytics events. No PII in props. Composite PK (id, at) keeps the table partition-ready by `at`.
+model AnalyticsEvent {
+  id           String   @default(uuid(7)) @db.Uuid
+  name         String
+  /// HMAC of the anonymous session id.
+  sessionHash  String?  @map("session_hash")
+  customerId   String?  @map("customer_id") @db.Uuid
+  props        Json     @default("{}")
+  /// Consent state at capture time: ESSENTIAL | ANALYTICS | ALL
+  consentState String   @default("ESSENTIAL") @map("consent_state")
+  at           DateTime @default(now()) @db.Timestamptz
+
+  @@id([id, at])
+  @@index([name, at])
+  @@index([customerId, at])
+  @@index([at])
+  @@map("analytics_events")
+}
+
+enum ExperimentStatus {
+  DRAFT
+  RUNNING
+  PAUSED
+  COMPLETED
+}
+
+model Experiment {
+  id          String                 @id @default(uuid(7)) @db.Uuid
+  key         String                 @unique
+  name        String?
+  status      ExperimentStatus       @default(DRAFT)
+  /// [{key, weightBps}] weights must total 10000 (validated in app code).
+  variants    Json                   @default("[]")
+  createdBy   String?                @map("created_by") @db.Uuid
+  createdAt   DateTime               @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime               @updatedAt @map("updated_at") @db.Timestamptz
+  assignments ExperimentAssignment[]
+
+  @@map("experiments")
+}
+
+model ExperimentAssignment {
+  id            String     @id @default(uuid(7)) @db.Uuid
+  experimentKey String     @map("experiment_key")
+  /// HMAC of customer id or anonymous session id.
+  subjectHash   String     @map("subject_hash")
+  variant       String
+  at            DateTime   @default(now()) @db.Timestamptz
+  experiment    Experiment @relation(fields: [experimentKey], references: [key])
+
+  @@unique([experimentKey, subjectHash])
+  @@index([experimentKey, variant])
+  @@map("experiment_assignments")
 }

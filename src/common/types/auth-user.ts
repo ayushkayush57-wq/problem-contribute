@@ -1,6 +1,6 @@
 export interface AuthUser {
   id: string;
-  type: 'STAFF' | 'CUSTOMER' | 'AFFILIATE' | 'INFLUENCER' | 'SERVICE';
+  type: 'STAFF' | 'CUSTOMER' | 'AFFILIATE' | 'INFLUENCER' | 'SERVICE' | 'PARTNER';
   sessionId: string;
   /** epoch seconds of last MFA verification on this session, if any */
   mfaAt: number | null;

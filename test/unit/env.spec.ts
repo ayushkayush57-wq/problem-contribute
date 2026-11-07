@@ -7,6 +7,13 @@ const base = {
 };
 
 describe('validateEnv', () => {
+  it('allows password-only staff login outside production only', () => {
+    expect(validateEnv({ ...base }).DEV_STAFF_PASSWORD_ONLY).toBe(false);
+    expect(validateEnv({ ...base, DEV_STAFF_PASSWORD_ONLY: 'true' }).DEV_STAFF_PASSWORD_ONLY).toBe(
+      true,
+    );
+  });
+
   it('applies defaults', () => {
     const env = validateEnv(base);
     expect(env.PORT).toBe(3000);
@@ -50,6 +57,7 @@ describe('validateEnv', () => {
       [{ ENCRYPTION_KEY: Buffer.alloc(32, 7).toString('base64') }, /entropy/],
       [{ TRUST_PROXY: '0' }, /TRUST_PROXY/],
       [{ SMS_PROVIDER: 'simulator' }, /SMS_PROVIDER=simulator/],
+      [{ DEV_STAFF_PASSWORD_ONLY: 'true' }, /DEV_STAFF_PASSWORD_ONLY/],
       [{ MSG91_AUTH_KEY: undefined }, /MSG91_AUTH_KEY/],
       [{ JWT_SECRET: 'please-changeme-' + 'a'.repeat(30) }, /placeholder/],
       [{ JWT_SECRET: 'my-dev-secret-' + 'a'.repeat(30) }, /placeholder/],

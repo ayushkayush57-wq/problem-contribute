@@ -45,7 +45,7 @@ export class PermissionsGuard implements CanActivate {
       const have = await this.ac.permissionsOf(user.id);
       if (!required.every((p) => have.has(p))) throw new ForbiddenException('Missing permission');
     }
-    if (stepUp) {
+    if (stepUp && !this.env.DEV_STAFF_PASSWORD_ONLY) {
       const age = user.mfaAt === null ? Infinity : Date.now() / 1000 - user.mfaAt;
       if (age > this.env.STEP_UP_WINDOW_SECONDS) {
         throw new ForbiddenException({

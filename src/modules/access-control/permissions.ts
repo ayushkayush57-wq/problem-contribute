@@ -90,6 +90,17 @@ export const PERMISSIONS_CATALOG: Record<string, string> = {
   'products:edit': 'Edit draft products',
   'products:publish': 'Publish, schedule and unpublish products',
   'products:archive': 'Archive products',
+  'eligibility:rules_view': 'View eligibility rules, rate slabs and versions',
+  'eligibility:rules_manage': 'Create and edit draft eligibility rules and rate slabs',
+  'eligibility:rules_approve': 'Activate or retire eligibility rule versions (never your own draft)',
+  'credit:view_reports': 'View credit reports (masked; no raw bureau payload)',
+  'kyc:view': 'View KYC status and masked summaries',
+  'reviews:moderate': 'Moderate customer reviews and product Q&A',
+  'partners:portal_manage': 'Manage partner portal users, API keys, SLA policies and invoices',
+  'feeds:manage': 'Upload and monitor partner rate / product feeds',
+  'glossary:manage': 'Manage glossary terms and content translations',
+  'experiments:manage': 'Create and control experiments',
+  'callbacks:work': 'Work the callback queue',
 };
 
 export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] | '*' }> = {
@@ -116,6 +127,8 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'partners:edit',
       'products:view',
       'dashboard:view',
+      'partners:portal_manage',
+      'feeds:manage',
     ],
   },
   partner_approver: {
@@ -126,6 +139,7 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'partners:suspend',
       'integrations:activate',
       'products:view',
+      'partners:portal_manage',
     ],
   },
   product_manager: {
@@ -138,6 +152,9 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'categories:manage',
       'partners:view',
       'dashboard:view',
+      'eligibility:rules_view',
+      'eligibility:rules_manage',
+      'feeds:manage',
     ],
   },
   product_publisher: {
@@ -158,6 +175,10 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'dashboard:view',
       'customers:view',
       'products:view',
+      'eligibility:rules_view',
+      'callbacks:work',
+      'kyc:view',
+      'credit:view_reports',
     ],
   },
   sales_agent: {
@@ -167,6 +188,7 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'leads:work',
       'leads:reveal_contact',
       'applications:view',
+      'callbacks:work',
       'products:view',
     ],
   },
@@ -191,6 +213,8 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'privacy:view',
       'support:view',
       'support:reply',
+      'callbacks:work',
+      'kyc:view',
     ],
   },
   affiliate_manager: {
@@ -229,6 +253,7 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'conversions:view',
       'products:view',
       'dashboard:view',
+      'experiments:manage',
     ],
   },
   publisher_approver: {
@@ -295,6 +320,12 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'customers:view',
       'dashboard:view',
       'notifications:view',
+      'callbacks:work',
+      'reviews:moderate',
+      'kyc:view',
+      'glossary:manage',
+      'reviews:moderate',
+      'glossary:manage',
     ],
   },
   data_steward: {
@@ -309,6 +340,7 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'conversions:view',
       'campaigns:view',
       'products:view',
+      'eligibility:rules_view',
     ],
   },
   ops_engineer: {
@@ -333,6 +365,10 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'approvals:view',
       'privacy:view',
       'privacy:handle',
+      'kyc:view',
+      'credit:view_reports',
+      'eligibility:rules_view',
+      'eligibility:rules_approve',
     ],
   },
   read_only_auditor: {
@@ -347,6 +383,7 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'flags:view',
       'approvals:view',
       'dashboard:view',
+      'eligibility:rules_view',
     ],
   },
 };

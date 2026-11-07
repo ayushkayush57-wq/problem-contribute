@@ -28,9 +28,14 @@ export async function resetData(prisma: PrismaService): Promise<void> {
     { tablename: string }[]
   >`SELECT tablename FROM pg_tables WHERE schemaname = 'public'`;
   const tables = rows.map((r) => r.tablename).filter((t) => !KEEP.has(t));
-  await prisma.$executeRawUnsafe(
-    `TRUNCATE ${tables.map((t) => `"${t}"`).join(', ')} RESTART IDENTITY CASCADE`,
-  );
+  // The schema has 200+ tables; one TRUNCATE can exceed the 3s test statement_timeout on slow disks, so lift it
+  // for this single transaction only.
+  await prisma.$transaction([
+    prisma.$executeRawUnsafe('SET LOCAL statement_timeout = 0'),
+    prisma.$executeRawUnsafe(
+      `TRUNCATE ${tables.map((t) => `"${t}"`).join(', ')} RESTART IDENTITY CASCADE`,
+    ),
+  ]);
   await prisma.role.deleteMany({ where: { isSystem: false } });
 }
 

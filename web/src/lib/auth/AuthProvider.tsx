@@ -9,7 +9,7 @@ interface AuthCtx {
   status: Status; principal: Principal | null; staff: StaffMe | null;
   can: (perm: string | string[]) => boolean;
   /** Staff: step 1. Returns the MFA challenge. */
-  staffLogin: (email: string, password: string) => Promise<{ mfaToken: string; mfa: 'ENROLL' | 'VERIFY' }>;
+  staffLogin: (email: string, password: string) => Promise<{ mfaToken: string; mfa: 'ENROLL' | 'VERIFY' | 'NONE' }>;
   staffMfaEnroll: (mfaToken: string) => Promise<{ secret: string; otpauthUrl: string }>;
   staffMfaVerify: (mfaToken: string, code: string) => Promise<void>;
   portalLogin: (email: string, password: string) => Promise<void>;
@@ -50,7 +50,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<AuthCtx>(() => ({
     status, principal, staff, can,
-    staffLogin: async (email, password) => (await http.post('/auth/login', { email, password }, { skipAuthRefresh: true } as never)).data,
+    staffLogin: async (email, password) => {
+      const d = (await http.post('/auth/login', { email, password }, { skipAuthRefresh: true } as never)).data;
+      // Local dev servers started with DEV_STAFF_PASSWORD_ONLY answer with tokens directly (never in production).
+      if (d.accessToken) { qc.clear(); adoptTokenResponse(d); return { mfaToken: '', mfa: 'NONE' as const }; }
+      return d;
+    },
     staffMfaEnroll: async (mfaToken) => (await http.post('/auth/mfa/enroll', { mfaToken }, { skipAuthRefresh: true } as never)).data,
     staffMfaVerify: async (mfaToken, code) => { qc.clear(); adoptTokenResponse((await http.post('/auth/mfa/verify', { mfaToken, code }, { skipAuthRefresh: true } as never)).data); },
     portalLogin: async (email, password) => { qc.clear(); adoptTokenResponse((await http.post('/portal/auth/login', { email, password }, { skipAuthRefresh: true } as never)).data); },

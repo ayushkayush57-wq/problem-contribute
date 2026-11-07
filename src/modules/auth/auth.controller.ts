@@ -76,8 +76,14 @@ export class AuthController {
   @Post('login')
   @HttpCode(200)
   @Throttle({ default: { limit: authLimit, ttl: 60_000 } })
-  login(@Body() dto: LoginDto, @ClientInfo() ci: ClientCtx) {
-    return this.auth.login(dto.email, dto.password, ci);
+  async login(
+    @Body() dto: LoginDto,
+    @ClientInfo() ci: ClientCtx,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const r = await this.auth.login(dto.email, dto.password, ci);
+    // Only reachable with DEV_STAFF_PASSWORD_ONLY (never in production): tokens straight away, same shape as mfa/verify.
+    return 'issued' in r ? this.setCookie(res, r.issued) : r;
   }
 
   @Public()
