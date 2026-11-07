@@ -45,6 +45,7 @@ import { RedisThrottlerStorage } from './infrastructure/ratelimit/redis-throttle
 import { RetentionModule } from './modules/retention/retention.module';
 import { HealthModule } from './modules/health/health.module';
 import { UsersModule } from './modules/users/users.module';
+import { InsuranceQuotesModule } from './modules/insurance-quotes/insurance-quotes.module';
 
 @Module({
   imports: [
@@ -63,6 +64,8 @@ import { UsersModule } from './modules/users/users.module';
           paths: [
             'req.headers.authorization',
             'req.headers.cookie',
+            // per-quote bearer token (see insurance-quotes): never log it
+            'req.headers["x-quote-token"]',
             'res.headers["set-cookie"]',
             // route params can carry bearer-style values (signed file tokens); the URL itself is redacted below
             'req.params',
@@ -125,6 +128,7 @@ import { UsersModule } from './modules/users/users.module';
     PartnersModule,
     ProductsModule,
     HealthModule,
+    InsuranceQuotesModule,
   ],
   // order matters: throttle -> authenticate -> authorize
   providers: [

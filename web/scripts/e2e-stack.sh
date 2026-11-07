@@ -15,7 +15,7 @@ export WORKER_ENABLED=true LOG_LEVEL=debug PORT="$API_PORT"
 cd "$ROOT"
 node -e "const {Client}=require('pg');(async()=>{const u=new URL(process.env.DATABASE_URL);const n=u.pathname.slice(1);u.pathname='/postgres';const c=new Client({connectionString:u.toString()});await c.connect();await c.query('DROP DATABASE IF EXISTS \"'+n+'\" WITH (FORCE)');await c.query('CREATE DATABASE \"'+n+'\"');await c.end()})()"
 pnpm -s prisma migrate deploy >/dev/null 2>&1
-pnpm -s seed:rbac >/dev/null 2>&1; pnpm -s seed:dev >/dev/null 2>&1; ADMIN_EMAIL=e2e-admin@fincaploan.test ADMIN_NAME=x ADMIN_PASSWORD='E2eAdminPassw0rd!x' pnpm -s create-admin >/dev/null 2>&1; pnpm -s seed:dev-catalog >/dev/null 2>&1
+pnpm -s seed:rbac >/dev/null 2>&1; pnpm -s seed:dev >/dev/null 2>&1; ADMIN_EMAIL=e2e-admin@fincaploan.test ADMIN_NAME=x ADMIN_PASSWORD='E2eAdminPassw0rd!x' pnpm -s create-admin >/dev/null 2>&1; pnpm -s seed:dev-catalog >/dev/null 2>&1; pnpm -s seed:dev-quotes >/dev/null 2>&1
 [ -f dist/main.js ] || pnpm -s build >/dev/null 2>&1
 node dist/main.js > "$OUT/$NAME.api.log" 2>&1 & echo $! > "$OUT/$NAME.api.pid"
 for i in $(seq 1 60); do curl -sf "http://localhost:${API_PORT}/api/v1/health/ready" >/dev/null && break; sleep 0.5; done

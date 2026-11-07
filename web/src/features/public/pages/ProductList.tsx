@@ -6,6 +6,7 @@ import { Reveal } from '@/components/public/Reveal';
 import { ErrorState } from '@/components/feedback/feedback';
 import { EmptyState, Input } from '@/components/ui/primitives';
 import { Button } from '@/components/ui/button';
+import { QuoteEntryStrip } from '@/features/insurance/components/QuoteEntry';
 import { useUrlFilters } from '@/lib/api/hooks';
 import { listProducts, pk } from '../api';
 import { categoryByKey, categoriesOf, categoryPath, useCategories } from '../categories';
@@ -48,6 +49,7 @@ export default function ProductList({ vertical }: { vertical?: Vertical }) {
           )}
         </Container>
       </div>
+      {scopeVertical === 'INSURANCE' && <QuoteEntryStrip />}
       <Container className="py-8">
         <form className="mb-6 grid gap-3 rounded-2xl border border-line bg-surface p-4 shadow-card sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]" onSubmit={(e) => e.preventDefault()} role="search" aria-label="Filter products">
           <label className="block text-xs font-medium text-navy">Search by name

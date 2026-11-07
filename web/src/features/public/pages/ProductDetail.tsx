@@ -3,6 +3,7 @@ import { BadgeCheck, CheckCircle2, FileText, Info } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ErrorState } from '@/components/feedback/feedback';
+import { quoteVerticalFor } from '@/features/insurance/components/QuoteEntry';
 import { Badge, Card, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { ApiError, post } from '@/lib/api/client';
 import { formatBps, formatDate, formatPaise } from '@/lib/formatting';
@@ -120,6 +121,7 @@ export default function ProductDetail() {
           <Card className="p-5">
             <p className="text-sm text-muted">Interested in this product?</p>
             <Link to={`/enquire/${p.slug}`} className="mt-3 flex h-12 items-center justify-center rounded-xl bg-gradient-to-r from-accent to-accent-deep px-5 font-semibold text-white shadow-card transition hover:brightness-105">{p.loan ? 'Check eligibility' : 'Enquire'}</Link>
+            {p.insurance && quoteVerticalFor(p.insurance.policyType, p.category.key) && <Link to={`/insurance/quote/${quoteVerticalFor(p.insurance.policyType, p.category.key)}`} className="mt-3 flex h-12 items-center justify-center rounded-xl border border-brand px-5 font-semibold text-brand hover:bg-surface-blue">Get a personalised quote</Link>}
             <p className="mt-3 text-xs text-muted">Sending an enquiry shares your details with us and the provider. It does not guarantee approval.</p>
             {p.lastVerifiedAt && <p className="mt-3 flex items-center gap-1 text-xs text-muted"><BadgeCheck className="size-4" aria-hidden />Last verified {formatDate(p.lastVerifiedAt)}</p>}
           </Card>

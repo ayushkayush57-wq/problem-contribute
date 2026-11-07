@@ -23,6 +23,17 @@ import {
 import { APP_ENV } from '../config/config.module';
 import { Env } from '../config/env';
 import { Msg91Sms } from './sms/msg91.sms';
+import {
+  QUOTE_ADAPTERS,
+  VEHICLE_LOOKUP_PORT,
+  type InsuranceQuotePort,
+} from './insurance-quotes/types';
+import { QuoteAdapterRegistry } from './insurance-quotes/registry';
+import {
+  SimulatorQuoteAdapter,
+  SimulatorVehicleLookup,
+} from './insurance-quotes/simulator.adapter';
+import { GenericHttpQuoteAdapter, envSecretResolver } from './insurance-quotes/http.adapter';
 
 /** The only SMS adapter selection point. Credentials come from the environment or a mounted secret file, never from code/DB. */
 export function buildSmsProviders(env: Env, simulator: SimulatorSms): SmsPort[] {
@@ -83,6 +94,25 @@ export const LEAD_ADAPTERS = Symbol('LEAD_ADAPTERS');
       inject: [APP_ENV, SimulatorSms],
       useFactory: buildSmsProviders,
     },
+    // Insurance quote engine: simulator (dev/test only) + production-shaped generic HTTP adapter.
+    {
+      provide: QUOTE_ADAPTERS,
+      useFactory: () => [
+        new SimulatorQuoteAdapter(),
+        new GenericHttpQuoteAdapter({ resolveSecret: envSecretResolver() }),
+      ],
+    },
+    {
+      provide: QuoteAdapterRegistry,
+      inject: [QUOTE_ADAPTERS, APP_ENV],
+      useFactory: (adapters: InsuranceQuotePort[], env: Env) =>
+        new QuoteAdapterRegistry(
+          adapters,
+          env.INSURANCE_QUOTE_ADAPTERS === 'simulator',
+          env.NODE_ENV === 'production',
+        ),
+    },
+    { provide: VEHICLE_LOOKUP_PORT, useFactory: () => new SimulatorVehicleLookup() },
     {
       provide: LEAD_ADAPTERS,
       useFactory: (sim: SimulatorLeadAdapter): LeadSubmissionPort[] => [sim],
@@ -99,6 +129,9 @@ export const LEAD_ADAPTERS = Symbol('LEAD_ADAPTERS');
     SCANNER_PORT,
     STORAGE_PORT,
     LEAD_ADAPTERS,
+    QUOTE_ADAPTERS,
+    QuoteAdapterRegistry,
+    VEHICLE_LOOKUP_PORT,
     SimulatorSms,
     SimulatorLeadAdapter,
   ],
