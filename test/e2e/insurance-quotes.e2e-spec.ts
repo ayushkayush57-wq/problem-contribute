@@ -10,6 +10,8 @@ import { InsuranceQuotesService } from '../../src/modules/insurance-quotes/insur
 import { bootApp, makeStaff, newPhone, resetData, seedConsent, setSetting } from './helpers';
 
 process.env.THROTTLE_QUOTE_PER_MINUTE = '100000';
+// booting the app and truncating 200+ tables can take a while on a busy machine
+jest.setTimeout(180_000);
 
 const year = new Date().getUTCFullYear();
 const future = (d: number) => new Date(Date.now() + d * 86_400_000).toISOString().slice(0, 10);
