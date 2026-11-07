@@ -11,6 +11,7 @@ import { formatDate, titleCase } from '@/lib/formatting';
 import { acc, cancelApplication, fulfilRequest, getMyApplications, uploadDocument } from '../api';
 import { APP_STEPS, canCancel, DOC_STATUS_LABEL, EXIT_STATUSES, isClosed, stepIndex, validateUpload } from '../logic';
 import type { MyApplication } from '../types';
+import type { MyApplicationSummary } from '../types-cx';
 import { ListSkeleton, Page } from './common';
 
 function Stepper({ status }: { status: string }) {
@@ -53,7 +54,7 @@ function DocRow({ app, doc }: { app: MyApplication; doc: MyApplication['document
   );
 }
 
-function AppCard({ app }: { app: MyApplication }) {
+function AppCard({ app }: { app: MyApplicationSummary }) {
   const qc = useQueryClient(); const [confirm, setConfirm] = useState(false);
   const cancel = useMutation({ mutationFn: () => cancelApplication(app.id), onSuccess: () => { toast.success('Application cancelled'); setConfirm(false); void qc.invalidateQueries({ queryKey: acc.apps }); } });
   const fulfil = useMutation({ mutationFn: (rid: string) => fulfilRequest(app.id, rid), onSuccess: () => { toast.success('Marked as provided'); void qc.invalidateQueries({ queryKey: acc.apps }); } });
@@ -61,10 +62,12 @@ function AppCard({ app }: { app: MyApplication }) {
   return (
     <Card className="space-y-4 p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div><h2 className="font-bold text-navy">{app.reference}</h2><p className="text-xs text-muted">Started {formatDate(app.createdAt)}</p></div>
+        <div><h2 className="font-bold text-navy"><Link className="hover:underline" to={`/account/applications/${app.id}`}>{app.product.name}</Link></h2><p className="text-xs text-muted">{app.lender?.name ?? 'Provider'} · {app.reference} · Started {formatDate(app.createdAt)}</p></div>
         <Badge tone={app.status === 'REJECTED' || app.status === 'CANCELLED' || app.status === 'EXPIRED' ? 'danger' : app.status === 'APPROVED' || app.status === 'COMPLETED' ? 'success' : 'info'}>{titleCase(app.status)}</Badge>
       </div>
       <Stepper status={app.status} />
+      <p className="text-sm"><span className="font-semibold text-navy">{app.statusSummary.title}.</span> {app.statusSummary.nextStep}</p>
+      <Link className="inline-block text-sm font-semibold text-brand hover:underline" to={`/account/applications/${app.id}`}>View timeline and details{app.pendingActions > 0 ? ` (${app.pendingActions} action${app.pendingActions > 1 ? 's' : ''} needed)` : ''}</Link>
       {app.rejectionReason && <p className="rounded-lg bg-red-50 p-3 text-sm text-danger" role="note"><span className="font-semibold">Reason given: </span>{app.rejectionReason}</p>}
       {app.openRequests.length > 0 && (
         <div className="rounded-lg bg-amber-50 p-3"><p className="text-sm font-semibold text-warning">More information requested</p>
@@ -84,7 +87,6 @@ export default function Applications() {
   const q = useQuery({ queryKey: acc.apps, queryFn: getMyApplications });
   return (
     <Page title="Applications" description="Track applications started with a provider and supply any documents requested.">
-      <p className="mb-4 rounded-lg bg-surface-blue p-3 text-xs text-muted">Product and provider names, and a dated history of status changes, are not available in this view yet.</p>
       {q.isLoading ? <ListSkeleton /> : q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} />
         : !q.data?.length ? <EmptyState icon={<FileText className="size-8 text-brand" />} title="No applications yet" body="Applications appear here once a provider starts one after your enquiry." action={<Button asChild><Link to="/loans">Browse loans</Link></Button>} />
         : <div className="space-y-4">{q.data.map((a) => <AppCard key={a.id} app={a} />)}</div>}

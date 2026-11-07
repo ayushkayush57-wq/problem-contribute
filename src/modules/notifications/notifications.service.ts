@@ -12,6 +12,7 @@ import {
   WhatsAppPort,
 } from '../../integrations/ports';
 import { AuditService } from '../audit/audit.service';
+import { CommsPolicyService, endOfQuietHours, inQuietHours } from './comms-policy.service';
 
 export type Channel = 'EMAIL' | 'SMS' | 'WHATSAPP';
 export type Category = 'TRANSACTIONAL' | 'SECURITY' | 'MARKETING';
@@ -140,6 +141,7 @@ export class NotificationsService implements OnModuleInit {
     @Inject(EMAIL_PROVIDERS) private readonly email: EmailPort[],
     @Inject(SMS_PROVIDERS) private readonly sms: SmsPort[],
     @Inject(WHATSAPP_PROVIDERS) private readonly wa: WhatsAppPort[],
+    private readonly policy: CommsPolicyService,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -187,6 +189,11 @@ export class NotificationsService implements OnModuleInit {
       throw new BadRequestException('SMS body too long (max 480 characters)');
     if (t.channel === 'EMAIL' && !t.subject)
       throw new BadRequestException('Email templates need a subject');
+    // WhatsApp business-initiated messages must be pre-approved templates; `subject` carries the approved template name.
+    if (t.channel === 'WHATSAPP' && !/^[a-z0-9_]{1,512}$/.test(t.subject ?? ''))
+      throw new BadRequestException(
+        'WhatsApp templates need the approved template id (lowercase letters, digits, underscores) in the subject field',
+      );
     if (/[<>]/.test(t.body) && t.channel !== 'EMAIL')
       throw new BadRequestException('Markup is not allowed in SMS/WhatsApp bodies');
   }
@@ -255,6 +262,21 @@ export class NotificationsService implements OnModuleInit {
       });
       if (pref && !pref.enabled) return skip('recipient opted out');
     }
+    const purpose = category === 'MARKETING' ? 'MARKETING' : 'TRANSACTIONAL';
+    if (i.channel === 'WHATSAPP') {
+      // WhatsApp needs an explicit, evidenced opt-in for every purpose; there is no implicit default.
+      if (!i.to.userId || !(await this.policy.hasActiveOptIn(i.to.userId, 'WHATSAPP', purpose)))
+        return skip('no whatsapp opt-in');
+    } else if (category !== 'SECURITY' && i.to.userId) {
+      if (await this.policy.hasExplicitOptOut(i.to.userId, i.channel, purpose))
+        return skip('recipient opted out');
+    }
+    if (
+      category === 'MARKETING' &&
+      i.channel !== 'EMAIL' &&
+      (await this.policy.isOnNdnc(this.pii.blindIndex(dest)))
+    )
+      return skip('number on NDNC registry');
     if (category === 'MARKETING') {
       const c = i.to.userId
         ? await this.prisma.customer.findUnique({
@@ -275,12 +297,16 @@ export class NotificationsService implements OnModuleInit {
     });
     if (recent >= MAX_PER_HOUR[category]) return skip('rate limited');
 
+    // Marketing is held (not dropped) during quiet hours and released when they end.
+    const qh = category === 'MARKETING' ? await this.policy.quietHours() : null;
+    const now = new Date();
+    const runAt = qh && inQuietHours(qh, now) ? endOfQuietHours(qh, now) : undefined;
     const log = await this.prisma.$transaction(async (tx) => {
       const l = await tx.notificationLog.create({ data: base });
       await this.jobs.enqueue(
         'notification.send',
         { logId: l.id },
-        { dedupeKey: `n:${l.id}`, maxAttempts: 5 },
+        { dedupeKey: `n:${l.id}`, maxAttempts: 5, runAt },
         tx,
       );
       return l;
@@ -325,7 +351,18 @@ export class NotificationsService implements OnModuleInit {
             }))
           : this.wa.map((p) => ({
               provider: p.provider,
-              run: () => p.send(to, this.render(t.body, vars, false), { idempotencyKey: l.id }),
+              run: () =>
+                t.subject
+                  ? p.sendTemplate(
+                      to,
+                      {
+                        templateName: t.subject,
+                        language: t.locale,
+                        variables: t.allowedVariables.map((v) => clean(vars[v] ?? '')),
+                      },
+                      { idempotencyKey: l.id },
+                    )
+                  : p.send(to, this.render(t.body, vars, false), { idempotencyKey: l.id }),
             }));
     for (const c of chain) {
       try {

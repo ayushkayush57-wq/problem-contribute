@@ -152,7 +152,7 @@ export class SimulatorPayments implements PaymentPort {
 }
 export type { PaymentRequest };
 
-import { EmailPort, WhatsAppPort } from './ports';
+import { EmailPort, WhatsAppPort, WhatsAppTemplateMessage } from './ports';
 
 /** DEV/TEST ONLY. Records messages in memory; refuses to "send" in production. */
 export class SimulatorEmail implements EmailPort {
@@ -186,7 +186,8 @@ export class SimulatorEmail implements EmailPort {
 }
 
 export class SimulatorWhatsApp implements WhatsAppPort {
-  readonly outbox: { to: string; text: string }[] = [];
+  readonly isSimulator = true;
+  readonly outbox: { to: string; text: string; template?: WhatsAppTemplateMessage }[] = [];
   mode: 'ok' | 'fail' = 'ok';
   constructor(
     readonly provider: string,
@@ -197,6 +198,17 @@ export class SimulatorWhatsApp implements WhatsAppPort {
       throw new ServiceUnavailableException('WhatsApp provider not configured');
     if (this.mode === 'fail') throw new Error(`simulated ${this.provider} outage`);
     this.outbox.push({ to, text });
+    return { providerRef: `${this.provider}-${randomUUID()}` };
+  }
+  async sendTemplate(to: string, msg: WhatsAppTemplateMessage): Promise<{ providerRef: string }> {
+    if (this.env.NODE_ENV === 'production')
+      throw new ServiceUnavailableException('WhatsApp provider not configured');
+    if (this.mode === 'fail') throw new Error(`simulated ${this.provider} outage`);
+    this.outbox.push({
+      to,
+      text: `[template ${msg.templateName}] ${msg.variables.join(' | ')}`,
+      template: msg,
+    });
     return { providerRef: `${this.provider}-${randomUUID()}` };
   }
 }

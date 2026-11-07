@@ -7,6 +7,11 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import './styles/index.css';
 
+import { registerServiceWorker } from './lib/pwa/push';
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode><AppProviders><RouterProvider router={router} /></AppProviders></StrictMode>,
 );
+
+// Installable shell + offline fallback. Production only (keeps dev HMR clean); the app works without it.
+if (import.meta.env.PROD) void registerServiceWorker();

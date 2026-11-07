@@ -142,4 +142,39 @@ export const SETTINGS: Record<string, SettingDef> = {
     default: false,
     requiresApproval: true,
   },
+  'comms.quiet_hours': {
+    description:
+      'Marketing messages are held outside this window (IST, 24h clock; start may be later than end to span midnight). Transactional and security messages are never held.',
+    schema: z.object({
+      enabled: z.boolean(),
+      startHour: z.number().int().min(0).max(23),
+      endHour: z.number().int().min(0).max(23),
+    }),
+    default: { enabled: true, startHour: 21, endHour: 8 },
+    requiresApproval: false,
+  },
+  'comms.ndnc_hashes': {
+    description:
+      'Blind-index hashes (hex) of numbers on the NDNC/DND registry, loaded by compliance. Marketing SMS/WhatsApp/voice to these numbers is blocked. Replace with a registry adapter when a TRAI-registered scrub service is contracted.',
+    schema: z.array(z.string().regex(/^[0-9a-f]{64}$/)).max(20_000),
+    default: [],
+    requiresApproval: true,
+  },
+  'callbacks.allowed_hours': {
+    description:
+      'Callback windows must fall inside these hours (IST, 24h clock, end exclusive) and within max_days_ahead days.',
+    schema: z.object({
+      startHour: z.number().int().min(0).max(23),
+      endHour: z.number().int().min(1).max(24),
+      maxDaysAhead: z.number().int().min(1).max(30),
+    }),
+    default: { startHour: 9, endHour: 20, maxDaysAhead: 7 },
+    requiresApproval: false,
+  },
+  'callbacks.sla_minutes': {
+    description: 'Minutes after creation by which an ASAP callback (no window) should be attempted',
+    schema: z.number().int().min(5).max(1440),
+    default: 120,
+    requiresApproval: false,
+  },
 };

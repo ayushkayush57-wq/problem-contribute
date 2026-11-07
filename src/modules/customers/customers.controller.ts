@@ -40,6 +40,7 @@ import { PrivacyRequestType } from '../../generated/prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { AuditService } from '../audit/audit.service';
 import { ConsentService } from '../consent/consent.service';
+import { ReferralsService } from '../cx/referrals.service';
 import { CustomerAuthService } from './customer-auth.service';
 
 const limit = (): number => Number(process.env.THROTTLE_LOGIN_PER_MINUTE ?? 10);
@@ -52,6 +53,8 @@ class OtpRequestDto {
 class OtpVerifyDto extends OtpRequestDto {
   @Matches(/^\d{6}$/) code!: string;
   @IsOptional() @IsString() @Length(2, 100) name?: string;
+  /** Optional friend's referral code, applied only when this verification creates the account. */
+  @IsOptional() @Matches(/^[A-Za-z0-9]{9}$/) referralCode?: string;
 }
 class UpdateProfileDto {
   @IsOptional() @IsString() @Length(2, 100) fullName?: string;
@@ -71,7 +74,11 @@ class PrivacyDto {
 @ApiTags('customer-auth')
 @Controller({ path: 'customer/auth', version: '1' })
 export class CustomerAuthController {
-  constructor(private readonly svc: CustomerAuthService) {}
+  constructor(
+    private readonly svc: CustomerAuthService,
+    private readonly referrals: ReferralsService,
+    private readonly prisma: PrismaService,
+  ) {}
 
   @Public()
   @Post('otp/request')
@@ -92,6 +99,13 @@ export class CustomerAuthController {
   ) {
     this.svc.assertName(dto.name);
     const { tokens, customer } = await this.svc.verifyOtp(dto.phone, dto.code, dto.name, ci);
+    if (dto.referralCode && customer.isNew) {
+      const row = await this.prisma.customer.findUnique({
+        where: { publicId: customer.publicId },
+        select: { userId: true },
+      });
+      if (row) await this.referrals.applyAtSignup(row.userId, dto.referralCode);
+    }
     res.cookie(COOKIE, tokens.refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
@@ -325,29 +339,7 @@ export class MeController {
     };
   }
 
-  @Get('applications') async applications(@CurrentUser() u: AuthUser) {
-    const c = await this.customer(u);
-    const rows = await this.prisma.application.findMany({
-      where: { customerId: c.id },
-      orderBy: { createdAt: 'desc' },
-      take: 100,
-      include: {
-        documents: { select: { id: true, docType: true, status: true } },
-        infoRequests: { where: { status: 'OPEN' }, select: { id: true, message: true } },
-      },
-    });
-    return {
-      data: rows.map((a) => ({
-        id: a.publicId,
-        reference: a.reference,
-        status: a.status,
-        rejectionReason: a.rejectionReason,
-        documents: a.documents,
-        openRequests: a.infoRequests,
-        createdAt: a.createdAt,
-      })),
-    };
-  }
+  // GET /me/applications and /me/applications/:id live in modules/cx (TrackerController): product, lender, timeline.
 }
 
 /** Customers see a simplified status; internal CRM states (e.g. DUPLICATE, INVALID) are not exposed. */

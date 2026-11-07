@@ -18,6 +18,8 @@ export const ADMIN_NAV: NavGroup[] = [
     { label: 'Applications', to: '/admin/applications', perm: 'applications:view' },
     { label: 'Customers', to: '/admin/customers', perm: 'customers:view' },
     { label: 'Support tickets', to: '/admin/tickets', perm: 'support:view' },
+    { label: 'Callbacks', to: '/admin/callbacks', perm: 'callbacks:work' },
+    { label: 'Reviews & Q&A', to: '/admin/reviews', perm: 'reviews:moderate' },
     { label: 'Privacy requests', to: '/admin/privacy-requests', perm: 'privacy:view' },
   ] },
   { title: 'Growth', icon: Megaphone, items: [

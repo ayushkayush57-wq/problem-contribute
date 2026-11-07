@@ -14,6 +14,8 @@ import {
   SmsPort,
   WHATSAPP_PROVIDERS,
   WhatsAppPort,
+  PUSH_PROVIDERS,
+  PushPort,
 } from '../../integrations/ports';
 import { ClickBuffer } from '../tracking/click-buffer.service';
 
@@ -29,6 +31,7 @@ export class OpsService {
     @Inject(EMAIL_PROVIDERS) private readonly email: EmailPort[],
     @Inject(SMS_PROVIDERS) private readonly sms: SmsPort[],
     @Inject(WHATSAPP_PROVIDERS) private readonly wa: WhatsAppPort[],
+    @Inject(PUSH_PROVIDERS) private readonly push: PushPort[],
     @Inject(PAYMENT_PORT) private readonly payments: PaymentPort,
     @Inject(SCANNER_PORT) private readonly scanner: MalwareScannerPort,
   ) {}
@@ -141,7 +144,12 @@ export class OpsService {
       ...this.wa.map((p) => ({
         kind: 'whatsapp',
         provider: p.provider,
-        simulator: p.provider.startsWith('sim'),
+        simulator: p.isSimulator,
+      })),
+      ...this.push.map((p) => ({
+        kind: 'push',
+        provider: p.provider,
+        simulator: p.isSimulator,
       })),
       { kind: 'payments', provider: this.payments.provider, simulator: this.payments.isSimulator },
       {

@@ -58,6 +58,26 @@ export const envSchema = z.object({
     .default('message'),
   MSG91_BASE_URL: z.string().url().default('https://control.msg91.com'),
   SMS_HTTP_TIMEOUT_MS: z.coerce.number().int().min(1000).max(30_000).default(5000),
+  /**
+   * WhatsApp Business Cloud API. `simulator` is dev/test only (rejected in production, where the default is `none`);
+   * `none` disables the channel (the orchestrator falls back to other channels).
+   */
+  WHATSAPP_PROVIDER: z.enum(['simulator', 'cloud', 'none']).default('simulator'),
+  WHATSAPP_ACCESS_TOKEN: z.string().min(16).optional(),
+  WHATSAPP_ACCESS_TOKEN_FILE: z.string().min(1).optional(),
+  WHATSAPP_PHONE_NUMBER_ID: z
+    .string()
+    .regex(/^\d{5,25}$/)
+    .optional(),
+  WHATSAPP_API_BASE: z.string().url().default('https://graph.facebook.com/v21.0'),
+  /** Web Push (VAPID). Same rules as WHATSAPP_PROVIDER. */
+  PUSH_PROVIDER: z.enum(['simulator', 'webpush', 'none']).default('simulator'),
+  /** base64url uncompressed P-256 public key. */
+  VAPID_PUBLIC_KEY: z.string().min(40).optional(),
+  /** PKCS8 PEM (use VAPID_PRIVATE_KEY_FILE with a mounted secret instead where possible). */
+  VAPID_PRIVATE_KEY: z.string().min(40).optional(),
+  VAPID_PRIVATE_KEY_FILE: z.string().min(1).optional(),
+  VAPID_SUBJECT: z.string().min(8).default('mailto:support@fincaploan.example'),
   /** HMAC secret for payment-provider callbacks. Unset => callbacks are rejected (fail closed). */
   PAYMENTS_WEBHOOK_SECRET: z.string().min(32).optional(),
   STORAGE_DIR: z.string().default('.storage'),
@@ -106,7 +126,16 @@ export const envSchema = z.object({
 
 export type Env = z.infer<typeof envSchema>;
 
-export function validateEnv(raw: Record<string, unknown>): Env {
+export function validateEnv(input: Record<string, unknown>): Env {
+  // In production an unset messaging provider means "channel disabled", never "simulator".
+  const raw =
+    input.NODE_ENV === 'production'
+      ? {
+          ...input,
+          WHATSAPP_PROVIDER: input.WHATSAPP_PROVIDER ?? 'none',
+          PUSH_PROVIDER: input.PUSH_PROVIDER ?? 'none',
+        }
+      : input;
   const parsed = envSchema.safeParse(raw);
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
@@ -121,6 +150,28 @@ export function validateEnv(raw: Record<string, unknown>): Env {
       smsProblems.push('SMS_PROVIDER=msg91 needs MSG91_OTP_TEMPLATE_ID');
     if (!env.MSG91_BASE_URL.startsWith('https://'))
       smsProblems.push('MSG91_BASE_URL must be https (the API key travels in a header)');
+  }
+  if (env.WHATSAPP_PROVIDER === 'cloud') {
+    if (!env.WHATSAPP_ACCESS_TOKEN && !env.WHATSAPP_ACCESS_TOKEN_FILE)
+      smsProblems.push('WHATSAPP_PROVIDER=cloud needs WHATSAPP_ACCESS_TOKEN (or _FILE)');
+    if (!env.WHATSAPP_PHONE_NUMBER_ID)
+      smsProblems.push('WHATSAPP_PROVIDER=cloud needs WHATSAPP_PHONE_NUMBER_ID');
+    if (!env.WHATSAPP_API_BASE.startsWith('https://'))
+      smsProblems.push('WHATSAPP_API_BASE must be https');
+  }
+  if (env.PUSH_PROVIDER === 'webpush') {
+    if (!env.VAPID_PUBLIC_KEY || (!env.VAPID_PRIVATE_KEY && !env.VAPID_PRIVATE_KEY_FILE))
+      smsProblems.push('PUSH_PROVIDER=webpush needs VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY(_FILE)');
+  }
+  if (env.NODE_ENV === 'production') {
+    if (env.WHATSAPP_PROVIDER === 'simulator')
+      smsProblems.push(
+        'WHATSAPP_PROVIDER=simulator is not allowed in production (use cloud or none)',
+      );
+    if (env.PUSH_PROVIDER === 'simulator')
+      smsProblems.push(
+        'PUSH_PROVIDER=simulator is not allowed in production (use webpush or none)',
+      );
   }
   if (smsProblems.length) throw new Error(`Invalid environment: ${smsProblems.join('; ')}`);
   if (env.NODE_ENV === 'production') {

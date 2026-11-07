@@ -45,6 +45,7 @@ import { RedisThrottlerStorage } from './infrastructure/ratelimit/redis-throttle
 import { RetentionModule } from './modules/retention/retention.module';
 import { HealthModule } from './modules/health/health.module';
 import { UsersModule } from './modules/users/users.module';
+import { CxModule } from './modules/cx/cx.module';
 
 @Module({
   imports: [
@@ -124,6 +125,7 @@ import { UsersModule } from './modules/users/users.module';
     CalculatorsModule,
     PartnersModule,
     ProductsModule,
+    CxModule,
     HealthModule,
   ],
   // order matters: throttle -> authenticate -> authorize
