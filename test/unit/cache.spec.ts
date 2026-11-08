@@ -1,5 +1,8 @@
 import { CachePort, decodeValue, encodeValue } from '../../src/infrastructure/cache/cache.port';
-import { CacheThrottlerStorage, SharedTtlCache } from '../../src/infrastructure/cache/cache.service';
+import {
+  CacheThrottlerStorage,
+  SharedTtlCache,
+} from '../../src/infrastructure/cache/cache.service';
 import { MemoryCache } from '../../src/infrastructure/cache/memory.cache';
 import { RedisCache, RedisLike } from '../../src/infrastructure/cache/redis.cache';
 
@@ -42,13 +45,28 @@ class FakeRedis implements RedisLike {
       else src += ch.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
     }
     const re = new RegExp(`^${src}$`);
-    return Promise.resolve(['0', [...this.store.keys()].filter((k) => this.live(k) && re.test(k))] as [string, string[]]);
+    return Promise.resolve([
+      '0',
+      [...this.store.keys()].filter((k) => this.live(k) && re.test(k)),
+    ] as [string, string[]]);
   }
   eval(_s: string, _n: number, ...a: (string | number)[]) {
     this.chk();
-    const [k, blk, ttl, limit, block] = [String(a[0]), String(a[1]), Number(a[2]), Number(a[3]), Number(a[4])];
+    const [k, blk, ttl, limit, block] = [
+      String(a[0]),
+      String(a[1]),
+      Number(a[2]),
+      Number(a[3]),
+      Number(a[4]),
+    ];
     const b = this.live(blk);
-    if (b) return Promise.resolve([Number(this.live(k)?.v ?? 0), (this.live(k)?.exp ?? 0) - Date.now(), 1, b.exp - Date.now()]);
+    if (b)
+      return Promise.resolve([
+        Number(this.live(k)?.v ?? 0),
+        (this.live(k)?.exp ?? 0) - Date.now(),
+        1,
+        b.exp - Date.now(),
+      ]);
     const cur = this.live(k);
     const hits = (cur ? Number(cur.v) : 0) + 1;
     this.store.set(k, { v: String(hits), exp: cur ? cur.exp : Date.now() + ttl });
@@ -131,7 +149,9 @@ describe.each(implementations)('CachePort contract: %s', (_name, make) => {
   });
 
   it('is atomic under concurrency: exactly `limit` pass', async () => {
-    const rs = await Promise.all(Array.from({ length: 50 }, () => port.hit('burst', 60_000, 10, 0)));
+    const rs = await Promise.all(
+      Array.from({ length: 50 }, () => port.hit('burst', 60_000, 10, 0)),
+    );
     expect(rs.filter((x) => !x.blocked)).toHaveLength(10);
   });
 
@@ -148,7 +168,12 @@ describe.each(implementations)('CachePort contract: %s', (_name, make) => {
   it('SharedTtlCache loads once per key and clear() reloads', async () => {
     const c = new SharedTtlCache<{ n: number; at: Date; big: bigint }>(port, 'ns', 60_000);
     let loads = 0;
-    const load = () => Promise.resolve({ n: ++loads, at: new Date('2026-01-02T03:04:05Z'), big: 12345678901234567890n });
+    const load = () =>
+      Promise.resolve({
+        n: ++loads,
+        at: new Date('2026-01-02T03:04:05Z'),
+        big: 12345678901234567890n,
+      });
     const first = await c.getOrLoad('k', load);
     const second = await c.getOrLoad('k', load);
     expect(loads).toBe(1);
@@ -163,10 +188,19 @@ describe.each(implementations)('CachePort contract: %s', (_name, make) => {
 describe('RedisCache only', () => {
   it('shares values between two instances (two API processes) and round-trips bigint and Date', async () => {
     const fake = new FakeRedis();
-    const a = new SharedTtlCache<{ big: bigint; at: Date }>(new RedisCache(fake, 'p'), 'catalog', 60_000);
-    const b = new SharedTtlCache<{ big: bigint; at: Date }>(new RedisCache(fake, 'p'), 'catalog', 60_000);
+    const a = new SharedTtlCache<{ big: bigint; at: Date }>(
+      new RedisCache(fake, 'p'),
+      'catalog',
+      60_000,
+    );
+    const b = new SharedTtlCache<{ big: bigint; at: Date }>(
+      new RedisCache(fake, 'p'),
+      'catalog',
+      60_000,
+    );
     let loads = 0;
-    const load = () => Promise.resolve((loads++, { big: 99n, at: new Date('2026-05-05T00:00:00Z') }));
+    const load = () =>
+      Promise.resolve((loads++, { big: 99n, at: new Date('2026-05-05T00:00:00Z') }));
     await a.getOrLoad('x', load);
     const fromB = await b.getOrLoad('x', load);
     expect(loads).toBe(1); // b was served by the shared level
@@ -221,13 +255,16 @@ const REAL = process.env.REDIS_TEST_URL;
   it('runs the same contract, including the Lua limiter', async () => {
     const port = RedisCache.connect(REAL!, `u${Date.now()}`);
     try {
-      for (let i = 0; i < 30 && !(await port.ping()); i++) await new Promise((r) => setTimeout(r, 100)); // connection warm-up
+      for (let i = 0; i < 30 && !(await port.ping()); i++)
+        await new Promise((r) => setTimeout(r, 100)); // connection warm-up
       expect(await port.ping()).toBe(true);
       await port.set('k', 'v', 60_000);
       expect(await port.get('k')).toBe('v');
       await port.delPrefix('k');
       expect(await port.get('k')).toBeNull();
-      const rs = await Promise.all(Array.from({ length: 40 }, () => port.hit('burst', 60_000, 7, 0)));
+      const rs = await Promise.all(
+        Array.from({ length: 40 }, () => port.hit('burst', 60_000, 7, 0)),
+      );
       expect(rs.filter((x) => !x.blocked)).toHaveLength(7);
       expect(port.degradedCount).toBe(0);
     } finally {

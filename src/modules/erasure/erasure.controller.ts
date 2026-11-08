@@ -63,11 +63,7 @@ export class ErasureAdminController {
   @Post()
   @HttpCode(201)
   @RequirePermissions('erasure:run')
-  async create(
-    @Body() dto: CreateRunDto,
-    @CurrentUser() u: AuthUser,
-    @ClientInfo() ci: ClientCtx,
-  ) {
+  async create(@Body() dto: CreateRunDto, @CurrentUser() u: AuthUser, @ClientInfo() ci: ClientCtx) {
     return { data: await this.svc.create(dto.privacyRequestId, dto.dryRun, u.id, ci.requestId) };
   }
 

@@ -139,10 +139,17 @@ export class MetricsService {
       .catch(() => []);
     this.queueDepth.reset();
     for (const r of perQueue)
-      if (r.status === 'PENDING' || r.status === 'FAILED' || r.status === 'RUNNING' || r.status === 'DEAD')
+      if (
+        r.status === 'PENDING' ||
+        r.status === 'FAILED' ||
+        r.status === 'RUNNING' ||
+        r.status === 'DEAD'
+      )
         this.queueDepth.set({ queue: r.queue, status: r.status }, r._count._all);
     this.dead.set(rows.find((r) => r.status === 'DEAD')?._count._all ?? 0);
-    this.cacheDegraded.set(this.cache.kind === 'redis' ? ((this.cache.port as RedisCache).degradedCount ?? 0) : 0);
+    this.cacheDegraded.set(
+      this.cache.kind === 'redis' ? ((this.cache.port as RedisCache).degradedCount ?? 0) : 0,
+    );
     this.privacyOverdue.set(
       await this.prisma.privacyRequest
         .count({ where: { status: { in: ['OPEN', 'IN_PROGRESS'] }, dueAt: { lt: new Date() } } })

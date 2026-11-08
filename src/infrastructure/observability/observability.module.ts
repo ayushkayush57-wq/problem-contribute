@@ -11,9 +11,15 @@ import { MetricsController } from './metrics.controller';
 import { MetricsService } from './metrics.service';
 
 /** SENTRY_DSN unset (default) => no-op tracker: nothing leaves the process. */
-export function createErrorTracker(env: Pick<Env, 'SENTRY_DSN' | 'SENTRY_ENVIRONMENT' | 'NODE_ENV'>): ErrorTrackerPort {
+export function createErrorTracker(
+  env: Pick<Env, 'SENTRY_DSN' | 'SENTRY_ENVIRONMENT' | 'NODE_ENV'>,
+): ErrorTrackerPort {
   return env.SENTRY_DSN
-    ? new SentryErrorTracker(env.SENTRY_DSN, env.SENTRY_ENVIRONMENT ?? env.NODE_ENV, process.env.APP_VERSION)
+    ? new SentryErrorTracker(
+        env.SENTRY_DSN,
+        env.SENTRY_ENVIRONMENT ?? env.NODE_ENV,
+        process.env.APP_VERSION,
+      )
     : new NoopErrorTracker();
 }
 

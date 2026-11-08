@@ -6,10 +6,7 @@ import { Logger } from 'nestjs-pino';
 import { APP_ENV } from './config/config.module';
 import { Env } from './config/env';
 import { MetricsService } from './infrastructure/observability/metrics.service';
-import {
-  ERROR_TRACKER,
-  ErrorTrackerPort,
-} from './infrastructure/observability/error-tracking';
+import { ERROR_TRACKER, ErrorTrackerPort } from './infrastructure/observability/error-tracking';
 import { requestContextMiddleware } from './common/request-context';
 import { installBigIntJson } from './common/utils/bigint-json';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';

@@ -99,7 +99,9 @@ export class HealthDetailsController {
         }),
         this.prisma.job.groupBy({ by: ['status'], _count: { _all: true } }),
       ]);
-      const age = oldest ? Math.max(0, Math.round((Date.now() - oldest.runAt.getTime()) / 1000)) : 0;
+      const age = oldest
+        ? Math.max(0, Math.round((Date.now() - oldest.runAt.getTime()) / 1000))
+        : 0;
       const by = Object.fromEntries(counts.map((c) => [c.status, c._count._all]));
       const dead = by.DEAD ?? 0;
       jobs = {
@@ -120,7 +122,9 @@ export class HealthDetailsController {
     // adapters (vendor ports): simulators are expected in dev, a problem in production
     if (dbUp) {
       const sys = await this.ops.systemStatus();
-      const simulators = sys.adapters.filter((a) => a.simulator).map((a) => `${a.kind}:${a.provider}`);
+      const simulators = sys.adapters
+        .filter((a) => a.simulator)
+        .map((a) => `${a.kind}:${a.provider}`);
       const prod = this.env.NODE_ENV === 'production';
       checks.push({
         name: 'adapters',

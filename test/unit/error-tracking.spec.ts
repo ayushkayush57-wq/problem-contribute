@@ -11,7 +11,11 @@ const DSN = 'https://abc123@o1.ingest.example.io/42';
 
 describe('error tracking port', () => {
   it('is off by default: no DSN means a no-op tracker', () => {
-    const t = createErrorTracker({ SENTRY_DSN: undefined, SENTRY_ENVIRONMENT: undefined, NODE_ENV: 'test' });
+    const t = createErrorTracker({
+      SENTRY_DSN: undefined,
+      SENTRY_ENVIRONMENT: undefined,
+      NODE_ENV: 'test',
+    });
     expect(t).toBeInstanceOf(NoopErrorTracker);
     expect(t.enabled).toBe(false);
     expect(() => t.capture(new Error('x'))).not.toThrow();
@@ -22,7 +26,9 @@ describe('error tracking port', () => {
       endpoint: 'https://o1.ingest.example.io/api/42/envelope/',
       publicKey: 'abc123',
     });
-    expect(parseDsn('https://k@host.example/sentry/7').endpoint).toBe('https://host.example/sentry/api/7/envelope/');
+    expect(parseDsn('https://k@host.example/sentry/7').endpoint).toBe(
+      'https://host.example/sentry/api/7/envelope/',
+    );
     expect(() => parseDsn('https://host.example/1')).toThrow();
   });
 
@@ -73,7 +79,12 @@ describe('error tracking port', () => {
     const ev = lines[2]!;
     expect(ev.environment).toBe('staging');
     expect(ev.release).toBe('1.2.3');
-    expect(ev.tags).toEqual({ request_id: 'req-1', route: '/api/v1/leads/:id', method: 'GET', status: '500' });
+    expect(ev.tags).toEqual({
+      request_id: 'req-1',
+      route: '/api/v1/leads/:id',
+      method: 'GET',
+      status: '500',
+    });
     for (const banned of ['user', 'request', 'extra', 'breadcrumbs', 'contexts'])
       expect(ev).not.toHaveProperty(banned);
     expect(calls[0]!.body).not.toMatch(/9876543210|a@b\.co/);
@@ -81,10 +92,16 @@ describe('error tracking port', () => {
 
   it('rate-limits an error storm and never throws when the tracker is down', async () => {
     let n = 0;
-    const t = new SentryErrorTracker(DSN, 'x', undefined, () => {
-      n++;
-      return Promise.reject(new Error('network down'));
-    }, 5);
+    const t = new SentryErrorTracker(
+      DSN,
+      'x',
+      undefined,
+      () => {
+        n++;
+        return Promise.reject(new Error('network down'));
+      },
+      5,
+    );
     for (let i = 0; i < 20; i++) t.capture(new Error('e'));
     await t.flush();
     expect(n).toBe(5);

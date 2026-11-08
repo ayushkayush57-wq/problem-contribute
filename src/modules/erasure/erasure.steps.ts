@@ -191,7 +191,12 @@ export const ERASURE_STEPS: ErasureStep[] = [
       const rem = await tx.reminder.deleteMany({ where: { customerId: c.customerId } });
       const rules = await tx.reminderRule.deleteMany({ where: { customerId: c.customerId } });
       return out(
-        { policies: pol.length, loans: loans.length, reminders: rem.count, reminderRules: rules.count },
+        {
+          policies: pol.length,
+          loans: loans.length,
+          reminders: rem.count,
+          reminderRules: rules.count,
+        },
         'retained: platform-sourced policy and loan rows (amounts, dates, status) for IRDAI / RBI record-keeping; policy and account numbers erased',
       );
     },
@@ -201,7 +206,10 @@ export const ERASURE_STEPS: ErasureStep[] = [
     title: 'Reviews and Q&A authorship',
     async run(tx, c) {
       const reviews = await tx.review.updateMany({
-        where: { customerId: c.customerId, OR: [{ body: { not: null } }, { title: { not: null } }] },
+        where: {
+          customerId: c.customerId,
+          OR: [{ body: { not: null } }, { title: { not: null } }],
+        },
         data: { body: null, title: null },
       });
       const votes = await tx.reviewHelpfulVote.deleteMany({ where: { customerId: c.customerId } });
@@ -214,7 +222,12 @@ export const ERASURE_STEPS: ErasureStep[] = [
         data: { answeredBy: null, body: REMOVED },
       });
       return out(
-        { reviewsAnonymised: reviews.count, votes: votes.count, questions: q.count, answers: a.count },
+        {
+          reviewsAnonymised: reviews.count,
+          votes: votes.count,
+          questions: q.count,
+          answers: a.count,
+        },
         'retained: star ratings (no text; the profile is anonymised) so published aggregates stay accurate',
       );
     },
@@ -225,9 +238,12 @@ export const ERASURE_STEPS: ErasureStep[] = [
     async run(tx, c) {
       if (!(await hasTable(tx, 'chat_sessions'))) return out({});
       await purgeFlag(tx);
-      const msgs = await tx.$executeRaw`DELETE FROM chat_messages WHERE session_id IN (SELECT id FROM chat_sessions WHERE customer_id = ${c.customerId}::uuid)`;
-      const esc = await tx.$executeRaw`DELETE FROM chat_escalations WHERE session_id IN (SELECT id FROM chat_sessions WHERE customer_id = ${c.customerId}::uuid)`;
-      const ses = await tx.$executeRaw`DELETE FROM chat_sessions WHERE customer_id = ${c.customerId}::uuid`;
+      const msgs =
+        await tx.$executeRaw`DELETE FROM chat_messages WHERE session_id IN (SELECT id FROM chat_sessions WHERE customer_id = ${c.customerId}::uuid)`;
+      const esc =
+        await tx.$executeRaw`DELETE FROM chat_escalations WHERE session_id IN (SELECT id FROM chat_sessions WHERE customer_id = ${c.customerId}::uuid)`;
+      const ses =
+        await tx.$executeRaw`DELETE FROM chat_sessions WHERE customer_id = ${c.customerId}::uuid`;
       return out({ sessions: Number(ses), messages: Number(msgs), escalations: Number(esc) });
     },
   },
@@ -309,7 +325,12 @@ export const ERASURE_STEPS: ErasureStep[] = [
         data: { optedOutAt: new Date() },
       });
       return out(
-        { saved: saved.count, priceAlerts: alerts.count, push: push.count, optOutsStamped: optIns.count },
+        {
+          saved: saved.count,
+          priceAlerts: alerts.count,
+          push: push.count,
+          optOutsStamped: optIns.count,
+        },
         'retained: channel opt-in proof (now opted out) as consent evidence',
       );
     },

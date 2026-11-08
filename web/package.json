@@ -8,6 +8,7 @@
     "build": "tsc -b --noEmit && vite build",
     "preview": "vite preview",
     "prerender": "node scripts/prerender.mjs",
+    "build:prerender": "pnpm build && node scripts/prerender.mjs --api ${PRERENDER_API:-http://127.0.0.1:3000}",
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint src",
     "test": "vitest run",

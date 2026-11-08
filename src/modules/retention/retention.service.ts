@@ -183,7 +183,10 @@ export class RetentionService implements OnModuleInit {
         purge: async (c, tx) => {
           // A request a live draft still points at (via its offer) is kept until the draft itself expires.
           const free = `SELECT r.id FROM eligibility_requests r WHERE r.expires_at < $1 AND NOT EXISTS (SELECT 1 FROM loan_application_drafts d JOIN eligibility_offers o ON o.id = d.offer_id WHERE o.request_id = r.id) LIMIT ${BATCH}`;
-          await tx.$executeRawUnsafe(`DELETE FROM eligibility_offers WHERE request_id IN (${free})`, c);
+          await tx.$executeRawUnsafe(
+            `DELETE FROM eligibility_offers WHERE request_id IN (${free})`,
+            c,
+          );
           return tx.$executeRawUnsafe(`DELETE FROM eligibility_requests WHERE id IN (${free})`, c);
         },
       },

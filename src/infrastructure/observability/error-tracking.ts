@@ -25,7 +25,7 @@ const PATTERNS: [RegExp, string][] = [
   [/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[email]'],
   [/\b[A-Z]{5}[0-9]{4}[A-Z]\b/g, '[pan]'],
   [/\b\d{4}[ -]?\d{4}[ -]?\d{4}\b/g, '[aadhaar]'],
-  [/(?:\+?91[ -]?)?\b[6-9]\d{9}\b/g, '[phone]'],
+  [/(?:\+?91[ -]?)?\b[6-9]\d{4}[ -]?\d{5}\b/g, '[phone]'],
   [/\b\d{12,19}\b/g, '[number]'],
   [/\b(?:Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/gi, '[credential]'],
   [/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*/g, '[jwt]'],
@@ -75,7 +75,10 @@ export function parseDsn(dsn: string): ParsedDsn {
   };
 }
 
-type Fetch = (url: string, init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal }) => Promise<{ ok: boolean; status: number }>;
+type Fetch = (
+  url: string,
+  init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal },
+) => Promise<{ ok: boolean; status: number }>;
 
 /**
  * Sentry-compatible envelope sender (works with Sentry, GlitchTip, self-hosted). No SDK dependency: one small, bounded,
@@ -112,7 +115,17 @@ export class SentryErrorTracker implements ErrorTrackerPort {
       environment: this.environment,
       ...(this.release ? { release: this.release } : {}),
       server_name: hostname(),
-      exception: { values: [{ type: ex.type, value: ex.value, stacktrace: ex.stack ? { frames: [{ filename: 'stack', function: ex.stack }] } : undefined }] },
+      exception: {
+        values: [
+          {
+            type: ex.type,
+            value: ex.value,
+            stacktrace: ex.stack
+              ? { frames: [{ filename: 'stack', function: ex.stack }] }
+              : undefined,
+          },
+        ],
+      },
       tags: {
         ...(ctx.requestId ? { request_id: ctx.requestId } : {}),
         ...(ctx.route ? { route: ctx.route } : {}),

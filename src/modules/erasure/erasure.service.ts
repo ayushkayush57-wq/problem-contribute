@@ -43,8 +43,10 @@ class DryRollback extends Error {
 }
 
 const TX = { maxWait: 10_000, timeout: 60_000 };
-const asSteps = (v: Prisma.JsonValue): StepRecord[] => (Array.isArray(v) ? (v as unknown as StepRecord[]) : []);
-const toJson = (v: unknown): Prisma.InputJsonValue => JSON.parse(JSON.stringify(v)) as Prisma.InputJsonValue;
+const asSteps = (v: Prisma.JsonValue): StepRecord[] =>
+  Array.isArray(v) ? (v as unknown as StepRecord[]) : [];
+const toJson = (v: unknown): Prisma.InputJsonValue =>
+  JSON.parse(JSON.stringify(v)) as Prisma.InputJsonValue;
 
 @Injectable()
 export class ErasureService implements OnModuleInit {
@@ -66,12 +68,17 @@ export class ErasureService implements OnModuleInit {
       requiredPermission: 'erasure:run',
       validate: (p) => {
         const runId = (p as { runId?: string } | null)?.runId;
-        if (!runId || !/^[0-9a-f-]{36}$/i.test(runId)) throw new BadRequestException('Invalid erasure approval');
+        if (!runId || !/^[0-9a-f-]{36}$/i.test(runId))
+          throw new BadRequestException('Invalid erasure approval');
       },
       execute: async (p, tx, ctx) => {
         const runId = (p as unknown as { runId: string }).runId;
         const run = await tx.erasureRun.findUnique({ where: { id: runId } });
-        if (!run || run.dryRun || !['PLANNED', 'PARTIAL', 'FAILED', 'BLOCKED_LEGAL_HOLD'].includes(run.status))
+        if (
+          !run ||
+          run.dryRun ||
+          !['PLANNED', 'PARTIAL', 'FAILED', 'BLOCKED_LEGAL_HOLD'].includes(run.status)
+        )
           throw new BadRequestException('This erasure run can no longer be approved');
         await tx.erasureRun.update({
           where: { id: runId },
@@ -144,7 +151,14 @@ export class ErasureService implements OnModuleInit {
     const steps = [
       ...asSteps(run.steps),
       ...(blockers.length
-        ? [{ step: 'precheck', status: 'BLOCKED', reason: blockers.join('; '), at: new Date().toISOString() }]
+        ? [
+            {
+              step: 'precheck',
+              status: 'BLOCKED',
+              reason: blockers.join('; '),
+              at: new Date().toISOString(),
+            },
+          ]
         : []),
     ];
     const ctx = await this.context(req.customerId);
@@ -188,7 +202,12 @@ export class ErasureService implements OnModuleInit {
 
   private async approvalOf(runId: string) {
     return this.prisma.approvalRequest.findFirst({
-      where: { type: ERASURE_APPROVAL, entityType: 'erasure_run', entityId: runId, status: 'APPROVED' },
+      where: {
+        type: ERASURE_APPROVAL,
+        entityType: 'erasure_run',
+        entityId: runId,
+        status: 'APPROVED',
+      },
       orderBy: { decidedAt: 'desc' },
     });
   }
@@ -200,12 +219,19 @@ export class ErasureService implements OnModuleInit {
     if (run.status === 'COMPLETED') return this.view(run); // idempotent: same certificate
     const approval = await this.approvalOf(runId);
     if (!approval || !approval.decidedBy || approval.decidedBy === approval.requestedBy)
-      throw new ConflictException('A second administrator must approve this erasure before it runs');
+      throw new ConflictException(
+        'A second administrator must approve this erasure before it runs',
+      );
     const blockers = await this.blockers(run.customerId);
     if (blockers.length) {
       const steps = [
         ...asSteps(run.steps).filter((s) => s.step !== 'precheck'),
-        { step: 'precheck', status: 'BLOCKED', reason: blockers.join('; '), at: new Date().toISOString() },
+        {
+          step: 'precheck',
+          status: 'BLOCKED',
+          reason: blockers.join('; '),
+          at: new Date().toISOString(),
+        },
       ];
       const r = await this.prisma.erasureRun.update({
         where: { id: runId },
@@ -336,12 +362,17 @@ export class ErasureService implements OnModuleInit {
         at,
       };
     } catch (e) {
-      this.log.error(`erasure step ${key} failed: ${e instanceof Error ? e.message.slice(0, 200) : 'error'}`);
+      this.log.error(
+        `erasure step ${key} failed: ${e instanceof Error ? e.message.slice(0, 200) : 'error'}`,
+      );
       return {
         step: key,
         status: 'FAILED',
         at,
-        error: e instanceof Error ? e.message.slice(0, 300).replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, '<id>') : 'error',
+        error:
+          e instanceof Error
+            ? e.message.slice(0, 300).replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, '<id>')
+            : 'error',
       };
     }
   }
@@ -368,10 +399,11 @@ export class ErasureService implements OnModuleInit {
       customerId: run.customerId,
       status: run.status,
       dryRun: run.dryRun,
-      steps: steps.map((s) => ({ ...s, title: ERASURE_STEPS.find((x) => x.key === s.step)?.title })),
-      certificate: cert
-        ? { id: cert.certificateId, digest: cert.digest, issuedAt: cert.at }
-        : null,
+      steps: steps.map((s) => ({
+        ...s,
+        title: ERASURE_STEPS.find((x) => x.key === s.step)?.title,
+      })),
+      certificate: cert ? { id: cert.certificateId, digest: cert.digest, issuedAt: cert.at } : null,
       startedAt: run.startedAt,
       completedAt: run.completedAt,
       error: run.error,
@@ -428,7 +460,9 @@ export class ErasureService implements OnModuleInit {
     return {
       ...this.view(r),
       customerPublicId: r.customer.publicId,
-      approval: a ? { id: a.id, status: a.status, requestedBy: a.requestedBy, decidedBy: a.decidedBy } : null,
+      approval: a
+        ? { id: a.id, status: a.status, requestedBy: a.requestedBy, decidedBy: a.decidedBy }
+        : null,
     };
   }
 
@@ -442,7 +476,13 @@ export class ErasureService implements OnModuleInit {
       where: { privacyRequestId, dryRun: false },
       orderBy: { createdAt: 'desc' },
     });
-    if (!run) return { requestStatus: req.status, stage: 'NOT_STARTED' as const, steps: [], certificateId: null };
+    if (!run)
+      return {
+        requestStatus: req.status,
+        stage: 'NOT_STARTED' as const,
+        steps: [],
+        certificateId: null,
+      };
     const steps = asSteps(run.steps);
     const approved = steps.some((s) => s.step === 'approval');
     const stage =
@@ -464,7 +504,14 @@ export class ErasureService implements OnModuleInit {
         .filter((s) => ERASURE_STEPS.some((x) => x.key === s.step))
         .map((s) => ({
           title: ERASURE_STEPS.find((x) => x.key === s.step)?.title,
-          outcome: s.status === 'ERASED' ? 'Erased' : s.status === 'RETAINED' ? 'Kept as required by law' : s.status === 'FAILED' ? 'Retrying' : 'Nothing to erase',
+          outcome:
+            s.status === 'ERASED'
+              ? 'Erased'
+              : s.status === 'RETAINED'
+                ? 'Kept as required by law'
+                : s.status === 'FAILED'
+                  ? 'Retrying'
+                  : 'Nothing to erase',
           ...(s.reason ? { note: s.reason } : {}),
         })),
       certificateId: steps.find((s) => s.step === 'certificate')?.certificateId ?? null,

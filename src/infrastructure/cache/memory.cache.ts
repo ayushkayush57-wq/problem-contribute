@@ -95,7 +95,8 @@ export class MemoryCache implements CachePort {
     if (this.data.size >= this.maxEntries) this.data.clear(); // crude but bounded; entries are cheap to rebuild
   }
   private sweepCounters(t: number): void {
-    for (const [k, c] of this.counters) if (c.expires <= t && c.blockedUntil <= t) this.counters.delete(k);
+    for (const [k, c] of this.counters)
+      if (c.expires <= t && c.blockedUntil <= t) this.counters.delete(k);
     if (this.counters.size >= this.maxEntries) this.counters.clear();
   }
 }
