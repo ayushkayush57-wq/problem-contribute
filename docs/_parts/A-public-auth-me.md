@@ -405,3 +405,15 @@ Body `{ channel:"EMAIL"|"SMS"|"WHATSAPP", category:"TRANSACTIONAL"|"MARKETING", 
 `GET /categories`: each category adds `fields[]` (`key, label, type, unit, target, options`) for labelling typed values.
 
 `POST /comparisons`: rows add `group`, formats `boolean | hours | years`, and many more rows (fees by kind, APR range, eligibility, process flags, CSR with per-cell source, network, benefits, riders, category-specific `detail_*` rows). `products[]` adds `freshness`.
+---
+## E4/E2 addendum - eligibility, offers and application start (full contract: `docs/e4-eligibility.md`)
+
+Public (no auth, rate limited, `THROTTLE_ELIGIBILITY_PER_MINUTE` default 30/min/client):
+- `POST /eligibility` `{ profile, consents:[{purpose:'ELIGIBILITY_PROCESSING',version,granted:true}] }` -> 201 `{ data:{ id:'elg_...', accessToken, sponsored[], offers[], ineligible[], meta, ... } }`. Strict profile (PAN/phone/unknown keys -> 400); stale consent version -> 409 `{currentVersion}`. Money paise strings, rates bps.
+- `GET /eligibility/:publicId` with header `X-Eligibility-Token` -> same body without `accessToken`; wrong token / unknown / expired -> 404.
+
+Customer (`/me`, CUSTOMER only):
+- `GET /me/eligibility`, `GET /me/eligibility/:publicId` (own only, else 404).
+- `POST /me/eligibility/:publicId/claim` `{ token, consents:[ELIGIBILITY_PROCESSING] }` -> saves the result to the account.
+- `POST /me/applications/start` `{ eligibilityId, productSlug, consents:[LEAD_SUBMISSION, PARTNER_SHARING], clickId?, landingPage? }` -> 201 `{ draft, resumeToken|null, replayed }`; creates the Lead through `LeadsService.create` (idempotent) and an encrypted, expiring draft. 400 without PARTNER_SHARING, 422 for a NOT_ELIGIBLE offer, 409 on consent drift.
+- `GET /me/application-drafts`, `GET|PATCH /me/application-drafts/:id` (`stage` forward-only, `data` <= 32 KB), `POST /me/application-drafts/resume` `{ token }` (owner only, token stored hashed).

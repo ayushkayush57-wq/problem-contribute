@@ -18,6 +18,7 @@ import { amountRange, feeRange, rateRange, tenureText } from '../components/prod
 import { CategoryDetailRows, CostIllustrationCard, CsrBlock, DisclosureLinks, Facts, FeesTable, LenderBlock, Panel, RateSlabTable, RidersTable, StaleWarning, TrustNote } from '../components/ProductSections';
 import { categoryPath } from '../categories';
 import { rupeesToMinor } from '../filters';
+import { slugForCategoryKey } from '../../journeys/eligibility/config';
 import type { CategoryField, InsuranceDetails, LoanDetails, PublicProduct } from '../types';
 import RequestCallback from '@/components/public/RequestCallback';
 import { aggregateRatingLd, getReviews, QaSection, ReviewsSection, rq } from '../components/ReviewsQa';
@@ -206,6 +207,7 @@ export default function ProductDetail() {
             <p className="text-sm text-muted">Interested in this product?</p>
             <Link to={`/enquire/${p.slug}`} className="mt-3 flex h-12 items-center justify-center rounded-xl bg-gradient-to-r from-accent to-accent-deep px-5 font-semibold text-white shadow-card transition hover:brightness-105">{p.loan ? 'Check eligibility' : 'Enquire'}</Link>
             {p.insurance && quoteVerticalFor(p.insurance.policyType, p.category.key) && <Link to={`/insurance/quote/${quoteVerticalFor(p.insurance.policyType, p.category.key)}`} className="mt-3 flex h-12 items-center justify-center rounded-xl border border-brand px-5 font-semibold text-brand hover:bg-surface-blue">Get a personalised quote</Link>}
+            {p.loan && slugForCategoryKey(p.category.key) && <Link to={`/check-eligibility/${slugForCategoryKey(p.category.key)}`} className="mt-3 flex min-h-11 items-center justify-center rounded-xl border border-line px-5 text-sm font-semibold text-navy transition hover:bg-surface-blue">See what you may qualify for (no credit check)</Link>}
             <p className="mt-3 text-xs text-muted">Sending an enquiry shares your details with us and the provider. It does not guarantee approval.</p>
             {p.lastVerifiedAt && <p className="mt-3 flex items-center gap-1 text-xs text-muted"><BadgeCheck className="size-4" aria-hidden />Last verified {formatDate(p.lastVerifiedAt)}</p>}
           </Card>

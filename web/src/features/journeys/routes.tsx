@@ -1,5 +1,6 @@
 import type { RouteObject } from 'react-router-dom';
 import { routes as insuranceQuoteRoutes } from '../insurance/routes';
+import { eligibilityRoutes } from './eligibility/routes';
 
 /** Mounted at the root inside PublicLayout. */
 export const routes: RouteObject[] = [
@@ -10,4 +11,5 @@ export const routes: RouteObject[] = [
   ...insuranceQuoteRoutes,
   { path: 'credit-score', lazy: () => import('@/features/credit/CreditLanding').then((m) => ({ Component: m.default })) },
   { path: 'login', lazy: () => import('./CustomerLogin').then((m) => ({ Component: m.default })) },
+  ...eligibilityRoutes,
 ];

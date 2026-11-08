@@ -339,4 +339,49 @@ export const SETTINGS: Record<string, SettingDef> = {
     default: true,
     requiresApproval: false,
   },
+  'eligibility.ranking_weights': {
+    description:
+      'Offer ranking weights (0-100 each, relative): fit, rate, cost, speed, features. See docs/e4-eligibility.md',
+    schema: z.strictObject({
+      fit: z.number().int().min(0).max(100),
+      rate: z.number().int().min(0).max(100),
+      cost: z.number().int().min(0).max(100),
+      speed: z.number().int().min(0).max(100),
+      features: z.number().int().min(0).max(100),
+    }),
+    default: { fit: 35, rate: 25, cost: 20, speed: 10, features: 10 },
+    requiresApproval: true,
+  },
+  'eligibility.default_foir_bps': {
+    description:
+      'Fixed-obligations-to-income ceiling (bps) used when a product rule does not set its own',
+    schema: z.number().int().min(2000).max(8000),
+    default: 5000,
+    requiresApproval: true,
+  },
+  'eligibility.sponsored_slots': {
+    description:
+      'Maximum labelled sponsored slots on an eligibility result (0 disables sponsored placement)',
+    schema: z.number().int().min(0).max(3),
+    default: 1,
+    requiresApproval: true,
+  },
+  'eligibility.anonymous_ttl_hours': {
+    description: 'How long an eligibility result stays retrievable before the customer saves it',
+    schema: z.number().int().min(1).max(168),
+    default: 24,
+    requiresApproval: false,
+  },
+  'eligibility.saved_ttl_days': {
+    description: 'How long a saved (claimed) eligibility result stays retrievable',
+    schema: z.number().int().min(1).max(365),
+    default: 30,
+    requiresApproval: false,
+  },
+  'eligibility.draft_ttl_days': {
+    description: 'How long an application draft and its resume link stay valid',
+    schema: z.number().int().min(1).max(365),
+    default: 30,
+    requiresApproval: false,
+  },
 };

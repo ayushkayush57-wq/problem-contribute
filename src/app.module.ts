@@ -23,6 +23,7 @@ import { JobsModule } from './infrastructure/jobs/jobs.module';
 import { CalculatorsModule } from './modules/calculators/calculators.module';
 import { PartnersModule } from './modules/partners/partners.module';
 import { ProductsModule } from './modules/products/products.module';
+import { EligibilityModule } from './modules/eligibility/eligibility.module';
 import { IntegrationsModule } from './integrations/integrations.module';
 import { CustomersModule } from './modules/customers/customers.module';
 import { ApplicationsModule } from './modules/applications/applications.module';
@@ -142,6 +143,7 @@ import { ApplicationJourneyModule } from './modules/application-journey/applicat
     CxModule,
     CreditModule,
     ApplicationJourneyModule,
+    EligibilityModule,
     HealthModule,
     PartnerPortalModule,
     ProductAnalyticsModule,
