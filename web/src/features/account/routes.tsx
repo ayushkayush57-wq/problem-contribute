@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router-dom';
 import { RequireAuth } from '@/lib/auth/guards';
 import AccountLayout from './AccountLayout';
+import { accountRoutes as complaintRoutes } from '@/features/complaints/routes';
 
 
 /** Mounted at the root of the router (not inside PublicLayout). Customers only. */
@@ -28,6 +29,7 @@ export const routes: RouteObject[] = [
         { path: 'support', lazy: () => import('./pages/Support').then((m) => ({ Component: m.default })) },
         { path: 'support/:id', lazy: () => import('./pages/Support').then((m) => ({ Component: m.default })) },
         { path: 'security', lazy: () => import('./pages/Security').then((m) => ({ Component: m.default })) },
+        ...complaintRoutes,
       ],
     }],
   },

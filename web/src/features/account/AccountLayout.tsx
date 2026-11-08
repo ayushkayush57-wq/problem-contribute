@@ -12,7 +12,7 @@ const NAV = [
   ['/account', 'Overview', true], ['/account/profile', 'Profile'], ['/account/saved', 'Saved products'], ['/account/enquiries', 'My enquiries'],
   ['/account/applications', 'Applications'], ['/account/credit', 'Credit score'], ['/account/privacy', 'Consents & privacy'], ['/account/notifications', 'Notifications'],
   ['/account/reviews', 'Reviews'], ['/account/callbacks', 'Callbacks'], ['/account/referral', 'Invite friends'],
-  ['/account/support', 'Support'], ['/account/security', 'Security'],
+  ['/account/support', 'Support'], ['/account/security', 'Security'], ['/account/complaints', 'Complaints'],
 ] as const;
 
 export default function AccountLayout() {

@@ -293,6 +293,116 @@ export class ApplicationsService {
     return { docType, status };
   }
 
+  /**
+   * Customer delete rule: a document may be deleted only while the application is still being assembled
+   * (STARTED, DOCUMENTS_PENDING, SUBMITTED) and only if staff have not VERIFIED it. Once the provider is
+   * reviewing (UNDER_REVIEW) or the application is decided/closed, documents are part of the record and stay.
+   * Deleting empties the slot (status back to REQUESTED) so the checklist stays and the customer can re-upload.
+   */
+  customerDocumentState(appStatus: ApplicationStatus, docStatus: string) {
+    const appEditable = ['STARTED', 'DOCUMENTS_PENDING', 'SUBMITTED'].includes(appStatus);
+    return {
+      canDownload: ['UPLOADED', 'VERIFIED'].includes(docStatus),
+      canDelete:
+        appEditable && ['UPLOADED', 'PENDING_SCAN', 'REJECTED', 'INFECTED'].includes(docStatus),
+      deleteBlockedReason: ![
+        'UPLOADED',
+        'PENDING_SCAN',
+        'REJECTED',
+        'INFECTED',
+        'VERIFIED',
+      ].includes(docStatus)
+        ? null
+        : docStatus === 'VERIFIED'
+          ? 'Verified documents cannot be deleted. Contact the provider if something is wrong.'
+          : appEditable
+            ? null
+            : 'Documents cannot be deleted once the provider has started reviewing the application.',
+    };
+  }
+
+  async listCustomerDocuments(customerId: string, applicationId: string) {
+    const app = await this.prisma.application.findFirst({
+      where: { id: applicationId, customerId },
+      include: { documents: { orderBy: { createdAt: 'asc' } } },
+    });
+    if (!app) throw new NotFoundException();
+    return app.documents.map((d) => ({
+      id: d.id,
+      docType: d.docType,
+      status: d.status,
+      filename: d.status === 'REQUESTED' ? null : d.filename,
+      mime: d.mime,
+      sizeBytes: d.sizeBytes,
+      updatedAt: d.updatedAt,
+      ...this.customerDocumentState(app.status, d.status),
+    }));
+  }
+
+  async customerDownloadUrl(
+    customerId: string,
+    applicationId: string,
+    docId: string,
+    actorId: string,
+    ctx: Ctx,
+  ) {
+    const doc = await this.prisma.applicationDocument.findFirst({
+      where: { id: docId, applicationId, application: { customerId } },
+    });
+    if (!doc) throw new NotFoundException();
+    return this.downloadUrl(applicationId, doc.id, actorId, ctx);
+  }
+
+  async deleteCustomerDocument(
+    customerId: string,
+    applicationId: string,
+    docId: string,
+    actorId: string,
+    ctx: Ctx,
+  ) {
+    const doc = await this.prisma.applicationDocument.findFirst({
+      where: { id: docId, applicationId, application: { customerId } },
+      include: { application: { select: { status: true } } },
+    });
+    if (!doc) throw new NotFoundException();
+    const st = this.customerDocumentState(doc.application.status, doc.status);
+    if (!st.canDelete)
+      throw new ConflictException(
+        st.deleteBlockedReason ?? 'There is no uploaded file to delete for this document',
+      );
+    const key = doc.storageKey;
+    await this.prisma.$transaction(async (tx) => {
+      const res = await tx.applicationDocument.updateMany({
+        where: { id: doc.id, status: doc.status },
+        data: {
+          status: 'REQUESTED',
+          storageKey: null,
+          filename: null,
+          mime: null,
+          sizeBytes: null,
+          sha256: null,
+          uploadedBy: null,
+          reviewNote: null,
+        },
+      });
+      if (res.count === 0) throw new ConflictException('The document was just updated');
+      await this.audit.record(
+        {
+          actorId,
+          action: 'document.deleted_by_customer',
+          entityType: 'application',
+          entityId: applicationId,
+          metadata: { docType: doc.docType, previousStatus: doc.status },
+          ip: ctx.ip,
+          requestId: ctx.requestId,
+        },
+        tx,
+      );
+    });
+    if (key) await this.storage.delete(key).catch(() => undefined);
+    return { docType: doc.docType, status: 'REQUESTED' };
+  }
+
   async reviewDocument(
     applicationId: string,
     docId: string,

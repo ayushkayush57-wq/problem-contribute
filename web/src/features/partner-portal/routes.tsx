@@ -24,6 +24,7 @@ export const routes: RouteObject[] = [
         { path: 'invoices', ...page(() => import('./pages/Invoices')) },
         { path: 'statements', ...page(() => import('./pages/Statements')) },
         { path: 'team', ...page(() => import('./pages/Team')) },
+        { path: 'reviews', ...page(() => import('./pages/Reviews')) },
         { path: '*', element: <Navigate to="/partner/dashboard" replace /> },
       ],
     }],

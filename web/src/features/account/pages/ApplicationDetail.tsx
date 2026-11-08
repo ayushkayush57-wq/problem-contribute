@@ -14,6 +14,7 @@ import { cx, getApplication } from '../api-cx';
 import { canCancel, isClosed, validateUpload } from '../logic';
 import type { ApplicationTracker, ChecklistDoc } from '../types-cx';
 import { ListSkeleton, Page } from './common';
+import { ApplicationDocuments } from './ApplicationDocuments';
 
 const DONE = new Set(['COMPLETED', 'DISBURSED', 'POLICY_ISSUED', 'APPROVED']);
 const BAD = new Set(['REJECTED', 'CANCELLED', 'EXPIRED']);
@@ -104,6 +105,8 @@ export default function ApplicationDetail() {
             {a.documentChecklist.length ? <ul className="divide-y divide-line">{a.documentChecklist.map((d) => <ChecklistRow key={d.id} app={a} doc={d} />)}</ul> : <p className="mt-2 text-sm text-muted">No documents have been requested for this application.</p>}
             <p className="mt-2 text-xs text-muted">{closed ? 'This application is closed; uploads are disabled.' : 'PDF, JPEG or PNG, up to 5 MB. Never upload card details or passwords.'}</p>
           </Card>
+
+          <ApplicationDocuments applicationId={a.id} />
 
           <Card className="p-5"><h2 className="mb-3 font-bold text-navy">Timeline</h2><Timeline entries={a.timeline} /></Card>
         </div>

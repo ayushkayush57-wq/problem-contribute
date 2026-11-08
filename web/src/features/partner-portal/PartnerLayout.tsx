@@ -1,7 +1,7 @@
 import { Suspense, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Boxes, FileSpreadsheet, Gauge, Inbox, KeyRound, LogOut, Menu, Receipt, Timer, Upload, Users, X } from 'lucide-react';
+import { Boxes, FileSpreadsheet, Gauge, Inbox, KeyRound, LogOut, Menu, MessageSquareReply, Receipt, Timer, Upload, Users, X } from 'lucide-react';
 import logo from '@/assets/logos/fincaploan-logo-full.png';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { ErrorBoundary, PageSpinner } from '@/components/feedback/feedback';
@@ -19,6 +19,7 @@ const NAV = [
   { to: '/partner/invoices', label: 'Invoices', icon: Receipt },
   { to: '/partner/statements', label: 'Statements', icon: FileSpreadsheet },
   { to: '/partner/team', label: 'Team', icon: Users },
+  { to: '/partner/reviews', label: 'Reviews & questions', icon: MessageSquareReply },
 ];
 
 function Nav({ onNavigate }: { onNavigate?: () => void }) {

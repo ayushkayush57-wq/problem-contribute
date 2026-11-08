@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router-dom';
 import ProductList from './pages/ProductList';
 import { routes as discoveryRoutes } from '../discovery/routes';
+import { publicRoutes as complaintRoutes } from '../complaints/routes';
 
 const lazyPage = (load: () => Promise<{ default: React.ComponentType }>) => ({ lazy: () => load().then((m) => ({ Component: m.default })) });
 const staticPage = (slug: 'about' | 'privacy-policy' | 'terms' | 'contact'): RouteObject => ({ path: slug, lazy: () => import('./pages/StaticPage').then((m) => ({ Component: () => <m.default slug={slug} /> })) });
@@ -22,6 +23,7 @@ export const routes: RouteObject[] = [
   { path: 'search', ...lazyPage(() => import('./pages/Search')) },
   staticPage('about'), staticPage('privacy-policy'), staticPage('terms'), staticPage('contact'),
   ...discoveryRoutes,
+  ...complaintRoutes,
   // Unowned paths: redirect table, then CMS page at /<slug>, else a branded not-found state.
   { path: '*', ...lazyPage(() => import('./pages/Content').then((m) => ({ default: m.RootContent }))) },
 ];
