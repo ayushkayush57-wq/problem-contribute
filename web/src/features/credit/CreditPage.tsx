@@ -63,7 +63,7 @@ function Dashboard({ consent }: { consent: ConsentState }) {
   });
   const withdraw = useMutation({
     mutationFn: withdrawCreditConsent,
-    onSuccess: (r) => { toast.success(r.dataDeleted ? 'Consent withdrawn and your credit data deleted' : 'Consent withdrawn'); setConfirm(false); qc.removeQueries({ queryKey: ['credit'] }); void qc.invalidateQueries({ queryKey: cq.consent }); },
+    onSuccess: (r) => { toast.success(r.dataDeleted ? 'Consent withdrawn and your credit data deleted' : 'Consent withdrawn'); setConfirm(false); for (const k of [cq.report, cq.history, cq.plan, cq.alerts]) qc.removeQueries({ queryKey: k }); void qc.invalidateQueries({ queryKey: cq.consent }); },
   });
 
   if (rep.isLoading) return <div className="space-y-4" role="status" aria-label="Loading"><Skeleton className="h-56 rounded-xl" /><Skeleton className="h-40 rounded-xl" /></div>;

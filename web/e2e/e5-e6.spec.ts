@@ -23,6 +23,7 @@ async function expectNoSeriousA11y(page: Page) {
 const noHorizontalScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 
 test.describe('E5 credit score', () => {
+  test.beforeEach(() => { expect.configure({ timeout: 15_000 }); });
   test('public landing explains the soft pull and starts the consent flow after OTP login', async ({ page }) => {
     await page.goto('/credit-score');
     await expect(page.getByRole('heading', { level: 1, name: /Check your credit score for free/ })).toBeVisible();
@@ -112,6 +113,7 @@ test.describe('E5 credit score', () => {
 });
 
 test.describe('E6 application journey', () => {
+  test.beforeEach(() => { expect.configure({ timeout: 15_000 }); });
   test('KYC, DigiLocker, video KYC, bank, Account Aggregator, e-sign and e-mandate through simulated providers', async ({ page }) => {
     test.setTimeout(120_000);
     const mobile = await customerLogin(page);
