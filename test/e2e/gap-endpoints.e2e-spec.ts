@@ -138,7 +138,9 @@ describe('frontend-gap endpoints (e2e)', () => {
 
       const r = await get('/content?type=ARTICLE').expect(200);
       expect(r.headers['cache-control']).toContain('public');
-      expect(r.body.meta).toEqual({ page: 1, pageSize: 20, total: 2 });
+      // E9 added facets (authors/categories/types) to meta; pagination fields stay exact.
+      expect(r.body.meta).toMatchObject({ page: 1, pageSize: 20, total: 2 });
+      expect(Object.keys(r.body.meta.facets).sort()).toEqual(['authors', 'categories', 'types']);
       expect(r.body.data.map((p: { slug: string }) => p.slug)).toEqual([
         'guides/emi',
         'guides/credit',
@@ -149,7 +151,8 @@ describe('frontend-gap endpoints (e2e)', () => {
         excerpt: 'Excerpt guides/emi',
         type: 'ARTICLE',
         publishedAt: expect.any(String),
-        author: { name: 'Asha Rao' },
+        author: { name: 'Asha Rao', slug: 'a-one' },
+        category: null,
       });
       expect(r.body.data[1].author).toBeNull();
       expect(JSON.stringify(r.body)).not.toMatch(/SECRET BODY|createdBy|[0-9a-f]{8}-[0-9a-f]{4}-/);
