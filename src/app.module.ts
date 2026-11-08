@@ -53,6 +53,9 @@ import { ProductAnalyticsModule } from './modules/product-analytics/product-anal
 import { PostbacksModule } from './modules/postbacks/postbacks.module';
 import { CxModule } from './modules/cx/cx.module';
 import { InsuranceQuotesModule } from './modules/insurance-quotes/insurance-quotes.module';
+import { LockerModule } from './modules/locker/locker.module';
+import { AdvisorModule } from './modules/advisor/advisor.module';
+import { FraudModule } from './modules/fraud/fraud.module';
 import { VendorPortsModule } from './integrations/vendor-ports.module';
 import { CreditModule } from './modules/credit/credit.module';
 import { ApplicationJourneyModule } from './modules/application-journey/application-journey.module';
@@ -149,6 +152,9 @@ import { ApplicationJourneyModule } from './modules/application-journey/applicat
     ProductAnalyticsModule,
     PostbacksModule,
     InsuranceQuotesModule,
+    LockerModule,
+    AdvisorModule,
+    FraudModule,
   ],
   // order matters: throttle -> authenticate -> authorize
   providers: [

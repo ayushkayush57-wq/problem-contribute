@@ -18,6 +18,7 @@ import { JobsService } from '../../infrastructure/jobs/jobs.service';
 import { AccessControlService } from '../access-control/access-control.service';
 import { AuditService } from '../audit/audit.service';
 import { ConsentService } from '../consent/consent.service';
+import { FraudService } from '../fraud/fraud.service';
 import { CatalogQueries } from '../products/catalog.public';
 import { SettingsService } from '../settings/settings.service';
 import {
@@ -70,6 +71,7 @@ export class LeadsService implements OnModuleInit {
     private readonly jobs: JobsService,
     private readonly audit: AuditService,
     private readonly ac: AccessControlService,
+    private readonly fraud: FraudService,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -284,6 +286,15 @@ export class LeadsService implements OnModuleInit {
       }
       throw e;
     }
+    // Wave 2: fingerprints + review signals. Flag-only, never throws, never alters the lead.
+    await this.fraud.assess({
+      leadId: id,
+      phoneHash: phone.hash,
+      name: input.name,
+      email: input.email,
+      ip: ctx.ip,
+      userAgent: ctx.userAgent,
+    });
     const created = await this.prisma.lead.findUniqueOrThrow({
       where: { id },
       select: { publicId: true },

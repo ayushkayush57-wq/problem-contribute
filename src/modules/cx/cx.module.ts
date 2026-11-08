@@ -54,6 +54,6 @@ import { TrackerService } from './tracker.service';
     ReferralsService,
     ComplaintsService,
   ],
-  exports: [ReferralsService, ReviewsService],
+  exports: [ReferralsService, ReviewsService, CallbacksService],
 })
 export class CxModule {}

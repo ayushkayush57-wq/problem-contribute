@@ -410,4 +410,46 @@ export const SETTINGS: Record<string, SettingDef> = {
     default: { name: '', email: '', phone: '', address: '' },
     requiresApproval: false,
   },
+  'fraud.flag_threshold': {
+    description:
+      'Minimum risk score (0-100) at which a lead risk signal is recorded for human review. Signals never reject anyone automatically',
+    schema: z.number().int().min(0).max(100),
+    default: 30,
+    requiresApproval: false,
+  },
+  'fraud.duplicate_window_days': {
+    description:
+      'Look-back window for matching a new lead against earlier phone, e-mail and PAN fingerprints',
+    schema: z.number().int().min(1).max(365),
+    default: 14,
+    requiresApproval: false,
+  },
+  'fraud.ip_velocity_per_hour': {
+    description:
+      'Leads from one coarse network (IPv4 /24) per hour before an IP velocity signal is raised',
+    schema: z.number().int().min(2).max(1000),
+    default: 5,
+    requiresApproval: false,
+  },
+  'fraud.block_partner_sharing': {
+    description:
+      'When enabled, leads with an unreviewed or confirmed risk signal at or above minScore are not offered to partners until reviewed. Default is flag only',
+    schema: z.strictObject({ enabled: z.boolean(), minScore: z.number().int().min(1).max(100) }),
+    default: { enabled: false, minScore: 70 },
+    requiresApproval: true,
+  },
+  'reminders.enabled': {
+    description:
+      'Send EMI, policy renewal, premium and document-expiry reminders created from the customer locker',
+    schema: z.boolean(),
+    default: true,
+    requiresApproval: false,
+  },
+  'reminders.renewal_offer_enabled': {
+    description:
+      'Also send a MARKETING "compare renewal options" message to customers who gave marketing consent (quiet hours and NDNC apply). Plain renewal reminders are unaffected',
+    schema: z.boolean(),
+    default: false,
+    requiresApproval: true,
+  },
 };
