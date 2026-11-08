@@ -303,6 +303,8 @@ export const SETTINGS: Record<string, SettingDef> = {
       roundToMinor: 500_000_00,
       maxMinor: 10_000_000_00,
     },
+    requiresApproval: false,
+  },
   'credit.min_pull_interval_days': {
     description:
       'Minimum days between soft credit pulls for one customer (also the freshness window for eligibility use)',
