@@ -746,7 +746,7 @@ describe('wave 2 C: policy locker, loans, reminders, advisor workbench, fraud (e
       }).expect(400);
       expect(await prisma.auditLog.count({ where: { action: 'fraud.signal_reviewed' } })).toBe(1);
       const lr = (await api('get', `/admin/fraud/leads/${b.id}`, rev.token).expect(200)).body.data;
-      expect(lr.groups).toHaveLength(1);
+      expect(lr.groups.map((g: { keyKind: string }) => g.keyKind).sort()).toEqual(['DEVICE', 'PHONE']); // 3 leads from one device and IP prefix
       expect(lr.score).toBeGreaterThanOrEqual(50);
 
       // group view + resolve (link only, nothing else changes)
