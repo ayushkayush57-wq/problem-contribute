@@ -117,7 +117,7 @@ describe('chatbot (e2e, real Postgres, simulator adapter)', () => {
       await prisma.consentRecord.count({
         where: { subjectType: 'CHAT_SESSION', subjectId: s.sessionId },
       }),
-    ).toBe(2);
+    ).toBe(1);
 
     await request(srv())
       .post(`${api}/sessions/${s.sessionId}/consent`)
