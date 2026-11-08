@@ -229,6 +229,10 @@ export class PrivacyAdminController {
     if (!req) throw new NotFoundException();
     if (req.status !== 'OPEN' && req.status !== 'IN_PROGRESS')
       throw new ConflictException('Request already closed');
+    if (req.type === 'DELETION')
+      throw new ConflictException(
+        'Deletion is completed through an approved erasure run (POST /admin/erasure-runs), not directly',
+      );
     await this.prisma.$transaction(async (tx) => {
       if (req.type === 'DELETION') {
         const live = await tx.application.count({

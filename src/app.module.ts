@@ -44,7 +44,9 @@ import { ImportsModule } from './modules/imports/imports.module';
 import { ExportsModule } from './modules/exports/exports.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { ObservabilityModule } from './infrastructure/observability/observability.module';
-import { RedisThrottlerStorage } from './infrastructure/ratelimit/redis-throttler.storage';
+import { CacheModule } from './infrastructure/cache/cache.module';
+import { CACHE_PORT, CachePort } from './infrastructure/cache/cache.port';
+import { CacheThrottlerStorage } from './infrastructure/cache/cache.service';
 import { RetentionModule } from './modules/retention/retention.module';
 import { HealthModule } from './modules/health/health.module';
 import { UsersModule } from './modules/users/users.module';
@@ -55,6 +57,7 @@ import { CxModule } from './modules/cx/cx.module';
 import { InsuranceQuotesModule } from './modules/insurance-quotes/insurance-quotes.module';
 import { VendorPortsModule } from './integrations/vendor-ports.module';
 import { CreditModule } from './modules/credit/credit.module';
+import { ErasureModule } from './modules/erasure/erasure.module';
 import { ApplicationJourneyModule } from './modules/application-journey/application-journey.module';
 
 @Module({
@@ -96,14 +99,16 @@ import { ApplicationJourneyModule } from './modules/application-journey/applicat
       },
     }),
     ThrottlerModule.forRootAsync({
-      inject: [APP_ENV],
-      useFactory: (env: Env) => ({
+      imports: [CacheModule],
+      inject: [APP_ENV, CACHE_PORT],
+      useFactory: (env: Env, cache: CachePort) => ({
         throttlers: [{ ttl: 60_000, limit: env.THROTTLE_DEFAULT_PER_MINUTE }],
-        // shared counters across instances when Redis is configured; per-process otherwise
-        ...(env.REDIS_URL ? { storage: new RedisThrottlerStorage(env.REDIS_URL) } : {}),
+        // shared counters across instances when Redis is configured; Nest's own per-process store otherwise
+        ...(cache.kind === 'redis' ? { storage: new CacheThrottlerStorage(cache) } : {}),
       }),
     }),
     DatabaseModule,
+    CacheModule,
     ObservabilityModule,
     CryptoModule,
     AuditModule,
@@ -149,6 +154,7 @@ import { ApplicationJourneyModule } from './modules/application-journey/applicat
     ProductAnalyticsModule,
     PostbacksModule,
     InsuranceQuotesModule,
+    ErasureModule,
   ],
   // order matters: throttle -> authenticate -> authorize
   providers: [

@@ -2,6 +2,8 @@ import { Inject, Injectable } from '@nestjs/common';
 import { Counter, Gauge, Histogram, Registry, collectDefaultMetrics } from 'prom-client';
 import { APP_ENV } from '../../config/config.module';
 import { Env } from '../../config/env';
+import { CacheService } from '../cache/cache.service';
+import { RedisCache } from '../cache/redis.cache';
 import { PrismaService } from '../database/prisma.service';
 
 /**
@@ -17,10 +19,16 @@ export class MetricsService {
   private readonly jobs: Gauge<'status'>;
   private readonly jobAge: Gauge;
   private readonly pool: Gauge<'state'>;
+  private readonly queueDepth: Gauge<'queue' | 'status'>;
+  private readonly dead: Gauge;
+  private readonly cacheDegraded: Gauge;
+  private readonly privacyOverdue: Gauge;
+  private readonly erasure: Gauge<'status'>;
 
   constructor(
     private readonly prisma: PrismaService,
     @Inject(APP_ENV) private readonly env: Env,
+    private readonly cache: CacheService,
   ) {
     collectDefaultMetrics({ register: this.registry });
     this.duration = new Histogram({
@@ -50,6 +58,33 @@ export class MetricsService {
     this.jobAge = new Gauge({
       name: 'background_jobs_oldest_due_age_seconds',
       help: 'Age of the oldest runnable job',
+      registers: [this.registry],
+    });
+    this.queueDepth = new Gauge({
+      name: 'background_jobs_queue_depth',
+      help: 'Queue depth by queue name and status (queue names are code constants, never user input)',
+      labelNames: ['queue', 'status'],
+      registers: [this.registry],
+    });
+    this.dead = new Gauge({
+      name: 'background_jobs_dead_letter',
+      help: 'Dead-lettered jobs awaiting investigation (alert when > 0)',
+      registers: [this.registry],
+    });
+    this.cacheDegraded = new Gauge({
+      name: 'cache_redis_degraded_calls',
+      help: 'Calls served from the per-process fallback because Redis failed (0 when Redis is not configured)',
+      registers: [this.registry],
+    });
+    this.privacyOverdue = new Gauge({
+      name: 'privacy_requests_overdue',
+      help: 'Open DPDP requests past their due date',
+      registers: [this.registry],
+    });
+    this.erasure = new Gauge({
+      name: 'erasure_runs',
+      help: 'Erasure runs by status',
+      labelNames: ['status'],
       registers: [this.registry],
     });
     this.pool = new Gauge({
@@ -99,6 +134,26 @@ export class MetricsService {
       })
       .catch(() => null);
     this.jobAge.set(oldest ? Math.max(0, (Date.now() - oldest.runAt.getTime()) / 1000) : 0);
+    const perQueue = await this.prisma.job
+      .groupBy({ by: ['queue', 'status'], _count: { _all: true } })
+      .catch(() => []);
+    this.queueDepth.reset();
+    for (const r of perQueue)
+      if (r.status === 'PENDING' || r.status === 'FAILED' || r.status === 'RUNNING' || r.status === 'DEAD')
+        this.queueDepth.set({ queue: r.queue, status: r.status }, r._count._all);
+    this.dead.set(rows.find((r) => r.status === 'DEAD')?._count._all ?? 0);
+    this.cacheDegraded.set(this.cache.kind === 'redis' ? ((this.cache.port as RedisCache).degradedCount ?? 0) : 0);
+    this.privacyOverdue.set(
+      await this.prisma.privacyRequest
+        .count({ where: { status: { in: ['OPEN', 'IN_PROGRESS'] }, dueAt: { lt: new Date() } } })
+        .catch(() => 0),
+    );
+    const er = await this.prisma.erasureRun
+      .groupBy({ by: ['status'], where: { dryRun: false }, _count: { _all: true } })
+      .catch(() => []);
+    this.erasure.reset();
+    for (const s of ['PLANNED', 'RUNNING', 'COMPLETED', 'PARTIAL', 'FAILED', 'BLOCKED_LEGAL_HOLD'])
+      this.erasure.set({ status: s }, er.find((x) => x.status === s)?._count._all ?? 0);
     const p = this.prisma.pool;
     this.pool.set({ state: 'total' }, p.totalCount);
     this.pool.set({ state: 'idle' }, p.idleCount);

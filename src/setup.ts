@@ -6,6 +6,11 @@ import { Logger } from 'nestjs-pino';
 import { APP_ENV } from './config/config.module';
 import { Env } from './config/env';
 import { MetricsService } from './infrastructure/observability/metrics.service';
+import {
+  ERROR_TRACKER,
+  ErrorTrackerPort,
+} from './infrastructure/observability/error-tracking';
+import { requestContextMiddleware } from './common/request-context';
 import { installBigIntJson } from './common/utils/bigint-json';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 
@@ -20,6 +25,7 @@ export function configureApp(app: INestApplication): void {
       'trust proxy',
       env.TRUST_PROXY,
     );
+  app.use(requestContextMiddleware());
   app.use(app.get(MetricsService).middleware());
   (app as unknown as { useBodyParser: (t: string, o: object) => void }).useBodyParser('json', {
     limit: `${env.JSON_BODY_LIMIT_KB}kb`,
@@ -36,7 +42,7 @@ export function configureApp(app: INestApplication): void {
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
   );
-  app.useGlobalFilters(new AllExceptionsFilter());
+  app.useGlobalFilters(new AllExceptionsFilter(app.get<ErrorTrackerPort>(ERROR_TRACKER)));
   app.enableShutdownHooks();
 
   if (env.SWAGGER_ENABLED) {

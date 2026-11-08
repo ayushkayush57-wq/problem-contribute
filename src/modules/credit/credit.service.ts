@@ -254,7 +254,7 @@ export class CreditService implements OnModuleInit {
   }
 
   /** Reports, score history and alerts. Snapshots are append-only, so the purge flag is set for this transaction. */
-  private async purgeCustomerData(tx: Prisma.TransactionClient, customerId: string) {
+  async purgeCustomerData(tx: Prisma.TransactionClient, customerId: string) {
     await tx.$executeRaw`SELECT set_config('app.retention_purge', 'on', true)`;
     await tx.creditReport.deleteMany({ where: { customerId } });
     await tx.creditScoreSnapshot.deleteMany({ where: { customerId } });

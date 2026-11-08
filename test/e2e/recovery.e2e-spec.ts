@@ -6,7 +6,8 @@ import request from 'supertest';
 import { CryptoService } from '../../src/common/crypto/crypto.service';
 import { validateEnv } from '../../src/config/env';
 import { PrismaService } from '../../src/infrastructure/database/prisma.service';
-import { RedisThrottlerStorage } from '../../src/infrastructure/ratelimit/redis-throttler.storage';
+import { CacheThrottlerStorage } from '../../src/infrastructure/cache/cache.service';
+import { RedisCache } from '../../src/infrastructure/cache/redis.cache';
 import { EMAIL_PROVIDERS } from '../../src/integrations/ports';
 import { SimulatorEmail } from '../../src/integrations/simulators';
 import { AppModule } from '../../src/app.module';
@@ -26,6 +27,25 @@ import {
 import { Fixtures } from './fixtures';
 
 const REDIS_URL = process.env.REDIS_TEST_URL ?? 'redis://localhost:6390';
+
+/** Thin wrapper so these tests exercise the production limiter (CacheThrottlerStorage over RedisCache). */
+class RedisThrottlerStorage {
+  private readonly cache: RedisCache;
+  private readonly storage: CacheThrottlerStorage;
+  constructor(url: string, prefix: string) {
+    this.cache = RedisCache.connect(url, prefix);
+    this.storage = new CacheThrottlerStorage(this.cache);
+  }
+  increment(...a: Parameters<CacheThrottlerStorage['increment']>) {
+    return this.storage.increment(...a);
+  }
+  get degradedCount() {
+    return this.cache.degradedCount;
+  }
+  onModuleDestroy() {
+    return this.cache.close();
+  }
+}
 
 describe('account recovery, key rotation, retention, shared rate limits (e2e)', () => {
   let app: INestApplication;

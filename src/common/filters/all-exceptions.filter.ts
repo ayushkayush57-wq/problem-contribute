@@ -7,6 +7,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
+import type { ErrorTrackerPort } from '../../infrastructure/observability/error-tracking';
 
 interface ProblemBody {
   type: string;
@@ -30,6 +31,8 @@ function isClientHttpError(
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
   private readonly logger = new Logger(AllExceptionsFilter.name);
+
+  constructor(private readonly tracker?: ErrorTrackerPort) {}
 
   catch(exception: unknown, host: ArgumentsHost): void {
     const ctx = host.switchToHttp();
@@ -64,6 +67,14 @@ export class AllExceptionsFilter implements ExceptionFilter {
     } else {
       this.logger.error({ err: exception, correlationId }, 'Unhandled exception');
     }
+
+    if (status >= 500)
+      this.tracker?.capture(exception, {
+        requestId: correlationId || undefined,
+        route: req.route?.path ? `${req.baseUrl ?? ''}${String(req.route.path)}` : 'unmatched',
+        method: req.method,
+        status,
+      });
 
     const problem: ProblemBody = {
       type: 'about:blank',

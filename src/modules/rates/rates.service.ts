@@ -1,5 +1,5 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
-import { TtlCache } from '../../common/utils/ttl-cache';
+import { CacheService, SharedTtlCache } from '../../infrastructure/cache/cache.service';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { JobsService } from '../../infrastructure/jobs/jobs.service';
@@ -17,14 +17,17 @@ const DAY_MS = 86_400_000;
 @Injectable()
 export class RatesService implements OnModuleInit {
   private readonly log = new Logger(RatesService.name);
-  private readonly cache = new TtlCache<unknown>(30_000, 200);
+  private readonly cache: SharedTtlCache<unknown>;
 
   constructor(
     private readonly prisma: PrismaService,
     private readonly jobs: JobsService,
     private readonly catalog: CatalogQueries,
     private readonly discovery: DiscoveryService,
-  ) {}
+    cache: CacheService,
+  ) {
+    this.cache = cache.shared<unknown>('rates', 30_000, 200);
+  }
 
   onModuleInit(): void {
     // Idempotent and cheap: re-runs every 6 hours, writes at most one row per product per ~day unless the range changed.

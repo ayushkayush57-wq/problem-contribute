@@ -3,12 +3,14 @@ import {
   Injectable,
   Logger,
   OnApplicationBootstrap,
+  Optional,
   OnApplicationShutdown,
 } from '@nestjs/common';
 import { Prisma } from '../../generated/prisma/client';
 import { APP_ENV } from '../../config/config.module';
 import { Env } from '../../config/env';
 import { PrismaService } from '../database/prisma.service';
+import { ERROR_TRACKER, ErrorTrackerPort } from '../observability/error-tracking';
 
 export interface JobContext {
   id: string;
@@ -45,6 +47,7 @@ export class JobsService implements OnApplicationBootstrap, OnApplicationShutdow
   constructor(
     private readonly prisma: PrismaService,
     @Inject(APP_ENV) private readonly env: Env,
+    @Optional() @Inject(ERROR_TRACKER) private readonly tracker?: ErrorTrackerPort,
   ) {}
 
   register<T>(
@@ -181,6 +184,7 @@ export class JobsService implements OnApplicationBootstrap, OnApplicationShutdow
               lockedAt: null,
             },
       });
+      if (dead) this.tracker?.capture(err, { job: j.queue });
       this.log.warn(
         `job ${j.queue}/${j.id} attempt ${j.attempts} failed${dead ? ' (dead-lettered)' : ''}: ${message}`,
       );
