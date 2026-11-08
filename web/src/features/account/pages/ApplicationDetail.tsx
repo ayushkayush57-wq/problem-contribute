@@ -123,6 +123,7 @@ export default function ApplicationDetail() {
           </Card>
           <Card className="space-y-2 p-5 text-sm">
             <Link className="font-semibold text-brand hover:underline" to={`/products/${a.product.slug}`}>View product</Link>
+            <p><Link className="font-semibold text-brand hover:underline" to={`/account/applications/${a.id}/journey`}>Verification, e-Sign and mandate steps</Link></p>
             {['COMPLETED', 'DISBURSED', 'POLICY_ISSUED'].includes(a.status) && <p><Link className="font-semibold text-brand hover:underline" to={`/account/reviews?application=${a.id}`}>Review your experience</Link></p>}
             {canCancel(a.status) && <Button variant="danger" size="sm" onClick={() => setConfirm(true)}>Cancel application</Button>}
           </Card>

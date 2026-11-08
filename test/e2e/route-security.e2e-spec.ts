@@ -40,6 +40,7 @@ describe('route security inventory (e2e)', () => {
       [
         'GET /api/v1/calculators/meta',
         'GET /api/v1/consent/:purpose/current',
+        'GET /api/v1/credit/guide',
         'GET /api/v1/categories',
         'GET /api/v1/content',
         'GET /api/v1/content/*slug',
@@ -108,6 +109,7 @@ describe('route security inventory (e2e)', () => {
         'POST /api/v1/partner/auth/login',
         'POST /api/v1/portal/auth/login',
         'POST /api/v1/portal/register',
+        'POST /api/v1/webhooks/kyc/:provider',
         'POST /api/v1/webhooks/partners/:partnerPublicId/events',
         'POST /api/v1/webhooks/payments/:provider',
       ].sort(),

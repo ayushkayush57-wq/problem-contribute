@@ -89,6 +89,34 @@ export const envSchema = z.object({
   QUOTE_CACHE_TTL_SECONDS: z.coerce.number().int().min(0).max(3600).default(300),
   /** How long a quote stays valid (and selectable). */
   QUOTE_VALIDITY_MINUTES: z.coerce.number().int().min(5).max(1440).default(60),
+  /**
+   * Regulated-vendor adapters (E5/E6). `simulator` is dev/test only (rejected in production); `http_generic` is a
+   * production-shaped JSON/HTTPS adapter that needs <NAME>_BASE_URL (https) and <NAME>_API_KEY (or <NAME>_API_KEY_FILE).
+   */
+  CREDIT_BUREAU_PROVIDER: z.enum(['simulator', 'http_generic']).default('simulator'),
+  CREDIT_BUREAU_NAME: z.enum(['CIBIL', 'EXPERIAN', 'EQUIFAX', 'CRIF']).default('CIBIL'),
+  CREDIT_BUREAU_BASE_URL: z.string().url().optional(),
+  CREDIT_BUREAU_API_KEY: z.string().min(16).optional(),
+  CREDIT_BUREAU_API_KEY_FILE: z.string().min(1).optional(),
+  KYC_PROVIDER: z.enum(['simulator', 'http_generic']).default('simulator'),
+  KYC_BASE_URL: z.string().url().optional(),
+  KYC_API_KEY: z.string().min(16).optional(),
+  KYC_API_KEY_FILE: z.string().min(1).optional(),
+  AA_PROVIDER: z.enum(['simulator', 'http_generic']).default('simulator'),
+  AA_BASE_URL: z.string().url().optional(),
+  AA_API_KEY: z.string().min(16).optional(),
+  AA_API_KEY_FILE: z.string().min(1).optional(),
+  ESIGN_PROVIDER: z.enum(['simulator', 'http_generic']).default('simulator'),
+  ESIGN_BASE_URL: z.string().url().optional(),
+  ESIGN_API_KEY: z.string().min(16).optional(),
+  ESIGN_API_KEY_FILE: z.string().min(1).optional(),
+  MANDATE_PROVIDER: z.enum(['simulator', 'http_generic']).default('simulator'),
+  MANDATE_BASE_URL: z.string().url().optional(),
+  MANDATE_API_KEY: z.string().min(16).optional(),
+  MANDATE_API_KEY_FILE: z.string().min(1).optional(),
+  VENDOR_HTTP_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60_000).default(8000),
+  /** HMAC secret for inbound KYC/e-sign/mandate/AA vendor webhooks (`x-signature: t=..,v1=..`). Unset: only dev/test uses a built-in dev secret. */
+  KYC_WEBHOOK_SECRET: z.string().min(24).optional(),
   /** HMAC secret for payment-provider callbacks. Unset => callbacks are rejected (fail closed). */
   PAYMENTS_WEBHOOK_SECRET: z.string().min(32).optional(),
   STORAGE_DIR: z.string().default('.storage'),
@@ -188,6 +216,46 @@ export function validateEnv(input: Record<string, unknown>): Env {
       );
   }
   if (smsProblems.length) throw new Error(`Invalid environment: ${smsProblems.join('; ')}`);
+  const vendorProblems: string[] = [];
+  const prodVendorProblems: string[] = [];
+  for (const [name, provider, base, key, keyFile] of [
+    [
+      'CREDIT_BUREAU',
+      env.CREDIT_BUREAU_PROVIDER,
+      env.CREDIT_BUREAU_BASE_URL,
+      env.CREDIT_BUREAU_API_KEY,
+      env.CREDIT_BUREAU_API_KEY_FILE,
+    ],
+    ['KYC', env.KYC_PROVIDER, env.KYC_BASE_URL, env.KYC_API_KEY, env.KYC_API_KEY_FILE],
+    ['AA', env.AA_PROVIDER, env.AA_BASE_URL, env.AA_API_KEY, env.AA_API_KEY_FILE],
+    ['ESIGN', env.ESIGN_PROVIDER, env.ESIGN_BASE_URL, env.ESIGN_API_KEY, env.ESIGN_API_KEY_FILE],
+    [
+      'MANDATE',
+      env.MANDATE_PROVIDER,
+      env.MANDATE_BASE_URL,
+      env.MANDATE_API_KEY,
+      env.MANDATE_API_KEY_FILE,
+    ],
+  ] as const) {
+    if (provider === 'http_generic') {
+      if (!base) vendorProblems.push(`${name}_PROVIDER=http_generic needs ${name}_BASE_URL`);
+      else if (!base.startsWith('https://'))
+        vendorProblems.push(`${name}_BASE_URL must be https (the API key travels in a header)`);
+      if (!key && !keyFile)
+        vendorProblems.push(
+          `${name}_PROVIDER=http_generic needs ${name}_API_KEY (or ${name}_API_KEY_FILE)`,
+        );
+    }
+    if (env.NODE_ENV === 'production' && provider === 'simulator')
+      prodVendorProblems.push(
+        `${name}_PROVIDER=simulator is not allowed in production; set ${name}_PROVIDER=http_generic`,
+      );
+  }
+  if (env.NODE_ENV === 'production' && !env.KYC_WEBHOOK_SECRET)
+    prodVendorProblems.push(
+      'KYC_WEBHOOK_SECRET is required in production (vendor completion webhooks are signed)',
+    );
+  if (vendorProblems.length) throw new Error(`Invalid environment: ${vendorProblems.join('; ')}`);
   if (env.NODE_ENV === 'production') {
     const problems: string[] = [];
     if (env.SMS_PROVIDER === 'simulator')
@@ -198,6 +266,7 @@ export function validateEnv(input: Record<string, unknown>): Env {
       problems.push(
         'INSURANCE_QUOTE_ADAPTERS=simulator is not allowed in production (synthetic premiums must never reach customers); set INSURANCE_QUOTE_ADAPTERS=live',
       );
+    problems.push(...prodVendorProblems);
     if (env.SWAGGER_ENABLED) problems.push('SWAGGER_ENABLED must be false');
     if (env.DEV_STAFF_PASSWORD_ONLY)
       problems.push('DEV_STAFF_PASSWORD_ONLY must be false (staff MFA is mandatory in production)');

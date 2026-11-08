@@ -19,6 +19,23 @@ import {
 } from '../../integrations/ports';
 import { QuoteAdapterRegistry } from '../../integrations/insurance-quotes/registry';
 import { ClickBuffer } from '../tracking/click-buffer.service';
+import { CREDIT_BUREAU_PORT, CreditBureauPort } from '../../integrations/credit/credit.port';
+import {
+  AA_PORT,
+  AccountAggregatorPort,
+  DIGILOCKER_PORT,
+  DigiLockerPort,
+  ESIGN_PORT,
+  ESignPort,
+  MANDATE_PORT,
+  MandatePort,
+  PAN_PORT,
+  PanVerificationPort,
+  PENNY_DROP_PORT,
+  PennyDropPort,
+  VIDEO_KYC_PORT,
+  VideoKycPort,
+} from '../../integrations/kyc/kyc.ports';
 
 export type Health = 'HEALTHY' | 'DEGRADED' | 'DOWN' | 'IDLE' | 'DISABLED';
 
@@ -36,6 +53,14 @@ export class OpsService {
     @Inject(PAYMENT_PORT) private readonly payments: PaymentPort,
     @Inject(SCANNER_PORT) private readonly scanner: MalwareScannerPort,
     private readonly quoteAdapters: QuoteAdapterRegistry,
+    @Inject(CREDIT_BUREAU_PORT) private readonly creditBureau: CreditBureauPort,
+    @Inject(DIGILOCKER_PORT) private readonly digilocker: DigiLockerPort,
+    @Inject(PAN_PORT) private readonly panVerify: PanVerificationPort,
+    @Inject(VIDEO_KYC_PORT) private readonly videoKyc: VideoKycPort,
+    @Inject(PENNY_DROP_PORT) private readonly pennyDrop: PennyDropPort,
+    @Inject(AA_PORT) private readonly aggregator: AccountAggregatorPort,
+    @Inject(ESIGN_PORT) private readonly esign: ESignPort,
+    @Inject(MANDATE_PORT) private readonly mandate: MandatePort,
   ) {}
 
   /** Health per partner integration from the last 24h of real delivery outcomes. */
@@ -164,6 +189,18 @@ export class OpsService {
         .list()
         .filter((a) => a.active)
         .map((a) => ({ kind: 'insurance-quote', provider: a.key, simulator: a.simulator })),
+      ...(
+        [
+          ['credit-bureau', this.creditBureau],
+          ['digilocker', this.digilocker],
+          ['pan-verification', this.panVerify],
+          ['video-kyc', this.videoKyc],
+          ['bank-penny-drop', this.pennyDrop],
+          ['account-aggregator', this.aggregator],
+          ['e-sign', this.esign],
+          ['e-mandate', this.mandate],
+        ] as const
+      ).map(([kind, p]) => ({ kind, provider: p.provider, simulator: p.isSimulator })),
     ];
     const prod = this.env.NODE_ENV === 'production';
     const warnings: string[] = [];

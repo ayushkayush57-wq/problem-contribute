@@ -303,6 +303,38 @@ export const SETTINGS: Record<string, SettingDef> = {
       roundToMinor: 500_000_00,
       maxMinor: 10_000_000_00,
     },
+  'credit.min_pull_interval_days': {
+    description:
+      'Minimum days between soft credit pulls for one customer (also the freshness window for eligibility use)',
+    schema: z.number().int().min(1).max(365),
+    default: 30,
+    requiresApproval: false,
+  },
+  'credit.force_refresh_allowed': {
+    description:
+      'Staff policy: when true a customer may pull a new report before the minimum interval (e.g. after a dispute is resolved)',
+    schema: z.boolean(),
+    default: false,
+    requiresApproval: true,
+  },
+  'credit.report_retention_days': {
+    description:
+      'Stored bureau reports are deleted this many days after they were fetched (bureau agreement / DPDP storage limit)',
+    schema: z.number().int().min(7).max(730),
+    default: 180,
+    requiresApproval: true,
+  },
+  'credit.withdrawal_retention_days': {
+    description:
+      'Days a report is kept after the customer withdraws credit consent (0 = delete immediately; only a legal duty justifies more)',
+    schema: z.number().int().min(0).max(90),
+    default: 0,
+    requiresApproval: true,
+  },
+  'credit.monitoring_enabled': {
+    description: 'Monthly credit monitoring refresh and alerts for customers with active consent',
+    schema: z.boolean(),
+    default: true,
     requiresApproval: false,
   },
 };

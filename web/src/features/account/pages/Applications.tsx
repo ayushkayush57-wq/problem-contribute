@@ -68,6 +68,7 @@ function AppCard({ app }: { app: MyApplicationSummary }) {
       <Stepper status={app.status} />
       <p className="text-sm"><span className="font-semibold text-navy">{app.statusSummary.title}.</span> {app.statusSummary.nextStep}</p>
       <Link className="inline-block text-sm font-semibold text-brand hover:underline" to={`/account/applications/${app.id}`}>View timeline and details{app.pendingActions > 0 ? ` (${app.pendingActions} action${app.pendingActions > 1 ? 's' : ''} needed)` : ''}</Link>
+      <p className="text-sm"><Link className="font-semibold text-brand hover:underline" to={`/account/applications/${app.id}/journey`}>Verification, e-Sign and mandate steps<span className="sr-only"> for {app.reference}</span></Link></p>
       {app.rejectionReason && <p className="rounded-lg bg-red-50 p-3 text-sm text-danger" role="note"><span className="font-semibold">Reason given: </span>{app.rejectionReason}</p>}
       {app.openRequests.length > 0 && (
         <div className="rounded-lg bg-amber-50 p-3"><p className="text-sm font-semibold text-warning">More information requested</p>

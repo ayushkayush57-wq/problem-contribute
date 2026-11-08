@@ -52,6 +52,9 @@ import { ProductAnalyticsModule } from './modules/product-analytics/product-anal
 import { PostbacksModule } from './modules/postbacks/postbacks.module';
 import { CxModule } from './modules/cx/cx.module';
 import { InsuranceQuotesModule } from './modules/insurance-quotes/insurance-quotes.module';
+import { VendorPortsModule } from './integrations/vendor-ports.module';
+import { CreditModule } from './modules/credit/credit.module';
+import { ApplicationJourneyModule } from './modules/application-journey/application-journey.module';
 
 @Module({
   imports: [
@@ -115,6 +118,7 @@ import { InsuranceQuotesModule } from './modules/insurance-quotes/insurance-quot
     HooksModule,
     FilesModule,
     IntegrationsModule,
+    VendorPortsModule,
     CustomersModule,
     ApplicationsModule,
     LeadsModule,
@@ -136,6 +140,8 @@ import { InsuranceQuotesModule } from './modules/insurance-quotes/insurance-quot
     PartnersModule,
     ProductsModule,
     CxModule,
+    CreditModule,
+    ApplicationJourneyModule,
     HealthModule,
     PartnerPortalModule,
     ProductAnalyticsModule,

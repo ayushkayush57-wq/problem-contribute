@@ -47,6 +47,10 @@ export default function Overview() {
             </Card>)
             : <Card className="p-4 text-sm text-muted">{actionNeeded === 0 || actionNeeded === undefined ? 'Nothing needs your attention right now.' : 'Open your applications to see what is needed.'}</Card>}
       </section>
+      <Card className="mt-5 flex flex-wrap items-center justify-between gap-3 p-5 text-sm">
+        <div><p className="font-bold text-navy">Free credit score</p><p className="text-muted">Soft enquiry, no impact on your score. See your report, a what-if simulator and an improvement plan.</p></div>
+        <Link className="font-semibold text-brand hover:underline" to="/account/credit">Check my credit score</Link>
+      </Card>
       <Card className="mt-5 p-5 text-sm text-ink">
         <p>Looking for something new? <Link className="font-semibold text-brand hover:underline" to="/loans">Browse loans</Link> or try a <Link className="font-semibold text-brand hover:underline" to="/calculators">calculator</Link>.</p>
         <p className="mt-2 text-xs text-muted">Enquiries submitted through our website forms are not linked to your login, so they may not appear in “My enquiries”.</p>
