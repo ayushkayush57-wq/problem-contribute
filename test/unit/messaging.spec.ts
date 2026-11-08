@@ -26,10 +26,11 @@ describe('WhatsAppCloudAdapter (mocked HTTP)', () => {
       },
       fake,
     );
-    const r = await a.sendTemplate(
-      '9876543210',
-      { templateName: 'lead_received_v1', language: 'en', variables: ['R1'] },
-    );
+    const r = await a.sendTemplate('9876543210', {
+      templateName: 'lead_received_v1',
+      language: 'en',
+      variables: ['R1'],
+    });
     expect(r.providerRef).toBe('wamid.ABC');
     expect(calls[0]!.url).toBe('https://graph.example/v21.0/12345/messages');
     const body = JSON.parse(calls[0]!.init.body as string);
@@ -60,9 +61,7 @@ describe('WhatsAppCloudAdapter (mocked HTTP)', () => {
       },
       fake,
     );
-    await expect(a.send('9876543210', 'hi')).rejects.toThrow(
-      /responded 400$/,
-    );
+    await expect(a.send('9876543210', 'hi')).rejects.toThrow(/responded 400$/);
   });
 });
 
@@ -141,6 +140,22 @@ describe('simulators cannot be selected in production', () => {
     JWT_SECRET: 'Zq8vK2mWp9xRt4LnB7cHy3Fd6Gs1JaEu5NoPiVb0',
     ENCRYPTION_KEY: Buffer.from('0123456789abcdef0123456789abcdeX').toString('base64'),
     TRUST_PROXY: '1',
+    CREDIT_BUREAU_PROVIDER: 'http_generic',
+    CREDIT_BUREAU_BASE_URL: 'https://bureau.example.in',
+    CREDIT_BUREAU_API_KEY: 'k'.repeat(20),
+    KYC_PROVIDER: 'http_generic',
+    KYC_BASE_URL: 'https://kyc.example.in',
+    KYC_API_KEY: 'k'.repeat(20),
+    AA_PROVIDER: 'http_generic',
+    AA_BASE_URL: 'https://aa.example.in',
+    AA_API_KEY: 'k'.repeat(20),
+    ESIGN_PROVIDER: 'http_generic',
+    ESIGN_BASE_URL: 'https://esign.example.in',
+    ESIGN_API_KEY: 'k'.repeat(20),
+    MANDATE_PROVIDER: 'http_generic',
+    MANDATE_BASE_URL: 'https://mandate.example.in',
+    MANDATE_API_KEY: 'k'.repeat(20),
+    KYC_WEBHOOK_SECRET: 'w'.repeat(32),
   };
   it('rejects WHATSAPP_PROVIDER=simulator and PUSH_PROVIDER=simulator', () => {
     expect(() => validateEnv({ ...prod, WHATSAPP_PROVIDER: 'simulator' })).toThrow(
