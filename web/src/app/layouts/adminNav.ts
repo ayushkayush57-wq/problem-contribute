@@ -21,6 +21,7 @@ export const ADMIN_NAV: NavGroup[] = [
     { label: 'Support tickets', to: '/admin/tickets', perm: 'support:view' },
     { label: 'Callbacks', to: '/admin/callbacks', perm: 'callbacks:work' },
     { label: 'Reviews & Q&A', to: '/admin/reviews', perm: 'reviews:moderate' },
+    { label: 'Complaints', to: '/admin/complaints', perm: 'complaints:manage' },
     { label: 'Privacy requests', to: '/admin/privacy-requests', perm: 'privacy:view' },
   ] },
   { title: 'Growth', icon: Megaphone, items: [

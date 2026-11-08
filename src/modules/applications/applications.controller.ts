@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Delete,
   Get,
   Header,
   HttpCode,
@@ -255,6 +256,36 @@ export class ApplicationsCustomerController {
     if (!file) throw new BadRequestException('file is required');
     const { customerId, app } = await this.mine(u.id, id);
     return { data: await this.apps.uploadDocument(customerId, app.id, docType, file, u.id, ci) };
+  }
+
+  /** The customer's own documents with what they may do (download / delete). 404 unless the application is theirs. */
+  @Get(':id/documents')
+  async documents(@Param('id') id: string, @CurrentUser() u: AuthUser) {
+    const { customerId, app } = await this.mine(u.id, id);
+    return { data: await this.apps.listCustomerDocuments(customerId, app.id) };
+  }
+
+  /** Short-lived signed link (same mechanism as staff downloads); issuing one is audited. */
+  @Get(':id/documents/:docId/download-url')
+  async downloadUrl(
+    @Param('id') id: string,
+    @Param('docId', ParseUUIDPipe) docId: string,
+    @CurrentUser() u: AuthUser,
+    @ClientInfo() ci: ClientCtx,
+  ) {
+    const { customerId, app } = await this.mine(u.id, id);
+    return { data: await this.apps.customerDownloadUrl(customerId, app.id, docId, u.id, ci) };
+  }
+
+  @Delete(':id/documents/:docId')
+  async deleteDocument(
+    @Param('id') id: string,
+    @Param('docId', ParseUUIDPipe) docId: string,
+    @CurrentUser() u: AuthUser,
+    @ClientInfo() ci: ClientCtx,
+  ) {
+    const { customerId, app } = await this.mine(u.id, id);
+    return { data: await this.apps.deleteCustomerDocument(customerId, app.id, docId, u.id, ci) };
   }
 
   @Post(':id/info-requests/:requestId/fulfil')

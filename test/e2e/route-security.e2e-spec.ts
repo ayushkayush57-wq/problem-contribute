@@ -114,6 +114,10 @@ describe('route security inventory (e2e)', () => {
         'POST /api/v1/webhooks/kyc/:provider',
         'POST /api/v1/webhooks/partners/:partnerPublicId/events',
         'POST /api/v1/webhooks/payments/:provider',
+        'GET /api/v1/complaints/meta',
+        'GET /api/v1/complaints/transparency',
+        'POST /api/v1/complaints',
+        'POST /api/v1/complaints/track',
       ].sort(),
     );
   });

@@ -19,6 +19,8 @@ import { COMPLETED_STATUSES } from './tracker.service';
 /** JSON-LD aggregateRating is only emitted at or above this many approved, real reviews. */
 export const MIN_REVIEWS_FOR_AGGREGATE = 5;
 
+export type ReviewSort = 'recent' | 'highest' | 'lowest' | 'helpful';
+
 export interface ReviewInput {
   productSlug?: string;
   lenderId?: string;
@@ -26,6 +28,16 @@ export interface ReviewInput {
   title?: string;
   body: string;
 }
+
+/** A partner reply is public only after a moderator approved it (approval sets partner_replied_at). */
+const publishedReply = (r: {
+  partnerReply: string | null;
+  partnerRepliedAt: Date | null;
+  partner?: { displayName: string } | null;
+}) =>
+  r.partnerReply && r.partnerRepliedAt
+    ? { body: r.partnerReply, at: r.partnerRepliedAt, by: r.partner?.displayName ?? null }
+    : null;
 
 const firstName = (full: string | null): string => {
   const f = full?.trim().split(/\s+/)[0];
@@ -67,7 +79,7 @@ export class ReviewsService {
     where: Prisma.ReviewWhereInput,
     page: number,
     pageSize: number,
-    sort: 'recent' | 'highest' | 'lowest',
+    sort: ReviewSort,
   ) {
     const w: Prisma.ReviewWhereInput = { ...where, status: 'APPROVED' };
     const [rows, summary] = await Promise.all([
@@ -78,12 +90,15 @@ export class ReviewsService {
             ? [{ rating: 'desc' }, { createdAt: 'desc' }]
             : sort === 'lowest'
               ? [{ rating: 'asc' }, { createdAt: 'desc' }]
-              : { createdAt: 'desc' },
+              : sort === 'helpful'
+                ? [{ helpfulCount: 'desc' }, { createdAt: 'desc' }]
+                : { createdAt: 'desc' },
         skip: (page - 1) * pageSize,
         take: pageSize,
         include: {
           customer: { select: { fullName: true } },
           product: { select: { slug: true, name: true } },
+          partner: { select: { displayName: true } },
         },
       }),
       this.summary(where),
@@ -99,18 +114,14 @@ export class ReviewsService {
         author: firstName(r.customer.fullName),
         createdAt: r.createdAt,
         product: r.product ? { slug: r.product.slug, name: r.product.name } : null,
-        reply: r.partnerReply ? { body: r.partnerReply, at: r.partnerRepliedAt } : null,
+        helpfulCount: r.helpfulCount,
+        reply: publishedReply(r),
       })),
       meta: { page, pageSize, total: summary.count },
     };
   }
 
-  async forProduct(
-    slug: string,
-    page: number,
-    pageSize: number,
-    sort: 'recent' | 'highest' | 'lowest',
-  ) {
+  async forProduct(slug: string, page: number, pageSize: number, sort: ReviewSort) {
     const p = await this.prisma.product.findFirst({
       where: { slug, status: 'PUBLISHED', enabled: true },
       select: { id: true },
@@ -135,12 +146,7 @@ export class ReviewsService {
     return hit;
   }
 
-  async forLender(
-    idOrSlug: string,
-    page: number,
-    pageSize: number,
-    sort: 'recent' | 'highest' | 'lowest',
-  ) {
+  async forLender(idOrSlug: string, page: number, pageSize: number, sort: ReviewSort) {
     const p = await this.resolveLender(idOrSlug);
     return {
       lender: { name: p.displayName },
@@ -233,7 +239,10 @@ export class ReviewsService {
   }
 
   private mineView(
-    r: Prisma.ReviewGetPayload<object> & { product?: { slug: string; name: string } | null },
+    r: Prisma.ReviewGetPayload<object> & {
+      product?: { slug: string; name: string } | null;
+      partner?: { displayName: string } | null;
+    },
   ) {
     return {
       id: r.publicId,
@@ -244,7 +253,8 @@ export class ReviewsService {
       rejectionReason: r.status === 'REJECTED' ? r.rejectionReason : null,
       verifiedPurchase: r.verifiedPurchase,
       product: r.product ?? null,
-      reply: r.partnerReply ? { body: r.partnerReply, at: r.partnerRepliedAt } : null,
+      reply: publishedReply(r),
+      helpfulCount: r.helpfulCount,
       createdAt: r.createdAt,
     };
   }
@@ -255,7 +265,10 @@ export class ReviewsService {
       where: { customerId: c.id },
       orderBy: { createdAt: 'desc' },
       take: 100,
-      include: { product: { select: { slug: true, name: true } } },
+      include: {
+        product: { select: { slug: true, name: true } },
+        partner: { select: { displayName: true } },
+      },
     });
     return rows.map((r) => this.mineView(r));
   }
@@ -324,6 +337,8 @@ export class ReviewsService {
         product: r.product,
         lender: r.partner?.displayName ?? null,
         reply: r.partnerReply,
+        replyStatus: r.partnerReply ? (r.partnerRepliedAt ? 'PUBLISHED' : 'PENDING') : null,
+        helpfulCount: r.helpfulCount,
         createdAt: r.createdAt,
         moderatedAt: r.moderatedAt,
       })),
@@ -403,6 +418,10 @@ export class ReviewsService {
     const r = await this.loadReview(id);
     if (r.status !== 'APPROVED')
       throw new ConflictException('Only published reviews can be replied to');
+    if (r.partnerReply && !r.partnerRepliedAt)
+      throw new ConflictException(
+        'A partner reply is awaiting moderation; approve or reject it first',
+      );
     await this.prisma.$transaction(async (tx) => {
       await tx.review.update({
         where: { id: r.id },
@@ -426,11 +445,252 @@ export class ReviewsService {
     });
   }
 
+  // ───────────── helpful votes ─────────────
+  /** One vote per customer, never on their own review. The counter is recomputed inside the same locked transaction. */
+  async setHelpful(userId: string, reviewId: string, on: boolean, ctx: ClientCtx) {
+    const c = await this.customer(userId);
+    const r = await this.prisma.review.findFirst({
+      where: { publicId: reviewId, status: 'APPROVED' },
+      select: { id: true, customerId: true },
+    });
+    if (!r) throw new NotFoundException();
+    if (r.customerId === c.id)
+      throw new ForbiddenException('You cannot mark your own review as helpful');
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM reviews WHERE id = ${r.id}::uuid FOR UPDATE`;
+      const had = await tx.reviewHelpfulVote.findUnique({
+        where: { reviewId_customerId: { reviewId: r.id, customerId: c.id } },
+      });
+      let changed = false;
+      if (on && !had) {
+        await tx.reviewHelpfulVote.create({ data: { reviewId: r.id, customerId: c.id } });
+        changed = true;
+      } else if (!on && had) {
+        await tx.reviewHelpfulVote.delete({ where: { id: had.id } });
+        changed = true;
+      }
+      const helpfulCount = await tx.reviewHelpfulVote.count({ where: { reviewId: r.id } });
+      await tx.review.update({ where: { id: r.id }, data: { helpfulCount } });
+      if (changed)
+        await this.audit.record(
+          {
+            actorId: userId,
+            action: on ? 'review.helpful_added' : 'review.helpful_removed',
+            entityType: 'review',
+            entityId: r.id,
+            ip: ctx.ip,
+            requestId: ctx.requestId,
+          },
+          tx,
+        );
+      return { id: reviewId, helpfulCount, voted: on };
+    });
+  }
+
+  /** Which of the given public review ids this customer has voted helpful (for the toggle state). */
+  async myHelpful(userId: string, ids: string[]): Promise<string[]> {
+    const c = await this.customer(userId);
+    const rows = await this.prisma.reviewHelpfulVote.findMany({
+      where: { customerId: c.id, review: { publicId: { in: ids.slice(0, 50) } } },
+      select: { review: { select: { publicId: true } } },
+    });
+    return rows.map((v) => v.review.publicId);
+  }
+
+  // ───────────── partner replies (go through moderation) ─────────────
+  /** Approved reviews of this partner's products or of the partner itself, with the reply state. */
+  async partnerReviews(partnerId: string, page: number, pageSize: number) {
+    const where: Prisma.ReviewWhereInput = { partnerId, status: 'APPROVED' };
+    const [rows, total] = await Promise.all([
+      this.prisma.review.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+        include: {
+          customer: { select: { fullName: true } },
+          product: { select: { slug: true, name: true } },
+        },
+      }),
+      this.prisma.review.count({ where }),
+    ]);
+    return {
+      items: rows.map((r) => ({
+        id: r.publicId,
+        rating: r.rating,
+        title: r.title,
+        body: r.body,
+        author: firstName(r.customer.fullName),
+        product: r.product,
+        helpfulCount: r.helpfulCount,
+        createdAt: r.createdAt,
+        reply: r.partnerReply
+          ? { body: r.partnerReply, status: r.partnerRepliedAt ? 'PUBLISHED' : 'PENDING' }
+          : null,
+      })),
+      total,
+    };
+  }
+
+  /** One reply per review. It stays invisible (partner_replied_at is null) until a moderator approves it. */
+  async partnerReply(
+    partner: { id: string; userId: string },
+    reviewId: string,
+    body: string,
+    ctx: ClientCtx,
+  ) {
+    assertCleanText(body);
+    const r = await this.prisma.review.findFirst({
+      where: { publicId: reviewId, partnerId: partner.id },
+    });
+    if (!r) throw new NotFoundException();
+    if (r.status !== 'APPROVED')
+      throw new ConflictException('Only published reviews can be replied to');
+    await this.prisma.$transaction(async (tx) => {
+      const res = await tx.review.updateMany({
+        where: { id: r.id, partnerReply: null },
+        data: {
+          partnerReply: body.trim(),
+          partnerRepliedBy: partner.userId,
+          partnerRepliedAt: null,
+        },
+      });
+      if (res.count === 0) throw new ConflictException('This review already has a reply');
+      await this.audit.record(
+        {
+          actorId: partner.userId,
+          action: 'review.partner_reply_submitted',
+          entityType: 'review',
+          entityId: r.id,
+          metadata: { partnerId: partner.id },
+          ip: ctx.ip,
+          requestId: ctx.requestId,
+        },
+        tx,
+      );
+    });
+    return { id: reviewId, status: 'PENDING' as const };
+  }
+
+  async decideReply(
+    reviewId: string,
+    actorId: string,
+    decision: 'APPROVED' | 'REJECTED',
+    reason: string | undefined,
+    ctx: ClientCtx,
+  ) {
+    const r = await this.loadReview(reviewId);
+    if (!r.partnerReply || r.partnerRepliedAt)
+      throw new ConflictException('No partner reply is awaiting moderation');
+    await this.prisma.$transaction(async (tx) => {
+      await tx.review.update({
+        where: { id: r.id },
+        data:
+          decision === 'APPROVED'
+            ? { partnerRepliedAt: new Date() }
+            : { partnerReply: null, partnerRepliedBy: null, partnerRepliedAt: null },
+      });
+      await this.audit.record(
+        {
+          actorId,
+          action: `review.partner_reply_${decision.toLowerCase()}`,
+          entityType: 'review',
+          entityId: r.id,
+          metadata: { reason: reason ?? null },
+          ip: ctx.ip,
+          requestId: ctx.requestId,
+        },
+        tx,
+      );
+    });
+  }
+
+  /** Approved questions on this partner's products with the partner's own answer state. */
+  async partnerQuestions(partnerId: string, page: number, pageSize: number) {
+    const where: Prisma.ProductQuestionWhereInput = {
+      status: 'APPROVED',
+      product: { partnerId },
+    };
+    const [rows, total] = await Promise.all([
+      this.prisma.productQuestion.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+        include: {
+          product: { select: { slug: true, name: true } },
+          answers: { orderBy: { createdAt: 'asc' } },
+        },
+      }),
+      this.prisma.productQuestion.count({ where }),
+    ]);
+    return {
+      items: rows.map((q) => ({
+        id: q.publicId,
+        body: q.body,
+        product: q.product,
+        createdAt: q.createdAt,
+        answers: q.answers.map((a) => ({
+          id: a.id,
+          body: a.body,
+          by: a.answeredByType,
+          status: a.status,
+        })),
+        answered: q.answers.some((a) => a.answeredByType === 'PARTNER' && a.status !== 'REJECTED'),
+      })),
+      total,
+    };
+  }
+
+  /** Partner answers are stored PENDING and published only through the existing answer moderation. */
+  async partnerAnswer(
+    partner: { id: string; userId: string },
+    questionId: string,
+    body: string,
+    ctx: ClientCtx,
+  ) {
+    assertCleanText(body);
+    const q = await this.prisma.productQuestion.findFirst({
+      where: { publicId: questionId, product: { partnerId: partner.id } },
+      include: { answers: true },
+    });
+    if (!q) throw new NotFoundException();
+    if (q.status !== 'APPROVED') throw new ConflictException('The question is not published');
+    if (q.answers.some((a) => a.answeredByType === 'PARTNER' && a.status !== 'REJECTED'))
+      throw new ConflictException('You have already answered this question');
+    const a = await this.prisma.$transaction(async (tx) => {
+      const row = await tx.productAnswer.create({
+        data: {
+          questionId: q.id,
+          body: body.trim(),
+          answeredByType: 'PARTNER',
+          answeredBy: partner.userId,
+          partnerId: partner.id,
+          status: 'PENDING',
+        },
+      });
+      await this.audit.record(
+        {
+          actorId: partner.userId,
+          action: 'question.partner_answer_submitted',
+          entityType: 'product_question',
+          entityId: q.id,
+          metadata: { partnerId: partner.id },
+          ip: ctx.ip,
+          requestId: ctx.requestId,
+        },
+        tx,
+      );
+      return row;
+    });
+    return { id: a.id, status: a.status };
+  }
+
   // ───────────── Q&A ─────────────
   async questionsFor(slug: string, page: number, pageSize: number) {
     const p = await this.prisma.product.findFirst({
       where: { slug, status: 'PUBLISHED', enabled: true },
-      select: { id: true },
+      select: { id: true, partner: { select: { displayName: true } } },
     });
     if (!p) throw new NotFoundException();
     const where = { productId: p.id, status: 'APPROVED' as const };
@@ -453,6 +713,7 @@ export class ReviewsService {
           id: a.id,
           body: a.body,
           by: a.answeredByType === 'PARTNER' ? 'Provider' : 'Fincaploan team',
+          byName: a.answeredByType === 'PARTNER' ? p.partner.displayName : null,
           at: a.createdAt,
         })),
       })),

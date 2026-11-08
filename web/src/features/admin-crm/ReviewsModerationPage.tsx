@@ -12,7 +12,7 @@ import { Can } from '@/lib/auth/guards';
 import { formatDate } from '@/lib/formatting';
 import { FilterRow } from './shared';
 
-interface ReviewRow { id: string; rating: number; title: string | null; body: string | null; status: string; verifiedPurchase: boolean; rejectionReason: string | null; author: string; product: { slug: string; name: string } | null; lender: string | null; reply: string | null; createdAt: string }
+interface ReviewRow { id: string; rating: number; title: string | null; body: string | null; status: string; verifiedPurchase: boolean; rejectionReason: string | null; author: string; product: { slug: string; name: string } | null; lender: string | null; reply: string | null; replyStatus?: 'PENDING' | 'PUBLISHED' | null; helpfulCount?: number; createdAt: string }
 interface QuestionRow { id: string; body: string; status: string; product: { slug: string; name: string }; createdAt: string; answers: { id: string; body: string; status: string; by: string }[] }
 
 const key = { reviews: ['crm', 'reviews'] as const, questions: ['crm', 'questions'] as const };
@@ -26,6 +26,7 @@ function Reviews() {
   const done = (m: string) => { toast.success(m); void qc.invalidateQueries({ queryKey: key.reviews }); };
   const approve = useMutation({ mutationFn: (id: string) => post(`/admin/reviews/${id}/approve`), onSuccess: () => done('Review published') });
   const rej = useMutation({ mutationFn: (v: { id: string; reason: string }) => post(`/admin/reviews/${v.id}/reject`, { reason: v.reason }), onSuccess: () => { setReject(null); done('Review rejected'); } });
+  const decideReply = useMutation({ mutationFn: (v: { id: string; verb: 'approve' | 'reject' }) => post(`/admin/reviews/${v.id}/reply/${v.verb}`, v.verb === 'reject' ? { reason: 'Reply not suitable for publication' } : undefined), onSuccess: (_d, v) => done(v.verb === 'approve' ? 'Partner reply published' : 'Partner reply rejected') });
   const rep = useMutation({ mutationFn: (v: { id: string; text: string }) => post(`/admin/reviews/${v.id}/reply`, { body: v.text }), onSuccess: () => { setReply(null); done('Reply saved'); } });
   return (
     <>
@@ -33,12 +34,13 @@ function Reviews() {
       <DataTable caption="Reviews" loading={q.isLoading} error={q.error} onRetry={() => void q.refetch()} rows={q.data?.items} rowKey={(r) => r.id} columns={[
         { key: 'r', header: 'Rating', cell: (r) => <Stars value={r.rating} /> },
         { key: 'p', header: 'Product', cell: (r) => r.product?.name ?? r.lender ?? '-' },
-        { key: 't', header: 'Review', className: 'max-w-md', cell: (r) => <div><p className="font-medium">{r.title}</p><p className="text-xs">{r.body}</p>{r.rejectionReason && <p className="text-xs text-danger">Rejected: {r.rejectionReason}</p>}{r.reply && <p className="text-xs text-muted">Reply: {r.reply}</p>}<p className="text-xs text-muted">{r.author} · {formatDate(r.createdAt)}{r.verifiedPurchase ? ' · verified' : ''}</p></div> },
+        { key: 't', header: 'Review', className: 'max-w-md', cell: (r) => <div><p className="font-medium">{r.title}</p><p className="text-xs">{r.body}</p>{r.rejectionReason && <p className="text-xs text-danger">Rejected: {r.rejectionReason}</p>}{r.reply && <p className="text-xs text-muted">{r.replyStatus === 'PENDING' ? 'Partner reply (awaiting moderation)' : 'Reply'}: {r.reply}</p>}<p className="text-xs text-muted">{r.author} · {formatDate(r.createdAt)}{r.verifiedPurchase ? ' · verified' : ''}</p></div> },
         { key: 's', header: 'Status', cell: (r) => <StatusBadge status={r.status} /> },
         { key: 'a', header: 'Actions', cell: (r) => (
           <Can perm="reviews:moderate"><div className="flex flex-wrap gap-1">
             {r.status === 'PENDING' && <><Button size="sm" loading={approve.isPending && approve.variables === r.id} onClick={() => approve.mutate(r.id)}>Approve<span className="sr-only"> review by {r.author}</span></Button><Button size="sm" variant="danger" onClick={() => setReject(r.id)}>Reject<span className="sr-only"> review by {r.author}</span></Button></>}
-            {r.status === 'APPROVED' && <Button size="sm" variant="outline" onClick={() => setReply({ id: r.id, text: r.reply ?? '' })}>{r.reply ? 'Edit reply' : 'Reply'}</Button>}
+            {r.status === 'APPROVED' && r.replyStatus === 'PENDING' && <><Button size="sm" onClick={() => decideReply.mutate({ id: r.id, verb: 'approve' })}>Approve reply<span className="sr-only"> to review by {r.author}</span></Button><Button size="sm" variant="danger" onClick={() => decideReply.mutate({ id: r.id, verb: 'reject' })}>Reject reply<span className="sr-only"> to review by {r.author}</span></Button></>}
+            {r.status === 'APPROVED' && r.replyStatus !== 'PENDING' && <Button size="sm" variant="outline" onClick={() => setReply({ id: r.id, text: r.reply ?? '' })}>{r.reply ? 'Edit reply' : 'Reply'}</Button>}
           </div></Can>) },
       ]} />
       {q.data && <Pagination page={q.data.page} pageSize={q.data.pageSize} total={q.data.total} onPage={(p) => set({ page: String(p) })} />}

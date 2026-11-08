@@ -11,6 +11,12 @@ import {
   InboxController,
   PushSubscriptionController,
 } from './channels.controller';
+import {
+  ComplaintsAdminController,
+  MeComplaintsController,
+  PublicComplaintsController,
+} from './complaints.controller';
+import { ComplaintsService } from './complaints.service';
 import { ReferralsController } from './referrals.controller';
 import { ReferralsService } from './referrals.service';
 import {
@@ -37,8 +43,17 @@ import { TrackerService } from './tracker.service';
     MeReviewsController,
     ReviewsAdminController,
     ReferralsController,
+    PublicComplaintsController,
+    MeComplaintsController,
+    ComplaintsAdminController,
   ],
-  providers: [TrackerService, CallbacksService, ReviewsService, ReferralsService],
-  exports: [ReferralsService],
+  providers: [
+    TrackerService,
+    CallbacksService,
+    ReviewsService,
+    ReferralsService,
+    ComplaintsService,
+  ],
+  exports: [ReferralsService, ReviewsService],
 })
 export class CxModule {}

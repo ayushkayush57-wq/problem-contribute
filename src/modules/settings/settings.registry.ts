@@ -384,4 +384,30 @@ export const SETTINGS: Record<string, SettingDef> = {
     default: 30,
     requiresApproval: false,
   },
+  'complaints.sla_hours': {
+    description:
+      'Hours from filing within which a complaint should be resolved (drives the SLA due date and breach flag)',
+    schema: z.number().int().min(1).max(2160),
+    default: 168,
+    requiresApproval: false,
+  },
+  'complaints.reopen_days': {
+    description:
+      'Days after a complaint is resolved or rejected during which the customer may reopen or escalate it',
+    schema: z.number().int().min(1).max(90),
+    default: 14,
+    requiresApproval: false,
+  },
+  'complaints.grievance_officer': {
+    description:
+      'Grievance officer shown to customers who escalate a complaint. Leave blank until the officer is appointed; nothing is shown as a named officer while blank.',
+    schema: z.object({
+      name: z.string().max(120),
+      email: z.string().max(200),
+      phone: z.string().max(40),
+      address: z.string().max(400),
+    }),
+    default: { name: '', email: '', phone: '', address: '' },
+    requiresApproval: false,
+  },
 };

@@ -1,4 +1,14 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { Type } from 'class-transformer';
@@ -23,12 +33,12 @@ import {
 } from '../../common/decorators/auth.decorators';
 import { AuthUser } from '../../common/types/auth-user';
 import { cxLimit } from './limits';
-import { ReviewsService } from './reviews.service';
+import { ReviewSort, ReviewsService } from './reviews.service';
 
 class PageQuery {
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(50) pageSize?: number;
-  @IsOptional() @IsIn(['recent', 'highest', 'lowest']) sort?: 'recent' | 'highest' | 'lowest';
+  @IsOptional() @IsIn(['recent', 'highest', 'lowest', 'helpful']) sort?: ReviewSort;
 }
 class CreateReviewDto {
   @IsOptional() @IsString() @Matches(/^[a-z0-9-]{1,120}$/) productSlug?: string;
@@ -46,6 +56,12 @@ class AdminListQuery extends PageQuery {
 }
 class RejectDto {
   @IsString() @Length(5, 300) reason!: string;
+}
+class OptionalReasonDto {
+  @IsOptional() @IsString() @Length(5, 300) reason?: string;
+}
+class VotedQuery {
+  @IsString() @Matches(/^[a-z0-9_,]{1,700}$/) ids!: string;
 }
 class ReplyDto {
   @IsString() @Length(5, 1000) body!: string;
@@ -110,6 +126,31 @@ export class MeReviewsController {
     return { data: await this.svc.eligible(u.id) };
   }
 
+  /** Public ids of the given reviews that this customer has marked helpful (drives the toggle state). */
+  @Get('me/reviews/helpful-votes')
+  async myHelpful(@Query() q: VotedQuery, @CurrentUser() u: AuthUser) {
+    const ids = q.ids.split(',').filter(Boolean);
+    return { data: await this.svc.myHelpful(u.id, ids) };
+  }
+
+  /** Idempotent: one vote per customer, not on your own review. 404 unless the review is published. */
+  @Post('me/reviews/:id/helpful')
+  @HttpCode(200)
+  @Throttle({ default: { limit: cxLimit(30), ttl: 60_000 } })
+  async helpful(@Param('id') id: string, @CurrentUser() u: AuthUser, @ClientInfo() ci: ClientCtx) {
+    return { data: await this.svc.setHelpful(u.id, id, true, ci) };
+  }
+
+  @Delete('me/reviews/:id/helpful')
+  @Throttle({ default: { limit: cxLimit(30), ttl: 60_000 } })
+  async unhelpful(
+    @Param('id') id: string,
+    @CurrentUser() u: AuthUser,
+    @ClientInfo() ci: ClientCtx,
+  ) {
+    return { data: await this.svc.setHelpful(u.id, id, false, ci) };
+  }
+
   /** Asking needs a signed-in (OTP-verified) customer; rate limited and moderated before it is public. */
   @Post('products/:slug/questions')
   @HttpCode(201)
@@ -168,6 +209,30 @@ export class ReviewsAdminController {
     @ClientInfo() ci: ClientCtx,
   ) {
     await this.svc.reply(id, u.id, dto.body, ci);
+    return { data: { ok: true } };
+  }
+
+  /** Publishes a lender/insurer reply submitted from the partner portal. */
+  @Post('reviews/:id/reply/approve')
+  @HttpCode(200)
+  async approveReply(
+    @Param('id') id: string,
+    @CurrentUser() u: AuthUser,
+    @ClientInfo() ci: ClientCtx,
+  ) {
+    await this.svc.decideReply(id, u.id, 'APPROVED', undefined, ci);
+    return { data: { ok: true } };
+  }
+
+  @Post('reviews/:id/reply/reject')
+  @HttpCode(200)
+  async rejectReply(
+    @Param('id') id: string,
+    @Body() dto: OptionalReasonDto,
+    @CurrentUser() u: AuthUser,
+    @ClientInfo() ci: ClientCtx,
+  ) {
+    await this.svc.decideReply(id, u.id, 'REJECTED', dto.reason, ci);
     return { data: { ok: true } };
   }
 
