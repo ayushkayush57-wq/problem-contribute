@@ -143,8 +143,8 @@ export default function RuleEditor() {
   const versions = useQuery({ queryKey: eligAdminKeys.versions(q.data?.productId ?? ''), queryFn: async () => (await listRules({ productId: q.data!.productId, pageSize: 100 })).items, enabled: !!q.data });
   if (q.isLoading) return <PageSpinner />;
   if (q.isError || !q.data) return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
-  // keyed by id + updatedAt: a refetched (changed) rule re-initialises the form from the server copy
-  return <EditorBody key={`${q.data.id}:${q.data.updatedAt}`} r={q.data} versions={versions} />;
+  // keyed by id + status + pending approval: a state change re-initialises the form; a plain save keeps the editor (and its tab) as is
+  return <EditorBody key={`${q.data.id}:${q.data.status}:${q.data.pendingApproval?.id ?? ""}`} r={q.data} versions={versions} />;
 }
 
 function EditorBody({ r, versions }: { r: RuleVersion; versions: { data?: RuleVersion[]; isLoading: boolean } }) {
