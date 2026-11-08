@@ -92,7 +92,8 @@ export const PERMISSIONS_CATALOG: Record<string, string> = {
   'products:archive': 'Archive products',
   'eligibility:rules_view': 'View eligibility rules, rate slabs and versions',
   'eligibility:rules_manage': 'Create and edit draft eligibility rules and rate slabs',
-  'eligibility:rules_approve': 'Activate or retire eligibility rule versions (never your own draft)',
+  'eligibility:rules_approve':
+    'Activate or retire eligibility rule versions (never your own draft)',
   'credit:view_reports': 'View credit reports (masked; no raw bureau payload)',
   'kyc:view': 'View KYC status and masked summaries',
   'reviews:moderate': 'Moderate customer reviews and product Q&A',

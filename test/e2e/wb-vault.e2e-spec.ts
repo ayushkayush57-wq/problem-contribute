@@ -15,7 +15,6 @@ import {
   makePartner,
   makeStaff,
   newPhone,
-  resetData,
 } from './helpers';
 
 /** Unique, valid-looking PDF bytes (the content is never parsed). */
@@ -23,6 +22,29 @@ const pdf = (tag = randomBytes(8).toString('hex')): Buffer =>
   Buffer.from(`%PDF-1.4\n% ${tag}\n1 0 obj<<>>endobj\n%%EOF`);
 const png = (tag = randomBytes(8).toString('hex')): Buffer =>
   Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.from(tag)]);
+
+/** Lighter than helpers.resetData (which truncates every table and exceeds Prisma's 5 s default on a loaded machine). */
+async function slowSafeReset(prisma: PrismaService): Promise<void> {
+  // Truncate only the root tables this suite touches (CASCADE reaches their dependants): far cheaper than all 250+ tables.
+  const roots = [
+    'users',
+    'customers',
+    'partners',
+    'product_categories',
+    'consent_versions',
+    'audit_logs',
+  ];
+  await prisma.$transaction(
+    async (tx) => {
+      await tx.$executeRawUnsafe('SET LOCAL statement_timeout = 0');
+      await tx.$executeRawUnsafe(
+        `TRUNCATE ${roots.map((t) => `"${t}"`).join(', ')} RESTART IDENTITY CASCADE`,
+      );
+    },
+    { timeout: 180_000, maxWait: 60_000 },
+  );
+  await prisma.role.deleteMany({ where: { isSystem: false } });
+}
 
 describe('wave 2 B: document vault, OCR, co-applicant, employer verification (e2e)', () => {
   let app: INestApplication;
@@ -33,7 +55,7 @@ describe('wave 2 B: document vault, OCR, co-applicant, employer verification (e2
     ({ app, prisma } = await bootApp());
   });
   beforeEach(async () => {
-    await resetData(prisma);
+    await slowSafeReset(prisma);
   });
   afterAll(async () => {
     await app.close();
@@ -636,7 +658,7 @@ describe('wave 2 B: document vault, OCR, co-applicant, employer verification (e2
       });
       const panField = e.fields.find((f: { name: string }) => f.name === 'panNumber');
       expect(panField.masked).toBe(true);
-      expect(panField.value).toMatch(/^[A-Z]{3}xxxx\d[A-Z]$/);
+      expect(panField.value).toMatch(/^[A-Z]{3}xxxx\d{2}[A-Z]$/);
       expect(
         e.fields.every(
           (f: { confidenceBps: number }) => f.confidenceBps >= 0 && f.confidenceBps <= 10000,
