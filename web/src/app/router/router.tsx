@@ -15,6 +15,7 @@ import { routes as partnerOpsRoutes } from '@/features/partner-ops/routes';
 import { routes as analyticsRoutes } from '@/features/admin-analytics/routes';
 import { routes as seoAdminRoutes } from '@/features/admin-seo/routes';
 import { routes as eligibilityAdminRoutes } from '@/features/admin-eligibility/routes';
+import { routes as retentionAdminRoutes } from '@/features/admin-retention/routes';
 
 const AdminLogin = lazy(() => import('@/features/auth/AdminLogin'));
 const AdminLayout = lazy(() => import('@/app/layouts/AdminLayout').then((m) => ({ default: m.AdminLayout })));
@@ -27,7 +28,7 @@ const routes: RouteObject[] = [
   { path: '/admin/login', element: S(<AdminLogin />) },
   {
     path: '/admin', element: <RequireAuth types={['STAFF']} />,
-    children: [{ element: S(<AdminLayout />), children: [...catalogRoutes, ...crmRoutes, ...growthRoutes, ...partnerOpsRoutes, ...analyticsRoutes, ...seoAdminRoutes, ...eligibilityAdminRoutes] }],
+    children: [{ element: S(<AdminLayout />), children: [...catalogRoutes, ...crmRoutes, ...growthRoutes, ...partnerOpsRoutes, ...analyticsRoutes, ...seoAdminRoutes, ...eligibilityAdminRoutes, ...retentionAdminRoutes] }],
   },
   ...portalRoutes,
   ...partnerPortalRoutes,

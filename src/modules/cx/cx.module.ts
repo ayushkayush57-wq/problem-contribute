@@ -39,6 +39,6 @@ import { TrackerService } from './tracker.service';
     ReferralsController,
   ],
   providers: [TrackerService, CallbacksService, ReviewsService, ReferralsService],
-  exports: [ReferralsService],
+  exports: [ReferralsService, CallbacksService],
 })
 export class CxModule {}

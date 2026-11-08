@@ -28,6 +28,8 @@ export const routes: RouteObject[] = [
         { path: 'support', lazy: () => import('./pages/Support').then((m) => ({ Component: m.default })) },
         { path: 'support/:id', lazy: () => import('./pages/Support').then((m) => ({ Component: m.default })) },
         { path: 'security', lazy: () => import('./pages/Security').then((m) => ({ Component: m.default })) },
+        { path: 'policies', lazy: () => import('@/features/retention/PoliciesPage').then((m) => ({ Component: m.default })) },
+        { path: 'loans', lazy: () => import('@/features/retention/LoansPage').then((m) => ({ Component: m.default })) },
       ],
     }],
   },

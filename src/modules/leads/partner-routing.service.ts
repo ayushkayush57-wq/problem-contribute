@@ -16,6 +16,7 @@ import { LeadSubmissionPort } from '../../integrations/ports';
 import { LEAD_ADAPTERS } from '../../integrations/integrations.module';
 import { AuditService } from '../audit/audit.service';
 import { ConsentService } from '../consent/consent.service';
+import { FraudService } from '../fraud/fraud.service';
 import { SettingsService } from '../settings/settings.service';
 import { LeadsService, Ctx } from './leads.service';
 
@@ -65,6 +66,7 @@ export class PartnerRoutingService implements OnModuleInit {
     private readonly leads: LeadsService,
     @Inject(LEAD_ADAPTERS) private readonly adapters: LeadSubmissionPort[],
     @Inject(APP_ENV) private readonly env: Env,
+    private readonly fraud: FraudService,
   ) {}
 
   onModuleInit(): void {
@@ -96,6 +98,8 @@ export class PartnerRoutingService implements OnModuleInit {
         ? await this.settings.get<boolean>('compliance.insurance_distribution_enabled')
         : await this.settings.get<boolean>('compliance.regulated_lending_referrals_enabled');
     const shared = await this.consent.hasConsent('LEAD', leadId, 'PARTNER_SHARING');
+    // Wave 2: only when the platform setting `fraud.block_partner_sharing` opts in (default: flag only).
+    const heldForRisk = await this.fraud.shouldHold(leadId);
     const startOfDay = new Date();
     startOfDay.setUTCHours(0, 0, 0, 0);
     const out: Verdict[] = [];
@@ -112,6 +116,7 @@ export class PartnerRoutingService implements OnModuleInit {
       const integ = p.integrations[0];
       if (!integ || !integ.enabled) why.push('lead submission integration is not enabled');
       if (!shared) why.push('customer has not consented to share data with partners');
+      if (heldForRisk) why.push('lead is held for risk review');
       if (!(
         p.coverage.includes('IN') ||
         (lead.city && p.coverage.some((c) => c.toLowerCase() === lead.city!.toLowerCase()))
