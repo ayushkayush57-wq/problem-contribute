@@ -101,6 +101,13 @@ export const PERMISSIONS_CATALOG: Record<string, string> = {
   'glossary:manage': 'Manage glossary terms and content translations',
   'experiments:manage': 'Create and control experiments',
   'callbacks:work': 'Work the callback queue',
+  'complaints:manage': 'Triage, resolve and escalate customer complaints',
+  'vault:view_meta': 'View document vault metadata (never file contents)',
+  'advisor:work': 'Use the advisor workbench (call notes, next actions)',
+  'fraud:review': 'Review lead risk signals and duplicate groups',
+  'erasure:run': 'Run and monitor data erasure jobs',
+  'chatbot:manage': 'Manage chatbot knowledge base, guardrails and transcript review',
+  'chatbot:view_transcripts': 'View chatbot transcripts (decrypted, audited)',
 };
 
 export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] | '*' }> = {
@@ -179,6 +186,8 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'callbacks:work',
       'kyc:view',
       'credit:view_reports',
+      'advisor:work',
+      'fraud:review',
     ],
   },
   sales_agent: {
@@ -190,6 +199,7 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'applications:view',
       'callbacks:work',
       'products:view',
+      'advisor:work',
     ],
   },
   lead_manager: {
@@ -215,6 +225,9 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'support:reply',
       'callbacks:work',
       'kyc:view',
+      'complaints:manage',
+      'vault:view_meta',
+      'advisor:work',
     ],
   },
   affiliate_manager: {
@@ -326,6 +339,12 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'glossary:manage',
       'reviews:moderate',
       'glossary:manage',
+      'complaints:manage',
+      'vault:view_meta',
+      'advisor:work',
+      'fraud:review',
+      'chatbot:manage',
+      'chatbot:view_transcripts',
     ],
   },
   data_steward: {
@@ -369,6 +388,11 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'credit:view_reports',
       'eligibility:rules_view',
       'eligibility:rules_approve',
+      'complaints:manage',
+      'vault:view_meta',
+      'fraud:review',
+      'erasure:run',
+      'chatbot:view_transcripts',
     ],
   },
   read_only_auditor: {

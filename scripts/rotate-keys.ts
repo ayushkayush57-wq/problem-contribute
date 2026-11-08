@@ -37,6 +37,21 @@ export const ENCRYPTED_COLUMNS: Target[] = [
   { table: 'callback_requests', column: 'phone_encrypted' },
   { table: 'account_aggregator_consents', column: 'handle_encrypted' },
   { table: 'push_subscriptions', column: 'keys_encrypted' },
+  // PRD wave 2
+  { table: 'customer_vault_documents', column: 'storage_ref_encrypted' },
+  { table: 'customer_vault_documents', column: 'filename_encrypted' },
+  { table: 'document_extractions', column: 'fields_encrypted' },
+  { table: 'co_applicants', column: 'full_name_encrypted' },
+  { table: 'co_applicants', column: 'phone_encrypted' },
+  { table: 'co_applicants', column: 'email_encrypted' },
+  { table: 'co_applicants', column: 'pan_encrypted' },
+  { table: 'employer_verifications', column: 'contact_encrypted' },
+  { table: 'complaints', column: 'body_encrypted' },
+  { table: 'complaints', column: 'contact_encrypted' },
+  { table: 'customer_policies', column: 'policy_number_encrypted' },
+  { table: 'customer_loans', column: 'account_ref_encrypted' },
+  // Not listed: complaint_events.note_encrypted and chat_messages.content_encrypted live on append-only tables
+  // (UPDATE is blocked by trigger); old key versions stay decryptable until the rows are retention-purged.
 ];
 
 const BATCH = 500;

@@ -391,6 +391,9 @@ model Partner {
   insuranceQuotes InsuranceQuote[]
   reviews         Review[]
   partnerUsers    PartnerUser[]
+  complaints      Complaint[]
+  policies        CustomerPolicy[]
+  loans           CustomerLoan[]
   apiKeys         PartnerApiKey[]
   slaPolicy       PartnerSlaPolicy?
   invoices        PartnerInvoice[]
@@ -499,6 +502,9 @@ model Product {
   questions         ProductQuestion[]
   priceAlerts       PriceAlert[]
   rateSnapshots     RateSnapshot[]
+  complaints        Complaint[]
+  policies          CustomerPolicy[]
+  loans             CustomerLoan[]
 
   @@index([status, enabled, categoryId])
   @@index([partnerId])
@@ -716,6 +722,16 @@ model Customer {
   referralsMade          Referral[]                 @relation("ReferralReferrer")
   referredBy             Referral?                  @relation("ReferralReferred")
 
+  vaultDocuments     CustomerVaultDocument[]
+  reviewHelpfulVotes ReviewHelpfulVote[]
+  complaints         Complaint[]
+  policies           CustomerPolicy[]
+  loans              CustomerLoan[]
+  reminderRules      ReminderRule[]
+  reminders          Reminder[]
+  erasureRuns        ErasureRun[]
+  chatSessions       ChatSession[]
+
   @@map("customers")
 }
 
@@ -759,6 +775,7 @@ model PrivacyRequest {
   createdAt   DateTime             @default(now()) @map("created_at") @db.Timestamptz
   completedAt DateTime?            @map("completed_at") @db.Timestamptz
   customer    Customer             @relation(fields: [customerId], references: [id])
+  erasureRuns ErasureRun[]
 
   @@index([status, dueAt])
   @@map("privacy_requests")
@@ -903,6 +920,13 @@ model Lead {
 
   eligibilityRequests EligibilityRequest[]
   callbackRequests    CallbackRequest[]
+  complaints          Complaint[]
+  advisorCallNotes    AdvisorCallNote[]
+  chatEscalations     ChatEscalation[]
+  nextActions         LeadNextAction[]
+  riskSignals         LeadRiskSignal[]
+  fingerprints        LeadFingerprint[]
+  duplicateMembers    DuplicateGroupMember[]
 
   @@index([status, assignedUserId])
   @@index([phoneHash, categoryId, createdAt])
@@ -1080,6 +1104,12 @@ model Application {
   documents    ApplicationDocument[]
   infoRequests ApplicationInfoRequest[]
 
+  coApplicants          CoApplicant[]
+  employerVerifications EmployerVerification[]
+  vaultShares           VaultDocumentShare[]
+  complaints            Complaint[]
+  customerPolicies      CustomerPolicy[]
+
   kycRecords      KycRecord[]
   esignRequests   ESignRequest[]
   mandateRequests MandateRequest[]
@@ -1106,20 +1136,22 @@ model ApplicationEvent {
 }
 
 model ApplicationDocument {
-  id            String      @id @default(uuid(7)) @db.Uuid
-  applicationId String      @map("application_id") @db.Uuid
-  docType       String      @map("doc_type")
-  status        String      @default("REQUESTED") // REQUESTED | PENDING_SCAN | UPLOADED | VERIFIED | REJECTED | INFECTED
-  storageKey    String?     @map("storage_key")
+  id            String               @id @default(uuid(7)) @db.Uuid
+  applicationId String               @map("application_id") @db.Uuid
+  docType       String               @map("doc_type")
+  status        String               @default("REQUESTED") // REQUESTED | PENDING_SCAN | UPLOADED | VERIFIED | REJECTED | INFECTED
+  storageKey    String?              @map("storage_key")
   filename      String?
   mime          String?
-  sizeBytes     Int?        @map("size_bytes")
+  sizeBytes     Int?                 @map("size_bytes")
   sha256        String?
-  uploadedBy    String?     @map("uploaded_by") @db.Uuid
-  reviewNote    String?     @map("review_note")
-  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz
-  application   Application @relation(fields: [applicationId], references: [id])
+  uploadedBy    String?              @map("uploaded_by") @db.Uuid
+  reviewNote    String?              @map("review_note")
+  createdAt     DateTime             @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime             @updatedAt @map("updated_at") @db.Timestamptz
+  application   Application          @relation(fields: [applicationId], references: [id])
+  vaultShares   VaultDocumentShare[]
+  extractions   DocumentExtraction[]
 
   @@unique([applicationId, docType])
   @@map("application_documents")
@@ -2582,26 +2614,28 @@ enum CallbackStatus {
 }
 
 model CallbackRequest {
-  id                String         @id @default(uuid(7)) @db.Uuid
-  publicId          String         @unique @map("public_id")
-  customerId        String?        @map("customer_id") @db.Uuid
-  leadId            String?        @map("lead_id") @db.Uuid
-  phoneEncrypted    String         @map("phone_encrypted")
-  phoneHash         String         @map("phone_hash")
-  phoneLast4        String         @map("phone_last4")
-  preferredLanguage String?        @map("preferred_language")
-  windowStart       DateTime?      @map("window_start") @db.Timestamptz
-  windowEnd         DateTime?      @map("window_end") @db.Timestamptz
+  id                String            @id @default(uuid(7)) @db.Uuid
+  publicId          String            @unique @map("public_id")
+  customerId        String?           @map("customer_id") @db.Uuid
+  leadId            String?           @map("lead_id") @db.Uuid
+  phoneEncrypted    String            @map("phone_encrypted")
+  phoneHash         String            @map("phone_hash")
+  phoneLast4        String            @map("phone_last4")
+  preferredLanguage String?           @map("preferred_language")
+  windowStart       DateTime?         @map("window_start") @db.Timestamptz
+  windowEnd         DateTime?         @map("window_end") @db.Timestamptz
   topic             String?
-  status            CallbackStatus @default(QUEUED)
-  attempts          Int            @default(0)
-  assignedUserId    String?        @map("assigned_user_id") @db.Uuid
-  consentRecordId   String?        @map("consent_record_id") @db.Uuid
+  status            CallbackStatus    @default(QUEUED)
+  attempts          Int               @default(0)
+  assignedUserId    String?           @map("assigned_user_id") @db.Uuid
+  consentRecordId   String?           @map("consent_record_id") @db.Uuid
   notes             String?
-  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz
-  customer          Customer?      @relation(fields: [customerId], references: [id])
-  lead              Lead?          @relation(fields: [leadId], references: [id])
+  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  customer          Customer?         @relation(fields: [customerId], references: [id])
+  lead              Lead?             @relation(fields: [leadId], references: [id])
+  advisorCallNotes  AdvisorCallNote[]
+  chatEscalations   ChatEscalation[]
 
   @@index([status, windowStart])
   @@index([assignedUserId, status])
@@ -2674,31 +2708,34 @@ enum ModerationStatus {
 }
 
 model Review {
-  id               String           @id @default(uuid(7)) @db.Uuid
-  publicId         String           @unique @map("public_id")
-  customerId       String           @map("customer_id") @db.Uuid
-  applicationId    String?          @map("application_id") @db.Uuid
+  id               String              @id @default(uuid(7)) @db.Uuid
+  publicId         String              @unique @map("public_id")
+  customerId       String              @map("customer_id") @db.Uuid
+  applicationId    String?             @map("application_id") @db.Uuid
   /// Opaque reference for insurance policies bought off-platform/post-sale.
-  policyRef        String?          @map("policy_ref")
-  productId        String?          @map("product_id") @db.Uuid
-  partnerId        String?          @map("partner_id") @db.Uuid
+  policyRef        String?             @map("policy_ref")
+  productId        String?             @map("product_id") @db.Uuid
+  partnerId        String?             @map("partner_id") @db.Uuid
   rating           Int
   title            String?
   body             String?
-  status           ModerationStatus @default(PENDING)
-  verifiedPurchase Boolean          @default(false) @map("verified_purchase")
-  moderatedBy      String?          @map("moderated_by") @db.Uuid
-  moderatedAt      DateTime?        @map("moderated_at") @db.Timestamptz
-  rejectionReason  String?          @map("rejection_reason")
-  partnerReply     String?          @map("partner_reply")
-  partnerRepliedBy String?          @map("partner_replied_by") @db.Uuid
-  partnerRepliedAt DateTime?        @map("partner_replied_at") @db.Timestamptz
-  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz
-  customer         Customer         @relation(fields: [customerId], references: [id])
-  application      Application?     @relation(fields: [applicationId], references: [id])
-  product          Product?         @relation(fields: [productId], references: [id])
-  partner          Partner?         @relation(fields: [partnerId], references: [id])
+  status           ModerationStatus    @default(PENDING)
+  verifiedPurchase Boolean             @default(false) @map("verified_purchase")
+  moderatedBy      String?             @map("moderated_by") @db.Uuid
+  moderatedAt      DateTime?           @map("moderated_at") @db.Timestamptz
+  rejectionReason  String?             @map("rejection_reason")
+  partnerReply     String?             @map("partner_reply")
+  partnerRepliedBy String?             @map("partner_replied_by") @db.Uuid
+  partnerRepliedAt DateTime?           @map("partner_replied_at") @db.Timestamptz
+  /// Denormalised count of review_helpful_votes (maintained in the vote transaction).
+  helpfulCount     Int                 @default(0) @map("helpful_count")
+  createdAt        DateTime            @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime            @updatedAt @map("updated_at") @db.Timestamptz
+  customer         Customer            @relation(fields: [customerId], references: [id])
+  application      Application?        @relation(fields: [applicationId], references: [id])
+  product          Product?            @relation(fields: [productId], references: [id])
+  partner          Partner?            @relation(fields: [partnerId], references: [id])
+  helpfulVotes     ReviewHelpfulVote[]
 
   @@index([productId, status, createdAt])
   @@index([partnerId, status, createdAt])
@@ -3046,4 +3083,805 @@ model ExperimentAssignment {
   @@unique([experimentKey, subjectHash])
   @@index([experimentKey, variant])
   @@map("experiment_assignments")
+}
+
+// ═════════════════════════ PRD wave 2 ═════════════════════════
+// Document vault, co-applicant / employer verification, complaints, helpful votes, policy locker,
+// reminders, advisor workbench, fraud / duplicate detection, erasure runs, chatbot.
+// See docs/data-model-wave2.md.
+
+// ───────────────────────── Document vault ─────────────────────────
+enum VaultDocumentStatus {
+  PENDING_SCAN
+  ACTIVE
+  INFECTED
+  EXPIRED
+  DELETED
+}
+
+enum ExtractionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum ExtractionReviewStatus {
+  UNREVIEWED
+  CONFIRMED
+  CORRECTED
+  REJECTED
+}
+
+/// Customer-owned document, reusable across applications only through a consented share.
+model CustomerVaultDocument {
+  id                  String               @id @default(uuid(7)) @db.Uuid
+  publicId            String               @unique @map("public_id")
+  customerId          String               @map("customer_id") @db.Uuid
+  /// PAN | AADHAAR_MASKED | SALARY_SLIP | BANK_STATEMENT | ITR | FORM16 | ADDRESS_PROOF | POLICY | OTHER (validated in app)
+  kind                String
+  label               String?
+  /// Encrypted storage reference (object key); never exposed to clients.
+  storageRefEncrypted String               @map("storage_ref_encrypted")
+  filenameEncrypted   String?              @map("filename_encrypted")
+  mime                String
+  sizeBytes           Int                  @map("size_bytes")
+  sha256              String
+  status              VaultDocumentStatus  @default(PENDING_SCAN)
+  issuedAt            DateTime?            @map("issued_at") @db.Timestamptz
+  expiresAt           DateTime?            @map("expires_at") @db.Timestamptz
+  lastUsedAt          DateTime?            @map("last_used_at") @db.Timestamptz
+  /// Soft delete by the customer; blob removal is done by the erasure/retention job.
+  deletedAt           DateTime?            @map("deleted_at") @db.Timestamptz
+  /// Set when the blob and encrypted refs have been irreversibly erased.
+  erasedAt            DateTime?            @map("erased_at") @db.Timestamptz
+  createdAt           DateTime             @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt           DateTime             @updatedAt @map("updated_at") @db.Timestamptz
+  customer            Customer             @relation(fields: [customerId], references: [id])
+  shares              VaultDocumentShare[]
+  extractions         DocumentExtraction[]
+
+  @@index([customerId, status, kind])
+  @@index([status, expiresAt])
+  @@index([sha256])
+  @@map("customer_vault_documents")
+}
+
+/// Consented link vault document -> application (revocable). One live share per (document, application).
+model VaultDocumentShare {
+  id                    String                @id @default(uuid(7)) @db.Uuid
+  documentId            String                @map("document_id") @db.Uuid
+  applicationId         String                @map("application_id") @db.Uuid
+  /// Set when the share materialised an application_documents row.
+  applicationDocumentId String?               @map("application_document_id") @db.Uuid
+  consentRecordId       String                @map("consent_record_id") @db.Uuid
+  sharedBy              String                @map("shared_by") @db.Uuid
+  createdAt             DateTime              @default(now()) @map("created_at") @db.Timestamptz
+  revokedAt             DateTime?             @map("revoked_at") @db.Timestamptz
+  document              CustomerVaultDocument @relation(fields: [documentId], references: [id])
+  application           Application           @relation(fields: [applicationId], references: [id])
+  applicationDocument   ApplicationDocument?  @relation(fields: [applicationDocumentId], references: [id])
+
+  @@index([documentId, revokedAt])
+  @@index([applicationId, revokedAt])
+  @@map("vault_document_shares")
+}
+
+/// OCR / extraction result. Fields are encrypted JSON; `simulated` is true for the dev simulator.
+model DocumentExtraction {
+  id                    String                 @id @default(uuid(7)) @db.Uuid
+  vaultDocumentId       String?                @map("vault_document_id") @db.Uuid
+  applicationDocumentId String?                @map("application_document_id") @db.Uuid
+  provider              String
+  simulated             Boolean                @default(false)
+  status                ExtractionStatus       @default(PENDING)
+  fieldsEncrypted       String?                @map("fields_encrypted")
+  /// 0..10000 overall confidence in basis points.
+  confidenceBps         Int?                   @map("confidence_bps")
+  reviewStatus          ExtractionReviewStatus @default(UNREVIEWED) @map("review_status")
+  reviewedBy            String?                @map("reviewed_by") @db.Uuid
+  reviewedAt            DateTime?              @map("reviewed_at") @db.Timestamptz
+  error                 String?
+  createdAt             DateTime               @default(now()) @map("created_at") @db.Timestamptz
+  completedAt           DateTime?              @map("completed_at") @db.Timestamptz
+  vaultDocument         CustomerVaultDocument? @relation(fields: [vaultDocumentId], references: [id])
+  applicationDocument   ApplicationDocument?   @relation(fields: [applicationDocumentId], references: [id])
+
+  @@index([vaultDocumentId, createdAt])
+  @@index([applicationDocumentId, createdAt])
+  @@index([status, reviewStatus])
+  @@map("document_extractions")
+}
+
+// ───────────────────────── Co-applicant & employer verification ─────────────────────────
+enum CoApplicantStatus {
+  INVITED
+  CONSENTED
+  KYC_PENDING
+  KYC_DONE
+  DECLINED
+  REMOVED
+}
+
+model CoApplicant {
+  id                String            @id @default(uuid(7)) @db.Uuid
+  publicId          String            @unique @map("public_id")
+  applicationId     String            @map("application_id") @db.Uuid
+  /// Set when the co-applicant is (or becomes) a registered customer.
+  customerId        String?           @map("customer_id") @db.Uuid
+  /// SPOUSE | PARENT | CHILD | SIBLING | PARTNER | OTHER | GUARANTOR (validated in app)
+  relation          String
+  fullNameEncrypted String            @map("full_name_encrypted")
+  phoneEncrypted    String            @map("phone_encrypted")
+  phoneHash         String            @map("phone_hash")
+  phoneLast4        String            @map("phone_last4")
+  emailEncrypted    String?           @map("email_encrypted")
+  emailHash         String?           @map("email_hash")
+  panEncrypted      String?           @map("pan_encrypted")
+  panHash           String?           @map("pan_hash")
+  /// Non-PII band for eligibility.
+  incomeBand        String?           @map("income_band")
+  status            CoApplicantStatus @default(INVITED)
+  /// sha256 of the invite token; the token itself is never stored.
+  inviteTokenHash   String?           @unique @map("invite_token_hash")
+  inviteExpiresAt   DateTime?         @map("invite_expires_at") @db.Timestamptz
+  consentRecordId   String?           @map("consent_record_id") @db.Uuid
+  kycRecordId       String?           @map("kyc_record_id") @db.Uuid
+  invitedBy         String?           @map("invited_by") @db.Uuid
+  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  application       Application       @relation(fields: [applicationId], references: [id])
+
+  @@unique([applicationId, phoneHash])
+  @@index([applicationId, status])
+  @@index([phoneHash])
+  @@index([panHash])
+  @@map("co_applicants")
+}
+
+enum EmployerVerificationMethod {
+  HR_EMAIL
+  PAYSLIP
+  EPFO
+  GST
+  BANK_CREDIT
+  MANUAL_CALL
+  API
+}
+
+enum EmployerVerificationStatus {
+  PENDING
+  IN_PROGRESS
+  VERIFIED
+  FAILED
+  WAIVED
+}
+
+model EmployerVerification {
+  id               String                     @id @default(uuid(7)) @db.Uuid
+  applicationId    String                     @map("application_id") @db.Uuid
+  employerName     String                     @map("employer_name")
+  employerNameNorm String                     @map("employer_name_norm")
+  method           EmployerVerificationMethod
+  status           EmployerVerificationStatus @default(PENDING)
+  /// Opaque evidence pointer (e.g. application_document id or kyc record id); no PII.
+  evidenceRef      String?                    @map("evidence_ref")
+  /// HR contact for HR_EMAIL method.
+  contactEncrypted String?                    @map("contact_encrypted")
+  contactHash      String?                    @map("contact_hash")
+  note             String?
+  simulated        Boolean                    @default(false)
+  requestedBy      String?                    @map("requested_by") @db.Uuid
+  verifiedBy       String?                    @map("verified_by") @db.Uuid
+  verifiedAt       DateTime?                  @map("verified_at") @db.Timestamptz
+  createdAt        DateTime                   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime                   @updatedAt @map("updated_at") @db.Timestamptz
+  application      Application                @relation(fields: [applicationId], references: [id])
+
+  @@index([applicationId, status])
+  @@index([employerNameNorm])
+  @@map("employer_verifications")
+}
+
+// ───────────────────────── Complaints ─────────────────────────
+enum ComplaintStatus {
+  OPEN
+  ACKNOWLEDGED
+  IN_PROGRESS
+  ESCALATED
+  RESOLVED
+  CLOSED
+  REJECTED
+}
+
+enum ComplaintChannel {
+  WEB
+  EMAIL
+  PHONE
+  APP
+  PARTNER
+  REGULATOR
+}
+
+/// PII-light by design: category/status/product/partner/timestamps are aggregatable; free text is encrypted.
+model Complaint {
+  id               String           @id @default(uuid(7)) @db.Uuid
+  publicId         String           @unique @map("public_id")
+  customerId       String?          @map("customer_id") @db.Uuid
+  leadId           String?          @map("lead_id") @db.Uuid
+  applicationId    String?          @map("application_id") @db.Uuid
+  productId        String?          @map("product_id") @db.Uuid
+  partnerId        String?          @map("partner_id") @db.Uuid
+  /// MIS_SELLING | CHARGES | SERVICE | DELAY | DATA_PRIVACY | HARASSMENT | CLAIM | OTHER (validated in app)
+  category         String
+  channel          ComplaintChannel @default(WEB)
+  subject          String
+  bodyEncrypted    String           @map("body_encrypted")
+  /// Contact for anonymous / non-logged-in complainants.
+  contactEncrypted String?          @map("contact_encrypted")
+  contactHash      String?          @map("contact_hash")
+  status           ComplaintStatus  @default(OPEN)
+  assignedUserId   String?          @map("assigned_user_id") @db.Uuid
+  /// 1 (low) .. 3 (high)
+  severity         Int              @default(1)
+  openedAt         DateTime         @default(now()) @map("opened_at") @db.Timestamptz
+  acknowledgedAt   DateTime?        @map("acknowledged_at") @db.Timestamptz
+  slaDueAt         DateTime         @map("sla_due_at") @db.Timestamptz
+  escalatedAt      DateTime?        @map("escalated_at") @db.Timestamptz
+  resolvedAt       DateTime?        @map("resolved_at") @db.Timestamptz
+  resolution       String?
+  /// Customer satisfaction 1..5 after resolution.
+  csat             Int?
+  slaBreached      Boolean          @default(false) @map("sla_breached")
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+  customer         Customer?        @relation(fields: [customerId], references: [id])
+  lead             Lead?            @relation(fields: [leadId], references: [id])
+  application      Application?     @relation(fields: [applicationId], references: [id])
+  product          Product?         @relation(fields: [productId], references: [id])
+  partner          Partner?         @relation(fields: [partnerId], references: [id])
+  events           ComplaintEvent[]
+
+  @@index([status, slaDueAt])
+  @@index([customerId, createdAt])
+  @@index([partnerId, category, openedAt])
+  @@index([productId, openedAt])
+  @@index([assignedUserId, status])
+  @@index([openedAt])
+  @@map("complaints")
+}
+
+/// Append-only (trigger).
+model ComplaintEvent {
+  id              String           @id @default(uuid(7)) @db.Uuid
+  complaintId     String           @map("complaint_id") @db.Uuid
+  /// CREATED | ACKNOWLEDGED | ASSIGNED | NOTE | STATUS_CHANGED | ESCALATED | RESOLVED | REOPENED | CSAT
+  type            String
+  fromStatus      ComplaintStatus? @map("from_status")
+  toStatus        ComplaintStatus? @map("to_status")
+  actorType       String           @map("actor_type") // CUSTOMER | STAFF | SYSTEM | PARTNER
+  actorId         String?          @map("actor_id") @db.Uuid
+  /// Visible to the complainant when true.
+  customerVisible Boolean          @default(false) @map("customer_visible")
+  noteEncrypted   String?          @map("note_encrypted")
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  complaint       Complaint        @relation(fields: [complaintId], references: [id])
+
+  @@index([complaintId, createdAt])
+  @@map("complaint_events")
+}
+
+/// Daily PII-free rollup used by the public transparency page. Rebuilt by a job from `complaints`.
+model ComplaintStatDaily {
+  id                   String   @id @default(uuid(7)) @db.Uuid
+  day                  DateTime @db.Date
+  /// Null = platform-wide (SQL unique index uses COALESCE).
+  partnerId            String?  @map("partner_id") @db.Uuid
+  category             String
+  opened               Int      @default(0)
+  resolved             Int      @default(0)
+  slaBreached          Int      @default(0) @map("sla_breached")
+  /// Sum of (resolved_at - opened_at) in minutes for complaints resolved that day.
+  resolutionMinutesSum BigInt   @default(0) @map("resolution_minutes_sum")
+  csatSum              Int      @default(0) @map("csat_sum")
+  csatCount            Int      @default(0) @map("csat_count")
+  updatedAt            DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([day])
+  @@index([partnerId, day])
+  @@map("complaint_stats_daily")
+}
+
+// ───────────────────────── Review helpful votes ─────────────────────────
+// Partner replies already exist: reviews.partner_reply* and product_answers.answered_by_type = 'PARTNER'.
+model ReviewHelpfulVote {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  reviewId   String   @map("review_id") @db.Uuid
+  customerId String   @map("customer_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  review     Review   @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  customer   Customer @relation(fields: [customerId], references: [id])
+
+  @@unique([reviewId, customerId])
+  @@index([customerId])
+  @@map("review_helpful_votes")
+}
+
+// ───────────────────────── Policy locker, loans & reminders ─────────────────────────
+enum PolicyType {
+  HEALTH
+  TERM_LIFE
+  LIFE_SAVINGS
+  MOTOR_CAR
+  MOTOR_TWO_WHEELER
+  TRAVEL
+  HOME
+  PERSONAL_ACCIDENT
+  OTHER
+}
+
+enum PremiumFrequency {
+  SINGLE
+  MONTHLY
+  QUARTERLY
+  HALF_YEARLY
+  YEARLY
+}
+
+enum CustomerPolicyStatus {
+  ACTIVE
+  LAPSED
+  EXPIRED
+  CANCELLED
+}
+
+enum RecordSource {
+  MANUAL
+  PLATFORM
+}
+
+model CustomerPolicy {
+  id                    String               @id @default(uuid(7)) @db.Uuid
+  publicId              String               @unique @map("public_id")
+  customerId            String               @map("customer_id") @db.Uuid
+  insurerName           String               @map("insurer_name")
+  partnerId             String?              @map("partner_id") @db.Uuid
+  productId             String?              @map("product_id") @db.Uuid
+  applicationId         String?              @map("application_id") @db.Uuid
+  type                  PolicyType
+  policyNumberEncrypted String               @map("policy_number_encrypted")
+  policyNumberHash      String               @map("policy_number_hash")
+  policyNumberLast4     String               @map("policy_number_last4")
+  startDate             DateTime             @map("start_date") @db.Date
+  endDate               DateTime             @map("end_date") @db.Date
+  sumAssuredMinor       BigInt?              @map("sum_assured_minor")
+  premiumMinor          BigInt?              @map("premium_minor")
+  premiumFrequency      PremiumFrequency?    @map("premium_frequency")
+  nextPremiumDue        DateTime?            @map("next_premium_due") @db.Date
+  status                CustomerPolicyStatus @default(ACTIVE)
+  source                RecordSource         @default(MANUAL)
+  /// Optional vault document holding the policy PDF.
+  vaultDocumentId       String?              @map("vault_document_id") @db.Uuid
+  createdAt             DateTime             @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt             DateTime             @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt             DateTime?            @map("deleted_at") @db.Timestamptz
+  customer              Customer             @relation(fields: [customerId], references: [id])
+  partner               Partner?             @relation(fields: [partnerId], references: [id])
+  product               Product?             @relation(fields: [productId], references: [id])
+  application           Application?         @relation(fields: [applicationId], references: [id])
+
+  @@unique([customerId, policyNumberHash])
+  @@index([customerId, status, endDate])
+  @@index([status, endDate])
+  @@map("customer_policies")
+}
+
+model CustomerLoan {
+  id                  String               @id @default(uuid(7)) @db.Uuid
+  publicId            String               @unique @map("public_id")
+  customerId          String               @map("customer_id") @db.Uuid
+  lenderName          String               @map("lender_name")
+  partnerId           String?              @map("partner_id") @db.Uuid
+  productId           String?              @map("product_id") @db.Uuid
+  /// PERSONAL | HOME | CAR | EDUCATION | BUSINESS | GOLD | OTHER (validated in app)
+  loanType            String               @map("loan_type")
+  accountRefEncrypted String?              @map("account_ref_encrypted")
+  accountRefHash      String?              @map("account_ref_hash")
+  accountRefLast4     String?              @map("account_ref_last4")
+  principalMinor      BigInt?              @map("principal_minor")
+  outstandingMinor    BigInt?              @map("outstanding_minor")
+  emiMinor            BigInt               @map("emi_minor")
+  interestRateBps     Int?                 @map("interest_rate_bps")
+  /// Day of month the EMI is due (1..31; 29-31 clamp to month end).
+  emiDay              Int                  @map("emi_day")
+  tenureEndDate       DateTime?            @map("tenure_end_date") @db.Date
+  status              CustomerPolicyStatus @default(ACTIVE)
+  source              RecordSource         @default(MANUAL)
+  createdAt           DateTime             @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt           DateTime             @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt           DateTime?            @map("deleted_at") @db.Timestamptz
+  customer            Customer             @relation(fields: [customerId], references: [id])
+  partner             Partner?             @relation(fields: [partnerId], references: [id])
+  product             Product?             @relation(fields: [productId], references: [id])
+
+  @@unique([customerId, accountRefHash])
+  @@index([customerId, status])
+  @@index([status, emiDay])
+  @@map("customer_loans")
+}
+
+enum ReminderKind {
+  EMI_DUE
+  POLICY_RENEWAL
+  PREMIUM_DUE
+  DOC_EXPIRY
+}
+
+enum ReminderStatus {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+  CANCELLED
+}
+
+/// Per-customer preference: which reminder kinds, how many days ahead, on which channels.
+model ReminderRule {
+  id         String         @id @default(uuid(7)) @db.Uuid
+  customerId String         @map("customer_id") @db.Uuid
+  kind       ReminderKind
+  /// Days before due_at to notify, e.g. {7,3,1}.
+  leadDays   Int[]          @default([3]) @map("lead_days")
+  channels   OptInChannel[] @default([])
+  active     Boolean        @default(true)
+  createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+  customer   Customer       @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, kind])
+  @@map("reminder_rules")
+}
+
+/// One row per (subject, due date, lead-time, channel) -> idempotent generation via dedupe_key.
+model Reminder {
+  id              String         @id @default(uuid(7)) @db.Uuid
+  customerId      String         @map("customer_id") @db.Uuid
+  kind            ReminderKind
+  policyId        String?        @map("policy_id") @db.Uuid
+  loanId          String?        @map("loan_id") @db.Uuid
+  vaultDocumentId String?        @map("vault_document_id") @db.Uuid
+  channel         OptInChannel
+  dueAt           DateTime       @map("due_at") @db.Timestamptz
+  notifyAt        DateTime       @map("notify_at") @db.Timestamptz
+  status          ReminderStatus @default(PENDING)
+  attempts        Int            @default(0)
+  sentAt          DateTime?      @map("sent_at") @db.Timestamptz
+  lastError       String?        @map("last_error")
+  /// e.g. EMI_DUE:<loanId>:2026-12-05:3:SMS
+  dedupeKey       String         @unique @map("dedupe_key")
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+  customer        Customer       @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([status, notifyAt])
+  @@index([customerId, status, dueAt])
+  @@index([policyId])
+  @@index([loanId])
+  @@map("reminders")
+}
+
+// ───────────────────────── Advisor workbench ─────────────────────────
+enum CallOutcome {
+  CONNECTED_INTERESTED
+  CONNECTED_NOT_INTERESTED
+  CALL_BACK_LATER
+  NO_ANSWER
+  WRONG_NUMBER
+  DOCS_PENDING
+  CONVERTED
+  DO_NOT_CONTACT
+}
+
+enum NextActionStatus {
+  OPEN
+  DONE
+  CANCELLED
+}
+
+model AdvisorCallNote {
+  id           String           @id @default(uuid(7)) @db.Uuid
+  leadId       String           @map("lead_id") @db.Uuid
+  callbackId   String?          @map("callback_id") @db.Uuid
+  staffUserId  String           @map("staff_user_id") @db.Uuid
+  outcome      CallOutcome
+  /// Free text; never OTPs, PAN or Aadhaar (UI warns, service redacts).
+  body         String?
+  nextAction   String?          @map("next_action")
+  nextActionAt DateTime?        @map("next_action_at") @db.Timestamptz
+  durationSec  Int?             @map("duration_sec")
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  lead         Lead             @relation(fields: [leadId], references: [id])
+  callback     CallbackRequest? @relation(fields: [callbackId], references: [id])
+  nextActions  LeadNextAction[]
+
+  @@index([leadId, createdAt])
+  @@index([staffUserId, createdAt])
+  @@index([callbackId])
+  @@map("advisor_call_notes")
+}
+
+/// Work queue of follow-ups ("my tasks today"). Created from a call note or manually.
+model LeadNextAction {
+  id             String           @id @default(uuid(7)) @db.Uuid
+  leadId         String           @map("lead_id") @db.Uuid
+  assignedUserId String           @map("assigned_user_id") @db.Uuid
+  callNoteId     String?          @map("call_note_id") @db.Uuid
+  action         String
+  dueAt          DateTime         @map("due_at") @db.Timestamptz
+  status         NextActionStatus @default(OPEN)
+  completedAt    DateTime?        @map("completed_at") @db.Timestamptz
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  lead           Lead             @relation(fields: [leadId], references: [id])
+  callNote       AdvisorCallNote? @relation(fields: [callNoteId], references: [id])
+
+  @@index([assignedUserId, status, dueAt])
+  @@index([leadId, status])
+  @@map("lead_next_actions")
+}
+
+// ───────────────────────── Fraud & duplicates ─────────────────────────
+enum RiskSignalKind {
+  DUPLICATE_PHONE
+  DUPLICATE_EMAIL
+  DUPLICATE_DEVICE
+  IP_VELOCITY
+  PHONE_VELOCITY
+  DISPOSABLE_EMAIL
+  NAME_MISMATCH
+  BOT_SUSPECTED
+  OTHER
+}
+
+enum FingerprintKind {
+  PHONE
+  EMAIL
+  DEVICE
+  IP
+  PAN
+}
+
+enum DuplicateGroupStatus {
+  OPEN
+  CONFIRMED
+  DISMISSED
+}
+
+enum RiskReviewStatus {
+  NEW
+  CONFIRMED_FRAUD
+  FALSE_POSITIVE
+}
+
+/// `detail` holds counts/thresholds/ids only, never raw PII.
+model LeadRiskSignal {
+  id           String           @id @default(uuid(7)) @db.Uuid
+  leadId       String           @map("lead_id") @db.Uuid
+  kind         RiskSignalKind
+  /// 0..100
+  score        Int
+  detail       Json             @default("{}")
+  reviewStatus RiskReviewStatus @default(NEW) @map("review_status")
+  reviewedBy   String?          @map("reviewed_by") @db.Uuid
+  reviewedAt   DateTime?        @map("reviewed_at") @db.Timestamptz
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  lead         Lead             @relation(fields: [leadId], references: [id])
+
+  @@index([leadId, createdAt])
+  @@index([reviewStatus, score])
+  @@index([kind, createdAt])
+  @@map("lead_risk_signals")
+}
+
+/// HMAC blind-index fingerprints per lead for duplicate lookup (hash only, no raw value).
+model LeadFingerprint {
+  id        String          @id @default(uuid(7)) @db.Uuid
+  leadId    String          @map("lead_id") @db.Uuid
+  kind      FingerprintKind
+  hash      String
+  createdAt DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  lead      Lead            @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@unique([leadId, kind, hash])
+  @@index([kind, hash, createdAt])
+  @@map("lead_fingerprints")
+}
+
+model DuplicateGroup {
+  id          String                 @id @default(uuid(7)) @db.Uuid
+  keyKind     FingerprintKind        @map("key_kind")
+  keyHash     String                 @map("key_hash")
+  status      DuplicateGroupStatus   @default(OPEN)
+  leadCount   Int                    @default(0) @map("lead_count")
+  firstSeenAt DateTime               @default(now()) @map("first_seen_at") @db.Timestamptz
+  lastSeenAt  DateTime               @default(now()) @map("last_seen_at") @db.Timestamptz
+  reviewedBy  String?                @map("reviewed_by") @db.Uuid
+  reviewedAt  DateTime?              @map("reviewed_at") @db.Timestamptz
+  note        String?
+  members     DuplicateGroupMember[]
+
+  @@unique([keyKind, keyHash])
+  @@index([status, lastSeenAt])
+  @@map("duplicate_groups")
+}
+
+model DuplicateGroupMember {
+  groupId String         @map("group_id") @db.Uuid
+  leadId  String         @map("lead_id") @db.Uuid
+  addedAt DateTime       @default(now()) @map("added_at") @db.Timestamptz
+  group   DuplicateGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  lead    Lead           @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, leadId])
+  @@index([leadId])
+  @@map("duplicate_group_members")
+}
+
+// ───────────────────────── Erasure ─────────────────────────
+enum ErasureRunStatus {
+  PLANNED
+  RUNNING
+  COMPLETED
+  PARTIAL
+  FAILED
+  BLOCKED_LEGAL_HOLD
+}
+
+/// Step-tracked execution of a DELETION privacy request. `steps` = [{step, status, counts, at, error?}] (no PII).
+model ErasureRun {
+  id               String           @id @default(uuid(7)) @db.Uuid
+  privacyRequestId String           @map("privacy_request_id") @db.Uuid
+  customerId       String           @map("customer_id") @db.Uuid
+  status           ErasureRunStatus @default(PLANNED)
+  dryRun           Boolean          @default(false) @map("dry_run")
+  steps            Json             @default("[]")
+  startedBy        String?          @map("started_by") @db.Uuid
+  startedAt        DateTime?        @map("started_at") @db.Timestamptz
+  completedAt      DateTime?        @map("completed_at") @db.Timestamptz
+  error            String?
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  privacyRequest   PrivacyRequest   @relation(fields: [privacyRequestId], references: [id])
+  customer         Customer         @relation(fields: [customerId], references: [id])
+
+  @@index([privacyRequestId, createdAt])
+  @@index([status, createdAt])
+  @@map("erasure_runs")
+}
+
+// ───────────────────────── Chatbot (agent E) ─────────────────────────
+enum ChatSessionStatus {
+  ACTIVE
+  CLOSED
+  ESCALATED
+  EXPIRED
+}
+
+enum ChatRole {
+  USER
+  ASSISTANT
+  SYSTEM
+  TOOL
+}
+
+enum KnowledgeSourceKind {
+  PRODUCT
+  GLOSSARY
+  CONTENT
+  FAQ
+  LENDER
+  POLICY
+}
+
+enum ChatEscalationStatus {
+  OPEN
+  HANDED_OFF
+  RESOLVED
+  CANCELLED
+}
+
+model ChatSession {
+  id              String            @id @default(uuid(7)) @db.Uuid
+  publicId        String            @unique @map("public_id")
+  customerId      String?           @map("customer_id") @db.Uuid
+  /// sha256 of the anonymous session token (token itself never stored).
+  anonTokenHash   String?           @unique @map("anon_token_hash")
+  locale          String            @default("en")
+  status          ChatSessionStatus @default(ACTIVE)
+  /// Consent to store the transcript; without it messages must not be persisted beyond the session.
+  consentRecordId String?           @map("consent_record_id") @db.Uuid
+  startedAt       DateTime          @default(now()) @map("started_at") @db.Timestamptz
+  lastAt          DateTime          @default(now()) @map("last_at") @db.Timestamptz
+  expiresAt       DateTime          @map("expires_at") @db.Timestamptz
+  customer        Customer?         @relation(fields: [customerId], references: [id])
+  messages        ChatMessage[]
+  escalations     ChatEscalation[]
+
+  @@index([customerId, lastAt])
+  @@index([status, expiresAt])
+  @@map("chat_sessions")
+}
+
+/// Append-only (trigger; retention purge may delete).
+model ChatMessage {
+  id               String         @id @default(uuid(7)) @db.Uuid
+  sessionId        String         @map("session_id") @db.Uuid
+  role             ChatRole
+  contentEncrypted String         @map("content_encrypted")
+  /// [{kind, id, url}] source references shown to the user.
+  citations        Json           @default("[]")
+  model            String?
+  simulated        Boolean        @default(false)
+  tokensIn         Int?           @map("tokens_in")
+  tokensOut        Int?           @map("tokens_out")
+  /// {pii_redacted, refused, injection_suspected, ...}
+  guardrailFlags   Json           @default("{}") @map("guardrail_flags")
+  createdAt        DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  session          ChatSession    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  feedback         ChatFeedback[]
+
+  @@index([sessionId, createdAt])
+  @@map("chat_messages")
+}
+
+model ChatFeedback {
+  id        String      @id @default(uuid(7)) @db.Uuid
+  messageId String      @map("message_id") @db.Uuid
+  /// 1 = helpful, -1 = not helpful (CHECK).
+  rating    Int
+  reason    String?
+  createdAt DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  message   ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@index([messageId])
+  @@index([rating, createdAt])
+  @@map("chat_feedback")
+}
+
+/// RAG corpus. Embedding is a float4[] (no pgvector required); brute-force / app-side cosine.
+model KnowledgeChunk {
+  id             String              @id @default(uuid(7)) @db.Uuid
+  sourceKind     KnowledgeSourceKind @map("source_kind")
+  sourceId       String              @map("source_id")
+  locale         String              @default("en")
+  title          String?
+  url            String?
+  text           String
+  contentHash    String              @map("content_hash")
+  embedding      Float[]             @default([])
+  embeddingModel String?             @map("embedding_model")
+  active         Boolean             @default(true)
+  createdAt      DateTime            @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime            @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([sourceKind, sourceId, contentHash, locale])
+  @@index([sourceKind, sourceId])
+  @@index([active, locale])
+  @@map("knowledge_chunks")
+}
+
+model ChatEscalation {
+  id         String               @id @default(uuid(7)) @db.Uuid
+  sessionId  String               @map("session_id") @db.Uuid
+  /// USER_REQUEST | LOW_CONFIDENCE | SENSITIVE_TOPIC | COMPLAINT | GUARDRAIL
+  reason     String
+  callbackId String?              @map("callback_id") @db.Uuid
+  leadId     String?              @map("lead_id") @db.Uuid
+  status     ChatEscalationStatus @default(OPEN)
+  createdAt  DateTime             @default(now()) @map("created_at") @db.Timestamptz
+  resolvedAt DateTime?            @map("resolved_at") @db.Timestamptz
+  session    ChatSession          @relation(fields: [sessionId], references: [id])
+  callback   CallbackRequest?     @relation(fields: [callbackId], references: [id])
+  lead       Lead?                @relation(fields: [leadId], references: [id])
+
+  @@index([status, createdAt])
+  @@index([sessionId])
+  @@map("chat_escalations")
 }
