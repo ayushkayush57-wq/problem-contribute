@@ -29,7 +29,8 @@
     "backup-drill": "ts-node scripts/backup-drill.ts",
     "rotate-keys": "ts-node scripts/rotate-keys.ts",
     "seed:dev-catalog": "ts-node scripts/seed-dev-catalog.ts",
-    "seed:dev-quotes": "ts-node scripts/seed-dev-quotes.ts"
+    "seed:dev-quotes": "ts-node scripts/seed-dev-quotes.ts",
+    "chatbot:eval": "ts-node scripts/chatbot-eval.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.7",

@@ -452,4 +452,11 @@ export const SETTINGS: Record<string, SettingDef> = {
     default: false,
     requiresApproval: true,
   },
+  'chatbot.enabled': {
+    description:
+      'Kill switch for the virtual assistant. When false the chat widget is hidden and chat endpoints refuse new messages',
+    schema: z.boolean(),
+    default: true,
+    requiresApproval: false,
+  },
 };

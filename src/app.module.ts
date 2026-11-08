@@ -59,6 +59,8 @@ import { FraudModule } from './modules/fraud/fraud.module';
 import { VendorPortsModule } from './integrations/vendor-ports.module';
 import { CreditModule } from './modules/credit/credit.module';
 import { ApplicationJourneyModule } from './modules/application-journey/application-journey.module';
+import { LlmModule } from './integrations/llm/llm.module';
+import { ChatbotModule } from './modules/chatbot/chatbot.module';
 
 @Module({
   imports: [
@@ -155,6 +157,8 @@ import { ApplicationJourneyModule } from './modules/application-journey/applicat
     LockerModule,
     AdvisorModule,
     FraudModule,
+    LlmModule,
+    ChatbotModule,
   ],
   // order matters: throttle -> authenticate -> authorize
   providers: [

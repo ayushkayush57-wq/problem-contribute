@@ -376,6 +376,8 @@ describe('registry and env guard rails', () => {
     MANDATE_BASE_URL: 'https://mandate.example.in',
     MANDATE_API_KEY: 'k'.repeat(20),
     KYC_WEBHOOK_SECRET: 'w'.repeat(32),
+    LLM_PROVIDER: 'anthropic',
+    ANTHROPIC_API_KEY: 'k'.repeat(32),
     SMS_PROVIDER: 'msg91',
     MSG91_AUTH_KEY: 'k'.repeat(24),
     MSG91_OTP_TEMPLATE_ID: 'tmpl0123456789',

@@ -114,6 +114,24 @@ export const envSchema = z.object({
   MANDATE_BASE_URL: z.string().url().optional(),
   MANDATE_API_KEY: z.string().min(16).optional(),
   MANDATE_API_KEY_FILE: z.string().min(1).optional(),
+  /**
+   * Chatbot LLM (wave 2, agent E). `simulator` composes answers from retrieved chunks with no model (dev/test only,
+   * rejected in production). `anthropic` calls the Messages API; it needs ANTHROPIC_API_KEY (or _FILE).
+   */
+  LLM_PROVIDER: z.enum(['simulator', 'anthropic']).default('simulator'),
+  ANTHROPIC_API_KEY: z.string().min(16).optional(),
+  ANTHROPIC_API_KEY_FILE: z.string().min(1).optional(),
+  ANTHROPIC_BASE_URL: z.string().url().default('https://api.anthropic.com'),
+  CHATBOT_MODEL: z.string().min(3).max(80).default('claude-haiku-5-5'),
+  CHATBOT_MAX_OUTPUT_TOKENS: z.coerce.number().int().min(64).max(4096).default(700),
+  CHATBOT_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120_000).default(20_000),
+  CHATBOT_RETRIES: z.coerce.number().int().min(0).max(4).default(2),
+  /** Platform-wide token budget per UTC day (input + output). When spent the assistant answers from the knowledge base only. */
+  CHATBOT_DAILY_TOKEN_LIMIT: z.coerce.number().int().min(1000).default(2_000_000),
+  /** Optional USD list prices per million tokens, used only for the admin cost estimate and CHATBOT_DAILY_COST_LIMIT_USD. */
+  CHATBOT_INPUT_USD_PER_MTOK: z.coerce.number().min(0).default(0),
+  CHATBOT_OUTPUT_USD_PER_MTOK: z.coerce.number().min(0).default(0),
+  CHATBOT_DAILY_COST_LIMIT_USD: z.coerce.number().min(0).default(0),
   VENDOR_HTTP_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60_000).default(8000),
   /** HMAC secret for inbound KYC/e-sign/mandate/AA vendor webhooks (`x-signature: t=..,v1=..`). Unset: only dev/test uses a built-in dev secret. */
   KYC_WEBHOOK_SECRET: z.string().min(24).optional(),
@@ -251,6 +269,16 @@ export function validateEnv(input: Record<string, unknown>): Env {
         `${name}_PROVIDER=simulator is not allowed in production; set ${name}_PROVIDER=http_generic`,
       );
   }
+  if (env.LLM_PROVIDER === 'anthropic' && !env.ANTHROPIC_API_KEY && !env.ANTHROPIC_API_KEY_FILE)
+    vendorProblems.push(
+      'LLM_PROVIDER=anthropic needs ANTHROPIC_API_KEY (or ANTHROPIC_API_KEY_FILE)',
+    );
+  if (env.LLM_PROVIDER === 'anthropic' && !env.ANTHROPIC_BASE_URL.startsWith('https://'))
+    vendorProblems.push('ANTHROPIC_BASE_URL must be https (the API key travels in a header)');
+  if (env.NODE_ENV === 'production' && env.LLM_PROVIDER === 'simulator')
+    prodVendorProblems.push(
+      'LLM_PROVIDER=simulator is not allowed in production (a canned assistant must never answer customers); set LLM_PROVIDER=anthropic',
+    );
   if (env.NODE_ENV === 'production' && !env.KYC_WEBHOOK_SECRET)
     prodVendorProblems.push(
       'KYC_WEBHOOK_SECRET is required in production (vendor completion webhooks are signed)',
