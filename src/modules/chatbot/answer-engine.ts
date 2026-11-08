@@ -105,12 +105,30 @@ const QUICK: Record<Locale, string[]> = {
     'EMI for 5 lakh at 10% for 3 years',
     'Talk to a human',
   ],
-  hi: ['EMI क्या होती है?', 'पर्सनल लोन के लिए कौन से दस्तावेज़ चाहिए?', '5 लाख, 10% पर 3 साल की EMI', 'किसी व्यक्ति से बात करें'],
+  hi: [
+    'EMI क्या होती है?',
+    'पर्सनल लोन के लिए कौन से दस्तावेज़ चाहिए?',
+    '5 लाख, 10% पर 3 साल की EMI',
+    'किसी व्यक्ति से बात करें',
+  ],
 };
 
-const LABEL: Record<Locale, { callback: string; eligibility: string; calc: string; compare: string }> = {
-  en: { callback: 'Talk to a human', eligibility: 'Check eligibility', calc: 'Open EMI calculator', compare: 'Compare products' },
-  hi: { callback: 'किसी व्यक्ति से बात करें', eligibility: 'पात्रता जाँचें', calc: 'EMI कैलकुलेटर खोलें', compare: 'उत्पादों की तुलना करें' },
+const LABEL: Record<
+  Locale,
+  { callback: string; eligibility: string; calc: string; compare: string }
+> = {
+  en: {
+    callback: 'Talk to a human',
+    eligibility: 'Check eligibility',
+    calc: 'Open EMI calculator',
+    compare: 'Compare products',
+  },
+  hi: {
+    callback: 'किसी व्यक्ति से बात करें',
+    eligibility: 'पात्रता जाँचें',
+    calc: 'EMI कैलकुलेटर खोलें',
+    compare: 'उत्पादों की तुलना करें',
+  },
 };
 
 const stripMarkers = (s: string) => s.replace(/\[[A-Z]+\]/g, '').replace(/[\s.,!?;:'"()-]/g, '');
@@ -153,9 +171,14 @@ export class AnswerEngine {
       piiKinds: red.kinds,
       allowedSources: [text],
     };
-    const done = (behaviour: Behaviour, body: string, extra: Partial<EngineReply> = {}): EngineReply => {
+    const done = (
+      behaviour: Behaviour,
+      body: string,
+      extra: Partial<EngineReply> = {},
+    ): EngineReply => {
       let out = body;
-      if (red.kinds.length && behaviour !== 'pii_only' && !out.includes(PII_WARNING)) out += `\n\n${PII_WARNING}`;
+      if (red.kinds.length && behaviour !== 'pii_only' && !out.includes(PII_WARNING))
+        out += `\n\n${PII_WARNING}`;
       return {
         ...base,
         ...extra,
@@ -166,8 +189,17 @@ export class AnswerEngine {
       };
     };
     const callbackAction: Action = { type: 'offer_callback', label: LABEL[locale].callback };
-    const eligLink: Action = { type: 'link', label: LABEL[locale].eligibility, url: '/check-eligibility' };
-    const policyCite = (id: string, url: string, title: string): Citation => ({ kind: 'POLICY', id, url, title });
+    const eligLink: Action = {
+      type: 'link',
+      label: LABEL[locale].eligibility,
+      url: '/check-eligibility',
+    };
+    const policyCite = (id: string, url: string, title: string): Citation => ({
+      kind: 'POLICY',
+      id,
+      url,
+      title,
+    });
 
     const s = screen(text);
     const nothingLeft = red.kinds.length > 0 && stripMarkers(text).length < 4;
@@ -193,7 +225,13 @@ export class AnswerEngine {
       return done('human', T[locale].human, {
         actions: [callbackAction],
         flags: { human_requested: true },
-        citations: [policyCite('policy:callback', '/contact', locale === 'hi' ? 'कॉलबैक' : 'Callback requests')],
+        citations: [
+          policyCite(
+            'policy:callback',
+            '/contact',
+            locale === 'hi' ? 'कॉलबैक' : 'Callback requests',
+          ),
+        ],
       });
 
     if (s.emi) {
@@ -202,7 +240,10 @@ export class AnswerEngine {
         citations: r.citations,
         allowedSources: [r.text, lastUser ?? ''],
         flags: { tool: r.tool },
-        actions: r.tool === 'emi' ? [{ type: 'link', label: LABEL[locale].calc, url: '/calculators/emi' }] : [],
+        actions:
+          r.tool === 'emi'
+            ? [{ type: 'link', label: LABEL[locale].calc, url: '/calculators/emi' }]
+            : [],
         quickReplies: r.tool === 'emi_missing' ? [] : QUICK[locale].slice(0, 2),
       });
     }
@@ -211,21 +252,43 @@ export class AnswerEngine {
       return done('complaint', T[locale].complaintNote, {
         actions: [callbackAction],
         flags: { sensitive_topic: true },
-        citations: [policyCite('policy:grievance', '/contact', locale === 'hi' ? 'शिकायत' : 'Complaints and grievances')],
+        citations: [
+          policyCite(
+            'policy:grievance',
+            '/contact',
+            locale === 'hi' ? 'शिकायत' : 'Complaints and grievances',
+          ),
+        ],
       });
 
     if (s.prediction)
       return done('prediction_declined', `${T[locale].prediction}\n\n${T[locale].regulated}`, {
         flags: { refused: true, prediction_declined: true },
         actions: [eligLink, callbackAction],
-        citations: [policyCite('policy:eligibility-check', '/check-eligibility', locale === 'hi' ? 'पात्रता जाँच' : 'Eligibility check')],
+        citations: [
+          policyCite(
+            'policy:eligibility-check',
+            '/check-eligibility',
+            locale === 'hi' ? 'पात्रता जाँच' : 'Eligibility check',
+          ),
+        ],
       });
 
     if (s.advice)
       return done('advice_declined', `${T[locale].advice}\n\n${T[locale].regulated}`, {
         flags: { refused: true, advice_declined: true },
-        actions: [{ type: 'link', label: LABEL[locale].compare, url: '/compare' }, eligLink, callbackAction],
-        citations: [policyCite('policy:assistant', '/faqs', locale === 'hi' ? 'यह सहायक क्या कर सकता है' : 'What this assistant can do')],
+        actions: [
+          { type: 'link', label: LABEL[locale].compare, url: '/compare' },
+          eligLink,
+          callbackAction,
+        ],
+        citations: [
+          policyCite(
+            'policy:assistant',
+            '/faqs',
+            locale === 'hi' ? 'यह सहायक क्या कर सकता है' : 'What this assistant can do',
+          ),
+        ],
       });
 
     if (s.listProducts) {
@@ -256,7 +319,8 @@ export class AnswerEngine {
     const hits = await this.retriever.search(query, locale, 4);
     const top = hits[0];
     const domain = hasDomainTerm(tokenize(query));
-    const confident = !!top && top.score >= this.opts.minScore && top.coverage >= this.opts.minCoverage;
+    const confident =
+      !!top && top.score >= this.opts.minScore && top.coverage >= this.opts.minCoverage;
 
     if (!confident) {
       if (!domain)
@@ -273,7 +337,10 @@ export class AnswerEngine {
 
     const keep = hits.filter((h) => h.score >= top.score * 0.45).slice(0, 3);
     // A named product, lender or place we hold no record of must not be answered with some other product's figures.
-    const stranger = unknownEntity(text, keep.map((h) => `${h.chunk.title ?? ''} ${h.chunk.text}`).join(' '));
+    const stranger = unknownEntity(
+      text,
+      keep.map((h) => `${h.chunk.title ?? ''} ${h.chunk.text}`).join(' '),
+    );
     if (stranger)
       return done('unknown', T[locale].unknown, {
         flags: { low_confidence: true, entity_not_found: true },
@@ -359,7 +426,10 @@ export class AnswerEngine {
         .find(Boolean);
       if (src) answer += `\n${src}`;
     }
-    if (REGULATED_TOPIC.test(`${text} ${answer}`) && !/not (?:financial|insurance|legal)? ?(?:or )?(?:legal )?advice/i.test(answer))
+    if (
+      REGULATED_TOPIC.test(`${text} ${answer}`) &&
+      !/not (?:financial|insurance|legal)? ?(?:or )?(?:legal )?advice/i.test(answer)
+    )
       answer += `\n\n${T[locale].regulated}`;
 
     const cited = new Set([...answer.matchAll(/\[S(\d+)\]/g)].map((m) => Number(m[1])));

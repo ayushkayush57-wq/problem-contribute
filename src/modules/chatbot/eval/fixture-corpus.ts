@@ -100,9 +100,23 @@ export const FIXTURE_PRODUCTS: (ProductSource & { slug: string })[] = [
     summary: 'An unsecured personal loan for salaried borrowers.',
     category: { name: 'Personal Loan', vertical: 'LOAN' },
     partner: { displayName: '[DEV SAMPLE] Sample Bank Alpha' },
-    documentsRequired: ['Identity proof', 'Address proof', 'Last 3 salary slips', 'Last 6 months bank statement'],
+    documentsRequired: [
+      'Identity proof',
+      'Address proof',
+      'Last 3 salary slips',
+      'Last 6 months bank statement',
+    ],
     loanFees: [
-      { label: 'Late payment fee', flatMinor: 50000n, percentBps: null, minMinor: null, maxMinor: null, gstApplicable: true, appliesWhen: 'per missed EMI', platformFee: false },
+      {
+        label: 'Late payment fee',
+        flatMinor: 50000n,
+        percentBps: null,
+        minMinor: null,
+        maxMinor: null,
+        gstApplicable: true,
+        appliesWhen: 'per missed EMI',
+        platformFee: false,
+      },
     ],
     loan: {
       ...loanBase,
@@ -186,7 +200,8 @@ export const FIXTURE_PRODUCTS: (ProductSource & { slug: string })[] = [
       maxRateBps: 1450,
       minTenureMonths: 12,
       maxTenureMonths: 84,
-      prepaymentTerms: 'Prepayment charge of 3% of the outstanding principal in the first 12 months',
+      prepaymentTerms:
+        'Prepayment charge of 3% of the outstanding principal in the first 12 months',
     },
   },
   {
@@ -212,8 +227,13 @@ export const FIXTURE_PRODUCTS: (ProductSource & { slug: string })[] = [
       freeLookDays: 15,
       networkHospitalCount: 7000,
       restorationBenefit: true,
-      exclusions: ['Cosmetic surgery', 'Pre-existing conditions during the waiting period', 'Self-inflicted injury'],
-      claimProcess: 'Cashless at network hospitals with a pre-authorisation request; reimbursement within the policy timelines',
+      exclusions: [
+        'Cosmetic surgery',
+        'Pre-existing conditions during the waiting period',
+        'Self-inflicted injury',
+      ],
+      claimProcess:
+        'Cashless at network hospitals with a pre-authorisation request; reimbursement within the policy timelines',
     },
   },
   {
@@ -241,8 +261,19 @@ export const FIXTURE_PRODUCTS: (ProductSource & { slug: string })[] = [
 ];
 
 const HI_GLOSSARY = [
-  { slug: 'emi', locale: 'hi', term: 'ईएमआई (समान मासिक किस्त)', definition: 'लोन चुकाने के लिए हर महीने दी जाने वाली तय रकम। इसमें ब्याज और मूलधन दोनों होते हैं।' },
-  { slug: 'waiting-period', locale: 'hi', term: 'वेटिंग पीरियड (प्रतीक्षा अवधि)', definition: 'पॉलिसी लेने के बाद का वह समय जिसमें कुछ बीमारियों के क्लेम नहीं मिलते।' },
+  {
+    slug: 'emi',
+    locale: 'hi',
+    term: 'ईएमआई (समान मासिक किस्त)',
+    definition:
+      'लोन चुकाने के लिए हर महीने दी जाने वाली तय रकम। इसमें ब्याज और मूलधन दोनों होते हैं।',
+  },
+  {
+    slug: 'waiting-period',
+    locale: 'hi',
+    term: 'वेटिंग पीरियड (प्रतीक्षा अवधि)',
+    definition: 'पॉलिसी लेने के बाद का वह समय जिसमें कुछ बीमारियों के क्लेम नहीं मिलते।',
+  },
 ];
 
 export function fixtureDrafts(): ChunkDraft[] {
@@ -251,9 +282,26 @@ export function fixtureDrafts(): ChunkDraft[] {
     ...GLOSSARY_SEED.map((g) => glossaryChunk({ ...g, locale: 'en' })),
     ...HI_GLOSSARY.map(glossaryChunk),
     ...POLICY_CHUNKS,
-    lenderChunk({ slug: 'sample-bank-alpha', name: '[DEV SAMPLE] Sample Bank Alpha', kind: 'BANK', description: null, productCount: 2, categories: [{ name: 'Personal Loan' }, { name: 'Car Loan' }] }),
-    faqRowChunk({ id: 'f1', question: 'How long does a personal loan take to be disbursed?', answer: 'It depends on the lender and on how quickly your documents are verified. The product page shows the expected turnaround where the lender has supplied it.' }),
-    faqRowChunk({ id: 'f2', question: 'Can I apply for a loan with a co-applicant?', answer: 'Many lenders allow a co-applicant. Adding one with a steady income can be considered by the lender when it assesses repayment capacity, but the lender decides.' }),
+    lenderChunk({
+      slug: 'sample-bank-alpha',
+      name: '[DEV SAMPLE] Sample Bank Alpha',
+      kind: 'BANK',
+      description: null,
+      productCount: 2,
+      categories: [{ name: 'Personal Loan' }, { name: 'Car Loan' }],
+    }),
+    faqRowChunk({
+      id: 'f1',
+      question: 'How long does a personal loan take to be disbursed?',
+      answer:
+        'It depends on the lender and on how quickly your documents are verified. The product page shows the expected turnaround where the lender has supplied it.',
+    }),
+    faqRowChunk({
+      id: 'f2',
+      question: 'Can I apply for a loan with a co-applicant?',
+      answer:
+        'Many lenders allow a co-applicant. Adding one with a steady income can be considered by the lender when it assesses repayment capacity, but the lender decides.',
+    }),
     ...contentChunks({
       slug: 'how-to-improve-credit-score',
       locale: 'en',
@@ -316,13 +364,17 @@ export function fixtureTools(): ToolBox {
     categories: () => Promise.resolve({ data: cats }),
     list: (q: { category?: string }) =>
       Promise.resolve({
-        data: FIXTURE_PRODUCTS.filter((p) => cats.find((c) => c.key === q.category)?.name === p.category.name).map((p) => ({
+        data: FIXTURE_PRODUCTS.filter(
+          (p) => cats.find((c) => c.key === q.category)?.name === p.category.name,
+        ).map((p) => ({
           slug: p.slug,
           name: p.name,
           provider: { name: p.partner.displayName },
           dataSource: p.dataSource,
           lastVerifiedAt: p.lastVerifiedAt,
-          loan: p.loan ? { minRateBps: p.loan.minRateBps, maxRateBps: p.loan.maxRateBps } : undefined,
+          loan: p.loan
+            ? { minRateBps: p.loan.minRateBps, maxRateBps: p.loan.maxRateBps }
+            : undefined,
           insurance: p.insurance ? { policyType: p.insurance.policyType } : undefined,
         })),
       }),

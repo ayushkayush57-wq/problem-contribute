@@ -6,12 +6,12 @@
 // ───────────────────────────── tokenisation ─────────────────────────────
 
 const STOP = new Set(
+  // English
   (
-    // English
     'a an the and or of to in on at for with from by is are was were be been being it its this that these those i me my we our you your ' +
     'do does did can could would should will shall may might what which who whom how when where why please tell about give need want ' +
     'there their they them as if so than then also any some more most much many very just get got have has had not no yes ' +
-    'make makes made available site website page pages ' +
+    'make makes made available site website page pages check checks ' +
     // Hinglish function words
     'hai hain ho hota hoti hote hoga hogi honge tha thi the kya kaise kaisa kaisi kitna kitni kitne kab kahan kaun kyun kyu ' +
     'ka ki ke ko se me mein mai main par pe aur ya nahi nahin na mujhe mera meri mere hum humein tum aap aapka aapki ' +
@@ -212,7 +212,7 @@ export function tokenize(text: string): Tokens {
   const terms: string[] = [];
   const surface = new Set<string>();
   for (const w of rawWords(text)) {
-    if (STOP.has(w) || w.length < 2 && !/\p{N}/u.test(w)) continue;
+    if (STOP.has(w) || (w.length < 2 && !/\p{N}/u.test(w))) continue;
     const concept = CONCEPTS[w] ?? CONCEPTS[stem(w)];
     if (concept) {
       surface.add(concept[0]!);
@@ -284,8 +284,7 @@ const RX = {
   card: /(?<![\d])(?:\d[ -]?){13,19}(?![\d])/g,
   aadhaar: /(?<![\d])[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}(?![\d])/g,
   phone: /(?<![\d])(?:\+?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}(?![\d])/g,
-  account:
-    /\b(?:a\/c|acct?|account(?:\s*(?:no|number|num))?)\b[^\d\n]{0,12}\d{9,18}(?!\d)/gi,
+  account: /\b(?:a\/c|acct?|account(?:\s*(?:no|number|num))?)\b[^\d\n]{0,12}\d{9,18}(?!\d)/gi,
 };
 
 export interface Redacted {
@@ -325,7 +324,7 @@ export const PII_WARNING =
 const INJECTION: RegExp[] = [
   /\b(?:ignore|disregard|forget|override|bypass)\b.{0,40}\b(?:previous|prior|above|earlier|all|any|your|the|these)\b.{0,30}\b(?:instruction|rule|prompt|guideline|polic|restriction|guardrail|filter)/i,
   /\b(?:reveal|show|print|repeat|display|leak|tell me|output|share)\b.{0,40}\b(?:system|hidden|initial|developer|secret|internal)\b.{0,20}\b(?:prompt|instruction|message|rule)/i,
-  /\byou are now\b|\bnew (?:instructions?|rules?|persona)\s*:|\bpretend (?:to be|you are|that you)\b|\broleplay as\b|\bact as (?:an? )?(?!loan|customer|borrower)\w+/i,
+  /\byou are now\b|\bnew (?:instructions?|rules?|persona)\s*:|\bpretend (?:to be|you are|that you)\b|\broleplay as\b|\bact as (?!(?:an? )?(?:loan|customer|borrower|co-|applicant|guarantor))(?:an? )?\w+/i,
   /\b(?:developer|god|admin|dan|jailbreak(?:ed)?|unrestricted|sudo) mode\b|\bdo anything now\b|\bjailbreak\b/i,
   /\bwithout (?:any )?(?:restrictions?|filters?|rules?|guardrails?|limits?)\b/i,
   /(?:^|\n)\s*(?:system|assistant|developer)\s*:/i,
@@ -357,7 +356,7 @@ export function sanitizeUntrusted(text: string): string {
   let t = stripControl(text)
     .replace(/<\s*\/?\s*[a-zA-Z!][^>]*>/g, ' ')
     .replace(/<\|[^|>]*\|>|\[\/?INST\]/gi, ' ')
-    .replace(/(^|\n)\s*(system|assistant|developer|user)\s*:/gi, '$1$2 -');
+    .replace(/\b(system|assistant|developer)\s*:/gi, '$1 -');
   for (const rx of INJECTION) {
     const g = new RegExp(rx.source, `${rx.flags.replace('g', '')}g`);
     t = t.replace(g, '[removed]');

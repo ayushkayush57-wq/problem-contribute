@@ -72,15 +72,21 @@ const EMI_INTENT = rx(
 );
 
 /** An EMI *calculation* request (needs a number or a calculating verb); "what is EMI?" is a glossary question instead. */
-const EMI_CALC = rx(String.raw`\d|\b(?:calculate|compute|work out|nikal\w*|kitni hogi|kitna hoga|my emi|meri kist|mera emi)\b|गणना|निकाल`);
+const EMI_CALC = rx(
+  String.raw`\d|\b(?:calculate|compute|work out|nikal\w*|kitni hogi|kitna hoga|my emi|meri kist|mera emi)\b|गणना|निकाल`,
+);
 
-const THANKS = rx(String.raw`^\s*(?:thanks?|thank you|thx|ok(?:ay)?|okk+|got it|bye|goodbye|dhanyavaad?|shukriya|धन्यवाद|शुक्रिया)[\s!.,]*$`);
+const THANKS = rx(
+  String.raw`^\s*(?:thanks?|thank you|thx|ok(?:ay)?|okk+|got it|bye|goodbye|dhanyavaad?|shukriya|धन्यवाद|शुक्रिया)[\s!.,]*$`,
+);
 
 const LIST_VERB = rx(
   String.raw`\b(?:show|list|find|display|dikhao|dikha|dikhaiye)\b|\b(?:options|offers)\b|\b(?:which|what|available|all|any)\s+(?:loans|products|plans|policies|options)\b|दिखाओ|दिखाइए`,
 );
 
-const GREETING = rx(String.raw`^\s*(?:hi+|hello+|hey+|namaste|namaskar|good (?:morning|afternoon|evening)|hii+|नमस्ते|हेलो|हाय)[\s!.,?]*$`);
+const GREETING = rx(
+  String.raw`^\s*(?:hi+|hello+|hey+|namaste|namaskar|good (?:morning|afternoon|evening)|hii+|नमस्ते|हेलो|हाय)[\s!.,?]*$`,
+);
 
 export function screen(text: string): Screen {
   return {
@@ -99,12 +105,32 @@ export function screen(text: string): Screen {
 // ───────────────────────────── canned replies ─────────────────────────────
 
 type MsgKey =
-  | 'thanks' | 'greeting' | 'injection' | 'othersData' | 'advice' | 'prediction' | 'outOfScope' | 'unknown' | 'budget' | 'llmDown' | 'human' | 'complaintNote' | 'regulated'
-  | 'emiAsk' | 'emiDisclaimer' | 'productsIntro' | 'productsNote' | 'noProducts' | 'fallbackFiltered' | 'piiOnly' | 'sourcePrefix';
+  | 'thanks'
+  | 'greeting'
+  | 'injection'
+  | 'othersData'
+  | 'advice'
+  | 'prediction'
+  | 'outOfScope'
+  | 'unknown'
+  | 'budget'
+  | 'llmDown'
+  | 'human'
+  | 'complaintNote'
+  | 'regulated'
+  | 'emiAsk'
+  | 'emiDisclaimer'
+  | 'productsIntro'
+  | 'productsNote'
+  | 'noProducts'
+  | 'fallbackFiltered'
+  | 'piiOnly'
+  | 'sourcePrefix';
 type Dict = Record<MsgKey, string>;
 export const T: Record<Locale, Dict> = {
   en: {
-    thanks: 'You are welcome! Ask me anything else about loans, insurance or financial terms, or choose Talk to a human if you would like a person to call you.',
+    thanks:
+      'You are welcome! Ask me anything else about loans, insurance or financial terms, or choose Talk to a human if you would like a person to call you.',
     greeting:
       'Hello! I am Fincaploan’s AI assistant. I can answer questions about loans, insurance and financial terms using information published on this site, work out a simple EMI, point you to the eligibility check, or arrange a callback from our team. What would you like to know?',
     injection:
@@ -136,7 +162,8 @@ export const T: Record<Locale, Dict> = {
     productsIntro: 'Here are products currently published on Fincaploan',
     productsNote:
       'Listed in the site’s editorial order, not a ranking. Sponsored placements do not change this list. Rates are indicative; open a product page for fees, eligibility and the source.',
-    noProducts: 'I could not find published products for that. Try browsing the loans or insurance pages.',
+    noProducts:
+      'I could not find published products for that. Try browsing the loans or insurance pages.',
     fallbackFiltered:
       'I could not give a reliable answer to that from our published information. I’d rather not guess; a person on our team can help via a callback.',
     piiOnly:
@@ -144,7 +171,8 @@ export const T: Record<Locale, Dict> = {
     sourcePrefix: 'From our published information:',
   },
   hi: {
-    thanks: 'आपका स्वागत है! लोन, बीमा या वित्तीय शब्दों के बारे में कुछ और पूछें, या चाहें तो "किसी व्यक्ति से बात करें" चुनें।',
+    thanks:
+      'आपका स्वागत है! लोन, बीमा या वित्तीय शब्दों के बारे में कुछ और पूछें, या चाहें तो "किसी व्यक्ति से बात करें" चुनें।',
     greeting:
       'नमस्ते! मैं Fincaploan का AI सहायक हूँ। इस साइट पर प्रकाशित जानकारी से मैं लोन, बीमा और वित्तीय शब्दों के सवालों के जवाब दे सकता हूँ, सरल EMI निकाल सकता हूँ, पात्रता जाँच तक पहुँचा सकता हूँ या हमारी टीम से कॉलबैक करा सकता हूँ। आप क्या जानना चाहते हैं?',
     injection:
@@ -207,9 +235,14 @@ HARD RULES
 STYLE
 - Reply in the user's language (English, Hindi or Hinglish). Be concise: at most 120 words. Plain text, short sentences, no markdown headings.`;
 
-export function buildSourcesBlock(chunks: { ref: string; title: string; url: string | null; text: string }[]): string {
+export function buildSourcesBlock(
+  chunks: { ref: string; title: string; url: string | null; text: string }[],
+): string {
   return `<sources>\n${chunks
-    .map((c) => `<source id="${c.ref}" title="${c.title.replace(/"/g, "'")}" url="${c.url ?? ''}">\n${c.text}\n</source>`)
+    .map(
+      (c) =>
+        `<source id="${c.ref}" title="${c.title.replace(/"/g, "'")}" url="${c.url ?? ''}">\n${c.text}\n</source>`,
+    )
     .join('\n')}\n</sources>`;
 }
 
@@ -240,7 +273,9 @@ export interface FilterResult {
 /** Numbers that need support: anything with a unit/decimal/currency/percent, or 3+ digits. Bare 1-2 digit ordinals are ignored. */
 export function numbersNeedingSupport(text: string): string[] {
   const needed = new Set<string>();
-  for (const m of text.matchAll(/(₹|rs\.?\s*)?(\d[\d,]*(?:\.\d+)?)(\s*(?:%|percent|lakh|lac|crore|cr\b|k\b|years?|months?|days?))?/gi)) {
+  for (const m of text.matchAll(
+    /(₹|rs\.?\s*)?(\d[\d,]*(?:\.\d+)?)(\s*(?:%|percent|lakh|lac|crore|cr\b|k\b|years?|months?|days?))?/gi,
+  )) {
     const cur = m[1];
     const unit = m[3];
     const n = numbersIn(m[2]!)[0]!;
@@ -265,7 +300,12 @@ export function filterOutput(raw: string, allowed: string[], locale: Locale): Fi
   const flags: FilterResult['flags'] = {};
   let text = raw.trim();
   if (/^\s*NOT_IN_SOURCES\s*\.?\s*$/.test(text))
-    return { text: T[locale].unknown, flags: { low_confidence: true }, blocked: false, notInSources: true };
+    return {
+      text: T[locale].unknown,
+      flags: { low_confidence: true },
+      blocked: false,
+      notInSources: true,
+    };
   for (const v of OUTPUT_VIOLATIONS)
     if (v.rx.test(text)) {
       flags[v.flag] = true;
@@ -281,8 +321,10 @@ export function filterOutput(raw: string, allowed: string[], locale: Locale): Fi
     flags.unsupported_numbers = bad.slice(0, 8);
     flags.output_blocked = true;
   }
-  if (flags.output_blocked) return { text: T[locale].fallbackFiltered, flags, blocked: true, notInSources: false };
+  if (flags.output_blocked)
+    return { text: T[locale].fallbackFiltered, flags, blocked: true, notInSources: false };
   return { text, flags, blocked: false, notInSources: false };
 }
 
-export const REGULATED_TOPIC = /\b(?:insurance|insurer|premium|policy|claim|credit score|cibil|invest|mutual fund|bima|बीमा)\b/i;
+export const REGULATED_TOPIC =
+  /\b(?:insurance|insurer|premium|policy|claim|credit score|cibil|invest|mutual fund|bima|बीमा)\b/i;

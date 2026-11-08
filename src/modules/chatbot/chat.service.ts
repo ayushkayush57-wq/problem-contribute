@@ -106,9 +106,13 @@ export class ChatService implements OnModuleInit {
   }
 
   onModuleInit(): void {
-    this.jobs.register('chatbot.expire_sessions', () => this.expireSessions().then(() => undefined), {
-      recurringMs: 30 * 60_000,
-    });
+    this.jobs.register(
+      'chatbot.expire_sessions',
+      () => this.expireSessions().then(() => undefined),
+      {
+        recurringMs: 30 * 60_000,
+      },
+    );
   }
 
   // ───────────────────────────── config ─────────────────────────────
@@ -138,7 +142,10 @@ export class ChatService implements OnModuleInit {
       this.ipDay.set(k, e);
     }
     if (e[what] >= max)
-      throw new HttpException('Daily chat limit reached. Please try again tomorrow, or request a callback.', HttpStatus.TOO_MANY_REQUESTS);
+      throw new HttpException(
+        'Daily chat limit reached. Please try again tomorrow, or request a callback.',
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
     e[what]++;
   }
 
@@ -188,7 +195,9 @@ export class ChatService implements OnModuleInit {
   /** Token-bound lookup: the bearer of the session token owns the session. Wrong token and unknown id are both 404. */
   async authorize(publicSessionId: string, token: string | undefined): Promise<SessionRow> {
     if (!token || token.length < 16 || token.length > 128) throw new NotFoundException();
-    const row = await this.prisma.chatSession.findUnique({ where: { anonTokenHash: sha256(token) } });
+    const row = await this.prisma.chatSession.findUnique({
+      where: { anonTokenHash: sha256(token) },
+    });
     if (!row || row.publicId !== publicSessionId) throw new NotFoundException();
     if (row.expiresAt < new Date() || row.status === 'EXPIRED' || row.status === 'CLOSED')
       throw new GoneException('This chat has ended. Please start a new one.');
@@ -199,12 +208,29 @@ export class ChatService implements OnModuleInit {
     if (granted) {
       if (s.consentRecordId) return { transcriptSaved: true };
       await this.ensureConsentText();
-      const rec = await this.consent.record('CHAT_SESSION', s.publicId, CHAT_CONSENT_PURPOSE, true, 'WEB', ctx);
-      await this.prisma.chatSession.update({ where: { id: s.id }, data: { consentRecordId: rec.id } });
+      const rec = await this.consent.record(
+        'CHAT_SESSION',
+        s.publicId,
+        CHAT_CONSENT_PURPOSE,
+        true,
+        'WEB',
+        ctx,
+      );
+      await this.prisma.chatSession.update({
+        where: { id: s.id },
+        data: { consentRecordId: rec.id },
+      });
       return { transcriptSaved: true };
     }
     if (s.consentRecordId) {
-      await this.consent.record('CHAT_SESSION', s.publicId, CHAT_CONSENT_PURPOSE, false, 'WEB', ctx);
+      await this.consent.record(
+        'CHAT_SESSION',
+        s.publicId,
+        CHAT_CONSENT_PURPOSE,
+        false,
+        'WEB',
+        ctx,
+      );
       await this.prisma.$transaction(async (tx) => {
         await tx.chatSession.update({ where: { id: s.id }, data: { consentRecordId: null } });
         await tx.$executeRawUnsafe(`SET LOCAL app.retention_purge = 'on'`);
@@ -234,7 +260,9 @@ export class ChatService implements OnModuleInit {
     this.spend = {
       at: Date.now(),
       tokens: tin + tout,
-      usd: (tin * this.env.CHATBOT_INPUT_USD_PER_MTOK + tout * this.env.CHATBOT_OUTPUT_USD_PER_MTOK) / 1e6,
+      usd:
+        (tin * this.env.CHATBOT_INPUT_USD_PER_MTOK + tout * this.env.CHATBOT_OUTPUT_USD_PER_MTOK) /
+        1e6,
     };
     return this.spend;
   }
@@ -243,7 +271,11 @@ export class ChatService implements OnModuleInit {
     if (this.llm.isSimulator) return true;
     const spend = await this.loadSpend();
     if (spend.tokens >= this.env.CHATBOT_DAILY_TOKEN_LIMIT) return false;
-    if (this.env.CHATBOT_DAILY_COST_LIMIT_USD > 0 && spend.usd >= this.env.CHATBOT_DAILY_COST_LIMIT_USD) return false;
+    if (
+      this.env.CHATBOT_DAILY_COST_LIMIT_USD > 0 &&
+      spend.usd >= this.env.CHATBOT_DAILY_COST_LIMIT_USD
+    )
+      return false;
     return true;
   }
 
@@ -268,12 +300,10 @@ export class ChatService implements OnModuleInit {
       orderBy: { createdAt: 'desc' },
       take: 12,
     });
-    const turns = rows
-      .reverse()
-      .map((r): Turn => ({
-        role: r.role === 'USER' ? 'user' : 'assistant',
-        content: this.crypto.decrypt(r.contentEncrypted),
-      }));
+    const turns = rows.reverse().map((r): Turn => ({
+      role: r.role === 'USER' ? 'user' : 'assistant',
+      content: this.crypto.decrypt(r.contentEncrypted),
+    }));
     if (turns.length) this.mem.push(s.id, ...turns);
     return turns;
   }
@@ -290,14 +320,26 @@ export class ChatService implements OnModuleInit {
       }),
     ]);
     if (userCount >= MAX_USER_MESSAGES_PER_SESSION)
-      throw new HttpException('This chat has reached its message limit. Please start a new chat or request a callback.', HttpStatus.TOO_MANY_REQUESTS);
+      throw new HttpException(
+        'This chat has reached its message limit. Please start a new chat or request a callback.',
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
     if (lastMinute >= MAX_PER_MINUTE_PER_SESSION)
-      throw new HttpException('You are sending messages too quickly. Please wait a moment.', HttpStatus.TOO_MANY_REQUESTS);
+      throw new HttpException(
+        'You are sending messages too quickly. Please wait a moment.',
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
     this.bumpIp(ctx.ip, 'msgs', MAX_PER_IP_PER_DAY);
 
     const history = await this.history(s);
-    const locale = input.locale === 'hi' || (input.locale === undefined && s.locale === 'hi') ? 'hi' : 'en';
-    const reply = await this.engine.answer({ text, history, locale, budgetOk: await this.budgetOk() });
+    const locale =
+      input.locale === 'hi' || (input.locale === undefined && s.locale === 'hi') ? 'hi' : 'en';
+    const reply = await this.engine.answer({
+      text,
+      history,
+      locale,
+      budgetOk: await this.budgetOk(),
+    });
     const stored = await this.persist(s, reply);
     this.mem.push(
       s.id,
@@ -338,7 +380,9 @@ export class ChatService implements OnModuleInit {
           sessionId: s.id,
           role: 'USER',
           contentEncrypted: enc(r.redactedUser),
-          guardrailFlags: (r.piiKinds.length ? { pii_redacted: r.piiKinds } : {}) as Prisma.InputJsonValue,
+          guardrailFlags: (r.piiKinds.length
+            ? { pii_redacted: r.piiKinds }
+            : {}) as Prisma.InputJsonValue,
         },
       }),
       this.prisma.chatMessage.create({
@@ -369,8 +413,14 @@ export class ChatService implements OnModuleInit {
     const reason = input.reason ? redactPii(cleanUserText(input.reason, 300)).text : undefined;
     const existing = await this.prisma.chatFeedback.findFirst({ where: { messageId: m.id } });
     if (existing)
-      await this.prisma.chatFeedback.update({ where: { id: existing.id }, data: { rating: input.rating, reason } });
-    else await this.prisma.chatFeedback.create({ data: { messageId: m.id, rating: input.rating, reason } });
+      await this.prisma.chatFeedback.update({
+        where: { id: existing.id },
+        data: { rating: input.rating, reason },
+      });
+    else
+      await this.prisma.chatFeedback.create({
+        data: { messageId: m.id, rating: input.rating, reason },
+      });
     return { ok: true };
   }
 
@@ -404,12 +454,24 @@ export class ChatService implements OnModuleInit {
     const topic = input.topic && CALLBACK_TOPICS.includes(input.topic) ? input.topic : 'OTHER';
     const note = `via chatbot ${s.publicId}${input.note ? `: ${redactPii(cleanUserText(input.note, 200)).text}` : ''}`;
     const view = await this.callbacks.create(
-      { phone, language: input.language, windowStart: input.windowStart, windowEnd: input.windowEnd, topic, note },
+      {
+        phone,
+        language: input.language,
+        windowStart: input.windowStart,
+        windowEnd: input.windowEnd,
+        topic,
+        note,
+      },
       s.customerId,
       ctx,
     );
-    const cb = await this.prisma.callbackRequest.findUnique({ where: { publicId: view.id }, select: { id: true } });
-    const reason = ESCALATION_REASONS.includes(input.reason as never) ? (input.reason as string) : 'USER_REQUEST';
+    const cb = await this.prisma.callbackRequest.findUnique({
+      where: { publicId: view.id },
+      select: { id: true },
+    });
+    const reason = ESCALATION_REASONS.includes(input.reason as never)
+      ? (input.reason as string)
+      : 'USER_REQUEST';
     const esc = await this.prisma.chatEscalation.create({
       data: { sessionId: s.id, reason, callbackId: cb?.id ?? null, status: 'HANDED_OFF' },
     });
@@ -440,7 +502,17 @@ export class ChatService implements OnModuleInit {
 /** Flags that are safe and useful for the client; internals (token counts, matched numbers) stay server-side. */
 export function publicFlags(f: Record<string, unknown>): Record<string, boolean> {
   const out: Record<string, boolean> = {};
-  for (const k of ['refused', 'low_confidence', 'out_of_scope', 'injection_suspected', 'pii_redacted', 'budget_exhausted', 'llm_unavailable', 'sensitive_topic', 'human_requested'])
+  for (const k of [
+    'refused',
+    'low_confidence',
+    'out_of_scope',
+    'injection_suspected',
+    'pii_redacted',
+    'budget_exhausted',
+    'llm_unavailable',
+    'sensitive_topic',
+    'human_requested',
+  ])
     if (f[k]) out[k] = true;
   return out;
 }

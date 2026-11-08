@@ -5,6 +5,7 @@ import { CompareTray } from '@/components/public/CompareTray';
 import { CookieBanner } from '@/components/public/CookieBanner';
 import { SiteFooter } from '@/components/public/SiteFooter';
 import { SiteHeader } from '@/components/public/SiteHeader';
+import { ChatLauncher } from '@/features/chatbot/ChatLauncher';
 import '@/features/public/public.css';
 
 export function PublicLayout() {
@@ -18,6 +19,7 @@ export function PublicLayout() {
       <SiteFooter />
       <CompareTray />
       <CookieBanner />
+      <ChatLauncher />
     </div>
   );
 }

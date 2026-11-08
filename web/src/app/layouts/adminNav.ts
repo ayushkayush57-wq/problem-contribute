@@ -57,6 +57,7 @@ export const ADMIN_NAV: NavGroup[] = [
     { label: 'Translations', to: '/admin/translations', perm: 'glossary:manage' },
     { label: 'Lender pages', to: '/admin/lender-pages', perm: 'partners:view' },
     { label: 'Rate tracker', to: '/admin/rate-tracker', perm: 'partners:view' },
+    { label: 'Chatbot', to: '/admin/chatbot', anyOf: ['chatbot:manage', 'chatbot:view_transcripts'] },
   ] },
   { title: 'Operations', icon: Settings, items: [
     { label: 'Teams & routing', to: '/admin/teams', perm: 'teams:manage' },

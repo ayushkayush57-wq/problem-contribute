@@ -9,7 +9,22 @@ const sentences = (t: string): string[] =>
     .filter(Boolean);
 
 /** Question words that say little about WHICH sentence answers it. */
-const WEAK = new Set(['maximum', 'minimum', 'max', 'min', 'long', 'high', 'low', 'highest', 'lowest', 'many', 'much', 'per', 'work', 'apply']);
+const WEAK = new Set([
+  'maximum',
+  'minimum',
+  'max',
+  'min',
+  'long',
+  'high',
+  'low',
+  'highest',
+  'lowest',
+  'many',
+  'much',
+  'per',
+  'work',
+  'apply',
+]);
 
 /**
  * Builds an answer purely from retrieved chunk sentences (no model). Used by the dev SIMULATOR adapter and as the
@@ -68,9 +83,11 @@ export function composeExtractive(
     perChunk.set(r.x.c, (perChunk.get(r.x.c) ?? 0) + 1);
     picked.push(r.x);
   }
-  if (picked.length === 0 && all[0]) picked.push(...all.filter((x) => x.c === all[0]!.c).slice(0, 2));
+  if (picked.length === 0 && all[0])
+    picked.push(...all.filter((x) => x.c === all[0]!.c).slice(0, 2));
   const byChunk = new Map<number, S[]>();
-  for (const p of picked.sort((a, b) => a.c - b.c || a.i - b.i)) byChunk.set(p.c, [...(byChunk.get(p.c) ?? []), p]);
+  for (const p of picked.sort((a, b) => a.c - b.c || a.i - b.i))
+    byChunk.set(p.c, [...(byChunk.get(p.c) ?? []), p]);
   const lines: string[] = [];
   for (const [c, ss] of byChunk) {
     const body = ss.map((x) => x.s).join(' ');

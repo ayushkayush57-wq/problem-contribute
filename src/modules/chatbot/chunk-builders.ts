@@ -19,7 +19,9 @@ export interface ChunkDraft {
 }
 
 export const chunkHash = (d: Pick<ChunkDraft, 'title' | 'url' | 'text'>): string =>
-  createHash('sha256').update(`${d.title}\n${d.url ?? ''}\n${d.text}`).digest('hex');
+  createHash('sha256')
+    .update(`${d.title}\n${d.url ?? ''}\n${d.text}`)
+    .digest('hex');
 
 const MAX_CHUNK_CHARS = 1100;
 
@@ -49,7 +51,8 @@ export function pct(bps: number): string {
   return `${whole}${frac ? `.${String(frac).padStart(2, '0').replace(/0$/, '')}` : ''}%`;
 }
 
-const day = (d: Date | null | undefined): string | null => (d ? d.toISOString().slice(0, 10) : null);
+const day = (d: Date | null | undefined): string | null =>
+  d ? d.toISOString().slice(0, 10) : null;
 
 function range(a: string | null, b: string | null, unit = ''): string | null {
   if (a && b) return a === b ? `${a}${unit}` : `${a} to ${b}${unit}`;
@@ -58,7 +61,8 @@ function range(a: string | null, b: string | null, unit = ''): string | null {
   return null;
 }
 
-const clip = (s: string, n = MAX_CHUNK_CHARS): string => (s.length <= n ? s : `${s.slice(0, n - 1)}…`);
+const clip = (s: string, n = MAX_CHUNK_CHARS): string =>
+  s.length <= n ? s : `${s.slice(0, n - 1)}…`;
 
 // ───────────────────────────── products ─────────────────────────────
 
@@ -203,7 +207,8 @@ export function productChunks(p: ProductSource): ChunkDraft[] {
       ' of the loan amount',
     );
     add('rates', `${p.name}: interest rate, fees and charges`, [
-      rate && `Interest rate: ${rate} (indicative; the lender decides the rate for each applicant).`,
+      rate &&
+        `Interest rate: ${rate} (indicative; the lender decides the rate for each applicant).`,
       l.aprBps !== null && `APR: ${pct(l.aprBps)}.`,
       amount && `Loan amount: ${amount}.`,
       tenure && `Tenure: ${tenure}.`,
@@ -223,7 +228,8 @@ export function productChunks(p: ProductSource): ChunkDraft[] {
         l.minAge !== null ? String(l.minAge) : null,
         l.maxAge !== null ? String(l.maxAge) : null,
         ' years',
-      ) && `Age: ${range(l.minAge !== null ? String(l.minAge) : null, l.maxAge !== null ? String(l.maxAge) : null, ' years')}.`,
+      ) &&
+        `Age: ${range(l.minAge !== null ? String(l.minAge) : null, l.maxAge !== null ? String(l.maxAge) : null, ' years')}.`,
       l.minMonthlyIncomeMinor !== null &&
         `Minimum monthly income: ${inr(l.minMonthlyIncomeMinor)}.`,
       l.employmentTypes.length ? `Employment types: ${l.employmentTypes.join(', ')}.` : null,
@@ -233,7 +239,9 @@ export function productChunks(p: ProductSource): ChunkDraft[] {
       l.minBusinessVintageMonths !== null &&
         `Minimum business vintage: ${l.minBusinessVintageMonths} months.`,
       l.maxLtvBps !== null && `Maximum loan-to-value: ${pct(l.maxLtvBps)}.`,
-      l.supportedCities.length ? `Available in these cities: ${l.supportedCities.slice(0, 12).join(', ')}.` : null,
+      l.supportedCities.length
+        ? `Available in these cities: ${l.supportedCities.slice(0, 12).join(', ')}.`
+        : null,
       l.eligibilityNotes,
       p.documentsRequired.length ? `Documents required: ${p.documentsRequired.join('; ')}.` : null,
       'Eligibility is indicative and the final decision is the lender’s.',
@@ -310,7 +318,11 @@ export function productChunks(p: ProductSource): ChunkDraft[] {
         add(`faq-${idx}`, `${p.name} FAQ: ${q}`, [`Q: ${q}`, `A: ${a}`]);
     });
   }
-  return out.map((c) => ({ ...c, text: sanitizeUntrusted(c.text), title: sanitizeUntrusted(c.title) }));
+  return out.map((c) => ({
+    ...c,
+    text: sanitizeUntrusted(c.text),
+    title: sanitizeUntrusted(c.title),
+  }));
 }
 
 // ───────────────────────────── lenders, glossary, FAQ, CMS ─────────────────────────────
@@ -389,7 +401,10 @@ export function markdownToPlain(md: string): string {
 
 /** Splits long text on paragraph boundaries into windows of at most ~MAX_CHUNK_CHARS. */
 export function windows(text: string, max = MAX_CHUNK_CHARS): string[] {
-  const paras = text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  const paras = text
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
   const out: string[] = [];
   let cur = '';
   for (const p of paras) {

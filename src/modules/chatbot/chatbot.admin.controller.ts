@@ -26,7 +26,12 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { ClientCtx, ClientInfo, CurrentUser, RequirePermissions } from '../../common/decorators/auth.decorators';
+import {
+  ClientCtx,
+  ClientInfo,
+  CurrentUser,
+  RequirePermissions,
+} from '../../common/decorators/auth.decorators';
 import { CryptoService } from '../../common/crypto/crypto.service';
 import { AuthUser } from '../../common/types/auth-user';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
@@ -41,7 +46,10 @@ const KINDS = ALL_KINDS as readonly string[];
 
 class ChunkListQuery {
   @IsOptional() @IsIn(KINDS) kind?: SourceKind;
-  @IsOptional() @Transform(({ value }) => value === 'true' || value === true) @IsBoolean() active?: boolean;
+  @IsOptional()
+  @Transform(({ value }) => value === 'true' || value === true)
+  @IsBoolean()
+  active?: boolean;
   @IsOptional() @IsString() @MaxLength(80) q?: string;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number;
@@ -86,7 +94,11 @@ export class ChatbotAdminController {
   @Get('overview')
   @RequirePermissions('chatbot:manage')
   async overview() {
-    const [k, spend, cfg] = await Promise.all([this.knowledge.overview(), this.chat.spendToday(), this.chat.config()]);
+    const [k, spend, cfg] = await Promise.all([
+      this.knowledge.overview(),
+      this.chat.spendToday(),
+      this.chat.config(),
+    ]);
     const [sessions, messages] = await Promise.all([
       this.prisma.chatSession.count(),
       this.prisma.chatMessage.count({ where: { role: 'USER' } }),
@@ -111,7 +123,12 @@ export class ChatbotAdminController {
       actorId: u.id,
       action: 'chatbot.reindexed',
       entityType: 'knowledge_chunk',
-      metadata: { kind: dto.kind ?? 'ALL', created: r.created, updated: r.updated, deleted: r.deleted },
+      metadata: {
+        kind: dto.kind ?? 'ALL',
+        created: r.created,
+        updated: r.updated,
+        deleted: r.deleted,
+      },
       ip: ci.ip,
       requestId: ci.requestId,
     });
@@ -159,7 +176,11 @@ export class ChatbotAdminController {
   @Delete('faqs/:id')
   @RequirePermissions('chatbot:manage')
   @HttpCode(204)
-  async deleteFaq(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() u: AuthUser, @ClientInfo() ci: ClientCtx) {
+  async deleteFaq(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() u: AuthUser,
+    @ClientInfo() ci: ClientCtx,
+  ) {
     await this.knowledge.deleteFaq(id, u.id, ci.ip);
   }
 
@@ -210,7 +231,11 @@ export class ChatbotAdminController {
   async stats(@Query() q: StatsQuery) {
     const since = new Date(Date.now() - (q.days ?? 30) * 86_400_000);
     const [fb, behaviours, recent] = await Promise.all([
-      this.prisma.chatFeedback.groupBy({ by: ['rating'], where: { createdAt: { gte: since } }, _count: { _all: true } }),
+      this.prisma.chatFeedback.groupBy({
+        by: ['rating'],
+        where: { createdAt: { gte: since } },
+        _count: { _all: true },
+      }),
       this.prisma.$queryRaw<{ behaviour: string | null; n: bigint }[]>`
         SELECT guardrail_flags->>'behaviour' AS behaviour, COUNT(*)::bigint AS n
         FROM chat_messages WHERE role = 'ASSISTANT' AND created_at >= ${since}
@@ -219,7 +244,14 @@ export class ChatbotAdminController {
         where: { rating: -1, createdAt: { gte: since } },
         orderBy: { createdAt: 'desc' },
         take: 20,
-        select: { id: true, reason: true, createdAt: true, message: { select: { id: true, guardrailFlags: true, session: { select: { publicId: true } } } } },
+        select: {
+          id: true,
+          reason: true,
+          createdAt: true,
+          message: {
+            select: { id: true, guardrailFlags: true, session: { select: { publicId: true } } },
+          },
+        },
       }),
     ]);
     const up = fb.find((f) => f.rating === 1)?._count._all ?? 0;
@@ -230,7 +262,10 @@ export class ChatbotAdminController {
         up,
         down,
         helpfulRatio: up + down ? Math.round((up / (up + down)) * 1000) / 1000 : null,
-        behaviours: behaviours.map((b) => ({ behaviour: b.behaviour ?? 'unknown', count: Number(b.n) })),
+        behaviours: behaviours.map((b) => ({
+          behaviour: b.behaviour ?? 'unknown',
+          count: Number(b.n),
+        })),
         recentNegative: recent.map((r) => ({
           messageId: r.message.id,
           session: r.message.session.publicId,
@@ -283,7 +318,11 @@ export class ChatbotAdminController {
 
   @Get('sessions/:id/messages')
   @RequirePermissions('chatbot:view_transcripts')
-  async transcript(@Param('id') publicId: string, @CurrentUser() u: AuthUser, @ClientInfo() ci: ClientCtx) {
+  async transcript(
+    @Param('id') publicId: string,
+    @CurrentUser() u: AuthUser,
+    @ClientInfo() ci: ClientCtx,
+  ) {
     const s = await this.prisma.chatSession.findUnique({
       where: { publicId },
       include: { messages: { orderBy: { createdAt: 'asc' }, include: { feedback: true } } },

@@ -1,14 +1,4 @@
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  Headers,
-  HttpCode,
-  Param,
-  Post,
-  Req,
-} from '@nestjs/common';
+import { Body, Controller, Delete, Get, Headers, HttpCode, Param, Post, Req } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { JwtService } from '@nestjs/jwt';
 import { Throttle } from '@nestjs/throttler';
@@ -93,15 +83,31 @@ export class ChatController {
     const h = req.headers.authorization;
     if (!h?.startsWith('Bearer ')) return null;
     try {
-      const claims = await this.jwt.verifyAsync<AccessTokenClaims>(h.slice(7), { algorithms: ['HS256'] });
+      const claims = await this.jwt.verifyAsync<AccessTokenClaims>(h.slice(7), {
+        algorithms: ['HS256'],
+      });
       if (claims.use !== 'access' || claims.typ !== 'CUSTOMER') return null;
       const s = await this.prisma.userSession.findUnique({
         where: { id: claims.sid },
-        select: { revokedAt: true, expiresAt: true, userId: true, user: { select: { status: true } } },
+        select: {
+          revokedAt: true,
+          expiresAt: true,
+          userId: true,
+          user: { select: { status: true } },
+        },
       });
-      if (!s || s.userId !== claims.sub || s.revokedAt || s.expiresAt < new Date() || s.user.status !== 'ACTIVE')
+      if (
+        !s ||
+        s.userId !== claims.sub ||
+        s.revokedAt ||
+        s.expiresAt < new Date() ||
+        s.user.status !== 'ACTIVE'
+      )
         return null;
-      const c = await this.prisma.customer.findUnique({ where: { userId: claims.sub }, select: { id: true, anonymizedAt: true } });
+      const c = await this.prisma.customer.findUnique({
+        where: { userId: claims.sub },
+        select: { id: true, anonymizedAt: true },
+      });
       return c && !c.anonymizedAt ? c.id : null;
     } catch {
       return null;
@@ -143,7 +149,13 @@ export class ChatController {
     @Body() dto: ConsentDto,
     @ClientInfo() ci: ClientCtx,
   ) {
-    return { data: await this.chat.setTranscriptConsent(await this.chat.authorize(p.id, token), dto.granted, ci) };
+    return {
+      data: await this.chat.setTranscriptConsent(
+        await this.chat.authorize(p.id, token),
+        dto.granted,
+        ci,
+      ),
+    };
   }
 
   @Post('sessions/:id/feedback')

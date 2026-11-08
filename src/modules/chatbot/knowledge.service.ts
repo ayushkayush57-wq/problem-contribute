@@ -1,5 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { BadRequestException, Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  Logger,
+  NotFoundException,
+  OnModuleInit,
+} from '@nestjs/common';
 import { CatalogEvents } from '../../common/hooks/hooks.module';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
@@ -23,7 +29,14 @@ import {
 import { Bm25Index, EmbeddingPort, Hit, IndexedChunk } from './retrieval';
 import { sanitizeUntrusted } from './text';
 
-export const ALL_KINDS: SourceKind[] = ['PRODUCT', 'GLOSSARY', 'CONTENT', 'FAQ', 'LENDER', 'POLICY'];
+export const ALL_KINDS: SourceKind[] = [
+  'PRODUCT',
+  'GLOSSARY',
+  'CONTENT',
+  'FAQ',
+  'LENDER',
+  'POLICY',
+];
 const INDEX_TTL_MS = 60_000;
 /** Chunks created by staff in the admin FAQ editor carry this source-id prefix and are never touched by the indexer. */
 export const ADMIN_PREFIX = 'admin:';
@@ -195,7 +208,14 @@ export class KnowledgeService implements OnModuleInit {
     const desired = await this.drafts(kinds);
     const existing = await this.prisma.knowledgeChunk.findMany({
       where: { sourceKind: { in: kinds }, NOT: { sourceId: { startsWith: ADMIN_PREFIX } } },
-      select: { id: true, sourceKind: true, sourceId: true, locale: true, contentHash: true, active: true },
+      select: {
+        id: true,
+        sourceKind: true,
+        sourceId: true,
+        locale: true,
+        contentHash: true,
+        active: true,
+      },
     });
     const key = (k: string, s: string, l: string) => `${k}|${s}|${l}`;
     const byKey = new Map<string, typeof existing>();
@@ -237,11 +257,13 @@ export class KnowledgeService implements OnModuleInit {
         active: rows.length ? rows.every((r) => r.active) : true,
       });
     }
-    for (const e of existing) if (!seen.has(key(e.sourceKind, e.sourceId, e.locale))) toDelete.push(e.id);
+    for (const e of existing)
+      if (!seen.has(key(e.sourceKind, e.sourceId, e.locale))) toDelete.push(e.id);
     const stale = [...new Set(toDelete)];
     await this.prisma.$transaction(async (tx) => {
       if (stale.length) await tx.knowledgeChunk.deleteMany({ where: { id: { in: stale } } });
-      if (toCreate.length) await tx.knowledgeChunk.createMany({ data: toCreate, skipDuplicates: true });
+      if (toCreate.length)
+        await tx.knowledgeChunk.createMany({ data: toCreate, skipDuplicates: true });
     });
     await this.embedNew();
     this.invalidate();
@@ -428,7 +450,13 @@ export class KnowledgeService implements OnModuleInit {
         },
       });
       await this.audit.record(
-        { actorId, action: 'chatbot.faq_created', entityType: 'knowledge_chunk', entityId: r.id, ip },
+        {
+          actorId,
+          action: 'chatbot.faq_created',
+          entityType: 'knowledge_chunk',
+          entityId: r.id,
+          ip,
+        },
         tx,
       );
       return r;
@@ -452,7 +480,13 @@ export class KnowledgeService implements OnModuleInit {
     await this.prisma.$transaction(async (tx) => {
       await tx.knowledgeChunk.update({
         where: { id },
-        data: { ...draft, locale: input.locale, contentHash: chunkHash(draft), embedding: [], embeddingModel: null },
+        data: {
+          ...draft,
+          locale: input.locale,
+          contentHash: chunkHash(draft),
+          embedding: [],
+          embeddingModel: null,
+        },
       });
       await this.audit.record(
         { actorId, action: 'chatbot.faq_updated', entityType: 'knowledge_chunk', entityId: id, ip },

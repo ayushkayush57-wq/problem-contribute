@@ -270,7 +270,9 @@ export function validateEnv(input: Record<string, unknown>): Env {
       );
   }
   if (env.LLM_PROVIDER === 'anthropic' && !env.ANTHROPIC_API_KEY && !env.ANTHROPIC_API_KEY_FILE)
-    vendorProblems.push('LLM_PROVIDER=anthropic needs ANTHROPIC_API_KEY (or ANTHROPIC_API_KEY_FILE)');
+    vendorProblems.push(
+      'LLM_PROVIDER=anthropic needs ANTHROPIC_API_KEY (or ANTHROPIC_API_KEY_FILE)',
+    );
   if (env.LLM_PROVIDER === 'anthropic' && !env.ANTHROPIC_BASE_URL.startsWith('https://'))
     vendorProblems.push('ANTHROPIC_BASE_URL must be https (the API key travels in a header)');
   if (env.NODE_ENV === 'production' && env.LLM_PROVIDER === 'simulator')

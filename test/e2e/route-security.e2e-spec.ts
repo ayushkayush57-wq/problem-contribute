@@ -114,6 +114,14 @@ describe('route security inventory (e2e)', () => {
         'POST /api/v1/webhooks/kyc/:provider',
         'POST /api/v1/webhooks/partners/:partnerPublicId/events',
         'POST /api/v1/webhooks/payments/:provider',
+        // chatbot (wave 2 E): anonymous visitors own a session through an unguessable X-Chat-Token
+        'GET /api/v1/chat/config',
+        'POST /api/v1/chat/sessions',
+        'POST /api/v1/chat/sessions/:id/messages',
+        'POST /api/v1/chat/sessions/:id/consent',
+        'POST /api/v1/chat/sessions/:id/feedback',
+        'POST /api/v1/chat/sessions/:id/escalate',
+        'DELETE /api/v1/chat/sessions/:id',
       ].sort(),
     );
   });

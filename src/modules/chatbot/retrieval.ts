@@ -81,7 +81,12 @@ export class Bm25Index {
 
   search(
     query: string,
-    opts: { locale?: string; limit?: number; queryEmbedding?: number[]; hybridWeight?: number } = {},
+    opts: {
+      locale?: string;
+      limit?: number;
+      queryEmbedding?: number[];
+      hybridWeight?: number;
+    } = {},
   ): Hit[] {
     const q = tokenize(query);
     if (q.terms.length === 0 || this.docs.length === 0) return [];
@@ -97,7 +102,8 @@ export class Bm25Index {
         if (!f) continue;
         const df = this.df.get(t) ?? 0;
         const idf = Math.log(1 + (n - df + 0.5) / (df + 0.5));
-        score += idf * ((f * (K1 + 1)) / (f + K1 * (1 - B + (B * d.len) / this.avgLen))) * Math.min(qf, 2);
+        score +=
+          idf * ((f * (K1 + 1)) / (f + K1 * (1 - B + (B * d.len) / this.avgLen))) * Math.min(qf, 2);
       }
       if (score <= 0) continue;
       if (opts.queryEmbedding && d.chunk.embedding?.length) {
@@ -105,7 +111,11 @@ export class Bm25Index {
         score = score * (1 - w) + cosine(opts.queryEmbedding, d.chunk.embedding) * w * 10;
       }
       const covered = q.surface.filter((s) => d.surface.has(s)).length;
-      out.push({ chunk: d.chunk, score, coverage: q.surface.length ? covered / q.surface.length : 0 });
+      out.push({
+        chunk: d.chunk,
+        score,
+        coverage: q.surface.length ? covered / q.surface.length : 0,
+      });
     }
     out.sort((a, b) => b.score - a.score || a.chunk.id.localeCompare(b.chunk.id));
     return out.slice(0, opts.limit ?? 5);

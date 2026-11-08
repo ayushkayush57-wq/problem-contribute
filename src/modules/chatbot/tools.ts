@@ -49,7 +49,12 @@ export function parseEmiInput(text: string): EmiInput {
     const raw = Number(m[1]!.replace(/,/g, ''));
     if (!Number.isFinite(raw)) continue;
     const after = t.slice((m.index ?? 0) + m[0].length, (m.index ?? 0) + m[0].length + 14);
-    if (/^\s*(?:%|percent|per\s?cent|years?|yrs?|yr\b|months?|mths?|saal|sal\b|mahine|महीने|साल|वर्ष|प्रतिशत)/.test(after)) continue;
+    if (
+      /^\s*(?:%|percent|per\s?cent|years?|yrs?|yr\b|months?|mths?|saal|sal\b|mahine|महीने|साल|वर्ष|प्रतिशत)/.test(
+        after,
+      )
+    )
+      continue;
     const unit = m[2];
     let rupees = raw;
     if (unit) {
@@ -133,7 +138,18 @@ export class ChatTools {
     const items = res.data as unknown as ListedProduct[];
     const t = T[locale];
     if (items.length === 0)
-      return { tool: 'find_products', text: t.noProducts, citations: [{ kind: 'PRODUCT', id: `category:${cat.key}`, url: `/category/${cat.key}`, title: cat.name }] };
+      return {
+        tool: 'find_products',
+        text: t.noProducts,
+        citations: [
+          {
+            kind: 'PRODUCT',
+            id: `category:${cat.key}`,
+            url: `/category/${cat.key}`,
+            title: cat.name,
+          },
+        ],
+      };
     const lines = items.map((p) => {
       const l = p.loan;
       const rate =
@@ -147,7 +163,12 @@ export class ChatTools {
     return {
       tool: 'find_products',
       text: `${t.productsIntro} (${cat.name}):\n${lines.join('\n')}\n${t.productsNote}`,
-      citations: items.map((p) => ({ kind: 'PRODUCT', id: `product:${p.slug}`, url: `/products/${p.slug}`, title: p.name })),
+      citations: items.map((p) => ({
+        kind: 'PRODUCT',
+        id: `product:${p.slug}`,
+        url: `/products/${p.slug}`,
+        title: p.name,
+      })),
     };
   }
 }
