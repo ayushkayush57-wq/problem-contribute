@@ -59,6 +59,7 @@ import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { STORAGE_PORT, StoragePort } from '../../integrations/ports';
 import { AuditService } from '../audit/audit.service';
 import { ContentService } from './content.service';
+import { DiscoveryService } from '../discovery/discovery.service';
 
 class ContentDto {
   @IsEnum(ContentType) type!: ContentType;
@@ -122,8 +123,16 @@ class ListQuery {
 class PublicContentListQuery {
   @IsOptional() @IsEnum(ContentType) type?: ContentType;
   @IsOptional() @IsString() @MaxLength(100) q?: string;
+  @IsOptional() @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/) @MaxLength(100) author?: string;
+  @IsOptional()
+  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)*$/)
+  @MaxLength(120)
+  category?: string;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(1000) page?: number;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(50) pageSize?: number;
+}
+class PublicContentPageQuery {
+  @IsOptional() @Matches(/^(en|hi)$/) locale?: string;
 }
 class AuthorDto {
   @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/) slug!: string;
@@ -497,9 +506,9 @@ export class ContentPublicController {
 
   @Get('content/*slug')
   @Header('Cache-Control', 'public, max-age=60, s-maxage=300')
-  async page(@Param('slug') slugParts: string | string[]) {
+  async page(@Param('slug') slugParts: string | string[], @Query() q: PublicContentPageQuery) {
     const slug = Array.isArray(slugParts) ? slugParts.join('/') : slugParts;
-    const p = await this.content.publicBySlug(slug);
+    const p = await this.content.publicBySlug(slug, q.locale);
     if (!p) throw new NotFoundException();
     return { data: p };
   }
@@ -540,6 +549,7 @@ const xml = (s: string) =>
 export class SeoController {
   constructor(
     private readonly content: ContentService,
+    private readonly discovery: DiscoveryService,
     @Inject(APP_ENV) private readonly env: Env,
   ) {}
 
@@ -547,8 +557,13 @@ export class SeoController {
   @Header('Content-Type', 'application/xml; charset=utf-8')
   @Header('Cache-Control', 'public, max-age=3600')
   async sitemap() {
-    const entries = await this.content.sitemapEntries();
+    const entries = [
+      ...(await this.content.sitemapEntries()),
+      ...(await this.discovery.sitemapEntries()),
+    ];
+    const seen = new Set<string>();
     const urls = entries
+      .filter((e) => (seen.has(e.loc) ? false : (seen.add(e.loc), true)))
       .map(
         (e) =>
           `  <url><loc>${xml(this.env.PUBLIC_BASE_URL + e.loc)}</loc><lastmod>${e.lastmod.toISOString().slice(0, 10)}</lastmod></url>`,
@@ -568,6 +583,11 @@ export class SeoController {
       'Disallow: /portal',
       'Disallow: /me',
       'Disallow: /customer',
+      'Disallow: /account',
+      'Disallow: /login',
+      'Disallow: /search',
+      'Disallow: /enquire',
+      'Disallow: /calculators/*?',
       'Disallow: /api/',
       'Disallow: /r/',
       'Disallow: /files',

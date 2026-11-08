@@ -108,6 +108,7 @@ export interface Comparison {
 
 export interface ContentPage {
   slug: string; type: 'PAGE' | 'ARTICLE' | 'LANDING' | 'GLOSSARY' | 'COMPARISON' | 'CATEGORY';
+  locale?: string; availableLocales?: string[];
   title: string; excerpt: string | null; html: string;
   author: { name: string; slug: string; bio: string | null; credentials: string | null } | null;
   publishedAt: string | null; updatedAt: string;

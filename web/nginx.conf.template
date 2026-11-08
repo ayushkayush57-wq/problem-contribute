@@ -32,5 +32,7 @@ server {
   location = /offline.html { add_header Cache-Control "no-cache"; try_files $uri =404; }
 
   location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; try_files $uri =404; }
-  location / { add_header Cache-Control "no-cache"; try_files $uri /index.html; }
+  # Pre-rendered public routes (scripts/prerender.mjs) are served first; anything else is the SPA shell.
+  location = / { add_header Cache-Control "no-cache"; try_files /index.prerendered.html /index.html; }
+  location / { add_header Cache-Control "no-cache"; try_files $uri $uri/index.html /index.html; }
 }

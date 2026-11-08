@@ -177,4 +177,132 @@ export const SETTINGS: Record<string, SettingDef> = {
     default: 120,
     requiresApproval: false,
   },
+  'calc.tax_old_regime': {
+    description:
+      'Old-regime income-tax parameters used by the tax-benefit calculator (illustrative; set the assessment year). Amounts in paise.',
+    schema: z.object({
+      year: z.string().min(4).max(20),
+      cap80cMinor: z.number().int().min(0),
+      cap24bMinor: z.number().int().min(0),
+      cap80eMinor: z.number().int().min(0).nullable(),
+      slabs: z
+        .array(
+          z.object({
+            upToMinor: z.number().int().min(0).nullable(),
+            rateBps: z.number().int().min(0).max(10_000),
+          }),
+        )
+        .min(1)
+        .max(10),
+      cessBps: z.number().int().min(0).max(2_000),
+      rebate87a: z.object({
+        incomeLimitMinor: z.number().int().min(0),
+        maxRebateMinor: z.number().int().min(0),
+      }),
+    }),
+    default: {
+      year: 'FY 2025-26 (old regime)',
+      cap80cMinor: 15_000_000,
+      cap24bMinor: 20_000_000,
+      cap80eMinor: null,
+      slabs: [
+        { upToMinor: 25_000_000, rateBps: 0 },
+        { upToMinor: 50_000_000, rateBps: 500 },
+        { upToMinor: 100_000_000, rateBps: 2000 },
+        { upToMinor: null, rateBps: 3000 },
+      ],
+      cessBps: 400,
+      rebate87a: { incomeLimitMinor: 50_000_000, maxRebateMinor: 1_250_000 },
+    },
+    requiresApproval: false,
+  },
+  'calc.gst_on_fees_bps': {
+    description:
+      'GST rate (basis points) applied to lender fees in calculators; interest is not subject to GST',
+    schema: z.number().int().min(0).max(5000),
+    default: 1800,
+    requiresApproval: false,
+  },
+  'calc.motor_depreciation': {
+    description:
+      'Indicative IDV depreciation by vehicle age and NCB slabs by claim-free years (basis points). Labelled indicative; insurers set the final IDV.',
+    schema: z.object({
+      depreciation: z
+        .array(
+          z.object({
+            upToMonths: z.number().int().min(1).max(600),
+            bps: z.number().int().min(0).max(9_000),
+          }),
+        )
+        .min(1)
+        .max(30),
+      ncb: z
+        .array(
+          z.object({
+            claimFreeYears: z.number().int().min(1).max(20),
+            bps: z.number().int().min(0).max(10_000),
+          }),
+        )
+        .min(1)
+        .max(10),
+    }),
+    default: {
+      depreciation: [
+        { upToMonths: 6, bps: 500 },
+        { upToMonths: 12, bps: 1500 },
+        { upToMonths: 24, bps: 2000 },
+        { upToMonths: 36, bps: 3000 },
+        { upToMonths: 48, bps: 4000 },
+        { upToMonths: 60, bps: 5000 },
+        { upToMonths: 72, bps: 5500 },
+        { upToMonths: 84, bps: 6000 },
+        { upToMonths: 96, bps: 6500 },
+        { upToMonths: 108, bps: 7000 },
+        { upToMonths: 120, bps: 7500 },
+      ],
+      ncb: [
+        { claimFreeYears: 1, bps: 2000 },
+        { claimFreeYears: 2, bps: 2500 },
+        { claimFreeYears: 3, bps: 3500 },
+        { claimFreeYears: 4, bps: 4500 },
+        { claimFreeYears: 5, bps: 5000 },
+      ],
+    },
+    requiresApproval: false,
+  },
+  'calc.health_cover_model': {
+    description:
+      'Rule-of-thumb parameters for the health cover estimator (paise). Not a premium model; reviewed periodically.',
+    schema: z.object({
+      baseByTierMinor: z.object({
+        metro: z.number().int().min(0),
+        tier2: z.number().int().min(0),
+        tier3: z.number().int().min(0),
+      }),
+      perAdditionalAdultMinor: z.number().int().min(0),
+      perChildMinor: z.number().int().min(0),
+      ageUpliftBps: z
+        .array(
+          z.object({
+            fromAge: z.number().int().min(0).max(100),
+            bps: z.number().int().min(0).max(20_000),
+          }),
+        )
+        .max(10),
+      roundToMinor: z.number().int().min(1),
+      maxMinor: z.number().int().min(1),
+    }),
+    default: {
+      baseByTierMinor: { metro: 1_000_000_00, tier2: 750_000_00, tier3: 500_000_00 },
+      perAdditionalAdultMinor: 250_000_00,
+      perChildMinor: 150_000_00,
+      ageUpliftBps: [
+        { fromAge: 40, bps: 2500 },
+        { fromAge: 55, bps: 5000 },
+      ],
+      roundToMinor: 500_000_00,
+      maxMinor: 10_000_000_00,
+    },
+    requiresApproval: false,
+  },
 };

@@ -12,6 +12,7 @@ import {
   DISCLAIMER,
   CALC_VERSION,
 } from './calculators';
+import { TOOLS_VERSION } from './calculators.tools';
 
 const MONEY = LIMITS.maxPrincipalMinor;
 class LoanDto {
@@ -112,7 +113,7 @@ export class CalculatorsController {
   meta() {
     return {
       data: {
-        versions: CALC_VERSION,
+        versions: { ...CALC_VERSION, ...TOOLS_VERSION },
         limits: LIMITS,
         disclaimer: DISCLAIMER,
         rounding: 'ROUND_HALF_UP to whole paise; the last instalment absorbs the residue',

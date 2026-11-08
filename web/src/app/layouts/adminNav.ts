@@ -52,6 +52,10 @@ export const ADMIN_NAV: NavGroup[] = [
     { label: 'Redirects', to: '/admin/redirects', perm: 'seo:manage' },
     { label: 'Media', to: '/admin/media', perm: 'media:manage' },
     { label: 'Consent texts', to: '/admin/consent', perm: 'consent:manage' },
+    { label: 'Glossary', to: '/admin/glossary', perm: 'glossary:manage' },
+    { label: 'Translations', to: '/admin/translations', perm: 'glossary:manage' },
+    { label: 'Lender pages', to: '/admin/lender-pages', perm: 'partners:view' },
+    { label: 'Rate tracker', to: '/admin/rate-tracker', perm: 'partners:view' },
   ] },
   { title: 'Operations', icon: Settings, items: [
     { label: 'Teams & routing', to: '/admin/teams', perm: 'teams:manage' },

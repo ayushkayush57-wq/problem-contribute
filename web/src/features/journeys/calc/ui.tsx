@@ -49,3 +49,18 @@ export function NumberSlider({ field, value, onChange }: { field: FieldDef; valu
     </div>
   );
 }
+
+/** Native select for enumerated inputs (keyboard and screen-reader friendly). */
+export function SelectInput({ field, value, onChange }: { field: FieldDef; value: number | null; onChange: (v: number) => void }) {
+  const id = useId();
+  return (
+    <div className="space-y-1">
+      <label htmlFor={id} className="block text-sm font-medium text-navy">{field.label}</label>
+      <select id={id} value={value ?? field.defaultValue} onChange={(e) => onChange(Number(e.target.value))} aria-describedby={field.hint ? `${id}-h` : undefined}
+        className="h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm">
+        {field.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>
+      {field.hint && <p id={`${id}-h`} className="text-xs text-muted">{field.hint}</p>}
+    </div>
+  );
+}

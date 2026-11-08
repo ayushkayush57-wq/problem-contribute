@@ -26,3 +26,9 @@
 .rich th, .rich td { border: 1px solid var(--border); padding: .5em .75em; text-align: left } .rich th { background: var(--surface-blue) }
 .rich img { max-width: 100%; height: auto; border-radius: 10px }
 .rich hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0 }
+
+@media print {
+  header, footer, .no-print, [role='dialog'] { display: none !important; }
+  body { background: #fff; }
+  main { min-height: 0 !important; }
+}

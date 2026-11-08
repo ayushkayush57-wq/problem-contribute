@@ -20,7 +20,7 @@ export interface CalcState<R> { data: R | null; error: ApiError | null; loading:
  * Debounced POST with cancellation of the superseded in-flight request.
  * `body === null` means inputs are invalid: nothing is sent and any stale result is cleared.
  */
-export function useCalculation<R>(path: string, body: Record<string, number> | null, delayMs = 350): CalcState<R> {
+export function useCalculation<R>(path: string, body: object | null, delayMs = 350): CalcState<R> {
   const [settled, setSettled] = useState<{ key: string; data: R | null; error: ApiError | null } | null>(null);
   const key = body ? `${path}|${JSON.stringify(body)}` : null;
   const bodyJson = body ? JSON.stringify(body) : null;
@@ -39,3 +39,13 @@ export function useCalculation<R>(path: string, body: Record<string, number> | n
   // Keep showing the previous result (dimmed) while the next request is in flight.
   return { data: settled?.data ?? null, error: fresh ? settled.error : null, loading: !fresh };
 }
+
+/** Server-declared presentation used by every E10 calculator (see src/modules/calculators/calculators.tools.ts). */
+export type Metric =
+  | { kind: 'money'; minor: number } | { kind: 'percentBps'; bps: number } | { kind: 'months'; n: number }
+  | { kind: 'number'; n: number; suffix?: string } | { kind: 'text'; text: string };
+export interface ViewStat { label: string; value: Metric }
+export interface ViewChart { type: 'bar' | 'line' | 'area'; title: string; xKey: string; series: { key: string; label: string }[]; data: Record<string, number | string>[]; money: boolean }
+export interface ViewTable { title: string; columns: { key: string; label: string; money?: boolean }[]; rows: Record<string, number | string>[] }
+export interface ViewSpec { headline: ViewStat; stats: ViewStat[]; verdict?: string; chart?: ViewChart; table?: ViewTable }
+export interface ViewResult { version: string; view: ViewSpec; assumptions: string[]; disclaimer: string; taxYear?: string }

@@ -35,6 +35,8 @@ import { CommissionsModule } from './modules/commissions/commissions.module';
 import { PayoutsModule } from './modules/payouts/payouts.module';
 import { FilesModule } from './common/files/files.module';
 import { CmsModule } from './modules/cms/cms.module';
+import { GlossaryModule } from './modules/glossary/glossary.module';
+import { RatesModule } from './modules/rates/rates.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { SupportModule } from './modules/support/support.module';
 import { ImportsModule } from './modules/imports/imports.module';
@@ -122,6 +124,8 @@ import { InsuranceQuotesModule } from './modules/insurance-quotes/insurance-quot
     CommissionsModule,
     PayoutsModule,
     CmsModule,
+    GlossaryModule,
+    RatesModule,
     NotificationsModule,
     SupportModule,
     ImportsModule,
