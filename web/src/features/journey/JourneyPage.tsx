@@ -12,6 +12,8 @@ import { SimulatedBadge } from '@/features/credit/parts';
 import { formatBps, formatPaise, formatDate, titleCase } from '@/lib/formatting';
 import { ApiError } from '@/lib/api/client';
 import * as api from './api';
+import CoApplicantSection from './CoApplicantSection';
+import EmployerSection from './EmployerSection';
 import type { Journey, JourneyConsent, KycView } from './api';
 
 const TONE = { VERIFIED: 'success', ACTIVE: 'success', SIGNED: 'success', FAILED: 'danger', DECLINED: 'danger', REJECTED: 'danger', EXPIRED: 'neutral', CANCELLED: 'neutral', REVOKED: 'neutral', IN_PROGRESS: 'info', PENDING: 'info', SENT: 'info', REGISTERED: 'info' } as const;
@@ -233,6 +235,8 @@ function Steps({ j, id, consents, refresh }: { j: Journey; id: string; consents:
           </form>
         )}
       </Step>
+      <CoApplicantSection appId={id} open={j.open} />
+      <EmployerSection appId={id} open={j.open} />
       <ConfirmDialog open={!!cancel} onOpenChange={(o) => !o && setCancel(null)} title="Cancel this mandate?" danger confirmLabel="Cancel mandate" loading={mdCancel.isPending} onConfirm={() => cancel && mdCancel.mutate(cancel)} body="The lender will no longer be able to debit this account under this mandate." />
     </div>
   );

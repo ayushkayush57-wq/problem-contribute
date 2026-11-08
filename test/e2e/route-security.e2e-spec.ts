@@ -114,6 +114,9 @@ describe('route security inventory (e2e)', () => {
         'POST /api/v1/webhooks/kyc/:provider',
         'POST /api/v1/webhooks/partners/:partnerPublicId/events',
         'POST /api/v1/webhooks/payments/:provider',
+        // co-applicant invitation: the single-use invite token in the body is the authorisation
+        'POST /api/v1/co-applicant-invites/lookup',
+        'POST /api/v1/co-applicant-invites/respond',
       ].sort(),
     );
   });

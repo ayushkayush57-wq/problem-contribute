@@ -28,6 +28,7 @@ export const routes: RouteObject[] = [
         { path: 'support', lazy: () => import('./pages/Support').then((m) => ({ Component: m.default })) },
         { path: 'support/:id', lazy: () => import('./pages/Support').then((m) => ({ Component: m.default })) },
         { path: 'security', lazy: () => import('./pages/Security').then((m) => ({ Component: m.default })) },
+        { path: 'vault', lazy: () => import('@/features/vault/VaultPage').then((m) => ({ Component: m.default })) },
       ],
     }],
   },

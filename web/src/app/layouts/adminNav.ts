@@ -22,6 +22,8 @@ export const ADMIN_NAV: NavGroup[] = [
     { label: 'Callbacks', to: '/admin/callbacks', perm: 'callbacks:work' },
     { label: 'Reviews & Q&A', to: '/admin/reviews', perm: 'reviews:moderate' },
     { label: 'Privacy requests', to: '/admin/privacy-requests', perm: 'privacy:view' },
+    { label: 'Document vault', to: '/admin/vault', perm: 'vault:view_meta' },
+    { label: 'Employer verification', to: '/admin/employer-verification', perm: 'employer:verify' },
   ] },
   { title: 'Growth', icon: Megaphone, items: [
     { label: 'Affiliates & influencers', to: '/admin/publishers', perm: 'publishers:view' },

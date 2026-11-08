@@ -53,6 +53,10 @@ import { ProductAnalyticsModule } from './modules/product-analytics/product-anal
 import { PostbacksModule } from './modules/postbacks/postbacks.module';
 import { CxModule } from './modules/cx/cx.module';
 import { InsuranceQuotesModule } from './modules/insurance-quotes/insurance-quotes.module';
+import { OcrModule } from './integrations/ocr/ocr.module';
+import { VaultModule } from './modules/vault/vault.module';
+import { CoApplicantModule } from './modules/co-applicant/co-applicant.module';
+import { EmployerVerificationModule } from './modules/employer-verification/employer-verification.module';
 import { VendorPortsModule } from './integrations/vendor-ports.module';
 import { CreditModule } from './modules/credit/credit.module';
 import { ApplicationJourneyModule } from './modules/application-journey/application-journey.module';
@@ -149,6 +153,10 @@ import { ApplicationJourneyModule } from './modules/application-journey/applicat
     ProductAnalyticsModule,
     PostbacksModule,
     InsuranceQuotesModule,
+    OcrModule,
+    VaultModule,
+    CoApplicantModule,
+    EmployerVerificationModule,
   ],
   // order matters: throttle -> authenticate -> authorize
   providers: [

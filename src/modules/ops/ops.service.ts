@@ -37,6 +37,8 @@ import {
   VideoKycPort,
 } from '../../integrations/kyc/kyc.ports';
 
+import { OCR_PORT, OcrPort } from '../../integrations/ocr/ocr.port';
+
 export type Health = 'HEALTHY' | 'DEGRADED' | 'DOWN' | 'IDLE' | 'DISABLED';
 
 @Injectable()
@@ -61,6 +63,7 @@ export class OpsService {
     @Inject(AA_PORT) private readonly aggregator: AccountAggregatorPort,
     @Inject(ESIGN_PORT) private readonly esign: ESignPort,
     @Inject(MANDATE_PORT) private readonly mandate: MandatePort,
+    @Inject(OCR_PORT) private readonly ocr: OcrPort,
   ) {}
 
   /** Health per partner integration from the last 24h of real delivery outcomes. */
@@ -199,6 +202,7 @@ export class OpsService {
           ['account-aggregator', this.aggregator],
           ['e-sign', this.esign],
           ['e-mandate', this.mandate],
+          ['document-ocr', this.ocr],
         ] as const
       ).map(([kind, p]) => ({ kind, provider: p.provider, simulator: p.isSimulator })),
     ];

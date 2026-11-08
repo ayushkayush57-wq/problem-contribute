@@ -155,6 +155,9 @@ describe('simulators cannot be selected in production', () => {
     MANDATE_PROVIDER: 'http_generic',
     MANDATE_BASE_URL: 'https://mandate.example.in',
     MANDATE_API_KEY: 'k'.repeat(20),
+    OCR_PROVIDER: 'http_generic',
+    OCR_BASE_URL: 'https://ocr.example.in',
+    OCR_API_KEY: 'k'.repeat(20),
     KYC_WEBHOOK_SECRET: 'w'.repeat(32),
   };
   it('rejects WHATSAPP_PROVIDER=simulator and PUSH_PROVIDER=simulator', () => {

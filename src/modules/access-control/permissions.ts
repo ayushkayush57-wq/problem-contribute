@@ -108,6 +108,7 @@ export const PERMISSIONS_CATALOG: Record<string, string> = {
   'erasure:run': 'Run and monitor data erasure jobs',
   'chatbot:manage': 'Manage chatbot knowledge base, guardrails and transcript review',
   'chatbot:view_transcripts': 'View chatbot transcripts (decrypted, audited)',
+  'employer:verify': 'Review and decide employer verification requests',
 };
 
 export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] | '*' }> = {
@@ -227,6 +228,7 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'kyc:view',
       'complaints:manage',
       'vault:view_meta',
+      'employer:verify',
       'advisor:work',
     ],
   },
@@ -341,6 +343,7 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
       'glossary:manage',
       'complaints:manage',
       'vault:view_meta',
+      'employer:verify',
       'advisor:work',
       'fraud:review',
       'chatbot:manage',
