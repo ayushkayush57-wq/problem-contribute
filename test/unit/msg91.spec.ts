@@ -243,6 +243,8 @@ describe('SMS provider selection and env validation', () => {
     MANDATE_BASE_URL: 'https://mandate.example.in',
     MANDATE_API_KEY: 'k'.repeat(20),
     KYC_WEBHOOK_SECRET: 'w'.repeat(32),
+    LLM_PROVIDER: 'anthropic',
+    ANTHROPIC_API_KEY: 'k'.repeat(32),
     PUBLIC_BASE_URL: 'https://www.example.in',
     CORS_ORIGINS: 'https://www.example.in',
     TRUST_PROXY: '1',

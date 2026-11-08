@@ -56,6 +56,8 @@ import { InsuranceQuotesModule } from './modules/insurance-quotes/insurance-quot
 import { VendorPortsModule } from './integrations/vendor-ports.module';
 import { CreditModule } from './modules/credit/credit.module';
 import { ApplicationJourneyModule } from './modules/application-journey/application-journey.module';
+import { LlmModule } from './integrations/llm/llm.module';
+import { ChatbotModule } from './modules/chatbot/chatbot.module';
 
 @Module({
   imports: [
@@ -149,6 +151,8 @@ import { ApplicationJourneyModule } from './modules/application-journey/applicat
     ProductAnalyticsModule,
     PostbacksModule,
     InsuranceQuotesModule,
+    LlmModule,
+    ChatbotModule,
   ],
   // order matters: throttle -> authenticate -> authorize
   providers: [

@@ -156,6 +156,8 @@ describe('simulators cannot be selected in production', () => {
     MANDATE_BASE_URL: 'https://mandate.example.in',
     MANDATE_API_KEY: 'k'.repeat(20),
     KYC_WEBHOOK_SECRET: 'w'.repeat(32),
+    LLM_PROVIDER: 'anthropic',
+    ANTHROPIC_API_KEY: 'k'.repeat(32),
   };
   it('rejects WHATSAPP_PROVIDER=simulator and PUSH_PROVIDER=simulator', () => {
     expect(() => validateEnv({ ...prod, WHATSAPP_PROVIDER: 'simulator' })).toThrow(

@@ -37,6 +37,8 @@ import {
   VideoKycPort,
 } from '../../integrations/kyc/kyc.ports';
 
+import { LLM_PORT, LlmPort } from '../../integrations/llm/llm.port';
+
 export type Health = 'HEALTHY' | 'DEGRADED' | 'DOWN' | 'IDLE' | 'DISABLED';
 
 @Injectable()
@@ -61,6 +63,7 @@ export class OpsService {
     @Inject(AA_PORT) private readonly aggregator: AccountAggregatorPort,
     @Inject(ESIGN_PORT) private readonly esign: ESignPort,
     @Inject(MANDATE_PORT) private readonly mandate: MandatePort,
+    @Inject(LLM_PORT) private readonly llm: LlmPort,
   ) {}
 
   /** Health per partner integration from the last 24h of real delivery outcomes. */
@@ -201,6 +204,7 @@ export class OpsService {
           ['e-mandate', this.mandate],
         ] as const
       ).map(([kind, p]) => ({ kind, provider: p.provider, simulator: p.isSimulator })),
+      { kind: 'chatbot-llm', provider: this.llm.provider, simulator: this.llm.isSimulator },
     ];
     const prod = this.env.NODE_ENV === 'production';
     const warnings: string[] = [];
