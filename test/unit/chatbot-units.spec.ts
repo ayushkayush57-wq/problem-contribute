@@ -201,7 +201,7 @@ class FakeLlm implements LlmPort {
   readonly isSimulator = false;
   readonly model = 'fake-1';
   constructor(private readonly out: string | Error) {}
-  complete(_r: LlmRequest): Promise<LlmResult> {
+  complete(): Promise<LlmResult> {
     if (this.out instanceof Error) return Promise.reject(this.out);
     return Promise.resolve({
       text: this.out,
