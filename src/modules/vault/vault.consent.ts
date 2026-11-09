@@ -9,3 +9,23 @@ export const VAULT_EXTRACT_DEV_TEXT =
 export const CO_APPLICANT_PURPOSE = 'CO_APPLICANT_CONSENT';
 export const CO_APPLICANT_DEV_TEXT =
   'I agree to be added as a co-applicant on this loan application, and to Fincaploan using my name, mobile number, PAN and income band to assess eligibility and complete verification for this application. I can withdraw this at any time.';
+
+/**
+ * currentConsentText tolerant of the dev-only first-use publish racing with a concurrent request (two simultaneous
+ * first calls both try to publish the placeholder; the loser reads the winner's version).
+ */
+export async function consentTextOrRetry(
+  consent: import('../consent/consent.service').ConsentService,
+  env: import('../../config/env').Env,
+  purpose: string,
+  devText: string,
+) {
+  const { currentConsentText } = await import('../consent/dev-consent');
+  try {
+    return await currentConsentText(consent, env, purpose, devText);
+  } catch (e) {
+    const cur = await consent.currentVersion(purpose);
+    if (cur) return cur;
+    throw e;
+  }
+}

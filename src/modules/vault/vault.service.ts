@@ -34,9 +34,9 @@ import {
 } from '../../integrations/ports';
 import { AuditService } from '../audit/audit.service';
 import { ConsentService } from '../consent/consent.service';
-import { currentConsentText } from '../consent/dev-consent';
 import { OPEN_APP_STATUSES } from '../application-journey/journey.state';
 import {
+  consentTextOrRetry,
   VAULT_EXTRACT_DEV_TEXT,
   VAULT_EXTRACT_PURPOSE,
   VAULT_SHARE_DEV_TEXT,
@@ -127,7 +127,7 @@ export class VaultService implements OnModuleInit {
       [VAULT_EXTRACT_PURPOSE, VAULT_EXTRACT_DEV_TEXT],
       [VAULT_SHARE_PURPOSE, VAULT_SHARE_DEV_TEXT],
     ] as const) {
-      const v = await currentConsentText(this.consent, this.env, purpose, text);
+      const v = await consentTextOrRetry(this.consent, this.env, purpose, text);
       out.push({
         purpose,
         version: v.version,
@@ -144,7 +144,7 @@ export class VaultService implements OnModuleInit {
   }
 
   async setExtractConsent(userId: string, granted: boolean, version: number, ctx: Ctx) {
-    const cur = await currentConsentText(
+    const cur = await consentTextOrRetry(
       this.consent,
       this.env,
       VAULT_EXTRACT_PURPOSE,
@@ -723,7 +723,7 @@ export class VaultService implements OnModuleInit {
   }
 
   async shareConsent() {
-    const v = await currentConsentText(
+    const v = await consentTextOrRetry(
       this.consent,
       this.env,
       VAULT_SHARE_PURPOSE,
@@ -772,7 +772,7 @@ export class VaultService implements OnModuleInit {
         reason: 'CONSENT_REQUIRED',
         purpose: VAULT_SHARE_PURPOSE,
       });
-    const cur = await currentConsentText(
+    const cur = await consentTextOrRetry(
       this.consent,
       this.env,
       VAULT_SHARE_PURPOSE,

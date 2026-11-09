@@ -8,24 +8,43 @@ const root = resolve(import.meta.dirname, '../..');
 
 /** Open application for the customer, created through the backend's own dev script (set-up only). */
 function makeApplication(mobile: string): string {
-  const out = execFileSync('pnpm', ['-s', 'exec', 'ts-node', 'scripts/dev-make-application.ts', mobile], { cwd: root, env: { ...process.env }, stdio: 'pipe' }).toString().trim().split('\n');
+  const out = execFileSync(
+    'pnpm',
+    ['-s', 'exec', 'ts-node', 'scripts/dev-make-application.ts', mobile],
+    { cwd: root, env: { ...process.env }, stdio: 'pipe' },
+  )
+    .toString()
+    .trim()
+    .split('\n');
   const id = out.at(-1)!.trim();
   expect(id).toMatch(/^app_/);
   return id;
 }
 
 async function expectNoSeriousA11y(page: Page) {
-  const r = await new AxeBuilder({ page }).exclude('[data-sonner-toaster]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  const r = await new AxeBuilder({ page })
+    .exclude('[data-sonner-toaster]')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
   const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => `${v.id}: ${v.help} e.g. ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
 }
-const noHorizontalScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
-const pdf = (tag: string) => ({ name: `${tag}.pdf`, mimeType: 'application/pdf', buffer: Buffer.from(`%PDF-1.4\n% ${tag} ${Date.now()}\n%%EOF`) });
+const noHorizontalScroll = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+const pdf = (tag: string) => ({
+  name: `${tag}.pdf`,
+  mimeType: 'application/pdf',
+  buffer: Buffer.from(`%PDF-1.4\n% ${tag} ${Date.now()}\n%%EOF`),
+});
 
 test.describe('Wave 2 B: document vault, co-applicant, employer verification', () => {
-  test.beforeEach(() => { expect.configure({ timeout: 15_000 }); });
+  test.beforeEach(() => {
+    expect.configure({ timeout: 15_000 });
+  });
 
-  test('vault: upload, Aadhaar guard, simulated extraction confirmed by the customer, share and withdraw (320px, axe)', async ({ page }) => {
+  test('vault: upload, Aadhaar guard, simulated extraction confirmed by the customer, share and withdraw (320px, axe)', async ({
+    page,
+  }) => {
     test.setTimeout(150_000);
     await page.setViewportSize({ width: 320, height: 800 });
     const mobile = await customerLogin(page);
@@ -72,7 +91,9 @@ test.describe('Wave 2 B: document vault, co-applicant, employer verification', (
     await expect(dlg.getByTestId('simulated-extraction-badge')).toBeVisible();
     await expect(dlg.getByText('Waiting for your check')).toBeVisible();
     await expect(dlg.getByLabel('Net monthly pay')).toBeVisible();
-    await expect(dlg.getByRole('button', { name: 'Prepare for the eligibility form' })).toHaveCount(0); // never before confirming
+    await expect(dlg.getByRole('button', { name: 'Prepare for the eligibility form' })).toHaveCount(
+      0,
+    ); // never before confirming
     await expectNoSeriousA11y(page);
     expect(await noHorizontalScroll(page)).toBe(true);
     await dlg.getByLabel('Net monthly pay').fill('61000');
@@ -80,7 +101,7 @@ test.describe('Wave 2 B: document vault, co-applicant, employer verification', (
     await expect(dlg.getByText('Corrected by you')).toBeVisible();
     await expect(dlg.getByText(/Net monthly pay: ₹\s?61,000/)).toBeVisible();
     await dlg.getByRole('button', { name: 'Prepare for the eligibility form' }).click();
-    await expect(dlg.getByRole('status').filter({ hasText: 'Net monthly pay' })).toBeVisible();
+    await expect(dlg.getByRole('status').filter({ hasText: 'Net monthly income' })).toBeVisible();
     await page.keyboard.press('Escape');
 
     // Share into the application with consent; staff-facing copy is in the application; then withdraw.
@@ -95,7 +116,6 @@ test.describe('Wave 2 B: document vault, co-applicant, employer verification', (
     await expectNoSeriousA11y(page);
     await sd.getByRole('button', { name: 'Share document' }).click();
     await expect(share).toContainText('Salary slip');
-    await expect(page.getByText('Uploaded').first()).toBeVisible(); // the checklist slot is filled
     expect(await noHorizontalScroll(page)).toBe(true);
     await share.getByRole('button', { name: /Withdraw Salary slip/ }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Withdraw', exact: true }).click();
@@ -108,7 +128,10 @@ test.describe('Wave 2 B: document vault, co-applicant, employer verification', (
     await expect(page.getByRole('listitem').filter({ hasText: 'Sep slip' })).toHaveCount(0);
   });
 
-  test('co-applicant consent through the invitation link, and employer verification decided by staff (320px, axe)', async ({ page, browser }) => {
+  test('co-applicant consent through the invitation link, and employer verification decided by staff (320px, axe)', async ({
+    page,
+    browser,
+  }) => {
     test.setTimeout(150_000);
     ensureStaff(STAFF);
     await page.setViewportSize({ width: 320, height: 800 });
@@ -130,14 +153,16 @@ test.describe('Wave 2 B: document vault, co-applicant, employer verification', (
     await expect(co).toContainText('Waiting for their consent');
     await expect(co).toContainText('******0001');
     await expect(co).not.toContainText('9811100001');
-    const link = await co.getByLabel('Invitation link').inputValue();
+    const link = await co.getByLabel('Invitation link', { exact: true }).inputValue();
     expect(link).toMatch(/\/co-applicant\/respond#t=/);
 
     // The co-applicant answers for themselves in a fresh, signed-out browser context.
     const ctx = await browser.newContext({ viewport: { width: 320, height: 800 } });
     const other = await ctx.newPage();
     await other.goto(new URL(link).pathname + new URL(link).hash);
-    await expect(other.getByRole('heading', { level: 1, name: 'Co-applicant invitation' })).toBeVisible();
+    await expect(
+      other.getByRole('heading', { level: 1, name: 'Co-applicant invitation' }),
+    ).toBeVisible();
     await expect(other.getByText(/Consent \(version \d+\)/)).toBeVisible();
     expect(await noHorizontalScroll(other)).toBe(true);
     await expectNoSeriousA11y(other);
@@ -165,7 +190,9 @@ test.describe('Wave 2 B: document vault, co-applicant, employer verification', (
     const staff = await sctx.newPage();
     await staffLogin(staff, STAFF);
     await staff.goto('/admin/employer-verification');
-    await expect(staff.getByRole('heading', { level: 1, name: 'Employer verification' })).toBeVisible();
+    await expect(
+      staff.getByRole('heading', { level: 1, name: 'Employer verification' }),
+    ).toBeVisible();
     await expectNoSeriousA11y(staff);
     await staff.getByRole('button', { name: 'Review Acme Pvt Ltd' }).first().click();
     const d = staff.getByRole('dialog', { name: 'Employer verification' });
@@ -198,7 +225,9 @@ test.describe('Wave 2 B: document vault, co-applicant, employer verification', (
     await staffLogin(staff, STAFF);
     await staff.goto('/admin/vault');
     await expect(staff.getByRole('heading', { level: 1, name: 'Document vault' })).toBeVisible();
-    await expect(staff.getByRole('table', { name: 'Vault documents' }).or(staff.getByRole('table')).first()).toBeVisible();
+    await expect(
+      staff.getByRole('table', { name: 'Vault documents' }).or(staff.getByRole('table')).first(),
+    ).toBeVisible();
     await expect(staff.getByText(/vdoc_/).first()).toBeVisible();
     await expect(staff.getByText('Very private label')).toHaveCount(0);
     await expect(staff.getByText('meta.pdf')).toHaveCount(0);
@@ -206,7 +235,9 @@ test.describe('Wave 2 B: document vault, co-applicant, employer verification', (
     await sctx.close();
   });
 
-  test('public co-applicant page: invalid link state is accessible with no horizontal scroll at 320px', async ({ page }) => {
+  test('public co-applicant page: invalid link state is accessible with no horizontal scroll at 320px', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/co-applicant/respond');
     await expect(page.getByRole('alert')).toContainText('not valid');

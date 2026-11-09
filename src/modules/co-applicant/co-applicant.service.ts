@@ -17,8 +17,11 @@ import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { OPEN_APP_STATUSES } from '../application-journey/journey.state';
 import { AuditService } from '../audit/audit.service';
 import { ConsentService } from '../consent/consent.service';
-import { currentConsentText } from '../consent/dev-consent';
-import { CO_APPLICANT_DEV_TEXT, CO_APPLICANT_PURPOSE } from '../vault/vault.consent';
+import {
+  CO_APPLICANT_DEV_TEXT,
+  CO_APPLICANT_PURPOSE,
+  consentTextOrRetry,
+} from '../vault/vault.consent';
 import {
   CONSENTED_STATUSES,
   combinedCoApplicantIncomeMinor,
@@ -310,7 +313,7 @@ export class CoApplicantService {
 
   async lookupInvite(token: string) {
     const row = await this.byToken(token);
-    const v = await currentConsentText(
+    const v = await consentTextOrRetry(
       this.consent,
       this.env,
       CO_APPLICANT_PURPOSE,
@@ -325,7 +328,7 @@ export class CoApplicantService {
 
   async respondToInvite(token: string, granted: boolean, version: number, ctx: Ctx) {
     const row = await this.byToken(token);
-    const cur = await currentConsentText(
+    const cur = await consentTextOrRetry(
       this.consent,
       this.env,
       CO_APPLICANT_PURPOSE,

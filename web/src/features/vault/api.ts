@@ -116,7 +116,7 @@ const co = (appId: string) => `/me/applications/${encodeURIComponent(appId)}/co-
 export const cq = { list: (appId: string) => ['co-applicants', appId] as const, hint: (appId: string) => ['co-applicants', appId, 'hint'] as const };
 export const listCoApplicants = (appId: string) => get<CoApplicant[]>(co(appId));
 export const addCoApplicant = (appId: string, b: CoApplicantInput) => post<CoApplicant>(co(appId), b);
-export const updateCoApplicant = (appId: string, id: string, b: Partial<Omit<CoApplicantInput, 'phone'>> & { email?: string | null; pan?: string | null; incomeBand?: string | null }) => patch<CoApplicant>(`${co(appId)}/${id}`, b);
+export const updateCoApplicant = (appId: string, id: string, b: { relation?: string; fullName?: string; email?: string | null; pan?: string | null; incomeBand?: string | null }) => patch<CoApplicant>(`${co(appId)}/${id}`, b);
 export const removeCoApplicant = (appId: string, id: string) => del(`${co(appId)}/${id}`);
 export const reinviteCoApplicant = (appId: string, id: string) => post<CoApplicant>(`${co(appId)}/${id}/reinvite`);
 export const getIncomeHint = (appId: string) => get<IncomeHint>(`${co(appId)}/income-hint`);

@@ -32,7 +32,7 @@ const FIELD_LABELS: Record<string, string> = {
   panNumber: 'PAN', fullName: 'Name', dobYear: 'Birth year', aadhaarLast4: 'Aadhaar, last 4 digits', state: 'State', pincode: 'Pincode', city: 'City',
   employerName: 'Employer', month: 'Month', grossMonthlyMinor: 'Gross monthly pay', netMonthlyMinor: 'Net monthly pay', accountLast4: 'Account, last 4 digits',
   bankName: 'Bank', periodFrom: 'Period from', periodTo: 'Period to', avgBalanceMinor: 'Average balance', assessmentYear: 'Assessment year',
-  grossTotalIncomeMinor: 'Gross total income', grossSalaryMinor: 'Gross salary',
+  netMonthlyIncomeMinor: 'Net monthly income', name: 'Name', grossTotalIncomeMinor: 'Gross total income', grossSalaryMinor: 'Gross salary',
 };
 export const fieldLabel = (n: string): string => FIELD_LABELS[n] ?? titleCase(n);
 
