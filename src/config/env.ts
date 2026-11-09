@@ -31,6 +31,15 @@ export const envSchema = z.object({
   JSON_BODY_LIMIT_KB: z.coerce.number().int().min(10).max(5000).default(200),
   /** Bearer token for GET /metrics. Unset => the endpoint does not exist (404). */
   METRICS_TOKEN: z.string().min(24).optional(),
+  /** Sentry-compatible DSN. Unset => error tracking is off (default). Events are PII-scrubbed before they leave the process. */
+  SENTRY_DSN: z
+    .string()
+    .url()
+    .refine((u) => u.startsWith('https://'), 'SENTRY_DSN must be https')
+    .optional(),
+  SENTRY_ENVIRONMENT: z.string().min(1).max(40).optional(),
+  /** Readiness details report DEGRADED when the oldest runnable job is older than this. */
+  HEALTH_JOB_BACKLOG_WARN_SECONDS: z.coerce.number().int().min(10).max(86_400).default(300),
   /** `simulator` is dev/test only (rejected in production). `msg91` needs the MSG91_* variables below. */
   SMS_PROVIDER: z.enum(['simulator', 'msg91']).default('simulator'),
   /** MSG91 API key. Secret: set from the secrets manager, or mount a file and use MSG91_AUTH_KEY_FILE instead. */

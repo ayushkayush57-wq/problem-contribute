@@ -16,7 +16,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { ArrayMaxSize, ArrayMinSize, ArrayUnique, IsArray, Matches } from 'class-validator';
 import type { Response } from 'express';
 import { CatalogEvents } from '../../common/hooks/hooks.module';
-import { TtlCache } from '../../common/utils/ttl-cache';
+import { CacheService, SharedTtlCache } from '../../infrastructure/cache/cache.service';
 import { APP_ENV } from '../../config/config.module';
 import { Env } from '../../config/env';
 import { Public } from '../../common/decorators/auth.decorators';
@@ -260,19 +260,21 @@ function publicAttributes(schema: unknown): PublicCategories['data'][number]['at
 export class CatalogQueries {
   // Public data is identical for every caller, so a few seconds of in-process caching is safe and removes most read load.
   // Product/compliance changes clear it immediately in this process; other instances converge within TTL.
-  private readonly listCache: TtlCache<{ data: ReturnType<typeof toPublic>[]; meta: object }>;
-  private readonly catCache: TtlCache<PublicCategories>;
-  private readonly slugCache: TtlCache<PublicProduct | null>;
+  private readonly listCache: SharedTtlCache<{ data: ReturnType<typeof toPublic>[]; meta: object }>;
+  private readonly catCache: SharedTtlCache<PublicCategories>;
+  private readonly slugCache: SharedTtlCache<PublicProduct | null>;
 
   constructor(
     private readonly prisma: PrismaService,
     private readonly settings: SettingsService,
     events: CatalogEvents,
     @Inject(APP_ENV) env: Env,
+    cache: CacheService,
   ) {
-    this.listCache = new TtlCache(env.CATALOG_CACHE_TTL_MS);
-    this.catCache = new TtlCache(env.CATALOG_CACHE_TTL_MS);
-    this.slugCache = new TtlCache(env.CATALOG_CACHE_TTL_MS);
+    // shared across instances when Redis is configured; per-process otherwise
+    this.listCache = cache.shared('catalog:list', env.CATALOG_CACHE_TTL_MS);
+    this.catCache = cache.shared('catalog:cat', env.CATALOG_CACHE_TTL_MS);
+    this.slugCache = cache.shared('catalog:slug', env.CATALOG_CACHE_TTL_MS);
     events.onChange(() => {
       this.listCache.clear();
       this.slugCache.clear();

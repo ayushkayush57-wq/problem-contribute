@@ -25,6 +25,7 @@ export const ADMIN_NAV: NavGroup[] = [
     { label: 'Privacy requests', to: '/admin/privacy-requests', perm: 'privacy:view' },
     { label: 'Advisor workbench', to: '/admin/advisor', perm: 'advisor:work' },
     { label: 'Fraud review', to: '/admin/fraud', perm: 'fraud:review' },
+    { label: 'Data erasure', to: '/admin/privacy/erasure', perm: 'erasure:run' },
   ] },
   { title: 'Growth', icon: Megaphone, items: [
     { label: 'Affiliates & influencers', to: '/admin/publishers', perm: 'publishers:view' },

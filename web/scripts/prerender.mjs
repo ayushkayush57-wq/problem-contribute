@@ -7,7 +7,7 @@
  * rendered DOM to `dist/<route>/index.html`. nginx then serves these files first (`try_files $uri $uri/index.html /index.html`),
  * so crawlers and first paint get complete HTML, and the SPA still boots normally on top (it re-renders; no hydration contract).
  *
- * Usage: node scripts/prerender.mjs --api http://127.0.0.1:3605 [--dist dist] [--limit 200] [--routes /,/lenders]
+ * Usage: node scripts/prerender.mjs --site https://www.example.com --api http://127.0.0.1:3605 [--dist dist] [--limit 200] [--routes /,/lenders]
  * Routes default to the API's sitemap.xml (paths without query strings) plus a few static hubs.
  * Exit code is non-zero if ANY route fails, so a CI build never ships a half-rendered set.
  */
@@ -20,6 +20,9 @@ const arg = (name, def) => { const i = process.argv.indexOf(`--${name}`); return
 const API = arg('api', 'http://127.0.0.1:3000').replace(/\/$/, '');
 const DIST = join(process.cwd(), arg('dist', 'dist'));
 const LIMIT = Number(arg('limit', '200'));
+// Public origin that canonical/og:url/hreflang must carry (the page builds them from window.location.origin, which here is a temporary local port).
+const SITE = (arg('site', process.env.PRERENDER_SITE_URL ?? '')).replace(/\/$/, '');
+if (!/^https?:\/\/[^/]+$/.test(SITE)) { console.error('Set --site https://your.domain (or PRERENDER_SITE_URL): canonical URLs must not point at the temporary prerender server.'); process.exit(2); }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 
 const exists = (p) => stat(p).then((s) => s.isFile()).catch(() => false);
@@ -56,7 +59,7 @@ async function routesFromSitemap() {
 const only = arg('routes', '');
 const srv = await startServer();
 const origin = `http://127.0.0.1:${srv.address().port}`;
-const routes = [...new Set(only ? only.split(',') : ['/', '/loans', '/calculators', '/rates', ...(await routesFromSitemap())])].slice(0, LIMIT);
+const routes = [...new Set(only ? only.split(',') : ['/', '/loans', '/calculators', '/rates', '/lenders', '/glossary', '/learn', ...(await routesFromSitemap())])].slice(0, LIMIT);
 const browser = await chromium.launch();
 let failed = 0;
 const t0 = Date.now();
@@ -69,9 +72,19 @@ for (const route of routes) {
     await page.waitForFunction(() => !document.querySelector('main [aria-busy="true"]') && !document.querySelector('main .skeleton'), null, { timeout: 15_000 });
     const notFound = await page.evaluate(() => /not found|could not find/i.test(document.querySelector('main h1')?.textContent ?? '') || document.title.toLowerCase().includes('not found'));
     if (notFound) throw new Error('rendered a not-found state');
+    // The static shell has its own <title>; Helmet adds the page's. Keep exactly one (the page's) so crawlers never see two.
+    await page.evaluate(() => {
+      const titles = [...document.head.querySelectorAll('title')];
+      if (titles.length > 1) {
+        const shell = titles.find((t) => t.textContent === 'Fincaploan — Simple. Secure. Your Loan.');
+        if (shell && titles.some((t) => t !== shell)) shell.remove();
+        else titles.slice(1).forEach((t) => t.remove());
+      }
+    });
     // Strip the cookie dialog so the static HTML never claims a consent choice has been shown or made.
     await page.evaluate(() => document.querySelector('[role="dialog"][aria-labelledby="cc-title"]')?.remove());
-    const html = '<!doctype html>\n' + (await page.evaluate(() => document.documentElement.outerHTML));
+    // Vite's lazy-chunk preloads are injected with absolute URLs of the temporary prerender origin; make every one root-relative.
+    const html = ('<!doctype html>\n' + (await page.evaluate(() => document.documentElement.outerHTML))).split(`${origin}/assets/`).join('/assets/').split(origin).join(SITE);
     const out = join(DIST, route === '/' ? 'index.html' : join(route, 'index.html'));
     if (route === '/') await writeFile(join(DIST, 'index.prerendered.html'), html); // keep index.html as the SPA shell for fallback
     else { await mkdir(dirname(out), { recursive: true }); await writeFile(out, html); }

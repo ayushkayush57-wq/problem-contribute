@@ -165,6 +165,56 @@ export class RetentionService implements OnModuleInit {
             c,
           ),
       },
+      // Wave 2 (agent D): expired customer-facing working data. Offers and chat messages are append-only; run() sets the purge flag.
+      {
+        key: 'application_drafts_expired',
+        days: 0,
+        count: (c) => p.loanApplicationDraft.count({ where: { expiresAt: { lt: c } } }),
+        purge: (c, tx) =>
+          tx.$executeRawUnsafe(
+            `DELETE FROM loan_application_drafts WHERE id IN (SELECT id FROM loan_application_drafts WHERE expires_at < $1 LIMIT ${BATCH})`,
+            c,
+          ),
+      },
+      {
+        key: 'eligibility_requests_expired',
+        days: 0,
+        count: (c) => p.eligibilityRequest.count({ where: { expiresAt: { lt: c } } }),
+        purge: async (c, tx) => {
+          // A request a live draft still points at (via its offer) is kept until the draft itself expires.
+          const free = `SELECT r.id FROM eligibility_requests r WHERE r.expires_at < $1 AND NOT EXISTS (SELECT 1 FROM loan_application_drafts d JOIN eligibility_offers o ON o.id = d.offer_id WHERE o.request_id = r.id) LIMIT ${BATCH}`;
+          await tx.$executeRawUnsafe(
+            `DELETE FROM eligibility_offers WHERE request_id IN (${free})`,
+            c,
+          );
+          return tx.$executeRawUnsafe(`DELETE FROM eligibility_requests WHERE id IN (${free})`, c);
+        },
+      },
+      {
+        key: 'insurance_quote_requests_expired',
+        days: 0,
+        count: (c) => p.insuranceQuoteRequest.count({ where: { expiresAt: { lt: c } } }),
+        purge: (c, tx) =>
+          tx.$executeRawUnsafe(
+            `DELETE FROM insurance_quote_requests WHERE id IN (SELECT id FROM insurance_quote_requests WHERE expires_at < $1 LIMIT ${BATCH})`,
+            c,
+          ),
+      },
+      {
+        key: 'chat_sessions_expired',
+        days: 0,
+        count: (c) => p.chatSession.count({ where: { expiresAt: { lt: c } } }),
+        purge: async (c, tx) => {
+          await tx.$executeRawUnsafe(
+            `DELETE FROM chat_messages WHERE session_id IN (SELECT id FROM chat_sessions WHERE expires_at < $1 LIMIT ${BATCH})`,
+            c,
+          );
+          return tx.$executeRawUnsafe(
+            `DELETE FROM chat_sessions WHERE id IN (SELECT id FROM chat_sessions WHERE expires_at < $1 LIMIT ${BATCH})`,
+            c,
+          );
+        },
+      },
     ];
   }
 

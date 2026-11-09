@@ -13,6 +13,7 @@ import { publicId } from '../../common/utils/ids';
 import { APP_ENV } from '../../config/config.module';
 import { Env } from '../../config/env';
 import { Prisma } from '../../generated/prisma/client';
+import { CacheService } from '../../infrastructure/cache/cache.service';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { priceFor } from '../../integrations/insurance-quotes/pricing';
 import {
@@ -114,7 +115,6 @@ interface StoredBreakdown {
 @Injectable()
 export class InsuranceQuotesService {
   private readonly log = new Logger('InsuranceQuotes');
-  private readonly cache = new Map<string, { at: number; outcome: AdapterOutcome }>();
   private readonly inflight = new Set<Promise<void>>();
 
   constructor(
@@ -126,6 +126,7 @@ export class InsuranceQuotesService {
     private readonly registry: QuoteAdapterRegistry,
     @Inject(VEHICLE_LOOKUP_PORT) private readonly vehicles: VehicleLookupPort,
     @Inject(APP_ENV) private readonly env: Env,
+    private readonly cache: CacheService,
   ) {}
 
   /** Resolves when every background fan-out started so far has finished (graceful shutdown and tests). */
@@ -343,8 +344,8 @@ export class InsuranceQuotesService {
     const cacheKey = `${hash}|${run.ctx.partnerId}|${run.adapter.key}`;
     const ttl = this.env.QUOTE_CACHE_TTL_SECONDS * 1000;
     let outcome: AdapterOutcome | undefined;
-    const hit = this.cache.get(cacheKey);
-    if (ttl > 0 && hit && Date.now() - hit.at < ttl) outcome = hit.outcome;
+    // shared across API instances when Redis is configured, per-process otherwise (see CacheService)
+    if (ttl > 0) outcome = await this.cache.getJson<AdapterOutcome>(`quote:${cacheKey}`);
     try {
       if (!outcome) {
         outcome = await this.callWithDeadline(
@@ -353,10 +354,7 @@ export class InsuranceQuotesService {
           run,
           `${requestId}:${run.ctx.partnerId}`,
         );
-        if (ttl > 0) {
-          if (this.cache.size > 500) this.cache.clear();
-          this.cache.set(cacheKey, { at: Date.now(), outcome });
-        }
+        if (ttl > 0) await this.cache.setJson(`quote:${cacheKey}`, outcome, ttl);
       }
       await this.persistOutcome(requestId, vertical, run, outcome);
     } catch (e) {

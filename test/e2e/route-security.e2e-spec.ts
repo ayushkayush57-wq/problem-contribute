@@ -64,6 +64,7 @@ describe('route security inventory (e2e)', () => {
         'POST /api/v1/insurance/vehicle-lookup',
         'GET /api/v1/health/live',
         'GET /api/v1/health/ready',
+        'GET /api/v1/health/details',
         'GET /api/v1/media/:id',
         'GET /api/v1/partner/api/v1/leads',
         'GET /api/v1/portal/terms',

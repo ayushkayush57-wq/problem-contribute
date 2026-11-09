@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { currentRequestId } from '../common/request-context';
 import { BadGatewayException, Logger, ServiceUnavailableException } from '@nestjs/common';
 
 /**
@@ -56,6 +57,8 @@ export class VendorHttp {
           accept: 'application/json',
           ...(body === undefined ? {} : { 'content-type': 'application/json' }),
           ...(idempotencyKey ? { 'idempotency-key': idempotencyKey } : {}),
+          // lets the vendor's logs be matched with ours; the id is random, carries no personal data
+          ...(currentRequestId() ? { 'x-request-id': currentRequestId()! } : {}),
         },
         body: body === undefined ? undefined : JSON.stringify(body),
         signal: AbortSignal.timeout(this.timeoutMs),
