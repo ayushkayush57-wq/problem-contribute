@@ -40,4 +40,19 @@ See `docs/runbook.md`. Added: `GET /api/v1/health/details` (token), queue-depth 
 
 ## 4. Pre-render
 
-See the section at the end of this file for the measured results.
+Run end to end on 2026-11-08/09 against a seeded dev stack (API 3624). Command: `PRERENDER_SITE_URL=https://www.example.com PRERENDER_API=http://127.0.0.1:3000 pnpm build:prerender` (build, then `scripts/prerender.mjs`). nginx already serves `/index.prerendered.html` for `/` and `try_files $uri $uri/index.html /index.html` elsewhere, so `/admin`, `/account`, unknown routes and every route that was not rendered get the SPA shell.
+
+What the first real run found and what was fixed (the spike had never been executed):
+1. Canonical, `og:url` and hreflang URLs carried the temporary local prerender origin (`http://127.0.0.1:<port>`), which would have shipped wrong canonicals to Google. The script now requires `--site`/`PRERENDER_SITE_URL` and rewrites the origin (refuses to run without it).
+2. Vite's lazy-chunk `modulepreload` links were absolute to that origin and failed in browsers (`ERR_CONNECTION_REFUSED`); now root-relative.
+3. Two `<title>` tags (shell + page); now one.
+4. Hubs `/lenders`, `/glossary`, `/learn` were not in the default list when the sitemap was long; added.
+Result: 60/60 routes (home, `/loans`, `/calculators`, `/rates`, `/lenders`, `/glossary`, `/learn`, product pages, sitemap paths up to the limit) in about 73 s, zero failures after fixes; the first run rendered 59/60 in 291 s on a machine at load average 400+.
+
+Measured with `scripts/measure-prerender.mjs` (Chromium via Playwright, same `dist/` served both ways by `serve-dist.mjs`, local, unthrottled, a heavily loaded host so absolute times are noisy):
+| | words in raw HTML | h1 in raw HTML | FCP (home, /loans, /lenders, /glossary, /learn) | console errors while SPA boots over static HTML |
+|---|---|---|---|---|
+| SPA only | 6 | no | 336-508 ms | none |
+| pre-rendered | 266-1182 | yes | 180-472 ms | none (after fix 2) |
+Lighthouse was NOT measured: it is not installed here and there is no network to fetch it, so no SEO/performance/a11y scores are claimed. The crawler-visible change (no content, title and h1 without JS versus full content, one title, correct canonical, JSON-LD) is verified directly. The SPA replaces the markup with `createRoot` (React Router logs a `HydrateFallback` warning); there is no hydration, so no mismatch is possible, and a brief re-render is expected. An existing e2e a11y/crawl run against the pre-rendered build was not done.
+Still open: pre-rendered HTML is a snapshot (re-run after catalogue/CMS publishes, schedule in CI); it is not enabled in the Docker image by default.
