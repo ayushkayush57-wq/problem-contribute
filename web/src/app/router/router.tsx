@@ -19,6 +19,8 @@ import { adminRoutes as complaintAdminRoutes } from '@/features/complaints/route
 import { routes as retentionAdminRoutes } from '@/features/admin-retention/routes';
 import { routes as chatbotAdminRoutes } from '@/features/admin-chatbot/routes';
 import { routes as privacyAdminRoutes } from '@/features/admin-privacy/routes';
+import { publicRoutes as vaultPublicRoutes } from '@/features/vault/routes';
+import { routes as vaultAdminRoutes } from '@/features/admin-vault/routes';
 
 const AdminLogin = lazy(() => import('@/features/auth/AdminLogin'));
 const AdminLayout = lazy(() => import('@/app/layouts/AdminLayout').then((m) => ({ default: m.AdminLayout })));
@@ -27,11 +29,11 @@ const S = (n: React.ReactNode) => <Suspense fallback={<PageSpinner />}>{n}</Susp
 
 /** Each feature area owns a `routes.tsx` that exports RouteObject[] (lazy pages). Admin/portal/account trees are mounted under their own layout + guard here. */
 const routes: RouteObject[] = [
-  { element: <PublicLayout />, children: [...publicRoutes, ...journeyRoutes] },
+  { element: <PublicLayout />, children: [...publicRoutes, ...journeyRoutes, ...vaultPublicRoutes] },
   { path: '/admin/login', element: S(<AdminLogin />) },
   {
     path: '/admin', element: <RequireAuth types={['STAFF']} />,
-    children: [{ element: S(<AdminLayout />), children: [...catalogRoutes, ...crmRoutes, ...growthRoutes, ...partnerOpsRoutes, ...analyticsRoutes, ...seoAdminRoutes, ...eligibilityAdminRoutes, ...complaintAdminRoutes, ...retentionAdminRoutes, ...chatbotAdminRoutes, ...privacyAdminRoutes] }],
+    children: [{ element: S(<AdminLayout />), children: [...catalogRoutes, ...crmRoutes, ...growthRoutes, ...partnerOpsRoutes, ...analyticsRoutes, ...seoAdminRoutes, ...eligibilityAdminRoutes, ...complaintAdminRoutes, ...retentionAdminRoutes, ...chatbotAdminRoutes, ...privacyAdminRoutes, ...vaultAdminRoutes] }],
   },
   ...portalRoutes,
   ...partnerPortalRoutes,

@@ -141,6 +141,11 @@ export const envSchema = z.object({
   CHATBOT_INPUT_USD_PER_MTOK: z.coerce.number().min(0).default(0),
   CHATBOT_OUTPUT_USD_PER_MTOK: z.coerce.number().min(0).default(0),
   CHATBOT_DAILY_COST_LIMIT_USD: z.coerce.number().min(0).default(0),
+  /** Document OCR / extraction (document vault). `simulator` is dev/test only. */
+  OCR_PROVIDER: z.enum(['simulator', 'http_generic']).default('simulator'),
+  OCR_BASE_URL: z.string().url().optional(),
+  OCR_API_KEY: z.string().min(16).optional(),
+  OCR_API_KEY_FILE: z.string().min(1).optional(),
   VENDOR_HTTP_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60_000).default(8000),
   /** HMAC secret for inbound KYC/e-sign/mandate/AA vendor webhooks (`x-signature: t=..,v1=..`). Unset: only dev/test uses a built-in dev secret. */
   KYC_WEBHOOK_SECRET: z.string().min(24).optional(),
@@ -263,6 +268,7 @@ export function validateEnv(input: Record<string, unknown>): Env {
       env.MANDATE_API_KEY,
       env.MANDATE_API_KEY_FILE,
     ],
+    ['OCR', env.OCR_PROVIDER, env.OCR_BASE_URL, env.OCR_API_KEY, env.OCR_API_KEY_FILE],
   ] as const) {
     if (provider === 'http_generic') {
       if (!base) vendorProblems.push(`${name}_PROVIDER=http_generic needs ${name}_BASE_URL`);

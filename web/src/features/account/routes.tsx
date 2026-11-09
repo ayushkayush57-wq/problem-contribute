@@ -32,6 +32,7 @@ export const routes: RouteObject[] = [
         ...complaintRoutes,
         { path: 'policies', lazy: () => import('@/features/retention/PoliciesPage').then((m) => ({ Component: m.default })) },
         { path: 'loans', lazy: () => import('@/features/retention/LoansPage').then((m) => ({ Component: m.default })) },
+        { path: 'vault', lazy: () => import('@/features/vault/VaultPage').then((m) => ({ Component: m.default })) },
       ],
     }],
   },

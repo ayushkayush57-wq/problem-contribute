@@ -58,6 +58,10 @@ import { InsuranceQuotesModule } from './modules/insurance-quotes/insurance-quot
 import { LockerModule } from './modules/locker/locker.module';
 import { AdvisorModule } from './modules/advisor/advisor.module';
 import { FraudModule } from './modules/fraud/fraud.module';
+import { OcrModule } from './integrations/ocr/ocr.module';
+import { VaultModule } from './modules/vault/vault.module';
+import { CoApplicantModule } from './modules/co-applicant/co-applicant.module';
+import { EmployerVerificationModule } from './modules/employer-verification/employer-verification.module';
 import { VendorPortsModule } from './integrations/vendor-ports.module';
 import { CreditModule } from './modules/credit/credit.module';
 import { ErasureModule } from './modules/erasure/erasure.module';
@@ -165,6 +169,10 @@ import { ChatbotModule } from './modules/chatbot/chatbot.module';
     LlmModule,
     ChatbotModule,
     ErasureModule,
+    OcrModule,
+    VaultModule,
+    CoApplicantModule,
+    EmployerVerificationModule,
   ],
   // order matters: throttle -> authenticate -> authorize
   providers: [

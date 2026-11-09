@@ -15,6 +15,7 @@ import { canCancel, isClosed, validateUpload } from '../logic';
 import type { ApplicationTracker, ChecklistDoc } from '../types-cx';
 import { ListSkeleton, Page } from './common';
 import { ApplicationDocuments } from './ApplicationDocuments';
+import VaultShareSection from '@/features/vault/VaultShareSection';
 
 const DONE = new Set(['COMPLETED', 'DISBURSED', 'POLICY_ISSUED', 'APPROVED']);
 const BAD = new Set(['REJECTED', 'CANCELLED', 'EXPIRED']);
@@ -107,6 +108,7 @@ export default function ApplicationDetail() {
           </Card>
 
           <ApplicationDocuments applicationId={a.id} />
+          <VaultShareSection appId={a.id} closed={closed} />
 
           <Card className="p-5"><h2 className="mb-3 font-bold text-navy">Timeline</h2><Timeline entries={a.timeline} /></Card>
         </div>

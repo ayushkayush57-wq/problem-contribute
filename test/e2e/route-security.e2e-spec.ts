@@ -127,6 +127,9 @@ describe('route security inventory (e2e)', () => {
         'POST /api/v1/chat/sessions/:id/feedback',
         'POST /api/v1/chat/sessions/:id/escalate',
         'DELETE /api/v1/chat/sessions/:id',
+        // co-applicant invitation: the single-use invite token in the body is the authorisation
+        'POST /api/v1/co-applicant-invites/lookup',
+        'POST /api/v1/co-applicant-invites/respond',
       ].sort(),
     );
   });

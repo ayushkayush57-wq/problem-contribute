@@ -38,6 +38,7 @@ import {
 } from '../../integrations/kyc/kyc.ports';
 
 import { LLM_PORT, LlmPort } from '../../integrations/llm/llm.port';
+import { OCR_PORT, OcrPort } from '../../integrations/ocr/ocr.port';
 
 export type Health = 'HEALTHY' | 'DEGRADED' | 'DOWN' | 'IDLE' | 'DISABLED';
 
@@ -64,6 +65,7 @@ export class OpsService {
     @Inject(ESIGN_PORT) private readonly esign: ESignPort,
     @Inject(MANDATE_PORT) private readonly mandate: MandatePort,
     @Inject(LLM_PORT) private readonly llm: LlmPort,
+    @Inject(OCR_PORT) private readonly ocr: OcrPort,
   ) {}
 
   /** Health per partner integration from the last 24h of real delivery outcomes. */
@@ -202,6 +204,7 @@ export class OpsService {
           ['account-aggregator', this.aggregator],
           ['e-sign', this.esign],
           ['e-mandate', this.mandate],
+          ['document-ocr', this.ocr],
         ] as const
       ).map(([kind, p]) => ({ kind, provider: p.provider, simulator: p.isSimulator })),
       { kind: 'chatbot-llm', provider: this.llm.provider, simulator: this.llm.isSimulator },
