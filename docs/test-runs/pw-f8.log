@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [desktop] › e2e/wb-vault.spec.ts:45:3 › Wave 2 B: document vault, co-applicant, employer verification › vault: upload, Aadhaar guard, simulated extraction confirmed by the customer, share and withdraw (320px, axe) (34.4s)
+  ✓  2 [desktop] › e2e/wb-vault.spec.ts:131:3 › Wave 2 B: document vault, co-applicant, employer verification › co-applicant consent through the invitation link, and employer verification decided by staff (320px, axe) (59.5s)
+  ✓  3 [desktop] › e2e/wb-vault.spec.ts:212:3 › Wave 2 B: document vault, co-applicant, employer verification › admin vault page shows metadata only (27.8s)
+  ✓  4 [desktop] › e2e/wb-vault.spec.ts:238:3 › Wave 2 B: document vault, co-applicant, employer verification › public co-applicant page: invalid link state is accessible with no horizontal scroll at 320px (2.1s)
+
+  4 passed (3.3m)

@@ -3,7 +3,7 @@ import { crawl } from './crawl';
 
 test('public routes render at phone, tablet and desktop widths', async ({ page }) => {
   test.setTimeout(240_000);
-  await page.addInitScript(() => { try { localStorage.setItem('fp_cookie_choice', 'rejected'); } catch { /* ignore */ } });
+  await page.addInitScript(() => { try { localStorage.setItem('fin_cookie_choice', 'rejected'); } catch { /* ignore */ } });
   await crawl(page, 'public', [
     { path: '/', name: 'home', expect: /Find the loan/i },
     { path: '/loans', name: 'loans', expect: /Instant Personal Loan/ },

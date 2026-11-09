@@ -443,7 +443,7 @@ export class LeadsService implements OnModuleInit {
             lastError: true,
           },
         },
-        application: { select: { publicId: true, reference: true, status: true } },
+        application: { select: { id: true, publicId: true, reference: true, status: true } },
       },
     });
     if (!l) throw new NotFoundException(); // same answer for "missing" and "not yours": no existence leak

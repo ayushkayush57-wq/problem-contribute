@@ -46,7 +46,7 @@ function Inner({ id, initial }: { id?: string; initial: CampaignFormValues }) {
     <>
       <PageHeader title={id ? 'Edit campaign' : 'New campaign'} breadcrumbs={[{ label: 'Campaigns', to: '/admin/campaigns' }, { label: id ? 'Edit' : 'New' }]} description="Campaigns are created as drafts. Products, landing pages and compliance notes are needed before submitting for approval." />
       <form onSubmit={submit} noValidate className="space-y-5">
-        <Card className="grid gap-4 p-5 sm:grid-cols-2">
+        <Card className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
           <TextField label="Code" required disabled={mode === 'edit'} hint="Immutable. Uppercase letters, digits, - and _." {...register('code')} error={err('code')} />
           <TextField label="Name" required {...register('name')} error={err('name')} />
           <TextField label="Starts at" type="datetime-local" required {...register('startsAt')} error={err('startsAt')} />
@@ -56,7 +56,7 @@ function Inner({ id, initial }: { id?: string; initial: CampaignFormValues }) {
           <TextField label="Audience" disabled={mode === 'edit'} hint={mode === 'edit' ? 'Cannot be changed after creation.' : undefined} {...register('audience')} error={err('audience')} />
           <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" {...register('requiresContentApproval')} className="size-4" />Publishers need approved content before they can generate links</label>
         </Card>
-        <Card className="grid gap-4 p-5 sm:grid-cols-2">
+        <Card className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
           <h2 className="font-bold sm:col-span-2">Attribution and caps</h2>
           <SelectField label="Attribution model" {...register('attributionModel')} options={[{ value: 'LAST_TOUCH', label: 'Last touch' }, { value: 'FIRST_TOUCH', label: 'First touch' }]} />
           <TextField label="Attribution window (days)" inputMode="numeric" hint="1 to 365" {...register('attributionWindowDays')} error={err('attributionWindowDays')} />

@@ -14,12 +14,14 @@ let A: Api; let B: Api; let world: World;
 const tag = uniq();
 
 test.beforeAll(async ({ browser }) => {
+  test.setTimeout(900_000); // maker-checker world set-up is slow
   A = await staffApi(browser, STAFF); B = await staffApi(browser, STAFF2);
   world = await buildWorld(A, B, `wc${tag}`);
 });
 
 async function noSeriousA11y(page: Page, label: string) {
-  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  const r = await new AxeBuilder({ page }).exclude('[data-sonner-toaster]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => `${label} ${v.id}: ${v.help} e.g. ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
 }
@@ -52,7 +54,7 @@ test('customer: policy locker add, details with claim help, mute, reminder rules
   await expect(dlg).toBeHidden();
 
   const card = page.getByRole('listitem').filter({ hasText: 'Sample Health Insurer' });
-  await expect(card.getByText('****7788')).toBeVisible();
+  await expect(card.getByText('· Health · ****7788')).toBeVisible();
   await expect(card.getByText('Added by you')).toBeVisible();
   await expect(card.getByText(/Ends in (19|20|21) days/)).toBeVisible();
   await noSeriousA11y(page, '/account/policies (list)');
@@ -72,7 +74,7 @@ test('customer: policy locker add, details with claim help, mute, reminder rules
   await card.getByRole('button', { name: /Reminders muted/ }).click();
   await expect(card.getByRole('button', { name: /Mute reminders/ })).toBeVisible();
 
-  const rule = page.getByRole('group', { name: 'Policy renewal' });
+  const rule = page.getByRole('group', { name: 'Policy renewal', exact: true });
   await rule.getByLabel('Days before').fill('45, 10');
   await rule.getByLabel('Email').check();
   await rule.getByRole('button', { name: /^Save/ }).click();
@@ -107,7 +109,7 @@ test('customer: loan tracker add with validation, EMI reminders section; a11y an
   await expect(card.getByText('Added by you')).toBeVisible();
   await expect(card.getByText(/on day 31/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'EMI reminders' })).toBeVisible();
-  await expect(page.getByRole('group', { name: 'EMI due' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'EMI due', exact: true })).toBeVisible();
   await noSeriousA11y(page, '/account/loans (list)');
   await noHorizontalOverflow(page);
 

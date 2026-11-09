@@ -28,7 +28,7 @@ function RoleForm({ role, perms, onClose }: { role?: Role; perms: Permission[]; 
       <p className="text-xs text-muted">{sel.size} permissions. You can only grant permissions you hold; others are disabled. You may be asked for your authenticator code.</p>
       <div className="space-y-3">{groups.map(([g, ps]) => (
         <fieldset key={g} className="rounded-xl border border-line p-2"><legend className="px-1 text-xs font-bold uppercase text-muted">{g}</legend>
-          <div className="grid gap-1 sm:grid-cols-2">{ps.map((p) => <label key={p.key} title={p.description} className="flex items-center gap-2 text-xs"><input type="checkbox" className="size-4" disabled={!can(p.key) && !sel.has(p.key)} checked={sel.has(p.key)} onChange={() => toggle(p.key)} />{p.key}</label>)}</div></fieldset>))}</div>
+          <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">{ps.map((p) => <label key={p.key} title={p.description} className="flex items-center gap-2 text-xs"><input type="checkbox" className="size-4" disabled={!can(p.key) && !sel.has(p.key)} checked={sel.has(p.key)} onChange={() => toggle(p.key)} />{p.key}</label>)}</div></fieldset>))}</div>
       <div className="sticky bottom-0 flex justify-end gap-2 bg-surface py-2"><Button type="button" variant="ghost" onClick={onClose}>Cancel</Button><Button type="submit" loading={m.isPending} disabled={bad}>Save role</Button></div>
     </form>
   );
@@ -46,7 +46,7 @@ export default function RolesPage() {
       <PageHeader title="Roles & permissions" description="System roles are read-only. A role cannot be deleted while it is assigned to anyone." actions={<Can perm="roles:manage"><Button onClick={() => setEdit({})} disabled={!perms.data}>New role</Button></Can>} />
       <div className="space-y-6">
         <Section title="Roles"><QueryBoundary q={roles} rows={5}>{(rs) => (
-          <ul className="grid gap-3 md:grid-cols-2">{rs.map((r) => (
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">{rs.map((r) => (
             <li key={r.id} className="rounded-xl border border-line p-3 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2"><span className="font-semibold">{r.name} <span className="font-mono text-xs font-normal text-muted">{r.key}</span></span>{r.isSystem && <Badge>System</Badge>}</div>
               <p className="mt-1 text-xs text-muted">{r.permissions.includes('*') ? 'All permissions' : `${r.permissions.length} permissions`}</p>

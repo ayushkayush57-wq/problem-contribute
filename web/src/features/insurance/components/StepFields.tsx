@@ -37,7 +37,7 @@ export function StepFields({ fields, values, errors, onChange, vertical }: Props
               <fieldset key={f.name}>
                 <legend className="mb-1.5 text-sm font-medium text-navy">{f.label}</legend>
                 {f.hint && <p className="mb-2 text-xs text-muted">{f.hint}</p>}
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {f.options.map((o) => (
                     <label key={o.value} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-line px-3.5 text-sm">
                       <input type="checkbox" checked={cur.includes(o.value)} onChange={(e) => onChange({ [f.name]: e.target.checked ? [...cur, o.value] : cur.filter((x) => x !== o.value) })} />{o.label}
@@ -69,7 +69,7 @@ function MembersEditor({ members, errors, onChange }: { members: Member[]; error
       {members.map((m, i) => (
         <fieldset key={i} className="rounded-xl border border-line p-3">
           <legend className="px-1 text-sm font-semibold text-navy">Member {i + 1}</legend>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <SelectField label="Relation" options={RELATIONS} value={m.relation} onChange={(e) => set(i, { relation: e.target.value })} />
             <TextField label="Age (years)" inputMode="numeric" maxLength={2} required value={m.age} error={errors[`members.${i}.age`]} onChange={(e) => set(i, { age: e.target.value.replace(/\D/g, '') })} />
             <SelectField label="Gender" placeholder="Select" options={[{ value: 'M', label: 'Male' }, { value: 'F', label: 'Female' }, { value: 'O', label: 'Other' }]} value={m.gender} error={errors[`members.${i}.gender`]} onChange={(e) => set(i, { gender: e.target.value })} />
@@ -87,7 +87,7 @@ function PedEditor({ members, onChange }: { members: Member[]; onChange: (m: Mem
       {members.map((m, i) => (
         <fieldset key={i} className="rounded-xl border border-line p-3">
           <legend className="px-1 text-sm font-semibold text-navy">{RELATIONS.find((r) => r.value === m.relation)?.label ?? m.relation}, {m.age} years</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {PED_OPTIONS.map((o) => (
               <label key={o.value} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-line px-3 text-sm">
                 <input type="checkbox" checked={m.preExisting.includes(o.value)}

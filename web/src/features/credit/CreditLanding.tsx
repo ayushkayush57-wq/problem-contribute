@@ -27,7 +27,7 @@ export default function CreditLanding() {
 
       <section aria-labelledby="how" className="mt-10">
         <h2 id="how" className="text-xl font-bold">How it works</h2>
-        <ol className="mt-3 grid gap-3 sm:grid-cols-3">
+        <ol className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {[
             [ShieldCheck, '1. Verify your mobile', 'Sign in with a one-time code sent to your phone.'],
             [Lock, '2. Give consent', 'Read the consent text and agree, or decline. Nothing is fetched until you agree. Withdraw any time.'],

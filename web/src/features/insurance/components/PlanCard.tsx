@@ -64,7 +64,7 @@ export function PlanCard({ quote: q, vertical, addOns, onToggleAddOn, compared, 
       {q.premium.riders.length > 0 && (
         <fieldset className="mt-4 rounded-xl border border-line p-3">
           <legend className="px-1 text-sm font-semibold text-navy">Add-ons (price updates)</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {q.premium.riders.map((r) => (
               <label key={r.key} className="flex min-h-11 cursor-pointer items-start gap-2 rounded-lg px-1 py-1.5 text-sm">
                 <input type="checkbox" className="mt-0.5" checked={addOns.has(r.key)} disabled={expired} onChange={() => onToggleAddOn(r.key)} />

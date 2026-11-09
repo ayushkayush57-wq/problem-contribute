@@ -1,0 +1,26 @@
+
+Running 21 tests using 1 worker
+
+  ✓   1 [desktop] › e2e/e9-e10.spec.ts:27:1 › setup: seed glossary, city coverage, a published article with a Hindi translation (22.2s)
+  ✓   2 [desktop] › e2e/e9-e10.spec.ts:51:1 › calculators hub groups the tools and links the rate tracker (3.0s)
+  ✓   3 [desktop] › e2e/e9-e10.spec.ts:61:1 › part-payment calculator: server result, shareable URL, copy link and print controls (5.2s)
+  ✓   4 [desktop] › e2e/e9-e10.spec.ts:85:1 › loan comparison: optional third loan, table and chart; tax benefit shows the configured year (7.0s)
+  ✓   5 [desktop] › e2e/e9-e10.spec.ts:102:3 › calculator foreclosure renders a server result without overflow at 320px (3.3s)
+  ✓   6 [desktop] › e2e/e9-e10.spec.ts:102:3 › calculator home-loan-eligibility renders a server result without overflow at 320px (3.2s)
+  ✓   7 [desktop] › e2e/e9-e10.spec.ts:102:3 › calculator debt-consolidation renders a server result without overflow at 320px (3.2s)
+  ✓   8 [desktop] › e2e/e9-e10.spec.ts:102:3 › calculator emi-vs-rent renders a server result without overflow at 320px (4.3s)
+  ✓   9 [desktop] › e2e/e9-e10.spec.ts:102:3 › calculator step-up-emi renders a server result without overflow at 320px (3.6s)
+  ✓  10 [desktop] › e2e/e9-e10.spec.ts:102:3 › calculator health-cover renders a server result without overflow at 320px (3.4s)
+  ✓  11 [desktop] › e2e/e9-e10.spec.ts:102:3 › calculator hlv renders a server result without overflow at 320px (3.5s)
+  ✓  12 [desktop] › e2e/e9-e10.spec.ts:102:3 › calculator motor-idv renders a server result without overflow at 320px (3.4s)
+  ✓  13 [desktop] › e2e/e9-e10.spec.ts:102:3 › calculator gst-fee renders a server result without overflow at 320px (3.3s)
+  ✓  14 [desktop] › e2e/e9-e10.spec.ts:112:1 › language switcher: Hindi chrome, persisted, html lang, hreflang; CMS translation overlay (3.8s)
+  ✓  15 [desktop] › e2e/e9-e10.spec.ts:138:1 › learn hub filters by category and author using CMS facets (2.8s)
+  ✓  16 [desktop] › e2e/e9-e10.spec.ts:151:1 › lender pages: index, profile with rates/eligibility/contact, truthful structured data (4.9s)
+  ✓  17 [desktop] › e2e/e9-e10.spec.ts:176:1 › city page: indexable when >= 2 products serve the city, 404 state otherwise; lender comparison page (5.3s)
+  ✓  18 [desktop] › e2e/e9-e10.spec.ts:206:1 › glossary: 40+ terms, search, term page with definition, Hindi falls back to English (5.3s)
+  ✓  19 [desktop] › e2e/e9-e10.spec.ts:227:1 › rate tracker: per-lender table with updated-on, history, and a customer price alert lifecycle (5.0s)
+  ✓  20 [desktop] › e2e/e9-e10.spec.ts:252:1 › sitemap lists the new page families (29ms)
+  ✓  21 [desktop] › e2e/e9-e10.spec.ts:259:1 › admin: glossary CRUD, Hindi translation, lender page editor and rate tracker view (10.9s)
+
+  21 passed (3.2m)

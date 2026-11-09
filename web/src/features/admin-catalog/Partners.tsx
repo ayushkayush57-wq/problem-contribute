@@ -25,7 +25,7 @@ export default function Partners() {
     <>
       <PageHeader title="Partners" description="Lenders, insurers and other partners. Only approved partners' products can be published."
         actions={<Can perm="partners:create"><Button onClick={() => setOpen(true)}><Plus className="size-4" />New partner</Button></Can>} />
-      <div className="mb-4 grid gap-3 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <SearchBox value={f.values.q} onChange={(v) => f.set({ q: v })} placeholder="Search legal or display name" label="Search partners" />
         <FilterSelect label="Type" value={f.values.type} onChange={(v) => f.set({ type: v })} options={PARTNER_TYPES} />
         <FilterSelect label="Status" value={f.values.status} onChange={(v) => f.set({ status: v })} options={['DRAFT', 'PENDING_REVIEW', 'APPROVED', 'SUSPENDED', 'REJECTED', 'ARCHIVED']} />

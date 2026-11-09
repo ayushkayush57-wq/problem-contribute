@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [desktop] › e2e/e5-e6.spec.ts:27:3 › E5 credit score › public landing explains the soft pull and starts the consent flow after OTP login (3.2s)
+  ✓  2 [desktop] › e2e/e5-e6.spec.ts:48:3 › E5 credit score › consent (decline, then agree) -> simulated report -> simulator, plan, printable report -> withdraw (8.1s)
+  ✓  3 [desktop] › e2e/e5-e6.spec.ts:117:3 › E6 application journey › KYC, DigiLocker, video KYC, bank, Account Aggregator, e-sign and e-mandate through simulated providers (41.3s)
+  ✓  4 [desktop] › e2e/e5-e6.spec.ts:196:3 › E6 application journey › another customer cannot open someone else’s application journey; bad simulated links are refused (31.8s)
+
+  4 passed (2.8m)

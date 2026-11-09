@@ -102,7 +102,7 @@ test.describe('E5 credit score', () => {
     await expect(page.getByRole('button', { name: 'Print or save as PDF' })).toBeHidden();
     await page.emulateMedia({ media: 'screen' });
     expect(await noHorizontalScroll(page)).toBe(true);
-    await page.getByRole('link', { name: 'Back' }).click();
+    await page.getByRole('link', { name: 'Back', exact: true }).click();
 
     // Withdraw: confirm dialog, data deleted, back to the consent screen.
     await page.getByRole('button', { name: 'Withdraw consent' }).click();
@@ -120,7 +120,7 @@ test.describe('E6 application journey', () => {
     const appId = makeApplication(mobile);
     await page.goto('/account/applications');
     await page.getByRole('link', { name: /Verification, e-Sign and mandate steps/ }).first().click();
-    await expect(page).toHaveURL(new RegExp(`/account/applications/${appId}$`));
+    await expect(page).toHaveURL(new RegExp(`/account/applications/${appId}/journey$`));
     await expect(page.getByRole('heading', { level: 1, name: 'Verification and signing' })).toBeVisible();
     const region = (name: string | RegExp) => page.getByRole('region', { name });
     const checklist = region(/Your checklist/);
@@ -143,7 +143,7 @@ test.describe('E6 application journey', () => {
     await expect(page.getByText('Simulated data').first()).toBeVisible();
     await expect(page.getByRole('heading', { name: /DigiLocker \(simulated\)/ })).toBeVisible();
     await page.getByRole('button', { name: 'Approve' }).click();
-    await expect(page).toHaveURL(new RegExp(`/account/applications/${appId}$`));
+    await expect(page).toHaveURL(new RegExp(`/account/applications/${appId}/journey$`));
     await expect(region('DigiLocker documents')).toContainText(/Aadhaar xxxx xxxx \d{4}/);
 
     // Video KYC placeholder session
@@ -198,7 +198,7 @@ test.describe('E6 application journey', () => {
     const appId = makeApplication(m1);
     const other = await browser.newContext(); const op = await other.newPage();
     await customerLogin(op);
-    await op.goto(`/account/applications/${appId}`);
+    await op.goto(`/account/applications/${appId}/journey`);
     await expect(op.getByText(/could not find that application/)).toBeVisible();
     await op.goto('/account/simulated-provider?kind=digilocker&ref=sim_dl_x&return=https://evil.example/account/x');
     await expect(op.getByText('This link is not valid.')).toBeVisible();

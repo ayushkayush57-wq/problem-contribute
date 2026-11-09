@@ -27,7 +27,7 @@ export function RatesIndex() {
       <h1 className="text-3xl font-extrabold sm:text-4xl">Interest rate tracker</h1>
       <p className="mt-2 max-w-2xl text-muted">Advertised ranges supplied by lenders, each with an “updated on” date, plus how they have moved. Pick a loan type.</p>
       {loans.length === 0 ? <div className="mt-8"><EmptyState title="No loan categories yet" /></div> : (
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{loans.map((c) => (
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{loans.map((c) => (
           <li key={c.key}><Link to={`/rates/${c.key}`} className="hover-lift block h-full rounded-2xl border border-line bg-surface p-5"><c.icon className="size-6 text-brand" aria-hidden /><h2 className="mt-2 text-lg font-bold text-navy">{c.label} rates</h2><p className="mt-1 text-sm text-muted">{c.blurb}</p></Link></li>))}</ul>)}
     </Container>
   );
@@ -82,7 +82,7 @@ function Alerts({ categoryKey, categoryName }: { categoryKey: string; categoryNa
             <>
               {mine.data && mine.data.alerts.length > 0 && (
                 <ul className="mt-4 divide-y divide-line rounded-xl border border-line text-sm" aria-label="Your alerts">{mine.data.alerts.map((a) => (
-                  <li key={a.id} className="flex items-center justify-between gap-3 p-3"><span>{a.product?.name ?? a.category?.name ?? 'Alert'}: drop of {formatBps(a.thresholdBps)} points{a.lastNotifiedAt && <span className="block text-xs text-muted">Last notified {formatDate(a.lastNotifiedAt)}</span>}</span>
+                  <li key={a.id} className="flex items-center justify-between gap-3 p-3"><span>{a.product?.name ?? a.category?.name ?? 'Alert'}: drop of {(a.thresholdBps / 100).toFixed(2).replace(/\.?0+$/, "")} points{a.lastNotifiedAt && <span className="block text-xs text-muted">Last notified {formatDate(a.lastNotifiedAt)}</span>}</span>
                     <Button variant="ghost" size="sm" aria-label={`Delete alert for ${a.product?.name ?? a.category?.name ?? 'this item'}`} onClick={() => rm.mutate(a.id)}><Trash2 className="size-4" aria-hidden /></Button></li>))}</ul>)}
               {mine.data && mine.data.notifications.length > 0 && (
                 <div className="mt-4"><div className="flex items-center justify-between"><h3 className="text-sm font-bold">Recent alerts</h3>{mine.data.notifications.some((n) => !n.readAt) && <Button variant="ghost" size="sm" onClick={() => read.mutate()}>Mark all read</Button>}</div>

@@ -98,7 +98,7 @@ function ProductEditor({ product, existingSchema }: { product: Product | null; e
     <>
       <PageHeader title={isNew ? 'New product' : product.name} breadcrumbs={[{ label: 'Products', to: '/admin/products' }, { label: isNew ? 'New' : product.name }]}
         description={isNew ? 'Pick a category first; its vertical decides which detail block is required.' : `Slug ${product.slug} · ${product.publicId}`} />
-      <div className="grid gap-6 xl:grid-cols-[1fr_22rem] [&>*]:min-w-0">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_22rem] [&>*]:min-w-0">
         <FormProvider {...form}>
         <form onSubmit={onSubmit} noValidate className="space-y-5">
           {locked && <Note tone="warn">This product is {product.status.toLowerCase()} and cannot be edited. {product.status === 'PUBLISHED' ? 'Use Revise in the workflow panel to return it to draft.' : 'Archived is terminal.'}</Note>}
@@ -161,7 +161,7 @@ function ProductEditor({ product, existingSchema }: { product: Product | null; e
               {attrs.fields.map((f, i) => (
                 <fieldset key={f.id} className="rounded-xl border border-line p-3">
                   <legend className="px-1 text-xs text-muted">Attribute {i + 1}</legend>
-                  <div className="grid gap-3 sm:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
                     <TextField label="Key" list="attr-keys" {...register(`attributes.${i}.key`)} error={E(`attributes.${i}.key`)} disabled={!canWrite} />
                     <SelectField label="Type" {...register(`attributes.${i}.kind`)} disabled={!canWrite} options={[{ value: 'text', label: 'Text' }, { value: 'num', label: 'Number' }, { value: 'bool', label: 'Yes/No' }]} />
                     {attrValues?.[i]?.kind === 'bool'

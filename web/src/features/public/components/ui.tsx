@@ -28,7 +28,7 @@ export const SectionHead = ({ title, sub, action }: { title: string; sub?: strin
 );
 
 export const CardSkeletons = ({ n = 6 }: { n?: number }) => (
-  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading products">
+  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading products">
     {Array.from({ length: n }, (_, i) => <Card key={i} className="space-y-3 p-5"><Skeleton className="h-5 w-24" /><Skeleton className="h-6 w-3/4" /><Skeleton className="h-4 w-1/2" /><Skeleton className="h-24 w-full" /><Skeleton className="h-9 w-32" /></Card>)}
   </div>
 );

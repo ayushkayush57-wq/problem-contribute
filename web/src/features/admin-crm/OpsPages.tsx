@@ -55,7 +55,7 @@ export function SystemPage() {
             <p className="text-sm"><Badge tone={s.productionReadiness.ok ? 'success' : 'warning'}>{s.productionReadiness.ok ? 'Ready' : 'Needs attention'}</Badge> Environment: {s.productionReadiness.environment}</p>
             {s.productionReadiness.warnings.length > 0 && <ul className="mt-2 list-disc pl-5 text-sm">{s.productionReadiness.warnings.map((w) => <li key={w}>{w}</li>)}</ul>}
           </Section>
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <Section title="Core"><dl className="grid grid-cols-2 gap-3 text-sm">
               <div><dt className="text-xs text-muted">Database</dt><dd><Badge tone={s.database === 'ok' ? 'success' : 'danger'}>{s.database === 'ok' ? 'OK' : 'Down'}</Badge></dd></div>
               <div><dt className="text-xs text-muted">Webhook problems (1h)</dt><dd className="font-bold">{s.webhooks.problemsLastHour}</dd></div>

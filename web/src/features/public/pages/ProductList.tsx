@@ -51,7 +51,7 @@ export default function ProductList({ vertical }: { vertical?: Vertical }) {
       </div>
       {scopeVertical === 'INSURANCE' && <QuoteEntryStrip />}
       <Container className="py-8">
-        <form className="mb-6 grid gap-3 rounded-2xl border border-line bg-surface p-4 shadow-card sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]" onSubmit={(e) => e.preventDefault()} role="search" aria-label="Filter products">
+        <form className="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-line bg-surface p-4 shadow-card sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]" onSubmit={(e) => e.preventDefault()} role="search" aria-label="Filter products">
           <label className="block text-xs font-medium text-navy">Search by name
             <div className="relative mt-1"><Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden /><Input className="pl-9" defaultValue={values.q} key={`q-${values.q}`} onChange={(e) => debounce(() => set({ q: e.target.value }))} placeholder="Product name" maxLength={100} /></div></label>
           <label className="block text-xs font-medium text-navy">City<Input className="mt-1" defaultValue={values.city} key={`c-${values.city}`} onChange={(e) => debounce(() => set({ city: e.target.value }))} placeholder="e.g. Mumbai" maxLength={60} /></label>
@@ -69,7 +69,7 @@ export default function ProductList({ vertical }: { vertical?: Vertical }) {
         ) : q.data && (
           <>
             <p className="mb-3 text-sm text-muted" aria-live="polite">{q.data.total} product{q.data.total === 1 ? '' : 's'}{values.sort ? '' : ' · shown in editorial order, not a quality ranking'}</p>
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {q.data.items.map((p, i) => <Reveal as="li" key={p.slug} index={i}><ProductCard product={p} /></Reveal>)}
             </ul>
             <Pagination page={page} pageSize={PAGE_SIZE} total={q.data.total} onPage={(n) => set({ page: String(n) })} />

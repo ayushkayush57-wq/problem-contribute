@@ -36,7 +36,7 @@ export default function Insights() {
       <h2 className="mb-3 font-display text-lg font-bold text-navy">Creative library</h2>
       <QueryView q={cr} rows={2}>
         {cr.data?.length === 0 ? <EmptyState title="No approved creatives" body="Approved banners, copy and briefs for your campaigns appear here." /> : (
-          <ul className="grid gap-3 sm:grid-cols-2">{cr.data?.map((c) => (
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">{cr.data?.map((c) => (
             <li key={c.id}><Card className="p-4 text-sm"><p className="text-xs uppercase text-muted">{c.kind} · {c.campaign.name}</p><p className="mt-1 font-semibold text-navy">{c.title}</p><p className="mt-1 break-words text-muted">{c.ref}</p><div className="mt-2"><CopyButton text={c.ref} /></div></Card></li>))}</ul>)}
       </QueryView>
     </>

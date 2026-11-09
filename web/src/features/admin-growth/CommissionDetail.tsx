@@ -80,7 +80,7 @@ function Calc({ c }: { c: CDt }) {
   return (
     <Card className="space-y-3 p-5">
       <h2 className="font-bold">Calculation</h2>
-      {rows.length ? <dl className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">{rows.map(([k, v]) => <div key={k}><dt className="text-xs uppercase text-muted">{k}</dt><dd>{v}</dd></div>)}</dl> : <p className="text-sm text-muted">No calculation details recorded.</p>}
+      {rows.length ? <dl className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">{rows.map(([k, v]) => <div key={k}><dt className="text-xs uppercase text-muted">{k}</dt><dd>{v}</dd></div>)}</dl> : <p className="text-sm text-muted">No calculation details recorded.</p>}
       {c.rule && <div className="border-t border-line pt-3 text-sm"><p className="font-medium">Rule: {c.rule.name}</p><p className="text-muted">{titleCase(c.rule.model)} · trigger {titleCase(c.rule.trigger)}{c.rule.fixedMinor ? ` · fixed ${formatPaise(c.rule.fixedMinor, { decimals: true })}` : ''}{c.rule.percentBps !== null ? ` · ${formatBps(c.rule.percentBps)}` : ''}{c.rule.tiers.length ? ` · ${c.rule.tiers.length} tiers` : ''}</p></div>}
       <details className="text-xs"><summary className="cursor-pointer text-muted">Raw calculation data</summary><pre className="mt-2 overflow-x-auto rounded-xl bg-surface-blue p-3">{JSON.stringify(c.calc, null, 2)}</pre></details>
     </Card>

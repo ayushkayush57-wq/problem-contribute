@@ -40,7 +40,7 @@ export default function Dashboard() {
         <p className="text-xs text-muted">Times in UTC. Campaign list shows currently open campaigns.</p>
       </Card>
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Card className="p-5"><p className="text-sm text-muted">Payable balance</p>
           {balance.isPending ? <div className="skeleton mt-2 h-8 w-32" /> : balance.isError ? <p className="mt-2 text-sm text-danger">Unavailable</p> : <p className="mt-1 font-display text-2xl font-extrabold text-navy">{formatPaise(balance.data.payableMinor, { decimals: true })}</p>}
           <Link to="/portal/payouts" className="mt-1 inline-block text-sm text-brand hover:underline">Balance &amp; payouts</Link></Card>
@@ -51,7 +51,7 @@ export default function Dashboard() {
 
       {!err && <QueryView q={summary} rows={4}>
         {s && <>
-          <section aria-label="Key figures" className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <section aria-label="Key figures" className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {kpis.map((k) => <Card key={k.label} className="p-5"><p className="text-sm text-muted">{k.label}</p><p className="mt-1 font-display text-3xl font-extrabold text-navy"><CountUp value={k.v} /></p></Card>)}
           </section>
           <Card className="mb-6 p-5">

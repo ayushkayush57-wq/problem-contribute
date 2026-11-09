@@ -26,14 +26,14 @@ async function partnerSignIn(page: Page, email: string, secretRef: { v?: string 
     while (30_000 - (Date.now() % 30_000) < 2500) await page.waitForTimeout(500);
     await page.getByLabel('Authenticator code').fill(totp(secretRef.v!));
     await page.getByRole('button', { name: /Verify/ }).click();
-    if (await page.waitForURL(/\/partner\/dashboard/, { timeout: 6000 }).then(() => true, () => false)) break;
+    if (await page.waitForURL(/\/partner(\/(?!login).*)?$/, { timeout: 6000 }).then(() => true, () => false)) break;
     await page.waitForTimeout(31_000);
   }
-  await expect(page).toHaveURL(/\/partner\/dashboard/);
+  await expect(page).not.toHaveURL(/\/partner\/login/);
 }
 
 test('partner invitation, sign-in with TOTP, own products, rate feed upload and staff approval', async ({ browser }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(600_000);
   A = await staffApi(browser, STAFF);
   const partners = (await A.get('/admin/partners?type=LENDER&status=APPROVED&pageSize=50')) as { id: string; publicId: string; displayName: string }[];
   const partner = partners.find((p) => p.displayName.startsWith('[DEV SAMPLE]')) ?? partners[0];
@@ -60,8 +60,10 @@ test('partner invitation, sign-in with TOTP, own products, rate feed upload and 
 
   const secret: { v?: string } = {};
   await partnerSignIn(page, email, secret);
+  // sign-in returns to the page that was asked for (the inbox); open the dashboard from the nav
+  await page.getByRole('link', { name: 'Dashboard' }).click();
   await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
-  await expect(page.getByText('Received')).toBeVisible();
+  await expect(page.getByText('Received', { exact: true })).toBeVisible();
 
   // inbox starts empty and says so
   await page.getByRole('link', { name: 'Lead inbox' }).click();

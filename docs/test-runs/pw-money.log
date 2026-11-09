@@ -1,18 +1,18 @@
 
 Running 11 tests using 1 worker
 
-  ✓   1 [desktop] › e2e/flows-money.spec.ts:27:1 › 1. campaign lifecycle: create, edit, assets, products, submit, send-back, resubmit, approve (SoD + step-up), pause/resume (26.9s)
-  ✓   2 [desktop] › e2e/flows-money.spec.ts:104:1 › 2. participants: invite, accept in portal, approve with terms, reject; content review cycle; link list + revoke (15.0s)
-  ✓   3 [desktop] › e2e/flows-money.spec.ts:208:1 › 2b. remove participant, cancel the campaign (step-up) and archive it (6.0s)
-  ✓   4 [desktop] › e2e/flows-money.spec.ts:255:1 › 3. publisher admin actions: reject, suspend (links die), reactivate, terminate with reasons (22.8s)
+  ✓   1 [desktop] › e2e/flows-money.spec.ts:27:1 › 1. campaign lifecycle: create, edit, assets, products, submit, send-back, resubmit, approve (SoD + step-up), pause/resume (19.6s)
+  ✓   2 [desktop] › e2e/flows-money.spec.ts:104:1 › 2. participants: invite, accept in portal, approve with terms, reject; content review cycle; link list + revoke (14.5s)
+  ✓   3 [desktop] › e2e/flows-money.spec.ts:208:1 › 2b. remove participant, cancel the campaign (step-up) and archive it (6.2s)
+  ✓   4 [desktop] › e2e/flows-money.spec.ts:255:1 › 3. publisher admin actions: reject, suspend (links die), reactivate, terminate with reasons (23.2s)
   ✓   5 [desktop] › e2e/flows-money.spec.ts:341:1 › 4a. money setup: settings (via approval), partner contract/integration/offer (1.0m)
-  ✓   6 [desktop] › e2e/flows-money.spec.ts:379:1 › 4b. enquiry via real tracking link -> signed partner events -> qualifying conversion and confirmed commission in the staff UI (35.7s)
-  ✓   7 [desktop] › e2e/flows-money.spec.ts:432:1 › 4c. webhook auth; manual validation: validate, reject with reason, UNDER_VALIDATION needs a rule; reverse a conversion (step-up) (57.5s)
+  ✓   6 [desktop] › e2e/flows-money.spec.ts:379:1 › 4b. enquiry via real tracking link -> signed partner events -> qualifying conversion and confirmed commission in the staff UI (35.9s)
+  ✓   7 [desktop] › e2e/flows-money.spec.ts:432:1 › 4c. webhook auth; manual validation: validate, reject with reason, UNDER_VALIDATION needs a rule; reverse a conversion (step-up) (57.1s)
   ✓   8 [desktop] › e2e/flows-money.spec.ts:518:1 › 5. rules and adjustments are maker-checker: propose, SoD, approve (step-up), reject, cancel; the approved rule prices an UNDER_VALIDATION commission (1.2m)
-  ✓   9 [desktop] › e2e/flows-money.spec.ts:611:1 › 6a. payout: hold release, profile (wrong password keeps the session), verify, request, review -> approve (SoD) -> batch (SoD) -> provider PAID (1.0m)
-  ✓  10 [desktop] › e2e/flows-money.spec.ts:703:1 › 6b. payout reject and cancel paths release the reserved money (24.3s)
-  ✓  11 [desktop] › e2e/flows-money.spec.ts:746:1 › 7. finance: liability tiles and reconciliation match the ledger (1.7s)
+  ✓   9 [desktop] › e2e/flows-money.spec.ts:611:1 › 6a. payout: hold release, profile (wrong password keeps the session), verify, request, review -> approve (SoD) -> batch (SoD) -> provider PAID (1.2m)
+  ✓  10 [desktop] › e2e/flows-money.spec.ts:703:1 › 6b. payout reject and cancel paths release the reserved money (14.8s)
+  ✓  11 [desktop] › e2e/flows-money.spec.ts:746:1 › 7. finance: liability tiles and reconciliation match the ledger (1.9s)
 
-  Slow test file: [desktop] › e2e/flows-money.spec.ts (6.4m)
+  Slow test file: [desktop] › e2e/flows-money.spec.ts (6.3m)
   Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
-  11 passed (7.1m)
+  11 passed (7.3m)

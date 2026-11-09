@@ -16,7 +16,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-20 bg-navy text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className={`grid gap-10 md:grid-cols-2 ${insuranceEnabled ? 'lg:grid-cols-[1.4fr_repeat(4,1fr)]' : 'lg:grid-cols-[1.4fr_repeat(3,1fr)]'}`}>
+        <div className={`grid grid-cols-1 gap-10 md:grid-cols-2 ${insuranceEnabled ? 'lg:grid-cols-[1.4fr_repeat(4,1fr)]' : 'lg:grid-cols-[1.4fr_repeat(3,1fr)]'}`}>
           <div>
             <div className="inline-block rounded-xl bg-white px-3 py-2"><Logo className="h-8" /></div>
             <p className="mt-4 max-w-xs text-sm">{t('footer.blurb')}</p>

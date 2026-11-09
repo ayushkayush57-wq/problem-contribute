@@ -19,6 +19,16 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(() => (typeof window === 'undefined' ? 'en' : detectLocale(window.location.search)));
   const [bundles, setBundles] = useState<Partial<Record<Locale, Bundle>>>({});
 
+  // react-helmet (Seo) strips the `lang` it owns when a public page unmounts; pages outside it (account, admin) must keep a language.
+  useEffect(() => {
+    const el = document.documentElement;
+    const keep = () => { if (el.lang !== locale) el.lang = locale; };
+    keep();
+    const mo = new MutationObserver(keep);
+    mo.observe(el, { attributes: true, attributeFilter: ['lang'] });
+    return () => mo.disconnect();
+  }, [locale]);
+
   useEffect(() => {
     document.documentElement.lang = locale;
     const load = loaders[locale];

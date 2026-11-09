@@ -25,7 +25,7 @@ export default function CalculatorsHub() {
         return (
           <section key={g} className="mt-8" aria-labelledby={`grp-${g}`}>
             <h2 id={`grp-${g}`} className="mb-3 text-lg font-bold text-navy">{t(GROUP_KEY[g])}</h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((c) => (
                 <Link key={c.slug} to={`/calculators/${c.slug}`} className="group rounded-[var(--radius-card)] focus-visible:outline-2">
                   <Card className="h-full p-5 transition-shadow group-hover:shadow-pop">

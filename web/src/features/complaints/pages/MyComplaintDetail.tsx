@@ -45,7 +45,7 @@ export default function MyComplaintDetail() {
   return (
     <Page title={c.subject} description={`${c.categoryLabel} · reference ${c.id}`}
       actions={<Button asChild variant="outline" size="sm"><Link to="/account/complaints"><ArrowLeft className="size-4" aria-hidden />All complaints</Link></Button>}>
-      <div className="grid gap-5 lg:grid-cols-[1fr_20rem]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-5">
           <Card className="space-y-2 p-5">
             <div className="flex flex-wrap items-center gap-2"><ComplaintStatusBadge status={c.status} /><span className="text-xs text-muted">Filed {formatDate(c.openedAt)} · response due {formatDate(c.slaDueAt)}{c.slaBreached ? ' (overdue)' : ''}</span></div>

@@ -80,7 +80,7 @@ export function GenericView({ r }: { r: ViewResult }) {
   return (
     <>
       <Stat s={v.headline} big />
-      {v.stats.length > 0 && <div className="mt-3 grid gap-3 sm:grid-cols-2">{v.stats.map((s) => <Stat key={s.label} s={s} />)}</div>}
+      {v.stats.length > 0 && <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">{v.stats.map((s) => <Stat key={s.label} s={s} />)}</div>}
       {v.verdict && <p className="mt-3 rounded-lg bg-surface-blue p-3 text-sm text-ink" role="status">{v.verdict}</p>}
       {v.chart && <Chart c={v.chart} />}
       {v.table && <Table t={v.table} />}

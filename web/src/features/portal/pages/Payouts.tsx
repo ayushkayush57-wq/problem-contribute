@@ -69,7 +69,7 @@ export default function Payouts() {
   return (
     <>
       <PortalHeader title="Balance & payouts" description="Only confirmed commissions that have passed the hold period become payable." />
-      <div className="mb-6 grid gap-4 sm:grid-cols-2">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <QueryView q={balance} rows={1}>{balance.data && <>
           <Card className="p-5"><p className="text-sm text-muted">Payable now</p><p className="mt-1 font-display text-3xl font-extrabold text-navy">{formatPaise(balance.data.payableMinor, { decimals: true })}</p><p className="mt-1 text-xs text-muted">Already net of any money reserved by an open payout. Can be negative after clawbacks.</p></Card>
           <Card className="p-5"><p className="text-sm text-muted">Confirmed, in hold period</p><p className="mt-1 font-display text-3xl font-extrabold text-navy">{formatPaise(balance.data.confirmedHeldMinor, { decimals: true })}</p><p className="mt-1 text-xs text-muted">{balance.data.note}</p></Card></>}</QueryView>
@@ -78,7 +78,7 @@ export default function Payouts() {
       <Card className="mb-6 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-lg font-bold text-navy">Payout details</h2><Button variant="outline" size="sm" onClick={() => setEditing(true)}>{profile.data ? 'Change details' : 'Add details'}</Button></div>
         <QueryView q={profile} rows={1}>{profile.data ? (
-          <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-4"><div><dt className="text-xs uppercase text-muted">Method</dt><dd>{profile.data.method === 'BANK' ? 'Bank account' : 'UPI'}</dd></div><div><dt className="text-xs uppercase text-muted">Beneficiary</dt><dd>{profile.data.beneficiaryName}</dd></div><div><dt className="text-xs uppercase text-muted">{profile.data.method === 'BANK' ? 'Account' : 'UPI ID'} ending</dt><dd className="font-mono">{maskLast4(profile.data.last4)}</dd></div><div><dt className="text-xs uppercase text-muted">Verification</dt><dd><StatusBadge status={profile.data.verification} /></dd></div></dl>
+          <dl className="mt-3 grid grid-cols-1 gap-3 text-sm sm:grid-cols-4"><div><dt className="text-xs uppercase text-muted">Method</dt><dd>{profile.data.method === 'BANK' ? 'Bank account' : 'UPI'}</dd></div><div><dt className="text-xs uppercase text-muted">Beneficiary</dt><dd>{profile.data.beneficiaryName}</dd></div><div><dt className="text-xs uppercase text-muted">{profile.data.method === 'BANK' ? 'Account' : 'UPI ID'} ending</dt><dd className="font-mono">{maskLast4(profile.data.last4)}</dd></div><div><dt className="text-xs uppercase text-muted">Verification</dt><dd><StatusBadge status={profile.data.verification} /></dd></div></dl>
         ) : <p className="mt-2 text-sm text-muted">No payout details yet. Add a bank account or UPI ID; our team verifies it before your first payout.</p>}</QueryView>
       </Card>
 

@@ -118,4 +118,4 @@ function ConfirmBody({ onOpenChange, body, confirmLabel = 'Confirm', danger, onC
 export const Field = ({ label, children }: { label: string; children: ReactNode }) => (
   <div><dt className="text-xs font-medium uppercase tracking-wide text-muted">{label}</dt><dd className="mt-0.5 text-sm text-ink">{children ?? '—'}</dd></div>
 );
-export const DetailGrid = ({ children }: { children: ReactNode }) => <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">{children}</dl>;
+export const DetailGrid = ({ children }: { children: ReactNode }) => <dl className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">{children}</dl>;

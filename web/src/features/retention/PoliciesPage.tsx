@@ -56,7 +56,7 @@ function PolicyForm({ prefill, onDone }: { prefill?: { insurerName?: string | nu
       <TextField label="Insurer" required error={e.insurerName?.message} {...f.register('insurerName')} />
       <SelectField label="Type of policy" options={POLICY_TYPES.map(([value, label]) => ({ value, label }))} {...f.register('type')} />
       <TextField label="Policy number" required autoComplete="off" error={e.policyNumber?.message} hint="Stored encrypted. Only the last four characters are shown on screen." {...f.register('policyNumber')} />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <TextField label="Start date" type="date" required error={e.startDate?.message} {...f.register('startDate')} />
         <TextField label="End / renewal date" type="date" required error={e.endDate?.message} {...f.register('endDate')} />
         <TextField label="Premium (₹, optional)" inputMode="decimal" error={e.premium?.message} {...f.register('premium')} />
@@ -76,7 +76,7 @@ function Detail({ id }: { id: string }) {
   const p = q.data; const g = p.claimGuide;
   return (
     <div className="space-y-4 text-sm">
-      <dl className="grid gap-3 sm:grid-cols-2">
+      <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div><dt className="text-xs text-muted">Policy number</dt><dd className="font-mono">{p.policyNumber}</dd></div>
         <div><dt className="text-xs text-muted">Period</dt><dd>{formatDate(p.startDate)} to {formatDate(p.endDate)}</dd></div>
         <div><dt className="text-xs text-muted">Premium</dt><dd>{p.premiumMinor ? `${formatPaise(p.premiumMinor)}${p.premiumFrequency ? ` · ${titleCase(p.premiumFrequency)}` : ''}` : 'Not entered'}</dd></div>

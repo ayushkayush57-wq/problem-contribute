@@ -42,7 +42,7 @@ function RuleRow({ rule }: { rule: ReminderRule }) {
     <fieldset className="rounded-xl border border-line p-4">
       <legend className="px-1 text-sm font-semibold text-navy">{KIND_LABEL[rule.kind]}</legend>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="size-4" /> Remind me</label>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor={`${id}-days`} className="text-sm font-medium text-navy">Days before</label>
           <input id={`${id}-days`} value={days} onChange={(e) => setDays(e.target.value)} aria-invalid={!parsed.ok} aria-describedby={`${id}-days-hint`}

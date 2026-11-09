@@ -126,7 +126,7 @@ export class JourneyService {
   }
 
   private returnUrl(app: Application, kind: string, recordId: string): string {
-    const u = new URL(`/account/applications/${app.publicId}`, this.env.PUBLIC_BASE_URL);
+    const u = new URL(`/account/applications/${app.publicId}/journey`, this.env.PUBLIC_BASE_URL);
     u.searchParams.set('return', kind);
     u.searchParams.set('rec', recordId);
     return u.toString();

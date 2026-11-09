@@ -28,7 +28,7 @@ export function ContentList() {
     <>
       <PageHeader title="Pages and articles" description="Content goes through draft, review and publish with three different people."
         actions={<Can perm="cms:edit"><Button asChild><Link to="/admin/content/new"><Plus className="size-4" />New content</Link></Button></Can>} />
-      <div className="mb-4 grid gap-3 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <SearchBox value={f.values.q} onChange={(v) => f.set({ q: v })} placeholder="Search by title" label="Search content by title" />
         <FilterSelect label="Type" value={f.values.type} onChange={(v) => f.set({ type: v })} options={TYPES} />
         <FilterSelect label="Status" value={f.values.status} onChange={(v) => f.set({ status: v })} options={['DRAFT', 'IN_REVIEW', 'SCHEDULED', 'PUBLISHED', 'ARCHIVED']} />
@@ -76,7 +76,7 @@ function Editor({ page }: { page: ContentPage | null }) {
   return (
     <>
       <PageHeader title={isNew ? 'New content' : page.title} breadcrumbs={[{ label: 'Content', to: '/admin/content' }, { label: isNew ? 'New' : page.title }]} description={page ? `${page.type} · ${page.publicId} · v${page.version}` : undefined} />
-      <div className="grid gap-6 xl:grid-cols-[1fr_22rem]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_22rem]">
         <div className="space-y-5">
           {locked && <Note tone="warn">{page.status === 'PUBLISHED' ? 'Published content must be unpublished before editing.' : 'Archived content is terminal and read-only.'}</Note>}
           {page && (page.status === 'IN_REVIEW' || page.status === 'SCHEDULED') && <Note tone="warn">Saving returns this page to draft and clears review and schedule.</Note>}

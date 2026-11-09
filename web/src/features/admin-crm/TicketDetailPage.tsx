@@ -25,7 +25,7 @@ export default function TicketDetailPage() {
     <QueryBoundary q={q} rows={5}>{(t) => (
       <div className="space-y-5">
         <PageHeader title={t.subject} breadcrumbs={[{ label: 'Tickets', to: '/admin/tickets' }, { label: t.publicId }]} actions={<StatusBadge status={t.status} />} />
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           <div className="space-y-5 lg:col-span-2">
             <Section title="Conversation">
               <ul className="space-y-3">{t.messages.map((m) => (

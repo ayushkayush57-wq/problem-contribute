@@ -65,7 +65,7 @@ export default function ApplicationDetailPage() {
           <Field label="Created">{formatDate(a.createdAt, true)}</Field><Field label="Updated">{formatDate(a.updatedAt, true)}</Field>
           {a.rejectionReason && <Field label="Rejection reason">{a.rejectionReason}</Field>}
         </DetailGrid></Section>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Section title="Documents">{a.documents.length === 0 ? <p className="text-sm text-muted">No documents requested.</p> : (
             <ul className="space-y-3">{a.documents.map((d) => (
               <li key={d.id} className="rounded-xl border border-line p-3 text-sm">

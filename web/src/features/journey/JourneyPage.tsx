@@ -140,7 +140,7 @@ function Steps({ j, id, consents, refresh }: { j: Journey; id: string; consents:
       {dis && <p className="rounded-lg bg-surface-blue p-3 text-sm" role="status">This application is closed, so steps are read-only.</p>}
       <Card className="p-5" role="region" aria-labelledby="s-check">
         <h2 id="s-check" className="text-lg font-bold text-navy">Your checklist <span className="text-sm font-normal text-muted">({doneCount} of {j.checklist.length} done)</span></h2>
-        <ul className="mt-2 grid gap-1 sm:grid-cols-2">{j.checklist.map((c) => <li key={c.key} className="flex items-center gap-2 text-sm">{c.done ? <CheckCircle2 className="size-4 text-success" aria-hidden /> : <Circle className="size-4 text-muted" aria-hidden />}{c.label}<span className="sr-only">: {c.done ? 'done' : 'to do'}</span></li>)}</ul>
+        <ul className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">{j.checklist.map((c) => <li key={c.key} className="flex items-center gap-2 text-sm">{c.done ? <CheckCircle2 className="size-4 text-success" aria-hidden /> : <Circle className="size-4 text-muted" aria-hidden />}{c.label}<span className="sr-only">: {c.done ? 'done' : 'to do'}</span></li>)}</ul>
       </Card>
 
       <Step id="s-pan" title="PAN verification" done={done('PAN')} simulated={pan ? pan.simulated : undefined}>
@@ -173,7 +173,7 @@ function Steps({ j, id, consents, refresh }: { j: Journey; id: string; consents:
       <Step id="s-bank" title="Bank account verification" done={done('BANK_PENNYDROP')} simulated={bank?.simulated}>
         <ConsentGate purpose="KYC_VERIFICATION" consents={consents} onDone={refresh}>
           <p className="mb-2 text-sm text-muted">We send a tiny test credit to confirm the account is yours. The account number is stored encrypted and shown masked.</p>
-          <form className="grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end" onSubmit={(e) => { e.preventDefault(); bankM.mutate(); }}>
+          <form className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end" onSubmit={(e) => { e.preventDefault(); bankM.mutate(); }}>
             <TextField label="Account number" inputMode="numeric" autoComplete="off" value={acct} onChange={(e) => setAcct(e.target.value.replace(/\D/g, ''))} maxLength={18} disabled={dis} />
             <TextField label="IFSC" autoComplete="off" value={ifsc} onChange={(e) => setIfsc(e.target.value)} maxLength={11} disabled={dis} />
             <Button type="submit" loading={bankM.isPending} disabled={dis || !/^\d{9,18}$/.test(acct) || !/^[A-Za-z]{4}0[A-Za-z0-9]{6}$/.test(ifsc)}>Verify</Button>
@@ -224,7 +224,7 @@ function Steps({ j, id, consents, refresh }: { j: Journey; id: string; consents:
           <div className="text-sm"><p>{md.kind === 'ENACH' ? 'e-NACH' : 'UPI AutoPay'} on {md.bankMasked}, up to {formatPaise(md.maxAmountMinor)}: <StatusBadge s={md.status} /></p>
             <Button size="sm" variant="danger" className="mt-2" onClick={() => setCancel(md.id)}>Cancel mandate</Button></div>
         ) : (
-          <form className="grid gap-2 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); mdM.mutate(); }}>
+          <form className="grid grid-cols-1 gap-2 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); mdM.mutate(); }}>
             <SelectField label="Type" value={mKind} onChange={(e) => setMKind(e.target.value as 'ENACH' | 'UPI_AUTOPAY')} options={[{ value: 'ENACH', label: 'e-NACH (bank account)' }, { value: 'UPI_AUTOPAY', label: 'UPI AutoPay' }]} disabled={dis} />
             <TextField label="Maximum debit per month (₹)" inputMode="numeric" value={mAmt} onChange={(e) => setMAmt(e.target.value.replace(/\D/g, ''))} disabled={dis} />
             {!bankVerified && <>

@@ -76,10 +76,10 @@ export default function ChatPanel({ config, open, onOpenChange }: { config: Chat
           data-testid="chat-panel"
           className="fixed bottom-0 right-0 z-50 flex h-[100dvh] w-full flex-col bg-surface shadow-pop outline-none sm:bottom-4 sm:right-4 sm:h-[min(640px,calc(100dvh-2rem))] sm:w-[380px] sm:rounded-2xl sm:border sm:border-line"
         >
-          <header className="flex items-center justify-between gap-2 border-b border-line bg-brand px-3 py-2.5 text-white sm:rounded-t-2xl">
-            <D.Title className="flex items-center gap-2 text-sm font-bold"><Bot className="size-5" aria-hidden />{t.title}</D.Title>
+          <header className="flex items-center justify-between gap-2 border-b border-line bg-brand-deep px-3 py-2.5 text-white sm:rounded-t-2xl">
+            <D.Title className="flex items-center gap-2 text-sm font-bold" style={{ color: "#fff" }}><Bot className="size-5" aria-hidden />{t.title}</D.Title>
             <div className="flex items-center gap-1">
-              <button type="button" onClick={() => setLang(lang === 'en' ? 'hi' : 'en')} className="flex h-9 items-center gap-1 rounded-lg px-2 text-xs font-semibold hover:bg-white/20" aria-label={lang === 'en' ? 'Switch to Hindi' : 'Switch to English'}><Languages className="size-4" aria-hidden />{lang === 'en' ? 'हिंदी' : 'English'}</button>
+              <button type="button" onClick={() => setLang(lang === 'en' ? 'hi' : 'en')} className="flex h-9 items-center gap-1 rounded-lg px-2 text-xs font-semibold hover:bg-white/20" aria-label={lang === 'en' ? 'हिंदी (switch to Hindi)' : 'English (switch to English)'}><Languages className="size-4" aria-hidden />{lang === 'en' ? 'हिंदी' : 'English'}</button>
               <button type="button" onClick={reset} className="flex size-9 items-center justify-center rounded-lg hover:bg-white/20" aria-label={t.newChat}><RotateCcw className="size-4" aria-hidden /></button>
               <D.Close className="flex size-9 items-center justify-center rounded-lg hover:bg-white/20" aria-label={t.close}><X className="size-5" aria-hidden /></D.Close>
             </div>

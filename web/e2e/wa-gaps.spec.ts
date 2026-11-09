@@ -21,14 +21,25 @@ async function sql<T = Record<string, unknown>>(q: string, params: unknown[] = [
   try { return (await c.query(q, params)).rows; } finally { await c.end(); }
 }
 async function noSeriousA11y(page: Page, label: string) {
-  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  await expect(page.locator('html')).toHaveAttribute('lang', /.+/);
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  const r = await new AxeBuilder({ page }).exclude('[data-sonner-toaster]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => `${label} ${v.id}: ${v.help} e.g. ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
 }
 async function noHorizontalOverflow(page: Page) {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.waitForTimeout(300);
+  await page.reload(); // measure a real 320px load, like a phone would get
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, { timeout: 15_000 }); // a toast sliding in from the edge is transient, not page overflow
+  // the toast layer is an overlay, not page content: measure the page itself
+  await page.evaluate(() => document.querySelector('[data-sonner-toaster]')?.remove());
+  const leaks = await page.evaluate(() => { const cw = document.documentElement.clientWidth; const out: string[] = []; document.querySelectorAll('body *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width === 0 || r.right <= cw + 1) return; let a: Element | null = e.parentElement; while (a && a !== document.body) { const o = getComputedStyle(a).overflowX; if (o !== 'visible') return; a = a.parentElement; } if (out.length < 6) out.push(`${e.tagName}.${(e.getAttribute('class') ?? '').slice(0, 60)} r=${Math.round(r.right)} pos=${getComputedStyle(e).position}`); }); return out; });
+  expect(leaks).toEqual([]);
+  const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  expect(m.sw, `page scrollWidth ${m.sw} vs viewport ${m.cw}`).toBeLessThanOrEqual(m.cw + 1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+
   await page.setViewportSize({ width: 1280, height: 800 });
 }
 
@@ -38,6 +49,7 @@ const PASSWORD = 'PartnerPortal1!Pw';
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF');
 
 test.beforeAll(async ({ browser }) => {
+  test.setTimeout(900_000); // maker-checker world set-up is slow
   A = await staffApi(browser, STAFF); B = await staffApi(browser, STAFF2);
   world = await buildWorld(A, B, `wa${tag}`);
 });
@@ -101,7 +113,7 @@ test('complaints: public filing needs consent, tracking needs reference and phon
   await page.getByLabel('Reference number').fill(ref);
   await page.getByLabel(/Mobile number used/).fill(mobile);
   await page.getByRole('button', { name: 'Show status' }).click();
-  await expect(page.getByText('We checked the sanction letter and refunded the fee.')).toBeVisible();
+  await expect(page.getByText('We checked the sanction letter and refunded the fee.', { exact: true })).toBeVisible();
   await expect(page.getByText('Complaint resolved').first()).toBeVisible();
 });
 

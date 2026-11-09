@@ -68,7 +68,7 @@ function TermModal({ term, onClose }: { term: GlossaryRow | null; onClose: () =>
   return (
     <Modal open onOpenChange={(o) => !o && onClose()} title={term ? 'Edit term' : 'New term'}>
       <div className="space-y-4"><ErrorList items={gen} />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <TextField label="Slug" required value={v.slug} disabled={!!term} onChange={(e) => setV({ ...v, slug: e.target.value })} error={errs.slug} hint="Same slug across languages" />
           <SelectField label="Locale" value={v.locale} disabled={!!term} onChange={(e) => setV({ ...v, locale: e.target.value })} options={[{ value: 'en', label: 'English' }, { value: 'hi', label: 'Hindi' }]} />
         </div>

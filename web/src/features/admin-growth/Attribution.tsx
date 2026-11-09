@@ -77,7 +77,7 @@ function Report() {
     <section aria-labelledby="rp" className="space-y-4">
       <h2 id="rp" className="text-lg font-bold">Attribution summary report</h2>
       <Notice>Leave dates empty to use the default range (last 30 days). Dates are sent as ISO timestamps.</Notice>
-      <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" onSubmit={(e) => { e.preventDefault(); run(); }}>
+      <form className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" onSubmit={(e) => { e.preventDefault(); run(); }}>
         <TextField label="From" type="date" value={v.from} onChange={(e) => setV({ ...v, from: e.target.value })} />
         <TextField label="To" type="date" value={v.to} onChange={(e) => setV({ ...v, to: e.target.value })} />
         <SelectField label="Campaign" placeholder="All" value={v.campaignId} onChange={(e) => setV({ ...v, campaignId: e.target.value })} options={names.campaigns.map((c) => ({ value: c.id, label: c.name }))} />

@@ -85,7 +85,7 @@ function Verifications({ p }: { p: PD }) {
   const [editing, setEditing] = useState<VerificationKind>('IDENTITY');
   const existing = (k: VerificationKind) => p.verifications.find((v) => v.kind === k);
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <DataTable<Verification> caption="Verifications" rows={p.verifications} rowKey={(r) => r.id} empty={<Notice>No verifications recorded. Record an IDENTITY verification before starting review.</Notice>}
         columns={[
           { key: 'k', header: 'Kind', cell: (r) => r.kind }, { key: 's', header: 'Status', cell: (r) => <StatusBadge status={r.status} /> },
@@ -126,7 +126,7 @@ function Ledger({ id }: { id: string }) {
   if (q.error || !q.data) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Card className="p-4"><p className="text-xs uppercase text-muted">Confirmed, in hold (PENDING bucket)</p><p className="text-xl font-extrabold"><Money v={q.data.balances.pendingMinor} signed /></p></Card>
         <Card className="p-4"><p className="text-xs uppercase text-muted">Payable (PAYABLE bucket)</p><p className="text-xl font-extrabold"><Money v={q.data.balances.payableMinor} signed /></p></Card>
       </div>

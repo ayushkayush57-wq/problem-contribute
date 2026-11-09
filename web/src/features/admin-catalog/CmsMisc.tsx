@@ -161,7 +161,7 @@ export function Media() {
           <Can perm="media:manage"><Button loading={up.isPending} onClick={submit}>Upload</Button></Can></div></Section>
         <Section title="Uploaded in this session"><Note>The API has no media list, so only images uploaded since you opened this page are shown. Save the media id: it is used for Open Graph images.</Note>
           {items.length === 0 ? <p className="mt-3 text-sm text-muted">Nothing uploaded yet.</p> : (
-            <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map((m) => (
+            <ul className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map((m) => (
               <li key={m.id} className="rounded-xl border border-line p-3"><img src={m.url} alt={m.altText} className="h-32 w-full rounded object-contain" />
                 <p className="mt-2 break-all text-xs"><b>ID</b> {m.id}</p><p className="break-all text-xs text-muted">{m.url} · {m.mime}</p>
                 <Button size="sm" variant="outline" className="mt-2" onClick={() => copy(m.url)}><Copy className="size-4" />Copy URL</Button></li>))}</ul>)}

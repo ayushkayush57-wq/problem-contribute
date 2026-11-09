@@ -38,7 +38,7 @@ export default function Learn() {
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: t('nav.learn') }]} />
       <h1 className="text-3xl font-extrabold sm:text-4xl">{t('nav.guides')}</h1>
       <p className="mt-2 max-w-2xl text-muted">Information to help you understand your options. Articles are general information, not advice or a recommendation. See also the <Link to="/glossary" className="u-link text-brand">glossary</Link> and <Link to="/calculators" className="u-link text-brand">calculators</Link>.</p>
-      <form className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="search" aria-label="Search and filter articles" onSubmit={(e) => e.preventDefault()}>
+      <form className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" role="search" aria-label="Search and filter articles" onSubmit={(e) => e.preventDefault()}>
         <label className="block text-xs font-medium text-navy">Search by title
           <Input className="mt-1" defaultValue={values.q} key={`q-${values.q}`} onChange={(e) => debounce(() => set({ q: e.target.value }))} placeholder="e.g. EMI" maxLength={100} /></label>
         <label className="block text-xs font-medium text-navy">Type
@@ -58,12 +58,12 @@ export default function Learn() {
           </select></label>
       </form>
       <div className="mt-8">
-        {list.isLoading ? <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading articles">{Array.from({ length: 6 }, (_, i) => <li key={i}><Skeleton className="h-36" /></li>)}</ul>
+        {list.isLoading ? <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading articles">{Array.from({ length: 6 }, (_, i) => <li key={i}><Skeleton className="h-36" /></li>)}</ul>
           : list.isError ? <ErrorState error={list.error} onRetry={() => void list.refetch()} />
           : !list.data || list.data.items.length === 0 ? <EmptyState title={filtered ? 'No articles match your filters' : 'No articles have been published yet'} body={filtered ? 'Try different filters.' : 'Please check back soon.'} />
           : (
             <>
-              <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {list.data.items.map((a) => (
                   <li key={a.slug}><Link to={`/content/${a.slug}`} className="hover-lift block h-full rounded-2xl border border-line bg-surface p-5">
                     <p className="text-xs font-semibold uppercase tracking-wide text-brand">{TYPE_LABEL[a.type] ?? a.type}</p>

@@ -23,7 +23,7 @@ export function Facts({ rows, hideMissing = false }: { rows: [string, string | n
   const shown = hideMissing ? rows.filter((r) => r[1]) : rows;
   if (!shown.length) return <p className="text-sm text-muted">{NOT_SUPPLIED} by the provider.</p>;
   return (
-    <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+    <dl className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
       {shown.map(([k, v]) => <div key={k}><dt className="text-xs text-muted">{k}</dt><dd className={v ? 'font-semibold text-navy' : 'text-sm text-muted'}>{v || NOT_SUPPLIED}</dd></div>)}
     </dl>
   );
@@ -71,7 +71,7 @@ export function CostIllustrationCard({ ill, aprBps }: { ill: CostIllustration; a
     <div data-testid="cost-illustration" className="rounded-xl border border-brand/30 bg-surface-blue/60 p-4">
       <p className="mb-3 flex items-start gap-2 text-sm"><Badge tone="info">Indicative</Badge><span className="text-muted">{ill.label}</span></p>
       <p className="text-sm">Example: a loan of <strong>{formatPaise(ill.sampleAmountMinor)}</strong> for <strong>{ill.sampleTenureMonths} months</strong>{aprBps !== null ? <>. Provider-stated APR: <strong>{formatBps(aprBps)}</strong></> : null}.</p>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {ill.scenarios.map((s) => (
           <div key={s.label} className="rounded-lg bg-surface p-3">
             <h3 className="text-sm font-semibold text-navy">{s.label} ({formatBps(s.annualRateBps)})</h3>
@@ -128,9 +128,9 @@ export function LenderBlock({ provider, kind }: { provider: Provider; kind: 'LOA
         <div className="min-w-0">{provider.kind && <Badge tone="neutral">{human(provider.kind)}</Badge>}{provider.description && <p className="mt-2 text-sm">{provider.description}</p>}</div>
       </div>
       {!hasAnything && <p className="text-sm text-muted">The provider has not supplied licence, grievance or customer-care details.</p>}
-      <dl className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+      <dl className="mt-3 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
         <div><dt className="text-xs text-muted">{licence[0]}</dt><dd className={licence[1] ? 'font-semibold text-navy' : 'text-sm text-muted'}>{licence[1] || NOT_SUPPLIED}</dd></div>
-        {provider.websiteUrl && <div><dt className="text-xs text-muted">Website</dt><dd><a href={provider.websiteUrl} target="_blank" rel="noopener noreferrer" className="u-link font-semibold text-brand">{provider.websiteUrl.replace(/^https:\/\//, '')}<span className="sr-only"> (opens in a new tab)</span></a></dd></div>}
+        {provider.websiteUrl && <div><dt className="text-xs text-muted">Website</dt><dd><a href={provider.websiteUrl} target="_blank" rel="noopener noreferrer" className="u-link break-all font-semibold text-brand">{provider.websiteUrl.replace(/^https:\/\//, '')}<span className="sr-only"> (opens in a new tab)</span></a></dd></div>}
         <div><dt className="text-xs text-muted">Grievance officer</dt><dd className={g ? 'text-sm' : 'text-sm text-muted'}>{g ? [g.name, g.email, g.phone].filter(Boolean).join(', ') : NOT_SUPPLIED}</dd></div>
         <div><dt className="flex items-center gap-1 text-xs text-muted"><Phone className="size-3" aria-hidden />Customer care</dt><dd className={c ? 'text-sm' : 'text-sm text-muted'}>{c ? [c.phone, c.email].filter(Boolean).join(', ') : NOT_SUPPLIED}{c?.url && <> · <a href={c.url} target="_blank" rel="noopener noreferrer" className="u-link text-brand">Help centre<span className="sr-only"> (opens in a new tab)</span></a></>}</dd></div>
         {r && <div className="sm:col-span-2"><dt className="text-xs text-muted">Rating</dt><dd className="text-sm"><strong>{r.value.toFixed(1)} / 5</strong>{r.count ? ` from ${r.count.toLocaleString('en-IN')} ratings` : ''}. Source: {r.source ?? 'not stated'}{r.asOf ? `, as of ${formatDate(r.asOf)}` : ''}.</dd></div>}

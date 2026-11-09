@@ -106,7 +106,7 @@ export default function EnquiryPage() {
             <TextField label="Full name" autoComplete="name" required error={form.formState.errors.name?.message} {...form.register('name')} />
             <TextField label="Mobile number" type="tel" inputMode="tel" autoComplete="tel" required hint="Indian mobile number, with or without +91" error={form.formState.errors.phone?.message} {...form.register('phone')} />
             <TextField label="Email (optional)" type="email" autoComplete="email" error={form.formState.errors.email?.message} {...form.register('email')} />
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <TextField label="City (optional)" autoComplete="address-level2" error={form.formState.errors.city?.message} {...form.register('city')} />
               <TextField label="Amount needed in ₹ (optional)" inputMode="decimal" error={form.formState.errors.requestedAmount?.message} {...form.register('requestedAmount')} />
             </div>

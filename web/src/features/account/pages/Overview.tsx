@@ -32,7 +32,7 @@ export default function Overview() {
   return (
     <Page title={me.data?.fullName ? `Welcome, ${me.data.fullName}` : 'Welcome'} description="A summary of your activity with Fincaploan.">
       {me.isError && <ErrorState compact error={me.error} onRetry={() => me.refetch()} />}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Tile to="/account/applications" icon={<FileText />} label="Active applications" value={active} loading={apps.isLoading} error={apps.isError} />
         <Tile to="/account/enquiries" icon={<MessageSquare />} label="Enquiries" value={leads.data?.length} loading={leads.isLoading} error={leads.isError} />
         <Tile to="/account/saved" icon={<Bookmark />} label="Saved products" value={saved.data?.length} loading={saved.isLoading} error={saved.isError} />

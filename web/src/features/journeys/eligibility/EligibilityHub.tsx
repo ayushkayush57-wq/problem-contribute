@@ -24,7 +24,7 @@ export default function EligibilityHub() {
         <li>Nothing shared with a lender until you choose</li>
       </ul>
       <h2 className="mt-10 text-xl font-bold">What do you need?</h2>
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CATEGORIES.map((c) => {
           const Icon = ICONS[c.slug] ?? Wallet;
           return (

@@ -40,6 +40,10 @@ async function confirmSelection(page: Page, advisor = false) {
 test.describe('E3 insurance quotes', () => {
   test.describe.configure({ timeout: 120_000 });
   test.use({ actionTimeout: 20_000 });
+  // The floating chat launcher sits over the bottom-right of long forms; these tests are about quotes, not chat.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = '[data-testid="chat-launcher"]{display:none!important}'; document.head.appendChild(st); }); });
+  });
   test('health: stepwise form, progress, filters, sort, add-on re-pricing, compare, select -> reference', async ({ page }) => {
     await page.goto('/insurance');
     await page.getByRole('link', { name: /Health insurance/ }).first().click();

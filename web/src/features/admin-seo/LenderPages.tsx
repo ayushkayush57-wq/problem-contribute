@@ -73,7 +73,7 @@ function Form({ p, onClose }: { p: LenderProfile; onClose: () => void }) {
       <p className="text-sm text-muted">{p.displayName} · public page <code className="text-xs">/lenders/{p.publicSlugHint}</code> <a className="inline-flex items-center gap-1 text-brand underline" href={`/lenders/${p.publicSlugHint}`} target="_blank" rel="noreferrer">open <ExternalLink className="size-3" aria-hidden /></a></p>
       <SelectField label="Kind" {...f('lenderKind')} placeholder="Not set" options={KINDS.map((k) => ({ value: k, label: k }))} />
       <TextAreaField label="Description" rows={4} maxLength={2000} {...f('description')} />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <TextField label="Website (https)" {...f('websiteUrl')} />
         <TextField label="Cities served (comma separated)" {...f('cities')} />
         <TextField label="RBI registration no." {...f('rbiLicenceNo')} />

@@ -125,7 +125,7 @@ export default function LeadDetailPage() {
             <Can perm="leads:reveal_contact"><div className="mt-4 border-t border-line pt-3"><Reveal id={l.id} /></div></Can>
           </Section>
 
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Can perm="leads:work"><Partners lead={l} /></Can>
             <Section title="Assignment">
               <ul className="mb-3 space-y-1 text-sm">{l.assignments.length === 0 && <li className="text-muted">No assignment history.</li>}{l.assignments.map((a) => <li key={a.id}>{formatDate(a.createdAt, true)} · {titleCase(a.method)} → <ShortId id={a.toUserId} />{a.fromUserId && <> from <ShortId id={a.fromUserId} /></>}{a.reason && <> · {a.reason}</>}</li>)}</ul>
@@ -134,7 +134,7 @@ export default function LeadDetailPage() {
           </div>
 
           <Can perm="leads:work">
-            <div className="grid gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
               <Section title="Add note"><form className="space-y-2" onSubmit={(e) => { e.preventDefault(); if (note.trim()) addNote.mutate(note.trim()); }}><TextAreaField label="Note" maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} /><Button size="sm" type="submit" loading={addNote.isPending} disabled={!note.trim()}>Add note</Button></form></Section>
               <Section title="Log contact attempt"><form className="space-y-2" onSubmit={(e) => { e.preventDefault(); addContact.mutate(undefined); }}>
                 <SelectField label="Channel" value={contact.channel} onChange={(e) => setContact({ ...contact, channel: e.target.value })} options={['CALL', 'SMS', 'WHATSAPP', 'EMAIL'].map((v) => ({ value: v, label: titleCase(v) }))} />
@@ -148,7 +148,7 @@ export default function LeadDetailPage() {
             </div>
           </Can>
 
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Section title="Status timeline">
               <ol className="space-y-3 border-l-2 border-line pl-4">{[...l.events].reverse().map((e) => (
                 <li key={e.id} className="text-sm"><p className="font-semibold">{e.type === 'STATUS_CHANGE' ? <>{e.fromStatus ? titleCase(e.fromStatus) : 'Start'} → {titleCase(e.toStatus ?? '')}</> : titleCase(e.type)}</p>

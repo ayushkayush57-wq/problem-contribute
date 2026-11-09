@@ -24,7 +24,7 @@ function SlaEditor({ partner, onClose }: { partner: OpsPartner; onClose: () => v
   });
   if (cur.isPending) return <p role="status" className="text-sm text-muted">Loading…</p>;
   return (
-    <form className="grid gap-4 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); if (!invalid && !m.isPending) m.mutate(); }}>
+    <form className="grid grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); if (!invalid && !m.isPending) m.mutate(); }}>
       <TextField label="First response (hours)" inputMode="numeric" value={form.firstResponseHours} error={bad(form.firstResponseHours, 720) ? '1 to 720' : undefined} onChange={(e) => set('firstResponseHours', e.target.value)} hint="Blank = no timer" />
       <TextField label="Decision (hours)" inputMode="numeric" value={form.decisionHours} error={bad(form.decisionHours, 2160) ? '1 to 2160' : undefined} onChange={(e) => set('decisionHours', e.target.value)} />
       <TextField label="Daily lead cap" inputMode="numeric" value={form.dailyLeadCap} error={bad(form.dailyLeadCap, 1_000_000) ? 'Whole number' : undefined} onChange={(e) => set('dailyLeadCap', e.target.value)} />

@@ -126,7 +126,7 @@ function Results({ vertical, publicId }: { vertical: keyof typeof VERTICAL_DEFS;
           {other.map((i) => <li key={i.id}>{i.name}: {i.state === 'DECLINED' ? 'declined to quote' : 'needs manual underwriting'}{i.message ? ` (${i.message})` : ''}.</li>)}
         </ul>)}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[280px_1fr]">
         <div>
           <Button variant="outline" className="mb-3 w-full lg:hidden" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((o) => !o)}><SlidersHorizontal className="size-4" aria-hidden />Filters and sort{n > 0 ? ` (${n})` : ''}</Button>
           <Card className={`p-4 ${filtersOpen ? '' : 'hidden'} lg:block`}>

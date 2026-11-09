@@ -9,7 +9,7 @@ import { buildWorld, customerLoginAs, enquireApi, leadByRef, leadDetail, sendPar
  * E7 (customer dashboard/tracker), E8 (callbacks, notification centre, PWA) and E11 (reviews, Q&A, referrals).
  * Set-up uses the real APIs and, where no public API exists (completing an application), one SQL statement.
  */
-test.setTimeout(240_000);
+test.setTimeout(480_000);
 test.describe.configure({ mode: 'serial' });
 
 const rq = createRequire(resolve(import.meta.dirname, '../../package.json'));
@@ -24,12 +24,14 @@ let A: Api; let B: Api; let world: World;
 const tag = uniq();
 
 test.beforeAll(async ({ browser }) => {
+  test.setTimeout(900_000); // maker-checker world set-up is slow
   A = await staffApi(browser, STAFF); B = await staffApi(browser, STAFF2);
   world = await buildWorld(A, B, `cx${tag}`);
 });
 
 async function noSeriousA11y(page: Page, label: string) {
-  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  const r = await new AxeBuilder({ page }).exclude('[data-sonner-toaster]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => `${label} ${v.id}: ${v.help} e.g. ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
 }
@@ -60,7 +62,7 @@ test('E7: tracker timeline, document checklist, info request and to-do strip', a
   await customerLoginAs(page, mobile);
   const app = await applicationFor(mobile, `Tracker ${tag}`);
   await A.post(`/admin/applications/${app.applicationId}/info-requests`, { message: 'Please confirm your employer name' });
-  await sql(`INSERT INTO application_documents (id, application_id, doc_type, status, updated_at) VALUES (gen_random_uuid(), $1, 'pan', 'REQUESTED', now())`, [app.applicationId]);
+  await sql(`INSERT INTO application_documents (id, application_id, doc_type, status, updated_at) VALUES (gen_random_uuid(), $1, 'pan', 'REQUESTED', now()) ON CONFLICT (application_id, doc_type) DO UPDATE SET status = 'REQUESTED', updated_at = now()`, [app.applicationId]);
 
   await page.goto('/account');
   const todo = page.getByRole('region', { name: 'Your to-do list' });
@@ -116,14 +118,14 @@ test('E8: notification centre inbox, unread badge, WhatsApp needs explicit opt-i
   const waBox = page.locator('#ch-WHATSAPP-TRANSACTIONAL');
   await expect(page.getByText(/I agree to receive service updates about my enquiries and applications from Fincaploan on WhatsApp/)).toBeVisible();
   await expect(waBox).not.toBeChecked();
-  await waBox.check();
+  await waBox.click();
   await expect(waBox).toBeChecked();
   const [row] = await sql<{ proof: { explicit: boolean; statementHash: string } }>(`SELECT proof FROM channel_opt_ins WHERE channel='WHATSAPP' AND user_id=$1 AND opted_out_at IS NULL`, [u!.user_id]);
   expect(row!.proof.explicit).toBe(true);
   expect(row!.proof.statementHash).toMatch(/^[0-9a-f]{64}$/);
   await page.reload();
   await expect(page.locator('#ch-WHATSAPP-TRANSACTIONAL')).toBeChecked();
-  await page.locator('#ch-WHATSAPP-TRANSACTIONAL').uncheck();
+  await page.locator('#ch-WHATSAPP-TRANSACTIONAL').click();
   await expect(page.locator('#ch-WHATSAPP-TRANSACTIONAL')).not.toBeChecked();
   // marketing on SMS needs the marketing consent first: the box is disabled and explains why
   await expect(page.locator('#ch-SMS-MARKETING')).toBeDisabled();

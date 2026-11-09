@@ -49,7 +49,7 @@ test('setup: seed glossary, city coverage, a published article with a Hindi tran
 });
 
 test('calculators hub groups the tools and links the rate tracker', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('fp_cookie_choice', 'rejected'));
+  await page.addInitScript(() => localStorage.setItem('fin_cookie_choice', 'rejected'));
   await page.goto('/calculators');
   for (const h of ['Loan planning', 'Compare and switch', 'Property', 'Tax and fees', 'Insurance cover']) await expect(page.getByRole('heading', { name: h })).toBeVisible();
   for (const t of ['Part-payment calculator', 'Foreclosure cost calculator', 'Loan comparison', 'Home loan eligibility', 'Home and education loan tax benefit', 'Debt consolidation planner', 'EMI vs rent', 'Step-up and flexi EMI', 'Health cover estimator', 'Human life value (HLV) calculator', 'Motor IDV and NCB estimator', 'Loan fee and GST illustration'])
@@ -60,7 +60,7 @@ test('calculators hub groups the tools and links the rate tracker', async ({ pag
 
 test('part-payment calculator: server result, shareable URL, copy link and print controls', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.addInitScript(() => localStorage.setItem('fp_cookie_choice', 'rejected'));
+  await page.addInitScript(() => localStorage.setItem('fin_cookie_choice', 'rejected'));
   await page.goto('/calculators/prepayment');
   await expect(page.getByText('Interest saved (before any fee)')).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText(/Calculation version: prepayment-v1/)).toBeVisible();
@@ -83,7 +83,7 @@ test('part-payment calculator: server result, shareable URL, copy link and print
 });
 
 test('loan comparison: optional third loan, table and chart; tax benefit shows the configured year', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('fp_cookie_choice', 'rejected'));
+  await page.addInitScript(() => localStorage.setItem('fin_cookie_choice', 'rejected'));
   await page.goto('/calculators/loan-comparison');
   const table = page.getByRole('table', { name: 'Side by side' });
   await expect(table).toBeVisible({ timeout: 15_000 });
@@ -100,7 +100,7 @@ test('loan comparison: optional third loan, table and chart; tax benefit shows t
 
 for (const [slug, headline] of [['foreclosure', /Estimated amount to close/], ['home-loan-eligibility', /Indicative home loan/], ['debt-consolidation', /Estimated (total saving|extra cost)/], ['emi-vs-rent', /better off by/], ['step-up-emi', /Starting EMI|First EMI/], ['health-cover', /Rule-of-thumb total health cover/], ['hlv', /Suggested life cover/], ['motor-idv', /Indicative IDV/], ['gst-fee', /Total upfront fees/]] as const) {
   test(`calculator ${slug} renders a server result without overflow at 320px`, async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('fp_cookie_choice', 'rejected'));
+    await page.addInitScript(() => localStorage.setItem('fin_cookie_choice', 'rejected'));
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto(`/calculators/${slug}`);
     await expect(page.getByText(headline).first()).toBeVisible({ timeout: 15_000 });
@@ -110,7 +110,7 @@ for (const [slug, headline] of [['foreclosure', /Estimated amount to close/], ['
 }
 
 test('language switcher: Hindi chrome, persisted, html lang, hreflang; CMS translation overlay', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('fp_cookie_choice', 'rejected'));
+  await page.addInitScript(() => localStorage.setItem('fin_cookie_choice', 'rejected'));
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.getByTestId('lang-switcher').first().selectOption('hi');
@@ -136,7 +136,7 @@ test('language switcher: Hindi chrome, persisted, html lang, hreflang; CMS trans
 });
 
 test('learn hub filters by category and author using CMS facets', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('fp_cookie_choice', 'rejected'));
+  await page.addInitScript(() => localStorage.setItem('fin_cookie_choice', 'rejected'));
   await page.goto('/learn');
   await expect(page.getByRole('heading', { name: `How EMI works ${stamp}` })).toBeVisible();
   await page.getByLabel('Category').selectOption({ label: `E9 Guides ${stamp} (1)` });
@@ -149,7 +149,7 @@ test('learn hub filters by category and author using CMS facets', async ({ page 
 });
 
 test('lender pages: index, profile with rates/eligibility/contact, truthful structured data', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('fp_cookie_choice', 'rejected'));
+  await page.addInitScript(() => localStorage.setItem('fin_cookie_choice', 'rejected'));
   await page.goto('/lenders');
   await expect(page.getByRole('heading', { name: 'Lenders and insurers' })).toBeVisible();
   await expect(page.getByRole('link', { name: new RegExp(lenders[0]!.name.replace(/[[\]()]/g, '\\$&')) })).toBeVisible();
@@ -174,7 +174,7 @@ test('lender pages: index, profile with rates/eligibility/contact, truthful stru
 });
 
 test('city page: indexable when >= 2 products serve the city, 404 state otherwise; lender comparison page', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('fp_cookie_choice', 'rejected'));
+  await page.addInitScript(() => localStorage.setItem('fin_cookie_choice', 'rejected'));
   const cities = (await json('/cities')) as { category: { key: string }; slug: string; indexable: boolean }[];
   const idx = cities.find((c) => c.slug === 'pune' && c.indexable);
   expect(idx, 'Pune should be indexable for at least one category').toBeTruthy();
@@ -195,7 +195,7 @@ test('city page: indexable when >= 2 products serve the city, 404 state otherwis
     const cat = (await res.json()).data.category.key as string;
     await page.goto(`/compare/${pair}?category=${cat}`);
     await expect(page.getByRole('heading', { level: 1 })).toContainText(' vs ');
-    await expect(page.getByRole('table')).toBeVisible();
+    await expect(page.getByRole('table').first()).toBeVisible();
     await expect(page.getByText(/not a ranking|Not a ranking|not a recommendation/i).first()).toBeVisible();
     await noA11yBlockers(page, 'compare pair');
   }
@@ -204,7 +204,7 @@ test('city page: indexable when >= 2 products serve the city, 404 state otherwis
 });
 
 test('glossary: 40+ terms, search, term page with definition, Hindi falls back to English', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('fp_cookie_choice', 'rejected'));
+  await page.addInitScript(() => localStorage.setItem('fin_cookie_choice', 'rejected'));
   await page.goto('/glossary');
   await expect(page.getByRole('heading', { name: 'Finance glossary' })).toBeVisible();
   await expect.poll(async () => page.locator('dt').count(), { timeout: 15_000 }).toBeGreaterThanOrEqual(40);
@@ -225,7 +225,7 @@ test('glossary: 40+ terms, search, term page with definition, Hindi falls back t
 });
 
 test('rate tracker: per-lender table with updated-on, history, and a customer price alert lifecycle', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('fp_cookie_choice', 'rejected'));
+  await page.addInitScript(() => localStorage.setItem('fin_cookie_choice', 'rejected'));
   await page.goto('/rates');
   await expect(page.getByRole('heading', { name: 'Interest rate tracker' })).toBeVisible();
   await page.getByRole('link', { name: /Personal Loan rates/i }).first().click();

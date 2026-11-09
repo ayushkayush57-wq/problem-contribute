@@ -17,7 +17,7 @@ export default function ComplaintsHome() {
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Complaints' }]} />
       <h1 className="text-3xl font-extrabold">Complaints and grievances</h1>
       <p className="mt-3 text-muted">If something went wrong with Fincaploan, or with a lender or insurer you found through us, tell us. Every complaint gets a reference number, a due date{days ? ` (we aim to resolve within about ${days} days)` : ''}, and a written response. Complaints about a provider's own decision may also need to go to that provider; we will tell you.</p>
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card className="space-y-3 p-5"><FilePenLine className="size-6 text-brand" aria-hidden /><h2 className="font-bold text-navy">File a complaint</h2><p className="text-sm text-muted">No account needed.</p><Button asChild size="sm"><Link to="/complaints/new">File a complaint</Link></Button></Card>
         <Card className="space-y-3 p-5"><Search className="size-6 text-brand" aria-hidden /><h2 className="font-bold text-navy">Track a complaint</h2><p className="text-sm text-muted">Use your reference and phone number.</p><Button asChild size="sm" variant="outline"><Link to="/complaints/track">Track a complaint</Link></Button></Card>
         <Card className="space-y-3 p-5"><BarChart3 className="size-6 text-brand" aria-hidden /><h2 className="font-bold text-navy">How we are doing</h2><p className="text-sm text-muted">Public figures, no personal data.</p><Button asChild size="sm" variant="outline"><Link to="/complaints/transparency">See the numbers</Link></Button></Card>

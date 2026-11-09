@@ -1,0 +1,36 @@
+
+Running 8 tests using 1 worker
+
+  ✓  1 [desktop] › e2e/wa-gaps.spec.ts:53:3 › public /complaints: no serious a11y violations and no overflow at 320px (3.1s)
+  ✓  2 [desktop] › e2e/wa-gaps.spec.ts:53:3 › public /complaints/new: no serious a11y violations and no overflow at 320px (3.2s)
+  ✓  3 [desktop] › e2e/wa-gaps.spec.ts:53:3 › public /complaints/track: no serious a11y violations and no overflow at 320px (2.9s)
+  ✓  4 [desktop] › e2e/wa-gaps.spec.ts:53:3 › public /complaints/transparency: no serious a11y violations and no overflow at 320px (3.0s)
+  ✓  5 [desktop] › e2e/wa-gaps.spec.ts:62:1 › complaints: public filing needs consent, tracking needs reference and phone, staff work it in the admin queue (12.6s)
+  ✘  6 [desktop] › e2e/wa-gaps.spec.ts:115:1 › complaints: signed-in customer files from the form, follows the timeline, messages, and is not shown others' complaints (7.1s)
+  -  7 [desktop] › e2e/wa-gaps.spec.ts:139:1 › documents: download via signed link, delete an unverified file, verified file cannot be deleted
+  -  8 [desktop] › e2e/wa-gaps.spec.ts:191:1 › helpful votes and partner replies: counts, toggle, moderation before the reply is public, labelled with the lender
+
+
+  1) [desktop] › e2e/wa-gaps.spec.ts:115:1 › complaints: signed-in customer files from the form, follows the timeline, messages, and is not shown others' complaints 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      34 |   // the toast layer is an overlay, not page content: measure the page itself
+      35 |   await page.evaluate(() => document.querySelector('[data-sonner-toaster]')?.remove());
+    > 36 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+         |                                                                                                                       ^
+      37 |
+      38 |   await page.setViewportSize({ width: 1280, height: 800 });
+      39 | }
+        at noHorizontalOverflow (/Users/mac/Desktop/loan/web/e2e/wa-gaps.spec.ts:36:119)
+        at /Users/mac/Desktop/loan/web/e2e/wa-gaps.spec.ts:131:3
+
+    Error Context: ../../../../../tmp/fincaploan-e2e/f7.pw/wa-gaps-complaints-signed--d47f4-not-shown-others-complaints-desktop/error-context.md
+
+  1 failed
+    [desktop] › e2e/wa-gaps.spec.ts:115:1 › complaints: signed-in customer files from the form, follows the timeline, messages, and is not shown others' complaints 
+  2 did not run
+  5 passed (5.5m)

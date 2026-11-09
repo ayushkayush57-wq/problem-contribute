@@ -44,7 +44,7 @@ function UploadForm() {
   return (
     <Card className="p-5" role="region" aria-labelledby="vault-upload">
       <h2 id="vault-upload" className="text-lg font-bold text-navy">Add a document</h2>
-      <form className="mt-3 grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); if (ready) up.mutate(); }}>
+      <form className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); if (ready) up.mutate(); }}>
         <SelectField label="Document type" value={kind} onChange={(e) => { setKind(e.target.value); setAttest(false); setWarn([]); }} options={KIND_OPTIONS} />
         <TextField label="Label (optional)" maxLength={80} value={label} onChange={(e) => setLabel(e.target.value)} hint="For example: September salary slip" />
         <TextField label="Expiry date (optional)" type="date" value={expires} onChange={(e) => setExpires(e.target.value)} hint="We remind you before it expires" />

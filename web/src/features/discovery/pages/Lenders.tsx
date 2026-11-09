@@ -21,10 +21,10 @@ export function LendersIndex() {
       <h1 className="text-3xl font-extrabold sm:text-4xl">Lenders and insurers</h1>
       <p className="mt-2 max-w-2xl text-muted">Everything shown comes from the provider and carries the date it was last verified. The list is alphabetical, not a ranking.</p>
       <div className="mt-8">
-        {q.isLoading ? <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading lenders">{Array.from({ length: 6 }, (_, i) => <li key={i}><Skeleton className="h-32" /></li>)}</ul>
+        {q.isLoading ? <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading lenders">{Array.from({ length: 6 }, (_, i) => <li key={i}><Skeleton className="h-32" /></li>)}</ul>
           : q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} />
           : !q.data || q.data.length === 0 ? <EmptyState title="No lenders are listed yet" body="Please check back soon." />
-          : <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{q.data.map((l) => (
+          : <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{q.data.map((l) => (
             <li key={l.slug}><Link to={`/lenders/${l.slug}`} className="hover-lift block h-full rounded-2xl border border-line bg-surface p-5">
               <Building2 className="size-6 text-brand" aria-hidden />
               <h2 className="mt-2 text-lg font-bold text-navy">{l.name}</h2>
@@ -78,7 +78,7 @@ export function LenderDetail() {
 
       <section className="mt-8" aria-labelledby="elig-h">
         <h2 id="elig-h" className="text-xl font-bold">Eligibility summary</h2>
-        <Card className="mt-3 grid gap-3 p-5 text-sm sm:grid-cols-2">
+        <Card className="mt-3 grid grid-cols-1 gap-3 p-5 text-sm sm:grid-cols-2">
           <p><span className="text-muted">Age: </span>{el.minAge != null || el.maxAge != null ? `${el.minAge ?? '?'} to ${el.maxAge ?? '?'} years` : 'Varies by product'}</p>
           <p><span className="text-muted">Minimum monthly income: </span>{el.minMonthlyIncomeMinor ? formatPaiseCompact(el.minMonthlyIncomeMinor) : 'Varies by product'}</p>
           <p><span className="text-muted">Minimum credit score: </span>{el.minCreditScore ?? 'Varies by product'}</p>
@@ -87,7 +87,7 @@ export function LenderDetail() {
         </Card>
       </section>
 
-      <section className="mt-8 grid gap-4 md:grid-cols-2" aria-label="Contact">
+      <section className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2" aria-label="Contact">
         <Card className="p-5"><h2 className="text-lg font-bold">Customer care</h2>
           <ul className="mt-2 space-y-1 text-sm">
             {l.customerCare.phone && <li className="flex items-center gap-2"><Phone className="size-4 text-brand" aria-hidden /><a className="underline" href={`tel:${l.customerCare.phone}`}>{l.customerCare.phone}</a></li>}

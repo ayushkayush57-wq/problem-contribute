@@ -56,7 +56,7 @@ export default function Register() {
             ))}
           </div>
         </fieldset>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <TextField label="Display name" required autoComplete="nickname" error={errors.displayName?.message} {...register('displayName')} />
           <TextField label="Legal name" autoComplete="name" error={errors.legalName?.message} {...register('legalName')} />
           <TextField label="Email" type="email" required autoComplete="email" error={errors.email?.message} {...register('email')} />
@@ -72,7 +72,7 @@ export default function Register() {
           <div className="flex items-center justify-between"><h2 id="social-h" className="text-sm font-semibold text-navy">Social profiles{type === 'INFLUENCER' && <span className="text-danger"> * at least one</span>}</h2>
             <Button type="button" variant="outline" size="sm" disabled={fields.length >= 10} onClick={() => append({ platform: '', url: '', followers: '' })}><Plus className="size-4" />Add profile</Button></div>
           {fields.map((f, i) => (
-            <div key={f.id} className="grid gap-3 rounded-xl border border-line p-3 sm:grid-cols-[1fr_2fr_1fr_auto] sm:items-start">
+            <div key={f.id} className="grid grid-cols-1 gap-3 rounded-xl border border-line p-3 sm:grid-cols-[1fr_2fr_1fr_auto] sm:items-start">
               <TextField label="Platform" error={errors.socialProfiles?.[i]?.platform?.message} {...register(`socialProfiles.${i}.platform`)} />
               <TextField label="Profile URL (https)" type="url" error={errors.socialProfiles?.[i]?.url?.message} {...register(`socialProfiles.${i}.url`)} />
               <TextField label="Followers" inputMode="numeric" error={errors.socialProfiles?.[i]?.followers?.message} {...register(`socialProfiles.${i}.followers`)} />

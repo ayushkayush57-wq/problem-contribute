@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { randomMobile } from './helpers';
+import { apiStaff, randomMobile, staffLogin, STAFF } from './helpers';
 
 /**
  * Wave 2 E: floating assistant on public pages, against the real API with the dev SIMULATOR adapter.
@@ -8,6 +8,8 @@ import { randomMobile } from './helpers';
  * feedback, human hand-off form with consent, keyboard (Escape), a11y (axe) and 320px.
  */
 test.setTimeout(180_000);
+// The cookie banner is a separate dialog; settle it so it does not overlay the launcher.
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => { try { localStorage.setItem('fin_cookie_choice', 'rejected'); } catch { /* ignore */ } }); });
 test.use({ actionTimeout: 20_000, navigationTimeout: 30_000 });
 
 async function axeClean(page: Page, label: string) {
@@ -19,6 +21,13 @@ async function noHorizontalOverflow(page: Page) {
   const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   expect(o.sw, 'no horizontal scroll').toBeLessThanOrEqual(o.cw);
 }
+
+test('setup: seed glossary and index the knowledge base', async ({ page }) => {
+  await staffLogin(page);
+  const api = await apiStaff(STAFF);
+  await api.post('/admin/glossary/seed-defaults');
+  await api.post('/admin/chatbot/reindex', {});
+});
 
 test('the panel code is not loaded until the launcher is used', async ({ page }) => {
   const chunks: string[] = [];

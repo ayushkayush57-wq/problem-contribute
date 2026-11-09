@@ -38,7 +38,7 @@ function Generator() {
       <h2 className="font-display text-lg font-bold text-navy">Generate a tracking link</h2>
       {me.data && !canGen && <p role="status" className="mt-2 rounded-xl bg-amber-50 p-3 text-sm text-warning dark:bg-amber-950/30">Link generation is off while your account is {me.data.status.toLowerCase().replace('_', ' ')}. It requires an Active account.</p>}
       {campaigns.isSuccess && approved.length === 0 && <p className="mt-2 text-sm text-muted">You can create links only for campaigns where your participation is approved. Apply on the Campaigns page first.</p>}
-      <form className="mt-4 grid gap-4 sm:grid-cols-2" noValidate onSubmit={(e) => { e.preventDefault(); setTouched(true); if (valid && !m.isPending) m.mutate(); }}>
+      <form className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2" noValidate onSubmit={(e) => { e.preventDefault(); setTouched(true); if (valid && !m.isPending) m.mutate(); }}>
         <FieldShell label="Campaign" required>{({ id, describedBy }) => (
           <select id={id} aria-describedby={describedBy} value={campaignId} onChange={(e) => { setCampaignId(e.target.value); setLanding(''); setProduct(''); setExpires(''); }} className="h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-sm">
             <option value="">Choose…</option>{approved.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>)}</FieldShell>
@@ -51,10 +51,10 @@ function Generator() {
         <TextField label="Expires (optional)" type="datetime-local" disabled={!campaign} error={expErr ?? undefined} hint={campaign ? `Must be before the campaign ends (${formatDate(campaign.endsAt, true)}).` : undefined} value={expires} onChange={(e) => setExpires(e.target.value)} />
         <fieldset className="sm:col-span-2"><legend className="mb-2 text-sm font-medium text-navy">UTM parameters (optional)</legend>
           <p className="mb-2 text-xs text-muted">Letters, digits, dot, dash, underscore; up to 60 characters. Source and campaign default to your partner ID and the campaign code.</p>
-          <div className="grid gap-3 sm:grid-cols-3">{UTM_KEYS.map((k) => <TextField key={k} label={k} value={utm[k] ?? ''} maxLength={60} error={utmErrs[k]} onChange={(e) => setUtm((u) => ({ ...u, [k]: e.target.value }))} />)}</div></fieldset>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{UTM_KEYS.map((k) => <TextField key={k} label={k} value={utm[k] ?? ''} maxLength={60} error={utmErrs[k]} onChange={(e) => setUtm((u) => ({ ...u, [k]: e.target.value }))} />)}</div></fieldset>
         <fieldset className="sm:col-span-2"><legend className="mb-2 text-sm font-medium text-navy">Sub-IDs (optional)</legend>
           <p className="mb-2 text-xs text-muted">Your own tags, for example the creative or placement. They are added to the landing URL and returned in postbacks so you can see what converted.</p>
-          <div className="grid gap-3 sm:grid-cols-3">{SUB_KEYS.map((k) => <TextField key={k} label={k} value={utm[k] ?? ''} maxLength={60} error={utmErrs[k]} onChange={(e) => setUtm((u) => ({ ...u, [k]: e.target.value }))} />)}</div></fieldset>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{SUB_KEYS.map((k) => <TextField key={k} label={k} value={utm[k] ?? ''} maxLength={60} error={utmErrs[k]} onChange={(e) => setUtm((u) => ({ ...u, [k]: e.target.value }))} />)}</div></fieldset>
         {m.isError && <p role="alert" className="text-sm text-danger sm:col-span-2">{m.error.message}</p>}
         <div className="sm:col-span-2"><Button type="submit" loading={m.isPending} disabled={!canGen || (touched && !valid)}>Create link</Button></div>
       </form>

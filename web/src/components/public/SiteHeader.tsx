@@ -65,9 +65,9 @@ export function SiteHeader() {
               </button>
               {open === m.id && (
                 <div id={`mega-${m.id}`} className="pub-enter absolute left-0 right-0 top-16 border-b border-line bg-surface shadow-pop" onMouseEnter={() => enter(m.id)} onMouseLeave={leave}>
-                  <div className="mx-auto grid max-w-7xl gap-8 px-8 py-6 lg:grid-cols-[240px_1fr]">
+                  <div className="mx-auto grid grid-cols-1 max-w-7xl gap-8 px-8 py-6 lg:grid-cols-[240px_1fr]">
                     <div><p className="font-display text-lg font-bold text-navy">{m.label}</p><p className="mt-1 text-sm text-muted">{m.intro}</p><Link to={m.to} className="u-link mt-3 inline-block text-sm font-semibold text-brand">{t('nav.view', { name: m.label })}</Link></div>
-                    <ul className="grid gap-1 sm:grid-cols-2 xl:grid-cols-3">
+                    <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2 xl:grid-cols-3">
                       {m.links.map((l) => (
                         <li key={l.to + l.label}><Link to={l.to} className="flex gap-3 rounded-xl p-3 transition hover:bg-surface-blue">
                           {l.icon && <l.icon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />}

@@ -182,7 +182,7 @@ export function Simulator({ report }: { report: CreditReportView }) {
   return (
     <div className="space-y-4">
       <p className="rounded-lg bg-amber-50 p-3 text-xs text-warning" role="note">Estimate only. This what-if uses a simple, published rule model, not your bureau’s algorithm, so real results will differ.</p>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="space-y-4">
           {hasCards && (
             <div>

@@ -14,7 +14,7 @@ export function ReportsListPage() {
     <>
       <PageHeader title="Reports" description="Daily rollups refresh about every 15 minutes (UTC days)." />
       <QueryBoundary q={q}>{(names) => names.length === 0 ? <EmptyState title="No reports" /> : (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{names.map((n) => <li key={n}><Link to={`/admin/reports/${n}`} className="block"><Card className="p-4 font-semibold text-navy hover:bg-surface-blue/60">{titleCase(n.replace(/-/g, '_'))}</Card></Link></li>)}</ul>)}</QueryBoundary>
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{names.map((n) => <li key={n}><Link to={`/admin/reports/${n}`} className="block"><Card className="p-4 font-semibold text-navy hover:bg-surface-blue/60">{titleCase(n.replace(/-/g, '_'))}</Card></Link></li>)}</ul>)}</QueryBoundary>
     </>
   );
 }
@@ -70,7 +70,7 @@ export function ReportDetailPage() {
             {name === 'partners' && <><Section title="Submitted vs accepted"><Chart rows={rows} x="partner" ys={['submitted', 'delivered', 'accepted', 'rejected', 'failed']} /></Section><AutoTable rows={rows} caption="Partner report" /></>}
             {(name === 'publishers' || name === 'campaigns') && <><Section title="Funnel by row"><Chart rows={[...rows].sort((a, b) => Number(b.validClicks ?? 0) - Number(a.validClicks ?? 0)).slice(0, 15)} x="label" ys={['validClicks', 'attributedLeads', 'qualifiedLeads', 'disbursedOrIssued']} /></Section><AutoTable rows={rows} caption={`${name} report`} /></>}
             {name === 'traffic-quality' && <><Section title="Valid vs suspected bot"><Chart rows={rows} x="campaignId" ys={['valid', 'suspectedBot']} /></Section><AutoTable rows={rows} caption="Traffic quality" /></>}
-            {name === 'sla' && <div className="grid gap-4 md:grid-cols-2">{(['leads', 'support'] as const).map((k) => <Section key={k} title={`${titleCase(k)} SLA`}><dl className="grid grid-cols-2 gap-3">{Object.entries((r[k] as Row | undefined) ?? {}).map(([a, b]) => <div key={a}><dt className="text-xs text-muted">{titleCase(a.replace(/([A-Z])/g, '_$1'))}</dt><dd className="text-lg font-bold">{cell(b)}</dd></div>)}</dl></Section>)}</div>}
+            {name === 'sla' && <div className="grid grid-cols-1 gap-4 md:grid-cols-2">{(['leads', 'support'] as const).map((k) => <Section key={k} title={`${titleCase(k)} SLA`}><dl className="grid grid-cols-2 gap-3">{Object.entries((r[k] as Row | undefined) ?? {}).map(([a, b]) => <div key={a}><dt className="text-xs text-muted">{titleCase(a.replace(/([A-Z])/g, '_$1'))}</dt><dd className="text-lg font-bold">{cell(b)}</dd></div>)}</dl></Section>)}</div>}
             {name === 'operations' && (['jobs', 'webhooks', 'notifications', 'deadLetters'] as const).map((k) => <Section key={k} title={titleCase(k.replace(/([A-Z])/g, '_$1'))}>{rowsOf(r[k]).length ? <AutoTable rows={rowsOf(r[k])} caption={k} /> : <p className="text-sm text-muted">Nothing to show.</p>}</Section>)}
             {!['leads', 'partners', 'publishers', 'campaigns', 'traffic-quality', 'sla', 'operations'].includes(name) && <Pre value={r} />}
           </div>

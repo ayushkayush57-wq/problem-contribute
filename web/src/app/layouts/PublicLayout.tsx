@@ -15,7 +15,7 @@ export function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-surface">
       <SiteHeader />
-      <main id="main" className="min-h-[100svh] flex-1" tabIndex={-1}><Outlet /></main>
+      <main id="main" className="min-h-[100svh] flex-1 pb-20" tabIndex={-1}><Outlet /></main>
       <SiteFooter />
       <CompareTray />
       <CookieBanner />

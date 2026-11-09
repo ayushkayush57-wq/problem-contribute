@@ -40,7 +40,7 @@ export default function EmployerSection({ appId, open }: { appId: string; open: 
                 {r.message && <p className="mt-1">{r.message}</p>}
               </li>))}</ul>)}
       {!verified && !busy && (
-        <form className="mt-3 grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); if (valid) submit.mutate(); }}>
+        <form className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); if (valid) submit.mutate(); }}>
           <TextField label="Employer name" autoComplete="organization" value={name} onChange={(e) => setName(e.target.value)} disabled={!open} />
           <SelectField label="How can we verify it?" value={method} onChange={(e) => setMethod(e.target.value)} options={METHODS} disabled={!open} />
           {method === 'HR_EMAIL' && <TextField label="HR email address" type="email" autoComplete="off" value={hr} onChange={(e) => setHr(e.target.value)} error={hr && !hrOk ? 'Enter a valid email' : undefined} disabled={!open} wrapperClassName="sm:col-span-2" />}

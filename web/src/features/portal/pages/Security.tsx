@@ -27,7 +27,7 @@ export default function Security() {
   return (
     <>
       <PortalHeader title="Account security" />
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card className="p-5">
           <h2 className="font-display text-lg font-bold text-navy">Change password</h2>
           <form className="mt-4 space-y-4" noValidate onSubmit={handleSubmit((v) => m.mutate(v))}>

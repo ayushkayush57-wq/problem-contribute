@@ -42,7 +42,7 @@ export default function Campaigns() {
       <PortalHeader title="Campaigns" description="Open and upcoming campaigns. Commission terms are agreed with our team and are not shown here." />
       <QueryView q={q}>
         {q.data && (q.data.length === 0 ? <EmptyState title="No open campaigns" body="Check back soon. New campaigns appear here when they go live." /> :
-          <div className="grid gap-4 lg:grid-cols-2">{q.data.map((c) => {
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">{q.data.map((c) => {
             const a = campaignAction(c, active);
             return (
               <Card key={c.id} className="flex flex-col gap-3 p-5">

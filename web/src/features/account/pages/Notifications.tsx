@@ -109,7 +109,7 @@ function ChannelCard({ ch, prefs }: { ch: ChannelState; prefs: ChannelPrefs }) {
               <label htmlFor={id} className="flex items-start gap-2 text-sm">
                 <input id={id} type="checkbox" className="mt-0.5 size-5" checked={p.optedIn} disabled={m.isPending || blocked}
                   onChange={(e) => m.mutate({ channel: ch.channel, purpose: p.purpose, optIn: e.target.checked, ...(e.target.checked && stmt ? { explicit: true, statementHash: stmt.hash } : {}) })} />
-                <span><span className="font-medium">{PURPOSE_LABEL[p.purpose]}</span>
+                <span><span className="font-medium">{PURPOSE_LABEL[p.purpose]}</span><span className="sr-only"> via {ch.label}</span>
                   {stmt && <span className="block text-xs text-muted">{stmt.text}</span>}
                   {p.requiresMarketingConsent && <span className="block text-xs text-muted">Allow marketing under <Link className="text-brand underline" to="/account/privacy">Consents &amp; privacy</Link> first.</span>}
                   {p.optedIn && p.since && explicit && <span className="block text-xs text-muted">Opted in {formatDate(p.since)}</span>}
@@ -133,7 +133,7 @@ export default function Notifications() {
           <h2 id="chan-h" className="mb-2 text-base font-bold text-navy">How we contact you</h2>
           {q.isLoading ? <ListSkeleton rows={2} /> : q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} /> : q.data && (
             <>
-              <div className="grid gap-4 md:grid-cols-2">{q.data.channels.map((ch) => <ChannelCard key={ch.channel} ch={ch} prefs={q.data} />)}</div>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">{q.data.channels.map((ch) => <ChannelCard key={ch.channel} ch={ch} prefs={q.data} />)}</div>
               <ul className="mt-3 space-y-1 text-xs text-muted">
                 {q.data.notes.map((n) => <li key={n}>{n}</li>)}
                 <li>{q.data.quietHours.enabled ? `Marketing is held between ${String(q.data.quietHours.startHour).padStart(2, '0')}:00 and ${String(q.data.quietHours.endHour).padStart(2, '0')}:00 IST.` : 'Quiet hours are switched off.'}</li>

@@ -31,7 +31,7 @@ export function PayloadView({ a }: { a: ApprovalRequest }) {
     else if (k === 'approvalKey') continue;
     else rows.push([titleCase(k.replace(/([A-Z])/g, '_$1')), typeof v === 'object' ? JSON.stringify(v) : String(v)]);
   }
-  return <dl className="grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">{rows.map(([k, v]) => <div key={k}><dt className="text-xs uppercase text-muted">{k}</dt><dd>{v}</dd></div>)}</dl>;
+  return <dl className="grid grid-cols-1 gap-x-8 gap-y-3 text-sm sm:grid-cols-2">{rows.map(([k, v]) => <div key={k}><dt className="text-xs uppercase text-muted">{k}</dt><dd>{v}</dd></div>)}</dl>;
 }
 
 export default function ApprovalDetail() {

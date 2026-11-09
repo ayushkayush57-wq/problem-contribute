@@ -65,7 +65,7 @@ export default function DashboardPage() {
         return (
           <div className="space-y-6">
             {range && <p className="text-xs text-muted">Range: {String(range.from).slice(0, 10)} to {String(range.to).slice(0, 10)} (UTC)</p>}
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {gov && <Link to="/admin/approvals" className="block rounded-[var(--radius-card)] focus-visible:outline"><Kpi label="Pending approvals" value={num(gov.pendingApprovals)} hint="View approvals" tone="danger" /></Link>}
               {staff && <Kpi label="Active staff" value={num(staff.active)} hint={`${num(staff.lockedNow)} locked · ${num(staff.activeSessions)} sessions`} />}
               {cust && <Kpi label="Customers" value={num(cust.total)} hint={`${num(cust.newInRange)} new in range`} />}
@@ -77,11 +77,11 @@ export default function DashboardPage() {
             </div>
             {leads && (
               <>
-                <div className="grid gap-4 lg:grid-cols-2"><MapChart title="Leads by status" data={nums(leads.byStatus)} /><MapChart title="Leads by category" data={nums(leads.byCategory)} /></div>
-                <div className="grid gap-4 lg:grid-cols-2"><MapChart title="Leads by source" data={nums(leads.bySource)} />
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2"><MapChart title="Leads by status" data={nums(leads.byStatus)} /><MapChart title="Leads by category" data={nums(leads.byCategory)} /></div>
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2"><MapChart title="Leads by source" data={nums(leads.bySource)} />
                   <Section title="Conversion rates"><dl className="grid grid-cols-2 gap-4"><div><dt className="text-xs text-muted">Lead to application</dt><dd className="text-xl font-bold">{pct(leads.leadToApplicationRate)}</dd></div><div><dt className="text-xs text-muted">Application to completion</dt><dd className="text-xl font-bold">{pct(leads.applicationToCompletionRate)}</dd></div></dl></Section></div>
               </>)}
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {apps && <MapChart title="Applications by status" data={nums(apps.byStatus)} />}
               {part && <><MapChart title="Partner submissions" data={nums(part.submissionsByStatus)} /><Section title="Partner delivery time"><p className="text-sm">p50 {part.deliverySecondsP50 == null ? 'n/a' : `${num(part.deliverySecondsP50)}s`} · p95 {part.deliverySecondsP95 == null ? 'n/a' : `${num(part.deliverySecondsP95)}s`}</p></Section></>}
               {ops && <><MapChart title="Integration health" data={nums(ops.integrationHealth)} /><MapChart title="Background job failures" data={nums(ops.backgroundJobFailures)} /></>}

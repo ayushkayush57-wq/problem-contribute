@@ -157,7 +157,7 @@ export function EligibilityPanel({ product }: { product: Product | null }) {
   return (
     <Section title="Eligibility" hint="Published eligibility facts live in the Details tab. Rule documents used by the matching engine are listed here, read-only.">
       {l && (
-        <dl className="mb-4 grid gap-3 text-sm sm:grid-cols-3">
+        <dl className="mb-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
           {([['Age', l.minAge != null || l.maxAge != null ? `${l.minAge ?? '…'} to ${l.maxAge ?? '…'} years` : null], ['Min monthly income', l.minMonthlyIncomeMinor ? formatPaise(l.minMonthlyIncomeMinor as string) : null], ['Min credit score', l.minCreditScore != null ? String(l.minCreditScore) : null],
             ['Employment', Array.isArray(l.employmentTypes) && l.employmentTypes.length ? l.employmentTypes.join(', ') : null]] as [string, string | null][]).map(([k, v]) => (
             <div key={k}><dt className="text-xs text-muted">{k}</dt><dd>{v ?? <span className="text-muted">Not supplied</span>}</dd></div>))}

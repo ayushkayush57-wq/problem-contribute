@@ -26,7 +26,7 @@ export default function Finance() {
   return (
     <>
       <PageHeader title="Liability & reconciliation" description="All figures are computed by the server from the ledger." actions={<Button variant="outline" size="sm" onClick={() => q.refetch()} loading={q.isFetching}>Refresh</Button>} />
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Tile label="Estimated (unconfirmed)" value={formatPaise(l.estimatedMinor)} hint={d.estimated} />
         <Tile label="Confirmed, held" value={formatPaise(l.confirmedHeldMinor)} hint={d.confirmedHeld} />
         <Tile label="Payable" value={formatPaise(l.payableMinor)} hint={d.payable} />

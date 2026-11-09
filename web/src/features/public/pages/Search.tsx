@@ -28,7 +28,7 @@ export default function SearchPage() {
           : q.data && q.data.items.length === 0 ? <EmptyState title={`No products match "${term}"`} body="Check the spelling or browse by category." action={<Link className="text-brand underline" to="/products">Browse all products</Link>} />
           : q.data && (<>
             <p className="mb-3 text-sm text-muted" aria-live="polite">{q.data.total} result{q.data.total === 1 ? '' : 's'}</p>
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{q.data.items.map((p, i) => <Reveal as="li" key={p.slug} index={i}><ProductCard product={p} /></Reveal>)}</ul>
+            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{q.data.items.map((p, i) => <Reveal as="li" key={p.slug} index={i}><ProductCard product={p} /></Reveal>)}</ul>
             <Pagination page={pageNo} pageSize={PAGE_SIZE} total={q.data.total} onPage={(n) => setSp({ q: term, page: String(n) })} />
           </>)}
       </div>

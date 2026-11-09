@@ -19,7 +19,7 @@ export default function Saved() {
       {q.isLoading ? <ListSkeleton /> : q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} />
         : !q.data?.length ? <EmptyState icon={<Bookmark className="size-8 text-brand" />} title="Nothing saved yet" body="Save products while browsing to find them here." action={<Button asChild><Link to="/loans">Browse loans</Link></Button>} />
         : (
-          <ul className="grid gap-4 md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {q.data.map((s, i) => {
               const c = cards[i]; const p = c?.data;
               return (

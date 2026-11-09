@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [desktop] › e2e/wc-retention.spec.ts:36:1 › customer: policy locker add, details with claim help, mute, reminder rules; a11y and 320px (6.7s)
+  ✓  2 [desktop] › e2e/wc-retention.spec.ts:88:1 › customer: loan tracker add with validation, EMI reminders section; a11y and 320px (4.5s)
+  ✓  3 [desktop] › e2e/wc-retention.spec.ts:121:1 › staff: advisor workbench queue, call disposition, timeline; fraud signals and groups (8.8s)
+
+  3 passed (5.2m)

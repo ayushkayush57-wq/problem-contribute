@@ -24,7 +24,7 @@ function PostbackForm({ config: c, macros, signing, onSecret }: { config: Postba
   const valid = URL_OK(url.trim());
   return (
         <Card className="mb-6 p-5">
-          <form className="grid gap-4 sm:grid-cols-2" noValidate onSubmit={(e) => { e.preventDefault(); if (valid && !save.isPending) save.mutate(false); }}>
+          <form className="grid grid-cols-1 gap-4 sm:grid-cols-2" noValidate onSubmit={(e) => { e.preventDefault(); if (valid && !save.isPending) save.mutate(false); }}>
             <TextField label="Postback URL" required className="sm:col-span-2" wrapperClassName="sm:col-span-2" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://tracker.example.com/postback" error={url && !valid ? 'Enter a valid https URL' : undefined} hint="Public https address. Parameters are appended as a query string (GET) or form body (POST)." />
             <SelectField label="Method" value={method} onChange={(e) => setMethod(e.target.value as 'GET' | 'POST')} options={[{ value: 'GET', label: 'GET' }, { value: 'POST', label: 'POST (form encoded)' }]} />
             <label className="flex items-center gap-2 pt-7 text-sm"><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />Enabled</label>

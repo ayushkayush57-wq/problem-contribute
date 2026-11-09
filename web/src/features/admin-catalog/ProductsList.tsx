@@ -22,7 +22,7 @@ export default function ProductsList() {
     <>
       <PageHeader title="Products" description="Loan, insurance and other catalog products. Filtering and paging happen on the server."
         actions={<Can perm="products:create"><Button asChild><Link to="/admin/products/new"><Plus className="size-4" />New product</Link></Button></Can>} />
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <SearchBox value={f.values.q} onChange={(v) => f.set({ q: v })} placeholder="Search by name" label="Search products by name" />
         <FilterSelect label="Status" value={f.values.status} onChange={(v) => f.set({ status: v })} options={['DRAFT', 'IN_REVIEW', 'PUBLISHED', 'ARCHIVED']} />
         <FilterSelect label="Category" value={f.values.categoryId} onChange={(v) => f.set({ categoryId: v })} options={(cats.data ?? []).map((c) => ({ value: c.id, label: c.name }))} />

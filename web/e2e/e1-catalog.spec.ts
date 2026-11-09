@@ -8,6 +8,8 @@ test.setTimeout(240_000);
 const uniq = () => Date.now().toString(36);
 
 async function axeClean(page: Page) {
+  // the page fades in (`pub-enter`): measuring contrast mid-animation reads blended colours
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => `${v.id}: ${v.help} (${v.nodes.length} nodes) e.g. ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);

@@ -43,7 +43,7 @@ function RuleForm({ rule, teams, onClose }: { rule?: RoutingRule; teams: Team[];
   });
   const bad = f.name.trim().length < 2 || !(Number(f.priority) >= 1 && Number(f.priority) <= 10000) || !f.teamId;
   return (
-    <form className="grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); if (!bad) m.mutate(); }}>
+    <form className="grid grid-cols-1 gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); if (!bad) m.mutate(); }}>
       <TextField label="Name" required minLength={2} maxLength={100} value={f.name} onChange={up('name')} />
       <TextField label="Priority" required type="number" min={1} max={10000} value={f.priority} onChange={up('priority')} hint="Lower runs first." />
       <SelectField label="Team" required value={f.teamId} onChange={up('teamId')} options={teams.map((t) => ({ value: t.id, label: t.name }))} />

@@ -82,7 +82,7 @@ export function LenderComparePage() {
           </tbody>
         </table>
       </div>
-      <section className="mt-8 grid gap-6 lg:grid-cols-2"><div><h2 className="mb-2 text-lg font-bold">{d.a.name} products</h2><ProductTable products={d.a.products} caption={`${d.a.name} products`} /></div><div><h2 className="mb-2 text-lg font-bold">{d.b.name} products</h2><ProductTable products={d.b.products} caption={`${d.b.name} products`} /></div></section>
+      <section className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2"><div><h2 className="mb-2 text-lg font-bold">{d.a.name} products</h2><ProductTable products={d.a.products} caption={`${d.a.name} products`} /></div><div><h2 className="mb-2 text-lg font-bold">{d.b.name} products</h2><ProductTable products={d.b.products} caption={`${d.b.name} products`} /></div></section>
       <EditorialBlock e={d.editorial} />
       <CalcLinks category={d.category.key} />
       <div className="mt-6"><Notice>{d.notice}</Notice></div>

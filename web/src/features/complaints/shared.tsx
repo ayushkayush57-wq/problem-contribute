@@ -30,7 +30,7 @@ export function ComplaintTimeline({ entries }: { entries: TimelineEntry[] }) {
 export function GrievanceOfficerCard({ officer }: { officer: GrievanceOfficer | null }) {
   if (!officer) return <p className="text-sm text-muted">A grievance officer has not been published yet. Please use the complaint form and we will route your complaint to the right person.</p>;
   return (
-    <dl className="grid gap-2 text-sm sm:grid-cols-2">
+    <dl className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
       {officer.name && <div><dt className="text-xs text-muted">Name</dt><dd className="font-medium">{officer.name}</dd></div>}
       {officer.email && <div><dt className="text-xs text-muted">E-mail</dt><dd><a className="text-brand hover:underline" href={`mailto:${officer.email}`}>{officer.email}</a></dd></div>}
       {officer.phone && <div><dt className="text-xs text-muted">Phone</dt><dd>{officer.phone}</dd></div>}

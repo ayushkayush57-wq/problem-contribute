@@ -84,7 +84,7 @@ export default function ApplicationDetail() {
   return (
     <Page title={a.product.name} description={`${a.lender?.name ?? 'Provider'} · Reference ${a.reference}`}
       actions={<Button asChild variant="outline" size="sm"><Link to="/account/applications"><ArrowLeft className="size-4" aria-hidden />All applications</Link></Button>}>
-      <div className="grid gap-5 lg:grid-cols-[1fr_20rem]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-5">
           <Card className="space-y-2 p-5">
             <div className="flex flex-wrap items-center gap-2"><Badge tone={statusTone(a.status)}>{a.statusSummary.title}</Badge><span className="text-xs text-muted">Started {formatDate(a.createdAt)} · Updated {formatDate(a.updatedAt)}</span></div>

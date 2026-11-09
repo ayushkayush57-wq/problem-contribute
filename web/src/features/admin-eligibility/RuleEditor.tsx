@@ -85,7 +85,7 @@ function Sandbox({ rule, productId, errors }: { rule: Record<string, unknown>; p
     <div className="space-y-4">
       <Notice>Evaluates a sample applicant against the rule as it is in the editor right now (even if unsaved), together with this product&rsquo;s pricing. Nothing is stored and no applicant data is used.</Notice>
       {errors > 0 && <Notice tone="warning">The form has {errors} invalid {errors === 1 ? 'field' : 'fields'}; the sandbox uses the valid ones only.</Notice>}
-      <form className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" onSubmit={(e) => { e.preventDefault(); run.mutate(); }}>
+      <form className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" onSubmit={(e) => { e.preventDefault(); run.mutate(); }}>
         <TextField label="Date of birth" type="date" value={p.dob} onChange={set('dob')} required />
         <TextField label="Pincode" value={p.pincode} onChange={set('pincode')} maxLength={6} required />
         <TextField label="City" value={p.city} onChange={set('city')} />
@@ -217,7 +217,7 @@ function EditorBody({ r, versions }: { r: RuleVersion; versions: { data?: RuleVe
           {SECTIONS.map((s) => (
             <Card key={s} className="p-5">
               <h2 className="mb-4 text-base font-bold">{s}</h2>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {RULE_FIELDS.filter((f) => f.section === s).map((f) => <RuleFieldInput key={f.path} f={f} value={values[f.path] ?? ''} error={built.errors[f.path]} disabled={!editable} onChange={(v) => setValues((x) => ({ ...x, [f.path]: v }))} />)}
               </div>
             </Card>))}

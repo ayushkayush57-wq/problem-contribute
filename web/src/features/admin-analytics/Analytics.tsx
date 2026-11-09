@@ -57,7 +57,7 @@ export default function Analytics() {
               <thead className="text-xs uppercase text-muted"><tr><th scope="col" className="px-4 py-2">From</th><th scope="col">To</th><th scope="col" className="text-right">Sessions lost</th><th scope="col" className="px-4 text-right">Drop</th></tr></thead>
               <tbody className="divide-y divide-line">{funnel.data.dropOff.map((d) => <tr key={d.to}><td className="px-4 py-2">{titleCase(d.from)}</td><td>{titleCase(d.to)}</td><td className="text-right">{formatNumber(d.lost)}</td><td className="px-4 text-right">{d.dropPct === null ? '—' : `${d.dropPct}%`}</td></tr>)}</tbody></table>
           </Card>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <SplitTable title="By source" rows={funnel.data.bySource} cols={['visit', 'product_view', 'eligibility_start', 'application_submit']} />
             <SplitTable title="By category" rows={funnel.data.byCategory} cols={['visit', 'product_view', 'eligibility_start', 'application_submit']} />
           </div>
@@ -67,7 +67,7 @@ export default function Analytics() {
               <tbody className="divide-y divide-line">{funnel.data.byDay.map((d) => <tr key={d.day}><td className="px-4 py-2">{d.day}</td><td className="text-right">{d.counts.visit ?? 0}</td><td className="text-right">{d.counts.eligibility_start ?? 0}</td><td className="px-4 text-right">{d.counts.application_submit ?? 0}</td></tr>)}</tbody></table>
           </Card>
         </div>)}
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {top.data && <SplitTable title="Top lenders (sessions)" rows={top.data.lenders} cols={['offer_view', 'offer_select', 'application_submit', 'disbursal']} />}
         {top.data && <SplitTable title="Top products (sessions)" rows={top.data.products} cols={['product_view', 'offer_select', 'application_submit', 'disbursal']} />}
       </div>

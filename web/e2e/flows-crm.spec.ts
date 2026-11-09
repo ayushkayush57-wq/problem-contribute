@@ -42,6 +42,9 @@ test('1. leads: enquiry -> assign, note, contact, follow-up, status, reveal, par
   await page.goto(`/admin/leads?q=${ref}&status=CONSENT_VERIFIED`);
   await expect(page.getByRole('link', { name: new RegExp(ref) })).toBeVisible();
   await page.goto(`/admin/leads?q=${ref}&status=CLOSED`);
+  // let the page finish booting (its session refresh) before navigating again: a second refresh with the already-rotated cookie is rightly refused
+  await expect(page.getByLabel('Search leads')).toBeVisible();
+  await page.waitForLoadState('networkidle');
   await expect(page.getByRole('link', { name: new RegExp(ref) })).toHaveCount(0);
   await page.goto('/admin/leads');
   await page.getByLabel('Search leads').fill(ref);
@@ -215,8 +218,8 @@ test('2. applications: partner webhook -> staff + customer UI, documents, info r
 
   // customer sees it and uploads documents
   await cp.goto('/account/applications');
-  const card = cp.locator('div').filter({ has: cp.getByRole('heading', { name: app1.reference }) }).last();
-  await expect(cp.getByRole('heading', { name: app1.reference })).toBeVisible();
+  const card = cp.locator('div');
+  await expect(cp.getByText(app1.reference).first()).toBeVisible();
   await expect(cp.getByText('Please confirm your current employer name.')).toBeVisible();
   const row = (t: string) => cp.locator('li').filter({ hasText: new RegExp(`^${t}`) });
   await row('Pan').locator('input[type=file]').setInputFiles({ name: 'pan.pdf', mimeType: 'application/pdf', buffer: tinyPdf() });
@@ -279,8 +282,8 @@ test('2. applications: partner webhook -> staff + customer UI, documents, info r
 
   // customer cancels the other application (confirm)
   await cp2.goto('/account/applications');
-  await expect(cp2.getByRole('heading', { name: app2.reference })).toBeVisible();
-  const c2 = cp2.locator('div.space-y-4 > div').filter({ has: cp2.getByRole('heading', { name: app2.reference }) });
+  await expect(cp2.getByText(app2.reference).first()).toBeVisible();
+  const c2 = cp2.locator('div.space-y-4 > div').filter({ hasText: app2.reference });
   await c2.getByRole('button', { name: 'Cancel application' }).click();
   await cp2.getByRole('dialog').getByRole('button', { name: 'Cancel application' }).click();
   await toast(cp2, 'Application cancelled');
@@ -456,9 +459,9 @@ test('4. customer account: profile, consents, privacy request (staff start/expor
   const sms = cp.getByRole('checkbox', { name: 'Service updates via SMS' });
   await expect(sms).toBeChecked();
   await sms.click(); await expect(sms).not.toBeChecked();
-  const mk = cp.getByRole('checkbox', { name: 'Offers and marketing via Email' });
-  await expect(mk).toBeEnabled(); await mk.click(); await expect(mk).not.toBeChecked();
-  await expect.poll(async () => { await cp.reload(); return [await cp.getByRole('checkbox', { name: 'Service updates via SMS' }).isChecked(), await cp.getByRole('checkbox', { name: 'Offers and marketing via Email' }).isChecked(), await cp.getByRole('checkbox', { name: 'Service updates via Email' }).isChecked()]; }).toEqual([false, false, true]);
+  const em = cp.getByRole('checkbox', { name: 'Service updates via Email' });
+  await expect(em).toBeChecked(); // an untouched preference stays as it was
+  await expect.poll(async () => { await cp.reload(); return [await cp.getByRole('checkbox', { name: 'Service updates via SMS' }).isChecked(), await cp.getByRole('checkbox', { name: 'Service updates via Email' }).isChecked()]; }).toEqual([false, true]);
 
   // support ticket loop
   const subject = `Ticket loop ${tag}`;

@@ -54,7 +54,7 @@ export default function Content() {
       <QueryView q={campaigns}>
         {approved.length === 0 ? <EmptyState title="No approved campaigns" body="You can submit content only for campaigns where you are approved." /> :
           <Card className="mb-6 p-5">
-            <form onSubmit={handleSubmit((v) => m.mutate(v))} className="grid gap-4 sm:grid-cols-2" noValidate>
+            <form onSubmit={handleSubmit((v) => m.mutate(v))} className="grid grid-cols-1 gap-4 sm:grid-cols-2" noValidate>
               <SelectField label="Campaign" required placeholder="Choose…" options={approved.map((c) => ({ value: c.myParticipation!.id, label: c.name }))} error={errors.participationId?.message} {...register('participationId')} />
               <SelectField label="Content type" required options={KINDS} error={errors.kind?.message} {...register('kind')} />
               <TextAreaField label="Content link or description" required wrapperClassName="sm:col-span-2" hint="A URL to the draft or a description (3 to 2000 characters)." maxLength={2000} error={errors.contentRef?.message} {...register('contentRef')} />

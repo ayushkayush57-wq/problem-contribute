@@ -88,7 +88,7 @@ function Overview({ c }: { c: CD }) {
           <Field label="Approved">{formatDate(c.approvedAt, true)}</Field><Field label="Links">{c._count.links}</Field><Field label="Participants">{c._count.participants}</Field>
         </DetailGrid>
         {c.description && <p className="mt-4 whitespace-pre-line text-sm">{c.description}</p>}
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div><h3 className="text-xs font-medium uppercase text-muted">Promo terms</h3><p className="whitespace-pre-line text-sm">{c.promoTerms ?? '—'}</p></div>
           <div><h3 className="text-xs font-medium uppercase text-muted">Compliance notes</h3><p className="whitespace-pre-line text-sm">{c.complianceNotes ?? '—'}</p></div>
         </div>
@@ -106,7 +106,7 @@ function Products({ c }: { c: CD }) {
   const toggle = (id: string, name: string) => setSel((s) => { const n = new Map(s); if (n.has(id)) n.delete(id); else n.set(id, name); return n; });
   const nameOf = (id: string) => sel.get(id) || q.data?.items.find((p) => p.id === id)?.name || '';
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <Card className="p-5">
         <h3 className="mb-3 font-bold">Selected ({sel.size})</h3>
         {sel.size === 0 ? <p className="text-sm text-muted">No products selected.</p> : (
@@ -138,7 +138,7 @@ function Assets({ c }: { c: CD }) {
   const pathOk = /^\/[A-Za-z0-9\-._~/%]{0,200}$/.test(lp.path) && lp.label.trim().length >= 2;
   const crOk = cr.title.trim().length >= 2 && cr.ref.trim().length >= 1;
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <Card className="space-y-3 p-5">
         <h3 className="font-bold">Landing pages</h3>
         {c.landingPages.length === 0 ? <p className="text-sm text-muted">None yet. At least one is needed to submit.</p> : <ul className="space-y-1 text-sm">{c.landingPages.map((l) => <li key={l.id}><code>{l.path}</code> · {l.label}</li>)}</ul>}

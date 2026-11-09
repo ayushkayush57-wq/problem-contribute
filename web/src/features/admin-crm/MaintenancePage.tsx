@@ -43,7 +43,7 @@ export default function MaintenancePage() {
         <Section title="Backfill report summaries">
           <Card className="max-w-xl p-5">
             <p className="mb-3 text-sm text-muted">Recomputes daily summaries for a historical range (max 400 days). Runs as a background job.</p>
-            <div className="grid gap-3 sm:grid-cols-2"><TextField label="From" type="date" value={from} onChange={(e) => setFrom(e.target.value)} /><TextField label="To" type="date" value={to} onChange={(e) => setTo(e.target.value)} /></div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><TextField label="From" type="date" value={from} onChange={(e) => setFrom(e.target.value)} /><TextField label="To" type="date" value={to} onChange={(e) => setTo(e.target.value)} /></div>
             <Button className="mt-4" onClick={() => backfill.mutate()} loading={backfill.isPending} disabled={!rangeOk}>Queue backfill</Button>
           </Card>
         </Section>

@@ -52,7 +52,7 @@ function Knowledge() {
     <div className="space-y-4">
       <Section title="Status" actions={<Button variant="outline" loading={re.isPending} onClick={() => re.mutate(undefined)}><RefreshCw className="size-4" />Re-index now</Button>}>
         {ov.error ? <ErrorState error={ov.error} onRetry={() => void ov.refetch()} /> : !o ? <p className="text-sm text-muted">Loading…</p> : (
-          <dl className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
             <div><dt className="text-muted">Model adapter</dt><dd className="font-semibold">{o.adapter.provider}{o.adapter.simulated && <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs text-warning">Simulated</span>}</dd></div>
             <div><dt className="text-muted">Assistant</dt><dd className="font-semibold">{o.enabled ? 'On' : 'Off (kill switch)'}</dd></div>
             <div><dt className="text-muted">Chunks (active / disabled)</dt><dd className="font-semibold">{o.knowledge.kinds.reduce((a, k) => a + k.active, 0)} / {o.knowledge.kinds.reduce((a, k) => a + k.disabled, 0)}</dd></div>
@@ -93,7 +93,7 @@ function Faq() {
   const rm = useAction((cid: string) => deleteFaq(cid), { invalidate: [ck.chunks, ck.overview], success: 'Deleted' });
   const ok = f.question.trim().length >= 8 && f.answer.trim().length >= 10;
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.2fr]">
       <Section title={id ? 'Edit FAQ' : 'Add FAQ'} hint="Shown to the assistant as a source. Write only facts you can stand behind; never include personal data.">
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (ok) save.mutate(undefined); }}>
           <TextField label="Question" value={f.question} onChange={(e) => setF({ ...f, question: e.target.value })} maxLength={300} />
@@ -131,7 +131,7 @@ function SandboxTab() {
       </Section>
       {m.error && <ErrorState error={m.error} onRetry={() => m.mutate()} />}
       {m.data && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Section title="Answer">
             <p className="mb-2 text-xs"><StatusBadge status={m.data.reply.behaviour.toUpperCase()} /> <span className="ml-2 text-muted">{m.data.reply.model}{m.data.reply.simulated ? ' (simulated)' : ''} · {m.data.reply.tokens.in}/{m.data.reply.tokens.out} tokens</span></p>
             <p className="whitespace-pre-wrap text-sm">{m.data.reply.text}</p>

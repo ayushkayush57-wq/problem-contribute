@@ -73,7 +73,7 @@ function Workspace({ leadId, callbackId, onClose }: { leadId: string; callbackId
         <p className="text-xs text-muted">Choosing an outcome saves the note and applies its disposition in one click. Never type OTPs, PAN, Aadhaar or card numbers: they are removed automatically.</p>
         <div className="mt-3 space-y-3">
           <TextAreaField label="Call note" maxLength={2000} value={body} onChange={(e) => setBody(e.target.value)} />
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <TextField label="Next action (optional)" maxLength={200} value={nextAction} onChange={(e) => setNextAction(e.target.value)} />
             <TextField label="Due (needs a next action)" type="datetime-local" value={nextAt} onChange={(e) => setNextAt(e.target.value)} />
           </div>

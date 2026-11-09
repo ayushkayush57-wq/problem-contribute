@@ -45,7 +45,7 @@ function EmiView({ r }: { r: EmiResult }) {
   return (
     <>
       <Stat label="Monthly EMI" big><Money paise={r.emiMinor} /></Stat>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2"><Stat label="Total interest"><Money paise={r.totalInterestMinor} /></Stat><Stat label="Total payable"><Money paise={r.totalPayableMinor} /></Stat></div>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"><Stat label="Total interest"><Money paise={r.totalInterestMinor} /></Stat><Stat label="Total payable"><Money paise={r.totalPayableMinor} /></Stat></div>
       <div className="mt-4 h-56" role="img" aria-label={`Of ${formatPaise(r.totalPayableMinor)} payable, ${formatPaise(principal)} is principal and ${formatPaise(r.totalInterestMinor)} is interest.`}>
         <ResponsiveContainer><PieChart><Pie data={data} dataKey="value" nameKey="name" innerRadius="60%" outerRadius="85%" paddingAngle={2} isAnimationActive={false}>{data.map((d) => <Cell key={d.name} fill={d.fill} />)}</Pie><Tooltip formatter={(v) => formatPaise(Number(v))} /><Legend /></PieChart></ResponsiveContainer>
       </div>
@@ -60,7 +60,7 @@ function ScheduleView({ r }: { r: ScheduleResult }) {
   return (
     <>
       <Stat label="Monthly EMI" big><Money paise={r.emiMinor} /></Stat>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2"><Stat label="Total interest"><Money paise={r.totalInterestMinor} /></Stat><Stat label="Total payable"><Money paise={r.totalPayableMinor} /></Stat></div>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"><Stat label="Total interest"><Money paise={r.totalInterestMinor} /></Stat><Stat label="Total payable"><Money paise={r.totalPayableMinor} /></Stat></div>
       <div className="mt-4 h-64" role="img" aria-label="Chart of outstanding balance reducing month by month; the schedule table below has the exact figures.">
         <ResponsiveContainer><AreaChart data={chart} margin={{ left: 0, right: 8 }}><CartesianGrid strokeDasharray="3 3" stroke="#e4eaf2" /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis tickFormatter={(v) => formatPaiseCompact(Number(v))} width={64} tick={{ fontSize: 11 }} /><Tooltip formatter={(v) => formatPaise(Number(v))} labelFormatter={(m) => `Month ${m}`} /><Legend />
           <Area type="monotone" dataKey="balance" name="Closing balance" stroke={C.brand} fill={C.brand} fillOpacity={0.15} isAnimationActive={false} /></AreaChart></ResponsiveContainer>
@@ -94,9 +94,9 @@ function BtView({ r }: { r: BalanceTransferResult }) {
   const saving = r.netSavingsMinor >= 0;
   return (
     <>
-      <div className="grid gap-3 sm:grid-cols-2"><Stat label="Current EMI"><Money paise={r.currentEmiMinor} /></Stat><Stat label="New EMI"><Money paise={r.newEmiMinor} /></Stat></div>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2"><Stat label="Current total payable"><Money paise={r.currentTotalPayableMinor} /></Stat><Stat label="New total payable"><Money paise={r.newTotalPayableMinor} /></Stat></div>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2"><Stat label="Transfer costs"><Money paise={r.transferCostsMinor} /></Stat><Stat label={saving ? 'Net difference (lower cost)' : 'Net difference (higher cost)'} big><Money paise={Math.abs(r.netSavingsMinor)} /></Stat></div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><Stat label="Current EMI"><Money paise={r.currentEmiMinor} /></Stat><Stat label="New EMI"><Money paise={r.newEmiMinor} /></Stat></div>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"><Stat label="Current total payable"><Money paise={r.currentTotalPayableMinor} /></Stat><Stat label="New total payable"><Money paise={r.newTotalPayableMinor} /></Stat></div>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"><Stat label="Transfer costs"><Money paise={r.transferCostsMinor} /></Stat><Stat label={saving ? 'Net difference (lower cost)' : 'Net difference (higher cost)'} big><Money paise={Math.abs(r.netSavingsMinor)} /></Stat></div>
       <p className="mt-3 rounded-lg bg-surface-blue p-3 text-sm" role="status">{r.worthConsidering ? 'On these inputs, a balance transfer may be worth considering.' : 'On these inputs, a balance transfer does not appear to lower your total cost.'}</p>
       <div className="mt-4 h-52" role="img" aria-label={`Total cost: current loan ${formatPaise(data[0]!.total)}, new loan with costs ${formatPaise(data[1]!.total)}.`}>
         <ResponsiveContainer><BarChart data={data}><CartesianGrid strokeDasharray="3 3" stroke="#e4eaf2" /><XAxis dataKey="name" tick={{ fontSize: 11 }} /><YAxis tickFormatter={(v) => formatPaiseCompact(Number(v))} width={64} tick={{ fontSize: 11 }} /><Tooltip formatter={(v) => formatPaise(Number(v))} /><Bar dataKey="total" name="Total cost" isAnimationActive={false}>{data.map((d, i) => <Cell key={d.name} fill={i === 0 ? C.navy : C.brand} />)}</Bar></BarChart></ResponsiveContainer>
@@ -110,7 +110,7 @@ function TermView({ r }: { r: TermCoverResult }) {
   return (
     <>
       <Stat label="Suggested life cover (rule-of-thumb)" big><Money paise={r.suggestedCoverMinor} /></Stat>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2"><Stat label="Income multiple used">{r.incomeMultipleUsed}×</Stat><Stat label="Years to retirement">{r.yearsToRetirement}</Stat></div>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"><Stat label="Income multiple used">{r.incomeMultipleUsed}×</Stat><Stat label="Years to retirement">{r.yearsToRetirement}</Stat></div>
       <div className="mt-4 rounded-xl border border-line bg-amber-50 p-4 text-sm text-ink">
         <p className="font-semibold text-navy">What this is not</p>
         <p className="mt-1">This is a cover estimate only. Insurance premiums cannot be calculated here: a premium depends on the insurer’s underwriting and must come from an insurer-issued quote.</p>
@@ -203,7 +203,7 @@ function Inner({ def }: { def: CalcDef }) {
       <h1 className="text-3xl font-extrabold">{def.title}</h1>
       <p className="mt-2 max-w-2xl text-muted">{def.blurb}</p>
       <p className="hidden text-xs text-muted print:block">{typeof window !== 'undefined' ? window.location.href : ''}</p>
-      <div className="mt-6 grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         <Card className="space-y-5 p-5 sm:p-6 no-print">
           {blocks.map((b, i) => {
             if (!b.section) return b.fields.map(renderField);

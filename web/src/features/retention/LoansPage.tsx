@@ -48,7 +48,7 @@ function LoanForm({ onDone }: { onDone: () => void }) {
       <TextField label="Lender" required error={e.lenderName?.message} {...f.register('lenderName')} />
       <SelectField label="Type of loan" options={LOAN_TYPES.map(([value, label]) => ({ value, label }))} {...f.register('loanType')} />
       <TextField label="Loan account reference (optional)" autoComplete="off" error={e.accountRef?.message} hint="Stored encrypted; only the last four characters are shown." {...f.register('accountRef')} />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <TextField label="Monthly EMI (₹)" required inputMode="decimal" error={e.emi?.message} {...f.register('emi')} />
         <TextField label="EMI due day of month" required inputMode="numeric" error={e.emiDay?.message} hint="29 to 31 means the last day of shorter months." {...f.register('emiDay')} />
         <TextField label="Outstanding (₹, optional)" inputMode="decimal" error={e.outstanding?.message} {...f.register('outstanding')} />

@@ -86,7 +86,7 @@ function Dashboard({ consent }: { consent: ConsentState }) {
   return (
     <div className="space-y-4">
       <Card className="p-5">
-        <div className="grid items-center gap-5 md:grid-cols-[18rem_1fr]">
+        <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[18rem_1fr]">
           <ScoreGauge score={r.score} band={r.band} />
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">

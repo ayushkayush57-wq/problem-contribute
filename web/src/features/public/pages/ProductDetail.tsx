@@ -27,7 +27,7 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 function Rows({ rows }: { rows: [string, string | null | undefined][] }) {
   const r = rows.filter((x): x is [string, string] => !!x[1]);
   if (!r.length) return <p className="text-sm text-muted">Not supplied by the provider.</p>;
-  return <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">{r.map(([k, v]) => <div key={k}><dt className="text-xs text-muted">{k}</dt><dd className="font-semibold text-navy">{v}</dd></div>)}</dl>;
+  return <dl className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">{r.map(([k, v]) => <div key={k}><dt className="text-xs text-muted">{k}</dt><dd className="font-semibold text-navy">{v}</dd></div>)}</dl>;
 }
 const List = ({ items }: { items: string[] }) => <ul className="space-y-2">{items.map((b, i) => <li key={i} className="flex gap-2 text-sm"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent-deep" aria-hidden />{b}</li>)}</ul>;
 const human = (s: string) => s.toLowerCase().replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
@@ -155,7 +155,7 @@ function InsBody({ i, p, fields }: { i: InsuranceDetails; p: PublicProduct; fiel
     <Panel title="Plan documents" id="disclosures"><DisclosureLinks links={[{ label: 'Brochure', href: i.brochureUrl }, { label: 'Policy wording', href: i.policyWordingUrl }]} /></Panel>
   </>);
 }
-const Documents = ({ docs }: { docs: string[] }) => <Section title="Documents required"><ul className="grid gap-2 sm:grid-cols-2">{docs.map((d) => <li key={d} className="flex items-center gap-2 text-sm"><FileText className="size-4 text-brand" aria-hidden />{human(d)}</li>)}</ul></Section>;
+const Documents = ({ docs }: { docs: string[] }) => <Section title="Documents required"><ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">{docs.map((d) => <li key={d} className="flex items-center gap-2 text-sm"><FileText className="size-4 text-brand" aria-hidden />{human(d)}</li>)}</ul></Section>;
 
 export default function ProductDetail() {
   const slug = useParams().slug ?? '';
@@ -180,7 +180,7 @@ export default function ProductDetail() {
     <Container className="py-8">
       <Seo title={p.seo.title ?? p.name} description={p.seo.description ?? p.summary} canonical={`/products/${p.slug}`} jsonLd={ld} />
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: p.category.name, to: categoryPath(cat) }, { name: p.name }]} />
-      <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-6">
           <header className="pub-enter">
             <Badge tone={p.category.vertical === 'INSURANCE' ? 'info' : 'neutral'}>{p.category.name}</Badge>
@@ -215,7 +215,7 @@ export default function ProductDetail() {
           {p.loan && <MiniEmi loan={p.loan} />}
         </aside>
       </div>
-      {others.length > 0 && <section className="mt-12"><h2 className="mb-4 text-2xl font-bold">More in {p.category.name}</h2><ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{others.map((r) => <li key={r.slug}><ProductCard product={r} /></li>)}</ul></section>}
+      {others.length > 0 && <section className="mt-12"><h2 className="mb-4 text-2xl font-bold">More in {p.category.name}</h2><ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{others.map((r) => <li key={r.slug}><ProductCard product={r} /></li>)}</ul></section>}
     </Container>
   );
 }

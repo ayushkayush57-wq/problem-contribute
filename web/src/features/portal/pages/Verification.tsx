@@ -17,7 +17,7 @@ export default function Verification() {
         <Card className="p-5">
           <div className="flex flex-wrap items-center gap-3"><h2 className="font-display text-lg font-bold text-navy">Account status</h2><StatusBadge status={me.status} /></div>
           <p className="mt-2 text-sm text-ink">{STATUS_INFO[me.status].body}</p>
-          <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3"><div><dt className="text-xs uppercase text-muted">Partner ID</dt><dd>{me.publicId}</dd></div><div><dt className="text-xs uppercase text-muted">Registered</dt><dd>{formatDate(me.createdAt)}</dd></div><div><dt className="text-xs uppercase text-muted">Approved</dt><dd>{formatDate(me.approvedAt)}</dd></div></dl>
+          <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3"><div><dt className="text-xs uppercase text-muted">Partner ID</dt><dd>{me.publicId}</dd></div><div><dt className="text-xs uppercase text-muted">Registered</dt><dd>{formatDate(me.createdAt)}</dd></div><div><dt className="text-xs uppercase text-muted">Approved</dt><dd>{formatDate(me.approvedAt)}</dd></div></dl>
           <p className="mt-3 text-xs text-muted">If a decision went against you, the reason is not shown here. Please contact support.</p>
         </Card>
         <Card className="p-5">

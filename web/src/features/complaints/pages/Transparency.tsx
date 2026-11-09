@@ -35,7 +35,7 @@ export default function Transparency() {
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Complaints', to: '/complaints' }, { name: 'Transparency' }]} />
       <h1 className="text-3xl font-extrabold">Complaints transparency</h1>
       <p className="mt-3 max-w-2xl text-muted">These figures are totals across all customers for the last 12 months. They never include anything about an individual customer or complaint. A complaint counts as resolved when we have sent our final response (including when we could not uphold it).</p>
-      {q.isLoading ? <div className="mt-6 grid gap-3 sm:grid-cols-4" role="status" aria-label="Loading"><Skeleton className="h-20" /><Skeleton className="h-20" /><Skeleton className="h-20" /><Skeleton className="h-20" /></div>
+      {q.isLoading ? <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-4" role="status" aria-label="Loading"><Skeleton className="h-20" /><Skeleton className="h-20" /><Skeleton className="h-20" /><Skeleton className="h-20" /></div>
         : q.isError ? <div className="mt-6"><ErrorState error={q.error} onRetry={() => void q.refetch()} /></div>
         : d && (
           <>

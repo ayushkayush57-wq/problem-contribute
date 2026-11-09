@@ -89,7 +89,7 @@ function CategoryModal({ draft: initial, onClose }: { draft: Draft; onClose: () 
           <p className="text-xs text-muted">Suggests attribute keys on products. It is not enforced by the server.</p>
           {errs.attrs && <p role="alert" className="text-xs text-danger">{errs.attrs}</p>}
           {d.attrs.map((a, i) => (
-            <div key={i} className="grid gap-2 rounded-xl border border-line p-3 sm:grid-cols-5">
+            <div key={i} className="grid grid-cols-1 gap-2 rounded-xl border border-line p-3 sm:grid-cols-5">
               <TextField label="Key" value={a.key} onChange={(e) => setAttr(i, { key: e.target.value })} error={errs[`a${i}.key`]} />
               <TextField label="Label" value={a.label} onChange={(e) => setAttr(i, { label: e.target.value })} error={errs[`a${i}.label`]} />
               <SelectField label="Type" value={a.type} onChange={(e) => setAttr(i, { type: e.target.value as AttributeSchemaItem['type'] })} options={[{ value: 'text', label: 'Text' }, { value: 'number', label: 'Number' }, { value: 'bool', label: 'Yes/No' }]} />

@@ -65,10 +65,10 @@ export default function NotificationsPage() {
   return (
     <>
       <PageHeader title="Notifications" />
-      <div role="tablist" className="mb-4 flex gap-2">{(['templates', 'logs', 'health'] as const).map((x) => <Button key={x} role="tab" aria-selected={tab === x} size="sm" variant={tab === x ? 'primary' : 'outline'} onClick={() => setTab(x)}>{x === 'templates' ? 'Templates' : x === 'logs' ? 'Delivery logs' : 'Channel health'}</Button>)}</div>
+      <div role="tablist" className="mb-4 flex flex-wrap gap-2">{(['templates', 'logs', 'health'] as const).map((x) => <Button key={x} role="tab" aria-selected={tab === x} size="sm" variant={tab === x ? 'primary' : 'outline'} onClick={() => setTab(x)}>{x === 'templates' ? 'Templates' : x === 'logs' ? 'Delivery logs' : 'Channel health'}</Button>)}</div>
       {tab === 'health' ? <ChannelHealth /> : tab === 'templates' ? (
         <QueryBoundary q={tpl} rows={5}>{(ts) => (<>
-          <Can perm="notifications:manage"><div className="mb-3"><Button size="sm" variant="outline" onClick={() => { const base = ts.find((x) => x.channel === 'SMS') ?? ts[0]; if (base) setEdit({ ...base, id: 'new-wa', channel: 'WHATSAPP', subject: '', version: 0 }); }}>New WhatsApp template (from an SMS template)</Button></div></Can>
+          <Can perm="notifications:manage"><div className="mb-3"><Button size="sm" variant="outline" className="h-auto whitespace-normal py-2 text-left" onClick={() => { const base = ts.find((x) => x.channel === 'SMS') ?? ts[0]; if (base) setEdit({ ...base, id: 'new-wa', channel: 'WHATSAPP', subject: '', version: 0 }); }}>New WhatsApp template (from an SMS template)</Button></div></Can>
           <DataTable caption="Notification templates" rows={ts} rowKey={(t) => t.id} columns={[
             { key: 'k', header: 'Key', cell: (t) => <span className="font-mono text-xs">{t.key}</span> },
             { key: 'c', header: 'Channel', cell: (t) => t.channel },

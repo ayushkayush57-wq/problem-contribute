@@ -35,7 +35,7 @@ function StatusForm({ lead }: { lead: PartnerLeadDetail }) {
   });
   if (lead.allowedEvents.length === 0) return <p className="text-sm text-muted">No further status updates are possible for this lead.</p>;
   return (
-    <form noValidate className="grid gap-4 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); if (type && !amountBad && !reasonBad && !m.isPending) m.mutate(); }}>
+    <form noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); if (type && !amountBad && !reasonBad && !m.isPending) m.mutate(); }}>
       <SelectField label="Report new status" required value={type} onChange={(e) => setType(e.target.value)} placeholder="Choose…" options={lead.allowedEvents.map((t) => ({ value: t, label: LABEL[t] ?? titleCase(t) }))} />
       {NEEDS_AMOUNT.includes(type) && <TextField label="Amount (INR)" inputMode="decimal" value={amount} error={amountBad ? 'Enter rupees, up to 2 decimals' : undefined} hint="Sanctioned / disbursed amount; used for percentage-based billing." onChange={(e) => setAmount(e.target.value)} />}
       {type === 'REJECTED' && <TextField label="Rejection reason" required value={reason} error={reasonBad ? 'Give a reason (3+ characters)' : undefined} maxLength={300} onChange={(e) => setReason(e.target.value)} />}
@@ -55,7 +55,7 @@ function Contact({ lead }: { lead: PartnerLeadDetail }) {
     <Card className="p-5">
       <h2 className="font-display text-lg font-bold text-navy">Contact details</h2>
       {data ? (
-        <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3"><Field label="Name">{data.name}</Field><Field label="Phone">{data.phone}</Field><Field label="Email">{data.email}</Field></dl>
+        <dl className="mt-3 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3"><Field label="Name">{data.name}</Field><Field label="Phone">{data.phone}</Field><Field label="Email">{data.email}</Field></dl>
       ) : (
         <>
           <p className="mt-2 text-sm text-muted">{lead.canReveal ? 'Revealing is recorded in the audit log with your name and the time. Only fields the customer agreed to share are shown.' : 'Available after you accept the lead, and only when the customer consented to share contact details.'}</p>

@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [desktop] › e2e/e1-catalog.spec.ts:18:1 › E1: admin creates a home loan with fees and a rate slab; a second admin publishes; public pages show fee table, APR and the indicative illustration; compare shows the new rows (42.2s)
+  ✓  2 [desktop] › e2e/e1-catalog.spec.ts:127:1 › E1: insurance detail shows CSR with year and source, riders and exclusions; stale data carries a warning (3.5s)
+  ✓  3 [desktop] › e2e/e1-catalog.spec.ts:146:1 › E1: data verified more than 90 days ago shows the stale-data warning on the page, the card and the compare header (5.8s)
+
+  3 passed (2.1m)
