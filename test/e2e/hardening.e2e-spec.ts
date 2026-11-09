@@ -167,11 +167,12 @@ describe('public catalog cache (e2e)', () => {
 
   it('serves repeat reads from memory but never keeps a withdrawn product visible', async () => {
     const { CatalogQueries } = await import('../../src/modules/products/catalog.public');
-    const q = app.get(CatalogQueries) as unknown as { listCache: { ttlMs: number } };
-    q.listCache['ttlMs' as never] = 60_000 as never; // enable caching for this test only
-    (app.get(CatalogQueries) as unknown as { slugCache: { ttlMs: number } }).slugCache[
-      'ttlMs' as never
-    ] = 60_000 as never;
+    // The catalogue caches are SharedTtlCache wrappers around a TtlCache (l1); enable caching on the l1 only for this test.
+    const q = app.get(CatalogQueries) as unknown as Record<
+      'listCache' | 'slugCache' | 'catCache',
+      { l1: { ttlMs: number } }
+    >;
+    for (const k of ['listCache', 'slugCache', 'catCache'] as const) q[k].l1.ttlMs = 60_000;
     const w = await f.world();
     const a = await request(app.getHttpServer())
       .get(`/api/v1/products/${w.product.slug}`)

@@ -165,7 +165,9 @@ describe('insurance quote engine (e2e)', () => {
         });
     }
     sim.calls = 0;
-    (svc as unknown as { cache: Map<string, unknown> }).cache.clear();
+    await (
+      svc as unknown as { cache: { port: { delPrefix(prefix: string): Promise<void> } } }
+    ).cache.port.delPrefix('quote:');
   });
 
   describe('create + results', () => {

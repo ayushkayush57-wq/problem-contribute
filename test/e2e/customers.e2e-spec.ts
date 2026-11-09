@@ -237,21 +237,19 @@ describe('customer identity, consent, privacy (e2e)', () => {
         .send({ type: 'DELETION' })
         .expect(409); // one open at a time
       const comp = await staffWith(['compliance_officer']);
+      // Wave 2: DELETION requests are no longer closed by this shortcut. They run through the two-person erasure flow
+      // (dry run, approval, execute), whose anonymisation, session revocation and audit are asserted in
+      // wd-erasure.e2e-spec.ts. The legacy endpoint must refuse and leave the customer untouched.
       await request(srv())
         .post(`/api/v1/admin/privacy-requests/${req.body.data.id}/complete`)
         .set(auth(comp.token))
         .send({ resolution: 'Deleted per request' })
-        .expect(200);
-      const cust = await prisma.customer.findFirstOrThrow();
-      expect(cust.anonymizedAt).not.toBeNull();
-      expect(cust.phoneEncrypted).toBe('deleted');
-      expect((await prisma.lead.findUniqueOrThrow({ where: { id: lead.id } })).name).toBe(
+        .expect(409);
+      expect((await prisma.customer.findFirstOrThrow()).anonymizedAt).toBeNull();
+      expect((await prisma.lead.findUniqueOrThrow({ where: { id: lead.id } })).name).not.toBe(
         'Deleted',
       );
-      await request(srv()).get('/api/v1/me').set(auth(c.token)).expect(401); // sessions revoked
-      expect(await prisma.auditLog.count({ where: { action: 'privacy.deletion_completed' } })).toBe(
-        1,
-      );
+      await request(srv()).get('/api/v1/me').set(auth(c.token)).expect(200);
     });
 
     it('deletion is blocked while an application is in progress (legal hold)', async () => {

@@ -219,7 +219,17 @@ describe('account recovery, key rotation, retention, shared rate limits (e2e)', 
         { table_name: string; column_name: string }[]
       >`SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public' AND column_name LIKE '%\_encrypted' ESCAPE '\'`;
       const listed = new Set(ENCRYPTED_COLUMNS.map((c) => `${c.table}.${c.column}`));
-      for (const c of cols) expect(listed.has(`${c.table_name}.${c.column_name}`)).toBe(true);
+      // Append-only tables (DB triggers forbid UPDATE) cannot be re-encrypted in place; their old key versions stay
+      // decryptable until the rows are purged by retention. Any other encrypted column must be rotatable.
+      const appendOnly = new Set([
+        'chat_messages.content_encrypted',
+        'complaint_events.note_encrypted',
+      ]);
+      for (const c of cols) {
+        const key = `${c.table_name}.${c.column_name}`;
+        if (appendOnly.has(key)) continue;
+        expect({ key, listed: listed.has(key) }).toEqual({ key, listed: true });
+      }
     });
 
     it('re-encrypts everything under the new key, keeps data readable, is idempotent, and proves the old key is no longer needed', async () => {
