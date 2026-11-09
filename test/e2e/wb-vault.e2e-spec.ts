@@ -465,7 +465,7 @@ describe('wave 2 B: document vault, OCR, co-applicant, employer verification (e2
       // support has vault:view_meta but not the document permission: no content access
       await request(srv())
         .get(
-          `/api/v1/applications/${a.id}/documents/${meta.body.data[0].applicationDocumentId}/download-url`,
+          `/api/v1/admin/applications/${a.id}/documents/${meta.body.data[0].applicationDocumentId}/download-url`,
         )
         .set(auth(sup.accessToken))
         .expect(403);
@@ -473,7 +473,7 @@ describe('wave 2 B: document vault, OCR, co-applicant, employer verification (e2
       const admin = await makeStaff(prisma, ['super_admin']);
       const adm = await login(app, admin.email);
       const one = await request(srv())
-        .get(`/api/v1/applications/${a.id}`)
+        .get(`/api/v1/admin/applications/${a.id}`)
         .set(auth(adm.accessToken))
         .expect(200);
       expect(
@@ -481,7 +481,7 @@ describe('wave 2 B: document vault, OCR, co-applicant, employer verification (e2
       ).toMatchObject({ status: 'UPLOADED', mime: 'application/pdf' });
       const dl = await request(srv())
         .get(
-          `/api/v1/applications/${a.id}/documents/${meta.body.data[0].applicationDocumentId}/download-url`,
+          `/api/v1/admin/applications/${a.id}/documents/${meta.body.data[0].applicationDocumentId}/download-url`,
         )
         .set(auth(adm.accessToken))
         .expect(200);
@@ -688,14 +688,12 @@ describe('wave 2 B: document vault, OCR, co-applicant, employer verification (e2
 
     it('confirm leads to a prefill patch; correct validates and records user-sourced values; reject wipes', async () => {
       const c = await newCustomer();
+      const cv = (await request(srv()).get('/api/v1/me/vault/consents').set(c.h)).body.data[0]
+        .version as number;
       await request(srv())
         .post('/api/v1/me/vault/consents')
         .set(c.h)
-        .send({
-          granted: true,
-          version: (await request(srv()).get('/api/v1/me/vault/consents').set(c.h)).body.data[0]
-            .version,
-        })
+        .send({ granted: true, version: cv })
         .expect(200);
       const slip = (await upload(c.h, pdf('slip-ocr')).expect(201)).body.data.document.id as string;
       const e1 = (
