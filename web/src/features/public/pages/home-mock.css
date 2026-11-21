@@ -39,3 +39,18 @@
 @keyframes hm-f2 { 0%,100% { transform: translateY(0) } 50% { transform: translateY(9px) } }
 .hm-float { animation: hm-f1 7s ease-in-out infinite; } .hm-float2 { animation: hm-f2 8s ease-in-out infinite; } .hm-float3 { animation: hm-f1 9s ease-in-out infinite reverse; }
 @media (prefers-reduced-motion: reduce) { .hm-float, .hm-float2, .hm-float3 { animation: none; } }
+
+/* categories bento + popular cards */
+.hm-bento { box-shadow: 0 18px 50px rgb(2 8 30 / .4), inset 0 1px 0 rgb(255 255 255 / .25); transition: transform .3s ease, box-shadow .3s ease; }
+.hm-bento:hover { transform: translateY(-5px); box-shadow: 0 26px 60px rgb(2 8 30 / .55), inset 0 1px 0 rgb(255 255 255 / .35); }
+.hm-pop { box-shadow: 0 20px 55px rgb(2 8 30 / .45); transition: transform .3s ease; }
+.hm-pop:hover { transform: translateY(-6px); }
+.hm-pop .hm-hero { background: radial-gradient(70% 90% at 90% 0%, rgb(109 94 252 / .7), transparent 60%), linear-gradient(135deg, #0a1b5c, #1a2f9c); }
+
+/* featured: a light band between the navy sections so the product cards read at full contrast */
+.hm-rest .hm-light { --surface: #fff; --surface-alt: #f4f7ff; --surface-blue: #eef3ff; --surface-green: #e9faf3; --surface-gold: #fff6e0; --text: #25304d; --text-muted: #566280; --border: #dfe6f6; --brand-navy: #0a1633; --brand-blue-deep: #1636a8; --brand-green-deep: #057a55; --shadow-card: 0 1px 2px rgb(10 22 51 / .05), 0 10px 30px rgb(10 22 51 / .08);
+  background: linear-gradient(180deg, #eef3ff 0%, #f8faff 100%); color: var(--text); }
+.hm-rest .hm-light h1, .hm-rest .hm-light h2, .hm-rest .hm-light h3, .hm-rest .hm-light h4 { color: #0a1b52; }
+.hm-rest .hm-light .card-premium, .hm-rest .hm-light .bg-surface { background: #fff; backdrop-filter: none; }
+.hm-rest .hm-light .bg-white { background: #fff; }
+.hm-rest .hm-light a.text-brand, .hm-rest .hm-light .text-brand { color: #2250f4; }

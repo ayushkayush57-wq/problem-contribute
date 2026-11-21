@@ -189,8 +189,9 @@ export default function Home() {
       />
       <HomeMockTop />
       <div className="hm-rest">
-        <section className="section-y bg-surface-alt">
+        <section className="hm-light section-y">
           <Container>
+            <span className="text-xs font-bold uppercase tracking-[.18em] text-brand">Featured</span>
             <SectionHead
               title="Featured products"
               sub="Shown in editorial order. This is not a ranking or a recommendation."

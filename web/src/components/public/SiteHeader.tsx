@@ -122,13 +122,13 @@ export function SiteHeader() {
                   onMouseEnter={() => enter(m.id)}
                   onMouseLeave={leave}
                 >
-                  <div className="mx-auto grid grid-cols-1 max-w-7xl gap-8 px-8 py-8 lg:grid-cols-[260px_1fr]">
-                    <div className="rounded-2xl bg-gradient-to-br from-surface-blue to-surface-alt p-5 ring-1 ring-line">
+                  <div className="mx-auto grid grid-cols-1 max-w-7xl gap-6 px-8 py-6 lg:grid-cols-[250px_1fr]">
+                    <div className="flex flex-col justify-between gap-5 self-start rounded-2xl bg-gradient-to-br from-surface-blue to-surface-alt p-5 ring-1 ring-line lg:self-stretch">
                       <p className="font-display text-lg font-bold text-ink">{m.label}</p>
                       <p className="mt-1 text-sm text-muted">{m.intro}</p>
                       <Link
                         to={m.to}
-                        className="u-link mt-3 inline-block text-sm font-semibold text-brand"
+                        className="mt-auto inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white transition hover:brightness-110"
                       >
                         {t('nav.view', { name: m.label })}
                       </Link>
