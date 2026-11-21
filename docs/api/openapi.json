@@ -6445,6 +6445,30 @@
         ]
       }
     },
+    "/api/v1/compare/value": {
+      "post": {
+        "operationId": "ValueController_value_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValueDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
     "/api/v1/admin/fraud/summary": {
       "get": {
         "operationId": "FraudController_summary_v1",
@@ -17820,6 +17844,10 @@
         "properties": {}
       },
       "CompareDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "ValueDto": {
         "type": "object",
         "properties": {}
       },

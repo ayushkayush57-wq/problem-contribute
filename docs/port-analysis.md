@@ -371,3 +371,45 @@ recrawl_edited     SKIPPED  no page was edited since its last crawl
 ### 7.5 Not done in this phase
 
 Search Console (index coverage, query ingest, keyword research and history), generated content drafts, live PageSpeed verification, the figure tokens being adopted in real copy (no stored copy uses them yet: the stats screen reads 0), fixing the 152 findings, and the prerender image build. The Phase 3 completeness engine does not yet score the `[[fig:...]]` convention or the new SEO fields.
+
+---
+
+## Phase 8: chatbot and decision engines
+
+### What I found by asking the real assistant seven questions (samples visible, knowledge reindexed)
+
+Before the change, against the stored rows:
+
+| Question | Answer | Verdict |
+|---|---|---|
+| Interest rate of Instant Personal Loan | 10.5% to 24% | matches the row (1050 to 2400 bps) |
+| Processing fee of Instant Personal Loan | 1.5% to 2% | matches (150 to 200 bps) |
+| Min and max amount of Salaried Flex Personal Loan | listed **employment types** instead | **wrong fact** |
+| Minimum age of Instant Personal Loan | 21 to 60 | matches |
+| Foreclosure charges of Instant Personal Loan | repeated the product overview, **never said the figure is missing** | **should say "not published"** |
+| Claim settlement ratio of Aster Trip Guard | "I don't have reliable published information" | correct, but because that product is now a draft |
+| GST rate on gold | answered with gold-loan interest rates | **off-topic answer** |
+
+### Changed
+
+`src/modules/chatbot/product-facts.ts` and `ChatTools.productFact`: when a question names exactly one visible product and one fact, the answer is read straight from the stored row (rate, processing fee, amount, tenure, age, minimum income, credit score, foreclosure; claim settlement with its year, waiting period, co-pay, room rent, cover, premium with source and date, entry age), with the source and the verified date. A fact the provider did not publish is answered as **not published**, in those words, with no number and an offer of a callback. Zero stays distinct from unpublished (a real 0-day waiting period is a published fact). A claim settlement ratio with no year says the year is not published. It steps aside (normal retrieval runs) when no product is named, two products match, or the message is not English. The behaviour is recorded as `tool_fact` or `not_published`.
+
+After, the same questions: rate, fee, amount (`₹50,000 to ₹40,00,000`, from 5,000,000 to 400,000,000 paise), and age answered from the stored rows; foreclosure answered `not published`.
+
+### Value engine
+
+`POST /compare/value` (`src/modules/products/value.ts`): for loans, EMI, total interest, processing fee and total cost at the lowest and highest published rate for a stated amount and tenure; for insurance, cover per 1,000 of premium and the same figure adjusted for the waiting period. It reuses the calculator's functions: for 5,00,000 over 36 months at 10.5%, the comparison and `POST /calculators/emi` both return EMI 1,625,122 paise and interest 8,504,400 paise. Missing inputs return a reason, never a zero; a premium "from" figure is assumed to price the minimum cover and the response says so. There is no ranking and no "best" label, in line with the compliance rule already stated on the compare endpoint.
+
+### Tests
+
+16 new unit tests (fact answers, not-published, zero vs unpublished, claim year, ambiguity, date format, value engine and its agreement with the calculator); the existing chatbot gold set (73 tests across 3 suites) still passes.
+
+### Not done
+
+- **"GST rate on gold" still returns gold-loan interest rates.** It is an out-of-scope question matched on the word "gold". Retrieval relevance was not tuned; this is a known defect.
+- The assistant's quality with a real language model is unmeasured: every run here used the extractive simulator.
+- Hindi questions do not use the fact path.
+- Loose profile normalisation (several form generations posting different names for one fact) was not built; the existing normalisation was not reviewed.
+- Public eligibility pages are not proven to count products through the same engine the chat uses (the chat does not run eligibility).
+- The knowledge builder and trending-question screens already exist and were not changed.
+- The value engine has an endpoint but no screen uses it yet.

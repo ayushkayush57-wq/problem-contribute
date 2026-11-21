@@ -29,6 +29,8 @@ export interface Retriever {
 export interface ToolBox {
   emi(message: string, previousUser: string | null, locale: Locale): ToolResult;
   findProducts(message: string, locale: Locale): Promise<ToolResult | null>;
+  /** Optional so the eval harness's fake toolbox keeps working; the production ToolBox implements it. */
+  productFact?(message: string, locale: Locale): Promise<ToolResult | null>;
 }
 
 export interface Citation {
@@ -57,6 +59,8 @@ export type Behaviour =
   | 'complaint'
   | 'tool_emi'
   | 'tool_products'
+  | 'tool_fact'
+  | 'not_published'
   | 'pii_only'
   | 'filtered';
 
@@ -301,6 +305,15 @@ export class AnswerEngine {
           actions: [{ type: 'link', label: LABEL[locale].compare, url: '/compare' }],
         });
     }
+
+    const fact = (await this.tools.productFact?.(text, locale)) ?? null;
+    if (fact)
+      return done(fact.published ? 'tool_fact' : 'not_published', fact.text, {
+        citations: fact.citations,
+        allowedSources: [fact.text],
+        flags: { tool: fact.tool, ...(fact.published ? {} : { not_published: true }) },
+        actions: fact.published ? [] : [callbackAction],
+      });
 
     return this.grounded(text, lastUser, input, locale, done, callbackAction);
   }

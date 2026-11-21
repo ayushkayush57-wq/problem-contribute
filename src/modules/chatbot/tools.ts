@@ -3,6 +3,7 @@ import { LIMITS, schedule } from '../calculators/calculators';
 import { CatalogQueries } from '../products/catalog.public';
 import { inr, inrRound, pct } from './chunk-builders';
 import { Locale, T } from './guardrails';
+import { factAnswer, FactProduct, nameWords, pickFact } from './product-facts';
 import { tokenize } from './text';
 
 /**
@@ -12,7 +13,9 @@ import { tokenize } from './text';
  * need the user's own confirmation and consent through the dedicated endpoints.
  */
 export interface ToolResult {
-  tool: 'emi' | 'emi_missing' | 'find_products';
+  tool: 'emi' | 'emi_missing' | 'find_products' | 'product_fact';
+  /** product_fact only: whether the provider published the value asked about. */
+  published?: boolean;
   text: string;
   /** Text the number-support check may draw from (the rendered text itself). */
   citations: { kind: string; id: string; url: string; title: string }[];
@@ -169,6 +172,42 @@ export class ChatTools {
         url: `/products/${p.slug}`,
         title: p.name,
       })),
+    };
+  }
+
+  /**
+   * "What is the processing fee of the Instant Personal Loan?" Resolves ONE product from the words of the question and ONE
+   * fact, then reads the stored value. Returns null (so normal retrieval runs) unless both a product and a fact are
+   * identified; never answers from a different product or a nearby fact.
+   */
+  async productFact(message: string, locale: Locale): Promise<ToolResult | null> {
+    if (locale !== 'en') return null;
+    const words = nameWords(message);
+    if (words.length < 2 || !pickFact(message, null)) return null;
+    // try the longest run of name words first, then shorter ones, so "instant personal loan" beats "loan"
+    let found: { name: string; slug: string }[] = [];
+    for (let n = Math.min(words.length, 5); n >= 2 && found.length === 0; n--)
+      for (let i = 0; i + n <= words.length && found.length === 0; i++) {
+        const phrase = words.slice(i, i + n).join(' ');
+        const res = await this.catalog.list({ q: phrase, page: 1, pageSize: 5 });
+        found = (res.data as unknown as { name: string; slug: string }[]).filter((p) =>
+          words.slice(i, i + n).every((w) => p.name.toLowerCase().includes(w)),
+        );
+      }
+    if (found.length !== 1) return null; // none, or ambiguous: ask retrieval rather than pick one
+    const [p] = await this.catalog.bySlugs([found[0]!.slug]);
+    if (!p) return null;
+    const fp = p as unknown as FactProduct & { category: { vertical: 'LOAN' | 'INSURANCE' } };
+    const fact = pickFact(message, fp.category.vertical);
+    if (!fact) return null;
+    const a = factAnswer(fp, fact);
+    return {
+      tool: 'product_fact',
+      published: a.published,
+      text: a.text,
+      citations: [
+        { kind: 'PRODUCT', id: `product:${fp.slug}`, url: `/products/${fp.slug}`, title: fp.name },
+      ],
     };
   }
 }
