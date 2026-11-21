@@ -3971,6 +3971,10 @@ model ApplyClick {
   trackingError    String?   @map("tracking_error")
   convertedAt      DateTime? @map("converted_at") @db.Timestamptz
   conversionRef    String?   @map("conversion_ref")
+  /// Basis amount the provider reported (paise), when it did.
+  conversionAmountMinor BigInt? @map("conversion_amount_minor")
+  /// The provider later withdrew the conversion (chargeback).
+  reversedAt       DateTime? @map("reversed_at") @db.Timestamptz
   createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
 
   identity ApplyIdentity? @relation(fields: [identityId], references: [id])
@@ -3982,4 +3986,38 @@ model ApplyClick {
   @@index([identityId])
   @@index([customerId])
   @@map("apply_clicks")
+}
+
+// ───────────────────────── Phase 6: payout disputes ─────────────────────────
+
+enum PayoutDisputeStatus {
+  OPEN
+  UNDER_REVIEW
+  UPHELD
+  REJECTED
+  WITHDRAWN
+}
+
+/// A publisher disputing a payout or commission amount. Deciding a dispute records the outcome and the reason;
+/// it never moves money by itself. A correction is a separate, maker-checked commission adjustment.
+model PayoutDispute {
+  id                 String              @id @default(uuid(7)) @db.Uuid
+  publicId           String              @unique @map("public_id")
+  publisherId        String              @map("publisher_id") @db.Uuid
+  payoutRequestId    String?             @map("payout_request_id") @db.Uuid
+  subject            String
+  description        String
+  claimedAmountMinor BigInt?             @map("claimed_amount_minor")
+  status             PayoutDisputeStatus @default(OPEN)
+  resolution         String?
+  decidedBy          String?             @map("decided_by") @db.Uuid
+  decidedAt          DateTime?           @map("decided_at") @db.Timestamptz
+  /// Where the money correction was made (e.g. the commission adjustment id), if one was.
+  adjustmentRef      String?             @map("adjustment_ref")
+  createdAt          DateTime            @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime            @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([status, createdAt])
+  @@index([publisherId, createdAt])
+  @@map("payout_disputes")
 }

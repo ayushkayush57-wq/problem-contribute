@@ -261,3 +261,37 @@ Stored with each guest identity: the exact text shown, `consentVersion`, timesta
 - The gate is only on the product detail page; the quote flow results page and product cards do not have the button yet.
 - The real-click check used one sample product whose `partnerApplyUrl` I set to a placeholder (`lender.example`); no real provider URL is involved. The test rows (5 clicks, 3 identities) are left in the dev database.
 - IP is stored in clear on the click and identity rows (the desk needs it). Retention and the privacy notice should say so; no purge job covers these tables yet.
+
+---
+
+## Phase 6: partner and money
+
+### What already existed (read, not rebuilt)
+
+Campaigns (create, approve with step-up, creatives, landing pages, participants), advertisers (these are the lenders and insurers in `Partner`), publishers (verification, status lifecycle), tracking links with QR, publisher click logging with campaign and publisher stamped on every `ClickEvent`, outbound publisher postbacks, conversions with reversal, commission rules and ledger, payout profiles, requests, batches and transactions, invoices and statements, partner users, API keys and SLA policies, a publisher portal, and a partner portal. None of that was changed.
+
+### Added
+
+1. **Provider postback matched back to the click.** `POST /webhooks/partners/:partnerPublicId/apply-clicks`, same HMAC scheme, replay window and event-id idempotency as the lead webhooks. Body: `eventId`, `clickId` (the `fin_click` id we append to the provider's URL), `type` CONVERTED or REVERSED, optional `amountMinor` and `reference`. A click that belongs to a different provider is `IGNORED` and gives no hint it exists; a repeated event id is `DUPLICATE`; a bad signature is 401. The desk shows converted, the amount, and reversed.
+2. **Click stamping, proven.** The publisher's `fin_ref` rides in the apply intent; at click time the apply click row stores `publisherId`, `campaignId`, `trackingLinkId` and `clickRef` as columns, so a later edit to a campaign cannot rewrite what was stamped (tested by renaming the campaign afterwards).
+3. **Payout disputes.** New `payout_disputes` table, a publisher portal page (raise, list, withdraw) and an admin Disputes page (list, take into review, decide). Permissions `disputes:view` (finance manager and approver) and `disputes:decide` (approver). Raising is limited to your own payouts and ten open disputes. **A decision records the outcome and a reason the publisher sees; it never writes the ledger** (tested: the ledger row count is unchanged). An upheld dispute is corrected by a commission adjustment, which keeps its own permission, step-up and maker-checker; the adjustment reference is noted on the dispute. The Today queue counts open disputes only for someone who can see them.
+
+### Verification (real output)
+
+`TEST_DATABASE_URL=...fin_test npx jest --selectProjects e2e --runInBand --testPathPatterns "apply-money"`:
+
+```
+Tests:       6 passed, 6 total
+```
+
+The six cover: stamping and desk display; a signed postback that applies, is idempotent, and is reversed; a bad signature (401) and another provider's click (IGNORED); a dispute raised, refused to a manager who may not decide, decided by an approver without touching the ledger, and refused a second decision (409); refusing someone else's payout; the Today count visible to finance and hidden from an auditor. Combined with the Phase 5 run, `apply.e2e-spec.ts` is 7 of 7.
+
+### Not done
+
+- **Link bundles** (a set of tracking links shared as one) do not exist and were not built.
+- **Clicks to margin.** There is no report joining click, conversion, payout cost and margin. The apply click carries the conversion amount the provider reported; nothing computes margin.
+- **Invoice disputes** are not covered; only payout and commission disputes.
+- **Network API read-only rule.** No external affiliate network is integrated, so there is nothing to apply it to. The rule stays a design constraint.
+- **Agreement lifecycle** exists as `PartnerContract` / `PublisherVerification`; I did not add expiry reminders or a renewal flow.
+- The postback can only be exercised end to end by a provider that has a webhook secret configured; the dev database has none, so the proof above is the database-backed test, not a live provider.
+- Phase 5's commit shipped two test files with TypeScript errors that `tsc` over `test/` would have caught (jest does not type-check them). They are fixed in this commit.

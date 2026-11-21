@@ -12,6 +12,7 @@ export const routes: RouteObject[] = [
   { path: 'products', lazy: L(() => import('./ProductsList')) },
   { path: 'products/new', lazy: L(() => import('./ProductEdit')) },
   { path: 'products/:id', lazy: L(() => import('./ProductEdit')) },
+  { path: 'disputes', lazy: L(() => import('./Disputes')) },
   { path: 'apply-clicks', lazy: L(() => import('./ApplyClicks')) },
   { path: 'today', lazy: L(() => import('./TodayQueue')) },
   { path: 'product-data', lazy: L(() => import('./FillInFields')) },

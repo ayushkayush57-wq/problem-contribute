@@ -51,6 +51,14 @@ export class TodayService {
           p.payoutRequest.count({ where: { status: { in: ['REQUESTED', 'UNDER_REVIEW'] } } }),
       },
       {
+        key: 'disputes',
+        label: 'Payout disputes to decide',
+        to: '/admin/disputes',
+        section: 'payouts',
+        perm: 'disputes:view',
+        count: () => p.payoutDispute.count({ where: { status: { in: ['OPEN', 'UNDER_REVIEW'] } } }),
+      },
+      {
         key: 'approvals',
         label: 'Approvals waiting for a second person',
         to: '/admin/approvals',

@@ -154,6 +154,7 @@ export const ADMIN_NAV: NavGroup[] = [
     icon: Wallet,
     items: [
       { label: 'Payouts', to: '/admin/payouts', perm: 'payouts:view', counter: 'payout_requests' },
+      { label: 'Disputes', to: '/admin/disputes', perm: 'disputes:view', counter: 'disputes' },
       { label: 'Approvals', to: '/admin/approvals', perm: 'approvals:view', counter: 'approvals' },
     ],
   },

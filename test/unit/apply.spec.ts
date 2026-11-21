@@ -49,9 +49,10 @@ function make(over: Record<string, unknown> = {}) {
     applyIntent: { create: jest.fn(), findUnique: jest.fn(), deleteMany: jest.fn() },
     applyClick: { create: jest.fn().mockResolvedValue({}) },
     clickEvent: { findUnique: jest.fn().mockResolvedValue(null) },
-    $transaction: jest.fn(async (fn: (tx: unknown) => unknown) => fn(prisma)),
+    $transaction: jest.fn(),
     ...over,
   };
+  prisma.$transaction.mockImplementation(async (fn: (tx: unknown) => unknown) => fn(prisma));
   return { svc: new ApplyService(prisma as never, pii as never, audit as never, env), prisma };
 }
 const DEV = 'd'.repeat(20);

@@ -108,6 +108,7 @@ describe('admin information architecture', () => {
   it('binds badges only to counters the Today endpoint serves', () => {
     const served = [
       'payout_requests',
+      'disputes',
       'approvals',
       'applications',
       'publishers',

@@ -10596,6 +10596,39 @@
         ]
       }
     },
+    "/api/v1/webhooks/partners/{partnerPublicId}/apply-clicks": {
+      "post": {
+        "operationId": "ApplyPostbackController_postback_v1",
+        "parameters": [
+          {
+            "name": "partnerPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostbackDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "webhooks"
+        ]
+      }
+    },
     "/api/v1/me/apply/intent": {
       "post": {
         "operationId": "MeApplyController_intent_v1",
@@ -10706,6 +10739,165 @@
         ],
         "tags": [
           "apply-admin"
+        ]
+      }
+    },
+    "/api/v1/portal/disputes": {
+      "post": {
+        "operationId": "PortalDisputesController_raise_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RaiseDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "portal-disputes"
+        ]
+      },
+      "get": {
+        "operationId": "PortalDisputesController_mine_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "portal-disputes"
+        ]
+      }
+    },
+    "/api/v1/portal/disputes/{id}/withdraw": {
+      "post": {
+        "operationId": "PortalDisputesController_withdraw_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "portal-disputes"
+        ]
+      }
+    },
+    "/api/v1/admin/disputes": {
+      "get": {
+        "operationId": "AdminDisputesController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "disputes-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/disputes/{id}/review": {
+      "post": {
+        "operationId": "AdminDisputesController_review_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "disputes-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/disputes/{id}/decision": {
+      "post": {
+        "operationId": "AdminDisputesController_decide_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "disputes-admin"
         ]
       }
     },
@@ -16973,7 +17165,19 @@
         "type": "object",
         "properties": {}
       },
+      "PostbackDto": {
+        "type": "object",
+        "properties": {}
+      },
       "MeIntentDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "RaiseDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "DecisionDto": {
         "type": "object",
         "properties": {}
       },
@@ -17093,10 +17297,6 @@
         "type": "object",
         "properties": {}
       },
-      "PostbackDto": {
-        "type": "object",
-        "properties": {}
-      },
       "CreateQuoteDto": {
         "type": "object",
         "properties": {}
@@ -17186,10 +17386,6 @@
         "properties": {}
       },
       "RespondDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "DecisionDto": {
         "type": "object",
         "properties": {}
       }

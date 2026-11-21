@@ -89,7 +89,7 @@ describe('apply / quote gate (e2e, real Postgres)', () => {
     expect(go.headers.location).toMatch(
       /^https:\/\/lender\.example\/apply\?src=fin&fin_click=apc_/,
     );
-    expect(decodeURIComponent(go.headers.location)).not.toMatch(/asha|verma/i); // no identity in a URL
+    expect(decodeURIComponent(String(go.headers.location))).not.toMatch(/asha|verma/i); // no identity in a URL
 
     const cfg2 = await request(srv())
       .get(`/api/v1/apply/config?product=${p.slug}&deviceId=${DEV}`)

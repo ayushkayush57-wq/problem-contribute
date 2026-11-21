@@ -37,6 +37,7 @@ export const routes: RouteObject[] = [
           { path: 'postback', ...page(() => import('./pages/Postback')) },
           { path: 'commissions', ...page(() => import('./pages/Commissions')) },
           { path: 'payouts', ...page(() => import('./pages/Payouts')) },
+          { path: 'disputes', ...page(() => import('./pages/Disputes')) },
           { path: 'notifications', ...page(() => import('./pages/Notifications')) },
           { path: 'security', ...page(() => import('./pages/Security')) },
           { path: 'support', ...page(() => import('./pages/Support')) },

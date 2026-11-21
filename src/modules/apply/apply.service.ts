@@ -338,6 +338,67 @@ export class ApplyService {
     return { withdrawn: ids.length };
   }
 
+  /**
+   * A provider tells us an apply click converted (or that it withdrew the conversion). The click must belong to the
+   * authenticated provider, otherwise the event is IGNORED silently (no probing for other providers' click ids).
+   * Idempotent on the provider's event id, shared with the lead webhooks in webhook_events.
+   */
+  async postback(
+    partnerId: string,
+    ev: {
+      eventId: string;
+      clickId: string;
+      type: 'CONVERTED' | 'REVERSED';
+      amountMinor?: number;
+      reference?: string;
+    },
+  ): Promise<{ result: 'APPLIED' | 'IGNORED' | 'DUPLICATE' | 'STALE' }> {
+    const source = `partner:${partnerId}`;
+    try {
+      await this.prisma.webhookEvent.create({
+        data: {
+          source,
+          eventId: ev.eventId,
+          type: `APPLY_${ev.type}`,
+          payload: ev as unknown as Prisma.InputJsonValue,
+          signatureOk: true,
+        },
+      });
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002')
+        return { result: 'DUPLICATE' };
+      throw e;
+    }
+    const finish = async (result: 'APPLIED' | 'IGNORED' | 'STALE') => {
+      await this.prisma.webhookEvent.update({
+        where: { source_eventId: { source, eventId: ev.eventId } },
+        data: { result },
+      });
+      return { result };
+    };
+    const click = await this.prisma.applyClick.findUnique({ where: { publicId: ev.clickId } });
+    if (!click || click.partnerId !== partnerId) return finish('IGNORED');
+    if (ev.type === 'CONVERTED') {
+      if (click.convertedAt && !click.reversedAt) return finish('STALE'); // already converted
+      await this.prisma.applyClick.update({
+        where: { id: click.id },
+        data: {
+          convertedAt: new Date(),
+          reversedAt: null,
+          conversionRef: ev.reference?.slice(0, 100) ?? null,
+          conversionAmountMinor: ev.amountMinor !== undefined ? BigInt(ev.amountMinor) : null,
+        },
+      });
+      return finish('APPLIED');
+    }
+    if (!click.convertedAt || click.reversedAt) return finish('STALE'); // nothing to reverse
+    await this.prisma.applyClick.update({
+      where: { id: click.id },
+      data: { reversedAt: new Date() },
+    });
+    return finish('APPLIED');
+  }
+
   // ───────────────────────────── admin desk ─────────────────────────────
 
   private deskWhere(q: {
@@ -485,8 +546,10 @@ export class ApplyService {
         ip: r.ip,
         outcome: r.outcome,
         trackingError: r.trackingError,
-        converted: !!r.convertedAt,
+        converted: !!r.convertedAt && !r.reversedAt,
+        reversed: !!r.reversedAt,
         convertedAt: r.convertedAt,
+        conversionAmountMinor: r.conversionAmountMinor?.toString() ?? null,
       };
     });
   }

@@ -1,18 +1,34 @@
-import { Body, Controller, Get, Header, HttpCode, Param, Post, Query, Res } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Header,
+  Headers,
+  HttpCode,
+  Param,
+  Post,
+  Query,
+  Req,
+  Res,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { Type } from 'class-transformer';
 import {
   IsEmail,
+  IsIn,
   IsInt,
   IsOptional,
   IsString,
   Matches,
+  Max,
   MaxLength,
+  Min,
   MinLength,
   ValidateNested,
 } from 'class-validator';
-import type { Response } from 'express';
+import type { Request, Response } from 'express';
 import {
   ClientCtx,
   ClientInfo,
@@ -22,6 +38,7 @@ import {
 } from '../../common/decorators/auth.decorators';
 import { AuthUser } from '../../common/types/auth-user';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
+import { PartnerWebhookService } from '../leads/partner-webhook.service';
 import { ApplyService } from './apply.service';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -178,5 +195,41 @@ export class GoController {
       // never block the visitor on our own failure: the site is the fallback
     }
     res.redirect(302, to);
+  }
+}
+
+class PostbackDto {
+  @IsString() @MinLength(6) @MaxLength(100) eventId!: string;
+  @Matches(/^apc_[a-z0-9]{6,30}$/) clickId!: string;
+  @IsIn(['CONVERTED', 'REVERSED']) type!: 'CONVERTED' | 'REVERSED';
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(1_000_000_000_000) amountMinor?: number;
+  @IsOptional() @IsString() @MaxLength(100) reference?: string;
+}
+
+/**
+ * Provider postback for apply clicks: the provider sends back the `fin_click` id we appended to its URL. Same HMAC
+ * scheme, replay window and event-id idempotency as the lead webhooks (the secret is the partner's webhook secret).
+ */
+@ApiTags('webhooks')
+@Controller({ path: 'webhooks/partners', version: '1' })
+export class ApplyPostbackController {
+  constructor(
+    private readonly svc: ApplyService,
+    private readonly hooks: PartnerWebhookService,
+  ) {}
+
+  @Public()
+  @Post(':partnerPublicId/apply-clicks')
+  @HttpCode(202)
+  @Throttle({ default: { limit: 600, ttl: 60_000 } })
+  async postback(
+    @Param('partnerPublicId') partnerPublicId: string,
+    @Headers('x-signature') signature: string | undefined,
+    @Body() dto: PostbackDto,
+    @Req() req: Request & { rawBody?: Buffer },
+  ) {
+    if (!req.rawBody) throw new UnauthorizedException();
+    const { partnerId } = await this.hooks.authenticate(partnerPublicId, signature, req.rawBody);
+    return { data: await this.svc.postback(partnerId, dto) };
   }
 }
