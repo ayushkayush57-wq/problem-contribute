@@ -1,12 +1,148 @@
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, Calculator, Lock, Package, ShieldCheck, Star, Wallet } from 'lucide-react';
+import {
+  ArrowRight,
+  BadgeCheck,
+  Calculator,
+  Car,
+  HeartPulse,
+  Home,
+  Lock,
+  Package,
+  ShieldCheck,
+  Star,
+  Wallet,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getLenders, dk } from '@/features/discovery/api';
 import { formatBps } from '@/lib/formatting';
 import { listProducts, pk } from '../api';
 import { categoriesOf, categoryPath, useCategories, type CategoryInfo } from '../categories';
-import heroArt from '@/assets/hero-art.png';
 import './home-mock.css';
+
+/** Standard EMI formula, for the illustrative preview card only. */
+const emi = (p: number, annualPct: number, months: number) => {
+  const r = annualPct / 1200;
+  return (p * r * (1 + r) ** months) / ((1 + r) ** months - 1);
+};
+
+/**
+ * Hero visual: a loan-calculator preview and an insurance cover card, with product chips. The figures in the preview are a
+ * worked example (stated as such on the card); the counts come from live data.
+ */
+function HeroVisual() {
+  const { categories } = useCategories();
+  const loans = categoriesOf(categories, 'LOAN').reduce((n, c) => n + c.productCount, 0);
+  const cover = categoriesOf(categories, 'INSURANCE').reduce((n, c) => n + c.productCount, 0);
+  const P = 500000;
+  const R = 10.5;
+  const N = 36;
+  const e = Math.round(emi(P, R, N));
+  const total = e * N;
+  const interest = total - P;
+  const share = interest / total;
+  const C = 2 * Math.PI * 54;
+  const fmt = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+  return (
+    <div
+      className="hm-vis relative mx-auto aspect-[0.8/1] w-full max-w-[560px] sm:aspect-[1.02/1]"
+      aria-hidden="true"
+    >
+      <span className="hm-ring hm-ring-a" />
+      <span className="hm-ring hm-ring-b" />
+      <span className="hm-ring hm-ring-c" />
+      {/* main card: EMI preview */}
+      <div className="hm-glass hm-float absolute left-[8%] top-[10%] w-[88%] rounded-[28px] p-4 sm:w-[66%] sm:p-6">
+        <div className="flex items-center justify-between text-xs font-semibold text-white/75">
+          <span className="inline-flex items-center gap-1.5">
+            <Calculator className="size-4 text-[#7fa2ff]" /> EMI preview
+          </span>
+          <span className="rounded-full bg-white/10 px-2.5 py-1">Example</span>
+        </div>
+        <div className="mt-4 flex items-center gap-5">
+          <svg viewBox="0 0 128 128" className="size-24 shrink-0 -rotate-90 sm:size-32">
+            <defs>
+              <linearGradient id="hvd" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#5b8bff" />
+                <stop offset="1" stopColor="#7a5aff" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="64"
+              cy="64"
+              r="54"
+              fill="none"
+              stroke="rgb(255 255 255 / .12)"
+              strokeWidth="14"
+            />
+            <circle
+              cx="64"
+              cy="64"
+              r="54"
+              fill="none"
+              stroke="url(#hvd)"
+              strokeWidth="14"
+              strokeLinecap="round"
+              strokeDasharray={`${C * (1 - share)} ${C}`}
+            />
+            <circle
+              cx="64"
+              cy="64"
+              r="54"
+              fill="none"
+              stroke="#f5c451"
+              strokeWidth="14"
+              strokeLinecap="round"
+              strokeDasharray={`${C * share - 6} ${C}`}
+              strokeDashoffset={-(C * (1 - share) + 3)}
+            />
+          </svg>
+          <div className="min-w-0">
+            <p className="text-xs text-white/70">Monthly EMI</p>
+            <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">{fmt(e)}</p>
+            <p className="mt-2 flex items-center gap-2 text-[11px] text-white/70">
+              <span className="size-2 rounded-full bg-[#7a8cff]" /> Principal {fmt(P)}
+            </p>
+            <p className="flex items-center gap-2 text-[11px] text-white/70">
+              <span className="size-2 rounded-full bg-[#f5c451]" /> Interest {fmt(interest)}
+            </p>
+          </div>
+        </div>
+        <p className="mt-4 border-t border-white/10 pt-3 text-[11px] text-white/60">
+          {fmt(P)} at {R}% for {N} months. Illustrative, not an offer.
+        </p>
+      </div>
+      {/* insurance card */}
+      <div className="hm-glass hm-float2 absolute bottom-[4%] right-[2%] w-[72%] rounded-[24px] p-4 sm:bottom-[8%] sm:w-[52%]">
+        <div className="flex items-center gap-3">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#43c98a] to-[#2aa6c9] text-white">
+            <ShieldCheck className="size-6" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-white">Insurance cover</p>
+            <p className="text-[11px] text-white/70">Health, term, motor and more</p>
+          </div>
+        </div>
+        <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-[#7ff0b4]">
+          <BadgeCheck className="size-4" />{' '}
+          {cover > 0 ? `${cover} plans listed` : 'Compare plans side by side'}
+        </p>
+      </div>
+      {/* floating chips */}
+      <span className="hm-glass hm-float3 absolute right-[6%] top-[6%] hidden sm:inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold text-white">
+        <Home className="size-4 text-[#7fa2ff]" /> Home loan
+      </span>
+      <span className="hm-glass hm-float absolute bottom-[34%] left-[0%] hidden sm:inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold text-white">
+        <Car className="size-4 text-[#f5c451]" /> Car loan
+      </span>
+      <span className="hm-glass hm-float2 absolute bottom-[2%] left-[14%] hidden sm:inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold text-white">
+        <HeartPulse className="size-4 text-[#ff8fa3]" /> Health cover
+      </span>
+      <span className="hm-glass hm-float3 absolute right-[0%] top-[40%] hidden sm:inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold text-white">
+        <Wallet className="size-4 text-[#7ff0b4]" /> {loans > 0 ? `${loans} loans` : 'Loans'}
+      </span>
+    </div>
+  );
+}
 
 function MockHero() {
   const { categories } = useCategories();
@@ -67,15 +203,8 @@ function MockHero() {
             </p>
           </div>
         </div>
-        <div className="hm-art-wrap relative mx-auto w-full max-w-2xl lg:max-w-none">
-          <img
-            src={heroArt}
-            alt=""
-            width={1294}
-            height={1048}
-            className="hm-art h-auto w-full select-none"
-            draggable={false}
-          />
+        <div className="relative mx-auto w-full max-w-2xl lg:max-w-none">
+          <HeroVisual />
         </div>
       </div>
     </section>

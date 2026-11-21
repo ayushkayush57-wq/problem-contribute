@@ -30,6 +30,12 @@
 .hm-products .hm-hero { border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 20px 60px rgb(2 8 30 / .5); }
 
 /* hero artwork blends into the page: all four edges fade out together, over a glow of the artwork's own colour */
-.hm-art-wrap { position: relative; isolation: isolate; }
-.hm-art-wrap::before { content: ''; position: absolute; inset: -6% -10%; z-index: -1; background: radial-gradient(closest-side, rgb(46 70 190 / .55), rgb(26 44 120 / .35) 55%, transparent 100%); filter: blur(14px); }
-.hm-art { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 80%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 80%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%); mask-composite: intersect; }
+
+/* hero visual: floating glass cards over soft orbit rings */
+.hm-ring { position: absolute; border-radius: 9999px; border: 1px solid rgb(143 176 255 / .22); inset: 0; margin: auto; }
+.hm-ring-a { width: 96%; height: 96%; } .hm-ring-b { width: 72%; height: 72%; border-color: rgb(143 176 255 / .16); } .hm-ring-c { width: 120%; height: 120%; border-color: rgb(143 176 255 / .1); }
+.hm-vis::before { content: ''; position: absolute; inset: 6%; border-radius: 9999px; background: radial-gradient(closest-side, rgb(70 100 255 / .45), rgb(40 60 170 / .18) 60%, transparent 100%); filter: blur(10px); }
+@keyframes hm-f1 { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes hm-f2 { 0%,100% { transform: translateY(0) } 50% { transform: translateY(9px) } }
+.hm-float { animation: hm-f1 7s ease-in-out infinite; } .hm-float2 { animation: hm-f2 8s ease-in-out infinite; } .hm-float3 { animation: hm-f1 9s ease-in-out infinite reverse; }
+@media (prefers-reduced-motion: reduce) { .hm-float, .hm-float2, .hm-float3 { animation: none; } }
