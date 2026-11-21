@@ -42,7 +42,7 @@ export interface ServerReadiness { ready: boolean; problems: string[] }
 export interface PartnerRef { id: string; publicId: string; displayName: string; type: string; status: string }
 export interface Product {
   id: string; publicId: string; slug: string; categoryId: string; partnerId: string; name: string; summary: string | null; description: string | null; benefits: string[];
-  status: ProductStatus; enabled: boolean; sortOrder: number; dataSource: string | null; lastVerifiedAt: string | null; publishAt: string | null; publishedAt: string | null;
+  status: ProductStatus; enabled: boolean; isSample?: boolean; sortOrder: number; dataSource: string | null; lastVerifiedAt: string | null; publishAt: string | null; publishedAt: string | null;
   metaTitle: string | null; metaDescription: string | null; faqs: Faq2[]; disclaimers: string[]; documentsRequired: string[]; partnerApplyUrl: string | null; version: number;
   submittedBy: string | null; createdBy: string | null; updatedBy: string | null; createdAt: string; updatedAt: string;
   loan: LoanBlock | null; insurance: InsuranceBlock | null; attributes: ProductAttribute[]; category: ProductCategory; partner: PartnerRef;

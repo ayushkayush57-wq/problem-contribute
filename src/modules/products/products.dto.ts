@@ -340,4 +340,6 @@ export class PublicListQuery {
   @IsOptional() @Matches(/^(name|rate_asc|updated)$/) sort?: 'name' | 'rate_asc' | 'updated';
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(50) pageSize?: number;
+  /** Keyset cursor from the previous response's meta.nextCursor (default order only). */
+  @IsOptional() @IsString() @MaxLength(300) cursor?: string;
 }

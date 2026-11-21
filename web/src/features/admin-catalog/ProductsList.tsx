@@ -88,12 +88,22 @@ export default function ProductsList() {
             key: 'name',
             header: 'Product',
             cell: (r) => (
-              <Link
-                className="font-semibold text-ink hover:underline"
-                to={`/admin/products/${r.id}`}
-              >
-                {r.name}
-              </Link>
+              <>
+                <Link
+                  className="font-semibold text-ink hover:underline"
+                  to={`/admin/products/${r.id}`}
+                >
+                  {r.name}
+                </Link>
+                {r.isSample && (
+                  <span
+                    className="ml-2 rounded-full bg-surface-gold px-2 py-0.5 text-xs font-semibold text-gold-deep"
+                    title="Invented demo data. Never shown on the public site, sitemap or chatbot."
+                  >
+                    Sample
+                  </span>
+                )}
+              </>
             ),
           },
           {

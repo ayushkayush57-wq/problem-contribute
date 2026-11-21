@@ -184,6 +184,7 @@ async function main(): Promise<void> {
 
   const base = {
     dataSource: SOURCE,
+    isSample: true, // never public: see src/common/sample-products.ts
     lastVerifiedAt: now,
     status: 'PUBLISHED' as const,
     enabled: true,

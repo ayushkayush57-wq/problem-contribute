@@ -169,6 +169,7 @@ async function main(): Promise<void> {
           lastVerifiedAt: new Date(),
           sortOrder: order++,
           dataSource: SOURCE,
+          isSample: true, // never public: see src/common/sample-products.ts
           createdBy: admin.id,
           updatedBy: admin.id,
           disclaimers: ['Sample data for development only. Not an offer.'],

@@ -463,6 +463,8 @@ model Product {
   benefits          String[]      @default([])
   status            ProductStatus @default(DRAFT)
   enabled           Boolean       @default(true)
+  /// Invented dev/demo data. Hidden from every public query; visible and labelled in admin.
+  isSample          Boolean       @default(false) @map("is_sample")
   sortOrder         Int           @default(0) @map("sort_order")
   /// Where the supplied numbers came from (rate card URL, partner email ref, ...)
   dataSource        String?       @map("data_source")
@@ -507,6 +509,7 @@ model Product {
   loans             CustomerLoan[]
 
   @@index([status, enabled, categoryId])
+  @@index([isSample, status, enabled])
   @@index([partnerId])
   @@map("products")
 }

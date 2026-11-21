@@ -2,12 +2,16 @@ import {
   BadRequestException,
   ConflictException,
   ForbiddenException,
+  Inject,
   Injectable,
   NotFoundException,
   OnModuleInit,
 } from '@nestjs/common';
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
+import { excludeSamples } from '../../common/sample-products';
+import { APP_ENV } from '../../config/config.module';
+import { Env } from '../../config/env';
 import { publicId } from '../../common/utils/ids';
 import { ContentStatus, ContentType, Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
@@ -103,6 +107,7 @@ export class ContentService implements OnModuleInit {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly jobs: JobsService,
+    @Inject(APP_ENV) private readonly env: Env,
   ) {}
 
   onModuleInit(): void {
@@ -563,7 +568,12 @@ export class ContentService implements OnModuleInit {
         select: { slug: true, updatedAt: true },
       }),
       this.prisma.product.findMany({
-        where: { status: 'PUBLISHED', enabled: true, partner: { status: 'APPROVED' } },
+        where: {
+          status: 'PUBLISHED',
+          enabled: true,
+          ...excludeSamples(this.env),
+          partner: { status: 'APPROVED' },
+        },
         select: { slug: true, updatedAt: true },
       }),
       this.prisma.productCategory.findMany({

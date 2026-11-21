@@ -78,6 +78,7 @@ describe('validateEnv', () => {
       [{ JWT_SECRET: 'replace-with-at-least-32-random-characters' }, /placeholder/],
       [{ ENCRYPTION_KEY: Buffer.alloc(32, 7).toString('base64') }, /entropy/],
       [{ TRUST_PROXY: '0' }, /TRUST_PROXY/],
+      [{ PUBLIC_INCLUDE_SAMPLES: 'true' }, /PUBLIC_INCLUDE_SAMPLES/],
       [{ SMS_PROVIDER: 'simulator' }, /SMS_PROVIDER=simulator/],
       [{ DEV_STAFF_PASSWORD_ONLY: 'true' }, /DEV_STAFF_PASSWORD_ONLY/],
       [{ MSG91_AUTH_KEY: undefined }, /MSG91_AUTH_KEY/],

@@ -4,9 +4,13 @@ import {
   ForbiddenException,
   HttpException,
   HttpStatus,
+  Inject,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { excludeSamples } from '../../common/sample-products';
+import { APP_ENV } from '../../config/config.module';
+import { Env } from '../../config/env';
 import { ClientCtx } from '../../common/decorators/auth.decorators';
 import { publicId, slugify } from '../../common/utils/ids';
 import { ModerationStatus, Prisma } from '../../generated/prisma/client';
@@ -50,6 +54,7 @@ export class ReviewsService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly orchestrator: OrchestratorService,
+    @Inject(APP_ENV) private readonly env: Env,
   ) {}
 
   // ───────────── aggregates (always computed from approved rows) ─────────────
@@ -123,7 +128,7 @@ export class ReviewsService {
 
   async forProduct(slug: string, page: number, pageSize: number, sort: ReviewSort) {
     const p = await this.prisma.product.findFirst({
-      where: { slug, status: 'PUBLISHED', enabled: true },
+      where: { slug, status: 'PUBLISHED', enabled: true, ...excludeSamples(this.env) },
       select: { id: true },
     });
     if (!p) throw new NotFoundException();
@@ -689,7 +694,7 @@ export class ReviewsService {
   // ───────────── Q&A ─────────────
   async questionsFor(slug: string, page: number, pageSize: number) {
     const p = await this.prisma.product.findFirst({
-      where: { slug, status: 'PUBLISHED', enabled: true },
+      where: { slug, status: 'PUBLISHED', enabled: true, ...excludeSamples(this.env) },
       select: { id: true, partner: { select: { displayName: true } } },
     });
     if (!p) throw new NotFoundException();
@@ -725,7 +730,7 @@ export class ReviewsService {
     assertCleanText(body);
     const c = await this.customer(userId);
     const p = await this.prisma.product.findFirst({
-      where: { slug, status: 'PUBLISHED', enabled: true },
+      where: { slug, status: 'PUBLISHED', enabled: true, ...excludeSamples(this.env) },
       select: { id: true },
     });
     if (!p) throw new NotFoundException();

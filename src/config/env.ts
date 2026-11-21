@@ -23,6 +23,12 @@ export const envSchema = z.object({
   WORKER_ENABLED: bool.default(false),
   /** LOCAL DEVELOPMENT ONLY: staff sign in with email + password, no authenticator, and step-up is skipped. Refused at boot in production. */
   DEV_STAFF_PASSWORD_ONLY: bool.default(false),
+  /**
+   * LOCAL DEVELOPMENT AND E2E ONLY: let `is_sample` products (invented "[DEV SAMPLE]" figures) appear on public
+   * pages, search, sitemap and the chatbot. Off by default so invented loan/insurance figures can never be indexed.
+   * Refused at boot in production.
+   */
+  PUBLIC_INCLUDE_SAMPLES: bool.default(false),
   /** Number of proxy hops in front of the API (LB/CDN). 0 = trust nothing; wrong values break per-IP rate limits. */
   TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
   DB_POOL_MAX: z.coerce.number().int().min(1).max(200).default(10),
@@ -313,6 +319,10 @@ export function validateEnv(input: Record<string, unknown>): Env {
     if (env.SWAGGER_ENABLED) problems.push('SWAGGER_ENABLED must be false');
     if (env.DEV_STAFF_PASSWORD_ONLY)
       problems.push('DEV_STAFF_PASSWORD_ONLY must be false (staff MFA is mandatory in production)');
+    if (env.PUBLIC_INCLUDE_SAMPLES)
+      problems.push(
+        'PUBLIC_INCLUDE_SAMPLES must be false (sample products carry invented figures)',
+      );
     if (!env.PUBLIC_BASE_URL.startsWith('https://')) problems.push('PUBLIC_BASE_URL must be https');
     if (env.CORS_ORIGINS.length === 0)
       problems.push('CORS_ORIGINS must list the allowed web origins');

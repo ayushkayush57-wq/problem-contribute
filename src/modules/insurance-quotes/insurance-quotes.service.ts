@@ -12,6 +12,7 @@ import { PiiService } from '../../common/crypto/pii.service';
 import { publicId } from '../../common/utils/ids';
 import { APP_ENV } from '../../config/config.module';
 import { Env } from '../../config/env';
+import { excludeSamples } from '../../common/sample-products';
 import { Prisma } from '../../generated/prisma/client';
 import { CacheService } from '../../infrastructure/cache/cache.service';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
@@ -270,6 +271,7 @@ export class InsuranceQuotesService {
         partnerId: { in: integrations.map((i) => i.partnerId) },
         status: 'PUBLISHED',
         enabled: true,
+        ...excludeSamples(this.env),
         OR: [
           { category: { key: VERTICAL_CATEGORY_KEY[vertical] } },
           { insurance: { policyType: { in: policyTypes, mode: 'insensitive' } } },

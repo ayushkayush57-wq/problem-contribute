@@ -10,7 +10,7 @@ PG_BASE="${E2E_PG_BASE:-postgresql://fin:fin@127.0.0.1:15440}"   # dedicated Pos
 export NODE_ENV=development DATABASE_URL="${PG_BASE}/${DB}?schema=public"
 export JWT_SECRET="e2e-only-jwt-secret-e2e-only-jwt-secret-123456" ENCRYPTION_KEY="$(printf 'e2e-only-encryption-key-32bytes!' | base64)"
 export CORS_ORIGINS="http://localhost:${VITE_PORT}" PUBLIC_BASE_URL="http://localhost:${VITE_PORT}" SWAGGER_ENABLED=false
-export THROTTLE_CHAT_PER_MINUTE=100000 THROTTLE_LOGIN_PER_MINUTE=1000 THROTTLE_DEFAULT_PER_MINUTE=100000 THROTTLE_LEAD_PER_MINUTE=1000 THROTTLE_REDIRECT_PER_MINUTE=100000
+export PUBLIC_INCLUDE_SAMPLES=true THROTTLE_CHAT_PER_MINUTE=100000 THROTTLE_LOGIN_PER_MINUTE=1000 THROTTLE_DEFAULT_PER_MINUTE=100000 THROTTLE_LEAD_PER_MINUTE=1000 THROTTLE_REDIRECT_PER_MINUTE=100000
 export WORKER_ENABLED=true LOG_LEVEL=debug PORT="$API_PORT"
 cd "$ROOT"
 node -e "const {Client}=require('pg');(async()=>{const u=new URL(process.env.DATABASE_URL);const n=u.pathname.slice(1);u.pathname='/postgres';const c=new Client({connectionString:u.toString()});await c.connect();await c.query('DROP DATABASE IF EXISTS \"'+n+'\" WITH (FORCE)');await c.query('CREATE DATABASE \"'+n+'\"');await c.end()})()"

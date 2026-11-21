@@ -1,0 +1,122 @@
+# Port analysis (step 0)
+
+Status: read-only analysis of the repo at commit c158d0d plus the uncommitted frontend redesign. Counts below were queried from the local dev database (`fin_dev`, container `fin-schema-pg`) on 2026-11-21. Nothing here was assumed from the brief.
+
+## 0. Read this first: the brief and this repo differ
+
+The brief describes a credit-card site on Next.js and MongoDB ("Mongo Map", `dynamicParams`, raw `updateOne`, build fetch-cache). This repository is a different stack:
+
+| Brief assumes | This repo has |
+|---|---|
+| Next.js (SSR, `dynamicParams`, fetch cache) | React 19 + Vite 8 SPA, react-router 7. Pre-render script exists (`web/scripts/prerender.mjs`) but is not enabled in the Docker build (docs/ssr-decision.md) |
+| MongoDB / Mongoose (Map fields, raw `updateOne`) | PostgreSQL 16 + Prisma 7 (148 models). JSON columns are `extra`, `category_details`, `add_ons`, `faqs` |
+| Credit cards as the product | 20 product categories: 11 loan, 8 insurance, plus `credit_card` (3 products, no detail table) |
+| A catalogue to fill from scratch | A working catalogue, but every row is dev sample data (see section 3) |
+
+Consequence: the 16 landmines apply differently. Section 8 sorts them into applies / does not apply. The brief gives only the titles of the 16, not the detail, so I cannot confirm any of them against code I have not seen. I will only claim what I can check here.
+
+## 1. Stack
+
+- Backend: NestJS 11, Prisma 7, Postgres. 602 API operations (docs/api/openapi.json). Modules (src/modules): access-control, advisor, analytics, application-journey, applications, approvals, audit, auth, calculators, campaigns, chatbot, cms, co-applicant, commissions, comparisons, consent, credit, customers, cx, dashboard, discovery, eligibility, employer-verification, erasure, exports, feature-flags, fraud, glossary, health, imports, insurance-quotes, leads, locker, notifications, ops, partner-portal, partners, payouts, postbacks, product-analytics, products, publishers, rates, retention, settings, support, tracking, users, vault, webhooks.
+- Auth: staff password plus MFA (dev flag `DEV_STAFF_PASSWORD_ONLY` skips it, refused in production), step-up MFA on sensitive actions, RBAC with permission strings (`campaigns:approve` etc.), maker-checker approvals, hash-chained audit log.
+- Frontend: 242 `.tsx` files in `web/src`; admin = 60 pages in 9 sidebar groups (`web/src/app/layouts/adminNav.ts`).
+- Integrations (src/integrations): credit, insurance-quotes, kyc, llm, messaging, ocr, sms. All are simulators in dev (`simulated: true`, refused in production by `validateEnv`). No real vendor is connected.
+
+## 2. Admin screens today (60 pages, 9 groups)
+
+Overview, Catalog, Customers & leads, Growth, Partner operations, Finance, Content & SEO, Operations, Security. Full per-page flows: docs/Fincaploan-Admin-Panel-Flows.pdf.
+
+Existing in the brief's sense: Catalogue (products list/edit/workflow, import, export, categories, partners, lender profile), Offers (campaigns, creatives, landing pages, participants, links, commission rules), Partners (partner portal, feeds, SLA, invoices, statements, API keys), Applications and Leads (CRM, dedupe, risk signals), Payouts, Pages (CMS content, FAQs, redirects, glossary, translations, rates admin), Reviews, Analytics, System (flags, audit, consent versions, approvals).
+
+## 3. Product data, real fill rates (dev DB)
+
+Products: 75, all `PUBLISHED`, all `data_source = 'DEV SAMPLE DATA - not real provider terms'`. Names are prefixed `[DEV SAMPLE]`. Per category: 3 (6 for car, health, term, travel and two-wheeler insurance). Partners: 11.
+
+Product-level (of 75): summary 75, description 60, benefits 60, last_verified_at 75, faqs 60, documents_required 60, **meta_title 0, meta_description 0, partner_apply_url 0**.
+
+Related tables: loan_product_fees 180, loan_rate_slabs 99, **product_eligibility_rules 0**, insurance_riders 60, insurer_stats 8, **product_attributes 0**.
+
+Loan details (33 rows). Filled 33/33: loan_type, amount min/max, rate min/max, apr, tenure min/max, processing fee bps min/max, age min/max, employment_types, apr min/max, kfs_url, sample_agreement_url, prepayment_policy, category_details. Partial: rate_type 24, max_ltv 21, digital_process 21, benchmark 15, instant 15, expected_tat_hours 15, min_credit_score 9, min_monthly_income 6, foreclosure_charge_bps 6, min_business_vintage 6, top_up 6, balance_transfer_eligible 6, disbursal_hours 3, max_age_at_maturity 3, min_turnover 3, moratorium 3. **Zero filled:** other_charges, supported_cities, repayment_frequency, prepayment_terms, foreclosure_terms, eligibility_notes, employer_categories, min_age_at_maturity, min_score_band, min_work_experience_months, part_payment_rules, pre_approved_available, segment_flags, spread_bps, extra.
+
+Insurance details (42 rows). Filled 42/42: policy_type only. Cover min/max and entry age 33, free_look_days 33, premium_* / exclusions / add_ons / claim_process / renewal_terms / brochure / policy_wording / category_details 27, claim_settlement_ratio 21 (with csr_source and csr_year 21), idv 12, ncb 12, waiting_period_days 9, term years 9. **Zero filled:** deductible, solvency_ratio, extra.
+
+"Not published" check (the zero rule): in the numeric eligibility columns, no row stores a literal 0 for min_credit_score, min_monthly_income, min_work_experience, min_business_vintage, min_turnover, waiting_period_days, claim_settlement_ratio or min_cover. Nulls are used for "unknown". `copay_percent = 0` appears on 2 insurance rows; 0 co-pay is a legitimate value, so that is not a violation but should be confirmed per row.
+
+Caveat: these are fill rates of sample data, not of real provider data. They say how complete the schema can be filled by the importers, not how complete the real catalogue is. The real catalogue is 0 rows.
+
+## 4. Lead flow
+
+Lead (+ events, notes, follow-ups, assignment, workflow transitions, partner submissions, dedupe groups, fingerprints, risk signals, next action) -> Application (+ events, documents, info requests) -> Commission/Ledger -> Payout. Leads in dev DB: 0. Applications run through application-journey with simulated KYC, e-sign and mandate vendors.
+
+## 5. Partner and money state
+
+Partners 11 (all sample). Publishers 0, campaigns 0. Models exist for campaigns, advertisers (partners), publishers, tracking links, promo codes, click/attribution/conversion, commission rules, ledger, payout profiles/requests/batches/transactions, postbacks, partner users, API keys, SLA policies, invoices, statements, RateFeedRun. Partner network API is not connected to any real network; treat it as read-only until proven (matches the brief).
+
+## 6. SEO state
+
+Present: ContentPage + ContentRevision + Author + Redirect + Faq + ContentTranslation + GlossaryTerm models; 0 content pages, 0 redirects, 0 FAQs in dev DB; meta title/description empty on all 75 products; admin-seo UI has only Glossary, Lender pages, Rates admin and Translations; sitemap/robots handling exists in discovery and cms services.
+Absent (no code found): crawler, issues list, broken-link checker, index coverage, PageSpeed, keyword research/rank tracking, competitor tracking, content-sheet import/export with diff, meta writer, internal-link inserter, SEO jobs/cron, figure-drift passes. The whole section 4 of the brief is new work, not a port.
+
+## 7. Gaps
+
+Blocking (cannot be built honestly without an input from the owner):
+1. Real provider data. 75 sample products only. Every regulated figure needs a source URL; none can be invented.
+2. Real vendor credentials (SMS, KYC, credit bureau, e-sign, LLM, PageSpeed, search-console, keyword/competitor data source). Each is a simulator today.
+3. A decision on the stack mismatch (section 0): port the concepts into this NestJS/Prisma/Vite app (my assumption), or build a separate Next.js/Mongo app.
+4. Consent/legal wording for the apply/quote gate (name+email capture, device-once rule).
+
+Assumptions I would make if told to proceed:
+- Port concepts into the existing app; reuse existing modules rather than adding a second backend.
+- "Not published" becomes `NULL` plus an explicit `notPublished` marker in provenance; engines must treat `NULL` as unknown, never 0.
+- Provenance per field lives in `ProductAttribute` (key, source, verifiedAt) with colon-separated keys, not dots.
+- Existing RBAC, audit and approvals are reused for every new admin action.
+
+## 8. The 16 landmines, as far as they apply here
+
+Titles only, from the brief. Not verified against code unless noted.
+
+| Landmine | Applies here? |
+|---|---|
+| payload-vs-timeout (empty catalogue invisible in logs) | Yes in principle. Check list endpoints return explicit errors on timeout |
+| memoise (18.1s to 0.026s) | Unknown; no profiling done. Per-category stats are the likely candidate |
+| silent pagination cap | Yes; list endpoints cap page size. Needs a check per endpoint |
+| projection ate a UI field | Yes (Prisma `select`); the lead detail bug fixed in commit 6ba6c1c was this class |
+| build fetch-cache | No (no Next.js) |
+| 2-day-old process | Yes; I met this today (leaked vite and a stale API) |
+| partial build = 502 | Yes for Docker deploys; the build must be atomic |
+| Map dot keys | No (no Mongo). Analogue: JSON keys in `extra`/`category_details` and `ProductAttribute.key` |
+| raw updateOne without defaults | No (Prisma applies defaults). Analogue: raw SQL in imports |
+| default-false isActive | Check `enabled` on Product (default true) |
+| isFeatured forcing | Not present as a field; featured order uses `sortOrder` |
+| dynamicParams 404 | No |
+| comma-join / comma-split shredding | Yes; CSV import of array columns (`loan-import.ts`, `insurance-import.ts`) |
+| percentage-inside-number regex | Yes; import parsing of rates and fees |
+| paged walk skipping ids | Yes; any offset pagination over a changing table |
+| inventing regulated figures | Yes; the most important rule |
+
+## 9. Verification state of the frontend redesign
+
+Run today after the redesign: `tsc -b` clean, `eslint src` clean, `vitest` 275/275. A Playwright overflow check at 1440px and 390px found no horizontal overflow on `/`, `/products`, `/calculators`, `/login`, `/admin/login`. The full e2e suite was still running when this document was written; its result is not included here.
+
+---
+
+## Phase 0 facts (2026-11-21), each with the proof
+
+Decision recorded: extend this app (NestJS + Postgres + Vite). Not rebuilt.
+
+| Question | Answer | Proof |
+|---|---|---|
+| Public routes: SSR, prerendered or SPA? | **Client-rendered SPA.** Build-time prerender exists (`web/scripts/prerender.mjs`, nginx `try_files $uri $uri/index.html /index.html`) but is **not run** in the Docker build. A deployed image today serves the empty SPA shell to crawlers. | `web/Dockerfile` line 14 is `RUN pnpm build` only; `grep prerender web/Dockerfile` returns nothing; `docs/ssr-decision.md` ("Ship option C ... opt-in") |
+| Consequence for the SEO phase | Per Decision 1, the first SEO task is the rendering model: turn the prerender on for product, lender/insurer, category and landing routes, with a freshness story for new rows | this table |
+| New product after deploy | Missing from prerendered output until the next prerender run; falls back to the SPA shell (still works, but with no server-side title/meta). Must be documented and scheduled | `web/nginx.conf.template` lines 36-37 |
+| ORM and migrations | Prisma 7, 17 checked-in migrations, deploy via `prisma migrate deploy` (Docker target `tools`). No `synchronize` and no `db push` anywhere in `src`/`package.json`/`Dockerfile` | `ls prisma/migrations \| wc -l` = 17; grep for `synchronize` and `db push` found nothing outside generated code |
+| Where public page copy lives | Articles/pages: `ContentPage` table (0 rows in dev). Product copy: `Product` columns (summary, description, benefits, faqs, meta_title, meta_description). UI chrome strings: React components under `web/src/features/public`. Sitemap: `GET /sitemap.xml` built from `content.sitemapEntries()` + `discovery.sitemapEntries()` | `src/modules/cms/cms.controller.ts:556-562` |
+| Search Console and PageSpeed access | **None configured.** No env var, service or key for either in `src`, `web/src` or `.env.example`. Phase 7 PageSpeed/GSC work will be built behind a key setting and will be unverified against the real API until a key is supplied | `grep -riE "pagespeed\|search_console\|gsc"` over `src web/src .env.example` returned nothing |
+| GA4 | **None.** No `gtag`/`G-` measurement id. First-party analytics only (`AnalyticsEvent`, `AnalyticsDaily`, `web/src/lib/analytics.ts` posting to `/api/v1/events`) | grep for `gtag`/`GA4` returned nothing |
+| Build, deploy, restart | Docker: root `Dockerfile` (stages base, build, tools, runtime), runtime `CMD node dist/main.js`, worker same image with `node dist/worker.js`; `docker-compose.yml` services postgres, redis, migrate, api, worker. Web is a separate nginx image (`web/Dockerfile`). Healthcheck `/api/v1/health/live` | `Dockerfile`, `docker-compose.yml`, `web/Dockerfile` |
+| Cache headers on API responses | No `Cache-Control`/`s-maxage` set in `src` (to be checked per route in Phase 1) | grep returned nothing |
+
+## Baseline after the redesign (recorded before phase 1)
+
+- Frontend checks: `tsc -b` clean, `eslint src` clean, vitest 275/275.
+- Full Playwright run (`/tmp/e2e-redesign.log`): group `core` finished with 54 passed, 1 failed (the failing test is identified in the Phase 1 commit notes). Remaining groups were still running when this was written.

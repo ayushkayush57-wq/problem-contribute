@@ -5,6 +5,7 @@ import {
   Delete,
   Get,
   HttpCode,
+  Inject,
   NotFoundException,
   Param,
   Patch,
@@ -13,6 +14,9 @@ import {
   Res,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { excludeSamples } from '../../common/sample-products';
+import { APP_ENV } from '../../config/config.module';
+import { Env } from '../../config/env';
 import { Throttle } from '@nestjs/throttler';
 import {
   IsBoolean,
@@ -127,6 +131,7 @@ export class MeController {
     private readonly pii: PiiService,
     private readonly consent: ConsentService,
     private readonly audit: AuditService,
+    @Inject(APP_ENV) private readonly env: Env,
   ) {}
 
   private async customer(u: AuthUser) {
@@ -289,7 +294,12 @@ export class MeController {
       orderBy: { createdAt: 'desc' },
     });
     const products = await this.prisma.product.findMany({
-      where: { id: { in: rows.map((r) => r.productId) }, status: 'PUBLISHED', enabled: true },
+      where: {
+        id: { in: rows.map((r) => r.productId) },
+        status: 'PUBLISHED',
+        enabled: true,
+        ...excludeSamples(this.env),
+      },
       select: { slug: true, name: true },
     });
     return { data: products };
@@ -298,7 +308,7 @@ export class MeController {
   @Put('saved-products/:slug') async save(@Param('slug') slug: string, @CurrentUser() u: AuthUser) {
     const c = await this.customer(u);
     const p = await this.prisma.product.findFirst({
-      where: { slug, status: 'PUBLISHED', enabled: true },
+      where: { slug, status: 'PUBLISHED', enabled: true, ...excludeSamples(this.env) },
       select: { id: true },
     });
     if (!p) throw new NotFoundException();

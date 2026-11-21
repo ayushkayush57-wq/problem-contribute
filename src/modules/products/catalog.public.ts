@@ -19,6 +19,7 @@ import { CatalogEvents } from '../../common/hooks/hooks.module';
 import { CacheService, SharedTtlCache } from '../../infrastructure/cache/cache.service';
 import { APP_ENV } from '../../config/config.module';
 import { Env } from '../../config/env';
+import { excludeSamples } from '../../common/sample-products';
 import { Public } from '../../common/decorators/auth.decorators';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
@@ -225,6 +226,112 @@ function toPublic(p: PublicProduct) {
   };
 }
 
+/**
+ * List responses are projected on purpose. The full `toPublic` shape is ~7 KB a row (prose, FAQs, rate slabs,
+ * riders, insurer stats, provider contact blocks); a 75-row catalogue came to over half a megabyte and a slow
+ * link made the browser's fetch give up, which callers then swallowed as an empty catalogue. The card, the
+ * home strip and search read only the scalars below. Rule: strip prose, keep the scalars the list UI reads
+ * (a projection that drops a scalar blanks a pill silently). Detail pages still use the full `toPublic`.
+ */
+const includeForList = () =>
+  ({
+    loan: true,
+    insurance: true,
+    attributes: true,
+    category: true,
+    loanFees: { orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }] },
+    partner: true,
+  }) satisfies Prisma.ProductInclude;
+type PublicListRow = Prisma.ProductGetPayload<{ include: ReturnType<typeof includeForList> }>;
+
+function toPublicListItem(p: PublicListRow) {
+  const { loan: l, insurance: i, partner: pa } = p;
+  return {
+    slug: p.slug,
+    name: p.name,
+    summary: p.summary,
+    category: { key: p.category.key, name: p.category.name, vertical: p.category.vertical },
+    provider: {
+      id: pa.publicId,
+      name: pa.displayName,
+      kind: pa.lenderKind,
+      logoUrl: pa.logoMediaId ? `/api/v1/media/${pa.logoMediaId}` : null,
+      rating:
+        pa.ratingValue !== null
+          ? {
+              value: Number(pa.ratingValue),
+              count: pa.ratingCount,
+              source: pa.ratingSource,
+              asOf: pa.ratingAsOf,
+            }
+          : null,
+    },
+    dataSource: p.dataSource,
+    lastVerifiedAt: p.lastVerifiedAt,
+    freshness: freshness(p.lastVerifiedAt),
+    publishedAt: p.publishedAt,
+    ...(l
+      ? {
+          loan: {
+            loanType: l.loanType,
+            minAmountMinor: l.minAmountMinor,
+            maxAmountMinor: l.maxAmountMinor,
+            minRateBps: l.minRateBps,
+            maxRateBps: l.maxRateBps,
+            aprBps: l.aprBps,
+            minTenureMonths: l.minTenureMonths,
+            maxTenureMonths: l.maxTenureMonths,
+            processingFeeBpsMin: l.processingFeeBpsMin,
+            processingFeeBpsMax: l.processingFeeBpsMax,
+            minAge: l.minAge,
+            maxAge: l.maxAge,
+            employmentTypes: l.employmentTypes,
+            minMonthlyIncomeMinor: l.minMonthlyIncomeMinor,
+            rateType: l.rateType,
+            instant: l.instant,
+          },
+          fees: p.loanFees.map((f) => ({
+            kind: f.kind,
+            label: f.label,
+            flatMinor: f.flatMinor,
+            percentBps: f.percentBps,
+            minMinor: f.minMinor,
+            maxMinor: f.maxMinor,
+            gstApplicable: f.gstApplicable,
+            appliesWhen: f.appliesWhen,
+            platformFee: f.platformFee,
+          })),
+        }
+      : {}),
+    ...(i
+      ? {
+          insurance: {
+            policyType: i.policyType,
+            minCoverMinor: i.minCoverMinor,
+            maxCoverMinor: i.maxCoverMinor,
+            minEntryAge: i.minEntryAge,
+            maxEntryAge: i.maxEntryAge,
+            minTermYears: i.minTermYears,
+            maxTermYears: i.maxTermYears,
+            waitingPeriodDays: i.waitingPeriodDays,
+            claimSettlementRatioBps: i.claimSettlementRatioBps,
+            csrYear: i.csrYear,
+            premiumFromMinor: i.premiumFromMinor,
+            premiumAsOf: i.premiumAsOf,
+            premiumSource: i.premiumSource,
+          },
+        }
+      : {}),
+    attributes: p.attributes.map((a) => ({
+      key: a.key,
+      value: a.valueNum !== null ? Number(a.valueNum) : (a.valueText ?? a.valueBool),
+      unit: a.unit,
+      source: a.source,
+      verifiedAt: a.verifiedAt,
+    })),
+  };
+}
+
 interface PublicCategories {
   data: {
     key: string;
@@ -256,11 +363,28 @@ function publicAttributes(schema: unknown): PublicCategories['data'][number]['at
   return out;
 }
 
+function encodeCursor(c: { sortOrder: number; name: string; id: string }): string {
+  return Buffer.from(JSON.stringify(c)).toString('base64url');
+}
+function decodeCursor(raw: string): { sortOrder: number; name: string; id: string } {
+  try {
+    const c = JSON.parse(Buffer.from(raw, 'base64url').toString('utf8')) as Record<string, unknown>;
+    if (typeof c.sortOrder === 'number' && typeof c.name === 'string' && typeof c.id === 'string')
+      return { sortOrder: c.sortOrder, name: c.name, id: c.id };
+  } catch {
+    /* fall through */
+  }
+  throw new BadRequestException('invalid cursor');
+}
+
 @Injectable()
 export class CatalogQueries {
   // Public data is identical for every caller, so a few seconds of in-process caching is safe and removes most read load.
   // Product/compliance changes clear it immediately in this process; other instances converge within TTL.
-  private readonly listCache: SharedTtlCache<{ data: ReturnType<typeof toPublic>[]; meta: object }>;
+  private readonly listCache: SharedTtlCache<{
+    data: ReturnType<typeof toPublicListItem>[];
+    meta: object;
+  }>;
   private readonly catCache: SharedTtlCache<PublicCategories>;
   private readonly slugCache: SharedTtlCache<PublicProduct | null>;
 
@@ -268,7 +392,7 @@ export class CatalogQueries {
     private readonly prisma: PrismaService,
     private readonly settings: SettingsService,
     events: CatalogEvents,
-    @Inject(APP_ENV) env: Env,
+    @Inject(APP_ENV) private readonly env: Env,
     cache: CacheService,
   ) {
     // shared across instances when Redis is configured; per-process otherwise
@@ -288,6 +412,7 @@ export class CatalogQueries {
     return {
       status: 'PUBLISHED',
       enabled: true,
+      ...excludeSamples(this.env),
       partner: { status: 'APPROVED' },
       category: { active: true, ...(ins ? {} : { vertical: { not: 'INSURANCE' as const } }) },
     };
@@ -328,7 +453,14 @@ export class CatalogQueries {
   }
 
   list(q: PublicListQuery) {
-    return this.listCache.getOrLoad(JSON.stringify(q), () => this.listUncached(q));
+    // Only the bounded-cardinality reads are memoised (browse, category, vertical, partner, sort, page).
+    // Free text, city, amount and cursor queries go straight to the database: they are unbounded in
+    // number (so the cache would just churn) and must never serve a stale search.
+    const cacheable =
+      q.q === undefined && q.city === undefined && q.amountMinor === undefined && !q.cursor;
+    return cacheable
+      ? this.listCache.getOrLoad(JSON.stringify(q), () => this.listUncached(q))
+      : this.listUncached(q);
   }
 
   private async listUncached(q: PublicListQuery) {
@@ -357,32 +489,56 @@ export class CatalogQueries {
           OR: [{ maxAmountMinor: null }, { maxAmountMinor: { gte: BigInt(q.amountMinor) } }],
         },
       });
+    // Keyset ("after") pagination: default order only (sortOrder, name, id). OFFSET re-scans every skipped
+    // row and can skip or repeat rows while the table changes between page requests; a cursor cannot.
+    // `page` stays for numbered pagers on small result sets.
+    let after: { sortOrder: number; name: string; id: string } | null = null;
+    if (q.cursor) {
+      if (q.sort) throw new BadRequestException('cursor is only supported with the default order');
+      after = decodeCursor(q.cursor);
+      and.push({
+        OR: [
+          { sortOrder: { gt: after.sortOrder } },
+          { sortOrder: after.sortOrder, name: { gt: after.name } },
+          { sortOrder: after.sortOrder, name: after.name, id: { gt: after.id } },
+        ],
+      });
+    }
     const where: Prisma.ProductWhereInput = { AND: and };
+    // `id` is the final tiebreaker in every order: without a unique key, rows with equal sort values can
+    // swap places between two page requests (one repeated, one skipped).
     const orderBy: Prisma.ProductOrderByWithRelationInput[] =
       q.sort === 'name'
-        ? [{ name: 'asc' }]
+        ? [{ name: 'asc' }, { id: 'asc' }]
         : q.sort === 'updated'
-          ? [{ updatedAt: 'desc' }]
+          ? [{ updatedAt: 'desc' }, { id: 'asc' }]
           : q.sort === 'rate_asc'
-            ? [{ loan: { minRateBps: { sort: 'asc', nulls: 'last' } } }]
-            : [{ sortOrder: 'asc' }, { name: 'asc' }];
+            ? [{ loan: { minRateBps: { sort: 'asc', nulls: 'last' } } }, { id: 'asc' }]
+            : [{ sortOrder: 'asc' }, { name: 'asc' }, { id: 'asc' }];
     const [rows, total] = await Promise.all([
       this.prisma.product.findMany({
         where,
-        include: includeFor(new Date()),
+        include: includeForList(),
         orderBy,
-        skip: (page - 1) * pageSize,
-        take: pageSize,
+        ...(after ? {} : { skip: (page - 1) * pageSize }),
+        take: pageSize + 1, // one extra row tells us whether a next page exists
       }),
-      this.prisma.product.count({ where }),
+      this.prisma.product.count({ where: { AND: and.slice(0, after ? -1 : undefined) } }),
     ]);
+    const hasMore = rows.length > pageSize;
+    const pageRows = hasMore ? rows.slice(0, pageSize) : rows;
+    const last = pageRows[pageRows.length - 1];
     return {
-      data: rows.map(toPublic),
+      data: pageRows.map(toPublicListItem),
       meta: {
         page,
         pageSize,
         total,
         sort: q.sort ?? 'featured order (editorial, not a quality ranking)',
+        nextCursor:
+          hasMore && last && !q.sort
+            ? encodeCursor({ sortOrder: last.sortOrder, name: last.name, id: last.id })
+            : null,
       },
     };
   }
