@@ -127,6 +127,19 @@ describe('route security inventory (e2e)', () => {
         'POST /api/v1/chat/sessions/:id/feedback',
         'POST /api/v1/chat/sessions/:id/escalate',
         'DELETE /api/v1/chat/sessions/:id',
+        // apply/quote gate: public by design. config says whether a hand-off exists; intent registers a guest's consented
+        // identity; withdraw erases it; go/* is the click redirect (destination comes only from the product row)
+        'GET /api/v1/apply/config',
+        'POST /api/v1/apply/intent',
+        'POST /api/v1/apply/withdraw',
+        'GET /api/v1/go/:token',
+        'GET /api/v1/go/direct/:slug',
+        // provider postback for apply clicks: authenticated by the partner's HMAC signature, not a bearer token
+        'POST /api/v1/webhooks/partners/:partnerPublicId/apply-clicks',
+        // which public features are switched off; carries no data about anyone
+        'GET /api/v1/config/features',
+        // illustrative cost/cover figures from published terms; no personal data in or out
+        'POST /api/v1/compare/value',
         // co-applicant invitation: the single-use invite token in the body is the authorisation
         'POST /api/v1/co-applicant-invites/lookup',
         'POST /api/v1/co-applicant-invites/respond',
@@ -140,6 +153,8 @@ describe('route security inventory (e2e)', () => {
       'GET /api/v1/admin/leads',
       'GET /api/v1/admin/leads/:id',
       'GET /api/v1/admin/me',
+      // the Today queue: open to any staff member, but each counter is filtered by the permission of its destination
+      'GET /api/v1/admin/today',
     ]);
     const open = routes.filter(
       (r) =>

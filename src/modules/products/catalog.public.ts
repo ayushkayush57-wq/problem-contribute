@@ -84,7 +84,7 @@ function feeText(f: Fee): string {
   return t;
 }
 
-function toFeeInputs(p: PublicProduct): FeeInput[] {
+function toFeeInputs(p: { loanFees: PublicProduct['loanFees'] }): FeeInput[] {
   return p.loanFees.map((f) => ({
     kind: f.kind,
     label: f.label,
@@ -309,6 +309,9 @@ function toPublicListItem(p: PublicListRow) {
             appliesWhen: f.appliesWhen,
             platformFee: f.platformFee,
           })),
+          // The listing carries the same enriched cost illustration as the detail (a list projection must keep every
+          // field a list reader depends on: this one was dropped by the first projection and caught by the E1 e2e).
+          costIllustration: presentCostIllustration(buildCostIllustration(l, toFeeInputs(p))),
         }
       : {}),
     ...(i
