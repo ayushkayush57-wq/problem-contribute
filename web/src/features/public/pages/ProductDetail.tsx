@@ -34,6 +34,7 @@ import { rupeesToMinor } from '../filters';
 import { slugForCategoryKey } from '../../journeys/eligibility/config';
 import type { CategoryField, InsuranceDetails, LoanDetails, PublicProduct } from '../types';
 import RequestCallback from '@/components/public/RequestCallback';
+import { ApplyHandoff } from '../apply/ApplyHandoff';
 import {
   aggregateRatingLd,
   getReviews,
@@ -693,6 +694,7 @@ export default function ProductDetail() {
           <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
             <Card className="rounded-3xl p-6 shadow-pop">
               <p className="text-sm font-medium text-muted">Interested in this product?</p>
+              <ApplyHandoff product={p} />
               <Link
                 to={`/enquire/${p.slug}`}
                 className="mt-3 glow-btn flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-accent to-accent-deep px-5 font-semibold text-white shadow-card transition hover:brightness-105 active:scale-[.98]"

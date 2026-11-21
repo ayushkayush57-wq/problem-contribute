@@ -20,6 +20,7 @@ import { CacheService, SharedTtlCache } from '../../infrastructure/cache/cache.s
 import { APP_ENV } from '../../config/config.module';
 import { Env } from '../../config/env';
 import { excludeSamples } from '../../common/sample-products';
+import { buttonLabel } from '../apply/consent';
 import { Public } from '../../common/decorators/auth.decorators';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
@@ -154,6 +155,11 @@ function toPublic(p: PublicProduct) {
     disclaimers: p.disclaimers,
     documentsRequired: p.documentsRequired,
     seo: { title: p.metaTitle ?? p.name, description: p.metaDescription ?? p.summary },
+    // Whether a provider hand-off exists. The URL itself is never exposed: the visitor is sent through /go/<token>,
+    // so the click is recorded and the destination cannot be swapped by a query string.
+    apply: p.partnerApplyUrl
+      ? { available: true, buttonLabel: buttonLabel(p.category.vertical as 'LOAN' | 'INSURANCE') }
+      : { available: false },
     dataSource: p.dataSource,
     lastVerifiedAt: p.lastVerifiedAt,
     freshness: freshness(p.lastVerifiedAt),

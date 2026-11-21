@@ -10534,6 +10534,181 @@
         ]
       }
     },
+    "/api/v1/apply/config": {
+      "get": {
+        "operationId": "ApplyController_config_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "apply"
+        ]
+      }
+    },
+    "/api/v1/apply/intent": {
+      "post": {
+        "operationId": "ApplyController_intent_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "apply"
+        ]
+      }
+    },
+    "/api/v1/apply/withdraw": {
+      "post": {
+        "operationId": "ApplyController_withdraw_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "apply"
+        ]
+      }
+    },
+    "/api/v1/me/apply/intent": {
+      "post": {
+        "operationId": "MeApplyController_intent_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeIntentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "apply"
+        ]
+      }
+    },
+    "/api/v1/go/direct/{slug}": {
+      "get": {
+        "operationId": "GoController_direct_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "apply"
+        ]
+      }
+    },
+    "/api/v1/go/{token}": {
+      "get": {
+        "operationId": "GoController_go_v1",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "apply"
+        ]
+      }
+    },
+    "/api/v1/admin/apply-clicks": {
+      "get": {
+        "operationId": "ApplyAdminController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "apply-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/apply-clicks/export.csv": {
+      "get": {
+        "operationId": "ApplyAdminController_export_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "apply-admin"
+        ]
+      }
+    },
     "/api/v1/me/credit/consent": {
       "get": {
         "operationId": "CreditController_consentState_v1",
@@ -16787,6 +16962,18 @@
         "properties": {}
       },
       "SetFieldDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "IntentDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "WithdrawDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "MeIntentDto": {
         "type": "object",
         "properties": {}
       },

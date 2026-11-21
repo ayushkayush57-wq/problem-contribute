@@ -217,3 +217,47 @@ Product: `[DEV SAMPLE] Aster Trip Guard` (travel insurance), brought from 25% to
 - Audit after the run: 0 contradictions, 0 out-of-band rates, 0 zeros-as-unknown, 1,006 unsourced regulated figures (every sample figure; expected), 14 missing document links.
 
 Honest caveat on the acceptance product: every value added is invented and labelled `DEV SAMPLE`. It proves the tooling, not the catalogue. The catalogue still has no real provider data.
+
+---
+
+## Phase 5: apply / quote gate, apply-clicks desk
+
+### Finding that shaped the design
+
+The public site had **no provider hand-off at all**: the product page offered "Enquire" (the lead form) and "Check eligibility", and `Product.partnerApplyUrl` was read by nothing (0 of 75 filled, and the completeness scan correctly scored it as unread). So this phase adds the hand-off rather than gating an existing one. A product shows "Continue to the lender / insurer" only when it has a `partnerApplyUrl`; the URL itself is never sent to the browser.
+
+### How it works
+
+1. `GET /apply/config?product=&deviceId=` says whether a hand-off exists and whether this device still has to give name and email. The server owns the consent wording and returns it.
+2. Guest: the visitor fills name and email in a dialog; the consent line is printed as plain text directly above the button, with no checkbox (so none can be pre-ticked). `POST /apply/intent` stores the identity and returns a random token. Name and email are encrypted at rest; email has a blind index.
+3. Signed-in customer: `POST /me/apply/intent`, nothing asked. A plain navigation carries no bearer token, so identity is registered ahead of the click and looked up server-side from the token.
+4. The browser navigates to `/api/v1/go/<token>`. The server records the click (identity, device, IP, publisher and campaign stamped from the visitor's `fin_ref` click at click time) and answers 302 to the stored `partnerApplyUrl` with `fin_click=<our click id>` appended. The destination comes only from the product row, so it cannot be used as an open redirect.
+5. Tracking never blocks the redirect: the click write is wrapped, a failure is logged, and the visitor is still redirected; an unknown or expired token redirects to the site. If registering the intent fails, the page says so once and offers "Continue without saving" (`/go/direct/:slug`, logged as `DIRECT`).
+6. Partner-referred visitors get the same form; their `fin_ref` rides in the intent, not in the URL.
+7. Withdrawal: `POST /apply/withdraw` (page: `/privacy/withdraw`) marks every identity for that email withdrawn, erases name and email, deletes pending tokens, and keeps the consent record (text, version, time) as proof. The answer is uniform whether or not the address was known.
+
+### Consent record (Decision 3)
+
+Stored with each guest identity: the exact text shown, `consentVersion`, timestamp, IP, user agent, and the product and provider in context. The wording is pinned by hash in `test/unit/apply-consent.spec.ts`: changing the text without bumping `APPLY_CONSENT_VERSION` fails the test. A form submitted against an older version is refused (`CONSENT_CHANGED`).
+
+### Desk
+
+`/admin/apply-clicks` (Applications section): per click the product and provider, applicant (account, or typed into the form, labelled), masked PAN from KYC when one exists, consent version/date/IP, the publisher and campaign that sent them, device, IP, outcome, conversion. New permissions: `apply:view` (name and email masked) and `apply:reveal` (full values and CSV; every unmasked view and export is audited). CSV cells that start with `= + - @` are neutralised.
+
+### Real run (dev database, API with samples enabled, `partnerApplyUrl` set on one sample product)
+
+- Guest: no name and email gave `409 GATE_REQUIRED`; stale wording gave `409 CONSENT_CHANGED`; with a name and email, `/go/<token>` answered `302 Location: https://lender.example/apply?src=fincaploan&fin_click=apc_zqchbpmvxs2vdk`; the same device then needed no gate.
+- Signed-in customer (dev OTP): `POST /me/apply/intent` with no name or email; `GET /go/<token>` with no Authorization header answered `302 ... fin_click=apc_73g4xvv1rtkdli`.
+- Desk, both rows: `applicantKind: account`, name Rohan Mehta, outcome REDIRECTED, device DESKTOP; and `applicantKind: form`, Asha Verma, asha.verma@example.com, consent v1 with IP 127.0.0.1 and the full text, device MOBILE, outcome REDIRECTED. The CSV export contains both rows.
+- Browser (Playwright): the dialog shows the consent text as a paragraph above the button, 0 checkboxes; after submitting, the page landed on the provider URL with `fin_click` and no name or email in the URL; a second click on the same device went straight through.
+- Stored identity: name and email are ciphertext, only the email hash is readable, the consent text, version 1, IP and user agent are present, and the product context is recorded.
+- Tests: 19 unit tests (including "redirects even when saving the click fails") and 7 database-backed e2e tests (all pass).
+
+### Not done, stated plainly
+
+- **Lead capture fields.** The enquiry form still captures name, phone, email, city and amount only. Tenure, purpose, income, employment (loans) and cover, members, vehicle or property, existing policy (insurance) are not captured; `Lead` has no column for them. Not started.
+- The Leads desk is the existing one (stages with history, assignment, notes, duplicate detection, CSV export through the exports module, hand-off to a partner). I reviewed that those exist; I did not change it.
+- Conversion on an apply click (`convertedAt`) has a column and a desk badge but nothing sets it yet; matching a provider postback back to the click is Phase 6.
+- The gate is only on the product detail page; the quote flow results page and product cards do not have the button yet.
+- The real-click check used one sample product whose `partnerApplyUrl` I set to a placeholder (`lender.example`); no real provider URL is involved. The test rows (5 clicks, 3 identities) are left in the dev database.
+- IP is stored in clear on the click and identity rows (the desk needs it). Retention and the privacy notice should say so; no purge job covers these tables yet.

@@ -29,6 +29,8 @@ export const envSchema = z.object({
    * Refused at boot in production.
    */
   PUBLIC_INCLUDE_SAMPLES: bool.default(false),
+  /** Brand name used in consent wording shown to visitors (apply/quote gate). Changing it changes the stored text: bump the consent version. */
+  SITE_NAME: z.string().trim().min(1).max(60).default('Fincaploan'),
   /** Number of proxy hops in front of the API (LB/CDN). 0 = trust nothing; wrong values break per-IP rate limits. */
   TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
   DB_POOL_MAX: z.coerce.number().int().min(1).max(200).default(10),
