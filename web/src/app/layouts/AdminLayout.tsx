@@ -3,7 +3,8 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { ChevronDown, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { Forbidden } from '@/lib/auth/guards';
-import { ADMIN_NAV } from './adminNav';
+import { ADMIN_NAV, locate } from './adminNav';
+import { countFor, useToday } from '@/lib/admin/today';
 import { Button } from '@/components/ui/button';
 import { ErrorBoundary } from '@/components/feedback/feedback';
 import { cn } from '@/lib/utils';
@@ -25,6 +26,8 @@ export function AdminLayout() {
     .sort((a, b) => b.to.length - a.to.length)[0];
   const blocked = !!gate?.perm && !can(gate.perm);
   const env = import.meta.env.VITE_ENV_LABEL;
+  const today = useToday();
+  const here = locate(pathname);
   const groups = ADMIN_NAV.map((g) => ({
     ...g,
     items: g.items.filter((i) => !i.perm || can(i.perm)),
@@ -64,7 +67,8 @@ export function AdminLayout() {
                 ? pathname === i.to
                 : pathname === i.to || pathname.startsWith(`${i.to}/`),
             );
-            const isClosed = closed[g.title] && !hasActive;
+            // Collapsed by default, open for the section you are in: fourteen open sections made the rail a wall.
+            const isClosed = (closed[g.title] ?? true) && !hasActive;
             const panelId = `nav-${g.title.replace(/\W+/g, '-').toLowerCase()}`;
             return (
               <div key={g.title} className="mb-3">
@@ -79,6 +83,17 @@ export function AdminLayout() {
                     <g.icon className="size-3.5" aria-hidden />
                   </span>
                   <span className="flex-1 text-left">{g.title}</span>
+                  {(() => {
+                    const n = g.items.reduce((a, i) => a + countFor(today.data, i.counter), 0);
+                    return n > 0 ? (
+                      <span
+                        className="rounded-full bg-danger px-1.5 py-0.5 text-[10px] font-bold leading-none text-white"
+                        aria-label={`${n} waiting in ${g.title}`}
+                      >
+                        {n > 99 ? '99+' : n}
+                      </span>
+                    ) : null;
+                  })()}
                   <ChevronDown
                     className={cn('size-3.5 transition-transform', isClosed && '-rotate-90')}
                     aria-hidden
@@ -103,7 +118,17 @@ export function AdminLayout() {
                         )
                       }
                     >
-                      {i.label}
+                      <span className="flex items-center justify-between gap-2">
+                        {i.label}
+                        {countFor(today.data, i.counter) > 0 && (
+                          <span
+                            className="rounded-full bg-danger px-1.5 py-0.5 text-[10px] font-bold leading-none text-white"
+                            aria-label={`${countFor(today.data, i.counter)} waiting`}
+                          >
+                            {countFor(today.data, i.counter)}
+                          </span>
+                        )}
+                      </span>
                     </NavLink>
                   ))}
                 </div>
@@ -167,6 +192,42 @@ export function AdminLayout() {
           </div>
         </header>
         <main id="main" className="mx-auto max-w-[1400px] p-4 sm:p-6 lg:p-8">
+          {here && here.group.items.length > 1 && (
+            <nav aria-label="Section pages" className="mb-5 -mx-1 overflow-x-auto">
+              <ul className="flex min-w-max gap-1 px-1">
+                {here.group.items
+                  .filter((i) => !i.perm || can(i.perm))
+                  .map((i) => {
+                    const n = countFor(today.data, i.counter);
+                    const active = i.to === here.item.to;
+                    return (
+                      <li key={i.to}>
+                        <Link
+                          to={i.to}
+                          aria-current={active ? 'page' : undefined}
+                          className={cn(
+                            'inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors',
+                            active ? 'bg-brand text-white' : 'text-ink hover:bg-surface-blue',
+                          )}
+                        >
+                          {i.label}
+                          {n > 0 && (
+                            <span
+                              className={cn(
+                                'rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none',
+                                active ? 'bg-white text-brand-deep' : 'bg-danger text-white',
+                              )}
+                            >
+                              {n}
+                            </span>
+                          )}
+                        </Link>
+                      </li>
+                    );
+                  })}
+              </ul>
+            </nav>
+          )}
           <ErrorBoundary>{blocked ? <Forbidden /> : <Outlet />}</ErrorBoundary>
         </main>
       </div>

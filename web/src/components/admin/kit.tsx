@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { locate } from '@/app/layouts/adminNav';
 import { Helmet } from 'react-helmet-async';
 import { Button } from '@/components/ui/button';
 import { Badge, Card, EmptyState, Input, Skeleton } from '@/components/ui/primitives';
@@ -13,13 +14,24 @@ export function PageHeader({
   title,
   description,
   actions,
-  breadcrumbs,
+  breadcrumbs: breadcrumbsProp,
 }: {
   title: string;
   description?: string;
   actions?: ReactNode;
   breadcrumbs?: { label: string; to?: string }[];
 }) {
+  // A page that passes no breadcrumbs gets "Section / Page" from the admin navigation, so every page has one.
+  const { pathname } = useLocation();
+  const here = breadcrumbsProp ? null : locate(pathname);
+  const breadcrumbs =
+    breadcrumbsProp ??
+    (here
+      ? [
+          { label: here.group.title, to: here.group.items[0]?.to },
+          { label: here.item.label, to: here.item.to === pathname ? undefined : here.item.to },
+        ]
+      : undefined);
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-b border-line/70 pb-5">
       <Helmet>

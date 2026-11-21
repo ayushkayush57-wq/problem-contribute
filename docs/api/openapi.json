@@ -10515,6 +10515,25 @@
         ]
       }
     },
+    "/api/v1/admin/today": {
+      "get": {
+        "operationId": "TodayController_today_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "today"
+        ]
+      }
+    },
     "/api/v1/me/credit/consent": {
       "get": {
         "operationId": "CreditController_consentState_v1",
