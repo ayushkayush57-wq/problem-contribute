@@ -146,6 +146,14 @@ export class TodayService {
         count: () => p.privacyRequest.count({ where: { status: { in: ['OPEN', 'IN_PROGRESS'] } } }),
       },
       {
+        key: 'seo_alerts',
+        label: 'SEO alerts to review',
+        to: '/admin/seo/alerts',
+        section: 'pages-seo',
+        perm: 'seo:view',
+        count: () => p.seoAlert.count({ where: { dismissedAt: null } }),
+      },
+      {
         key: 'data_quality',
         label: 'Data-quality errors in the catalogue',
         to: '/admin/product-data/audit',

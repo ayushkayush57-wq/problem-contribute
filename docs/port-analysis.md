@@ -295,3 +295,79 @@ The six cover: stamping and desk display; a signed postback that applies, is ide
 - **Agreement lifecycle** exists as `PartnerContract` / `PublisherVerification`; I did not add expiry reminders or a renewal flow.
 - The postback can only be exercised end to end by a provider that has a webhook secret configured; the dev database has none, so the proof above is the database-backed test, not a live provider.
 - Phase 5's commit shipped two test files with TypeScript errors that `tsc` over `test/` would have caught (jest does not type-check them). They are fixed in this commit.
+
+---
+
+## Phase 7: the SEO tool
+
+### 7.0 Rendering model (answered before anything else was built)
+
+**The public site was a client-rendered SPA; prerendering existed as a script but was not part of the build.** Measured with the tool built here, crawling the built SPA as a search engine's first pass sees it (raw server response, no JavaScript): **all 172 registered pages were `empty_shell`, 172 critical, one root cause.** With the prerendered set served first, the same crawl reported **0 critical, 98 warnings, 54 notes**, and the per-page checks showed real title, meta description, canonical, H1 and 469 to 1,262 words of body text on the home page, a product, a category, the lenders index and a city landing page.
+
+Decision: prerender on a schedule (not per-request SSR), served from a volume swapped atomically. Wiring: `web/scripts/prerender.mjs --out`, `web/scripts/prerender-publish.sh`, `web/nginx.conf.template`, `web/Dockerfile.prerender`, `web/scripts/serve-dist.mjs`; written up in `docs/frontend-deployment.md`. Stated trade-off: a page added since the last run is served as the SPA shell until the next run, which the Pages screen shows as `empty shell`.
+
+Verified here: the prerender script over 172 routes (200 s), the nginx lookup order via `serve-dist.mjs`, the publish script (a successful run moves `live` to the newest set on macOS; a failed prerender exits non-zero and leaves `live` untouched). **Not verified:** the Docker image and its compose wiring were not built; the GNU `mv -T` branch of the publish script was not exercised (only the BSD branch ran).
+
+### 7.1 What was built
+
+Backend `src/modules/seo`, screens in `web/src/features/admin-seo/SeoScreens.tsx`, permissions `seo:view` / `seo:run` / `seo:manage`, 14 screens under "Pages & SEO".
+
+| Brief item | State |
+|---|---|
+| Register & pages | Done. Sync from the real sitemap plus hubs; add a URL by hand; entity type, priority, last crawl, status, title, words, issue counts |
+| Crawl + recrawl after edit | Done. Raw fetch, manual redirects, 10 s timeout, concurrency setting. Recrawl-after-edit finds pages whose product or content was edited since their last crawl (on a debounced edit event, and by the job) |
+| Issues | Done. 21 rule codes by severity, one row per page and problem, dismissable with a reason, resolved automatically when the cause is gone. A crawler timeout is `fetch_failed`, a warning; no content rule runs on a page that did not load. An empty app shell is one critical finding, not four |
+| Broken links | Done. Internal link targets checked, listed with the pages that link to them, one-click permanent redirect (refuses duplicates and loops) |
+| Index coverage | **Not built.** Needs Search Console OAuth credentials that do not exist here. The overview says "not connected"; no number is shown |
+| PageSpeed | Client written (Google PageSpeed Insights, optional key). **Not verified against the live API**: in the run below all 5 measurements failed because Google cannot reach `127.0.0.1`, and they are recorded as failures, not as numbers |
+| Keywords | Partial. Terms, page assignment, and an alignment check (is the term in the assigned page's title, H1 and description from the latest crawl). **Research, history and rank are not built**: they need Search Console data |
+| Competitors | Done for what a fetch can show: named URLs, weekly refresh, title, H1, word count, gap against our page. No ranking data |
+| Content sheet | Done. Export every page, import with a per-row diff, apply only the accepted rows; body edits only on DRAFT/IN_REVIEW, meta on any page |
+| Content drafts (generated) | **Not built.** There is no generated-copy path, so there is nothing to accept or reject. Nothing generated is ever published |
+| Meta writer | Done, deliberately rule-based: proposals are cut from the entity's own name, summary or excerpt, never invented, and a product with no summary gets no description proposal. Accept re-checks the text has not changed since |
+| Gaps + gap sheet + suggest | Done (missing meta, body, benefits, FAQs, excerpt, internal links, orphan pages; xlsx export; meta gaps can be proposed) |
+| Internal-link inserter | Done. First plain-text occurrence only; never inside an existing link, code, heading or bare URL; no duplicate destination; per-page cap setting; same-site destinations only |
+| Suggestions queue | Done. Accept or reject, nothing applied without a person |
+| Annotations, alerts | Done. Daily regression checks: lost H1, title grew past 60, status regressed, newly noindex, figure drift; dismissal needs a reason; no duplicate open alert |
+| Progress, overview, report | Done: this week's new and resolved issues, open alerts, integrations status, CSV of open issues |
+| Jobs | Done. Registry with cron line, last run, duration, result, Run now; one scheduler in IST with staggered times (02:10 crawl, 02:40 Search Console, 03:00 figures, 03:30 alerts, Sunday 04:00/04:20/04:40, Monday 06:00 report); `SEO_SCHEDULER=on|off`; a RUNNING row blocks overlap; orphaned runs are marked INTERRUPTED on boot; runs are claimed from the database so several processes still run each job once |
+| Settings | Crawl concurrency, page cap, internal-link cap, Search Console property name; the scheduler switch, crawl origin and PageSpeed key are environment variables |
+
+### 7.2 Figures in copy
+
+Quoted numbers are tokens in stored copy, `[[fig:products.total=129]]` (figures: total, loan, insurance, provider count, and one per category). Readers and search engines always get the **live** value: public content (title, excerpt, body, meta title and description) and the public product response (summary, description, meta title and description) substitute it. A correction pass rewrites the stored value in **both stores**, the body/excerpt/title and the meta title/description, for content pages and products. It is a dry run by default, idempotent, and lists every token that matched nothing. A daily job raises an alert on drift. A unit test and an e2e test cover: live value shown, both stores corrected, second pass changes nothing, unknown figure reported and left alone, and a quoted count changing when a product is added. Limit: the public product response is cached for up to 5 minutes at a CDN (`s-maxage=300`), so a live figure can lag by that long.
+
+### 7.3 Real run, dev database
+
+Crawl base = the built SPA with prerendering off, then on (172 pages each):
+
+```
+SPA shell only   : crawl 172 ok, 0 failed | critical 172 | by issue: empty_shell 172
+Prerendered      : crawl 172 ok, 0 failed | critical 0, warning 98, info 54
+                   meta_duplicate 72, meta_short 42, meta_long 12, title_long 12,
+                   no_meta_description 11, title_duplicate 2, title_short 1
+```
+
+The 152 findings on the prerendered site are real defects of the pages as they stand (duplicate and missing descriptions, mostly on category and city pages). They are not fixed here.
+
+Every job run once from the panel's endpoint:
+
+```
+site_crawl         OK       172 pages, 172 ok
+gsc_ingest         SKIPPED  Search Console is not configured; nothing was ingested
+figures_check      OK       0 quoted figures in stored copy
+alerts             OK       0 raised
+keyword_research   SKIPPED  no keyword data source is configured; nothing was researched
+competitor_refresh OK       0 competitors
+pagespeed          OK       measured 0, failed 5 (Google cannot reach 127.0.0.1)
+weekly_report      OK       pages 172, critical 0, warning 98, info 54
+recrawl_edited     SKIPPED  no page was edited since its last crawl
+```
+
+### 7.4 Tests
+
+11 unit tests (crawl rules), 6 (figures), 7 (link inserter), and 14 database-backed e2e tests against a local fixture site: raw-response findings once per root cause; timeout is a warning not a verdict; fix resolves and dismissal persists; broken link to redirect; alert on lost H1 without duplicates; figures end to end; meta proposals applied only on accept and refused when stale; no invented description; link suggestion inserted only on accept; recrawl of only edited pages; job runs, overlap and INTERRUPTED marking; content sheet diff with body edits refused on a published page; permissions and honest integration status.
+
+### 7.5 Not done in this phase
+
+Search Console (index coverage, query ingest, keyword research and history), generated content drafts, live PageSpeed verification, the figure tokens being adopted in real copy (no stored copy uses them yet: the stats screen reads 0), fixing the 152 findings, and the prerender image build. The Phase 3 completeness engine does not yet score the `[[fig:...]]` convention or the new SEO fields.

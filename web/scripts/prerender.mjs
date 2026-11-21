@@ -20,6 +20,9 @@ const arg = (name, def) => { const i = process.argv.indexOf(`--${name}`); return
 const API = arg('api', 'http://127.0.0.1:3000').replace(/\/$/, '');
 const DIST = join(process.cwd(), arg('dist', 'dist'));
 const LIMIT = Number(arg('limit', '200'));
+// With --out <name> pages are written under dist/<name>/ instead of over the SPA files. The nginx image then serves
+// /<name>/... first, so the prerendered set can live on a volume and be refreshed without rebuilding the image.
+const OUT_NAME = arg('out', '');
 // Public origin that canonical/og:url/hreflang must carry (the page builds them from window.location.origin, which here is a temporary local port).
 const SITE = (arg('site', process.env.PRERENDER_SITE_URL ?? '')).replace(/\/$/, '');
 if (!/^https?:\/\/[^/]+$/.test(SITE)) { console.error('Set --site https://your.domain (or PRERENDER_SITE_URL): canonical URLs must not point at the temporary prerender server.'); process.exit(2); }
@@ -85,8 +88,9 @@ for (const route of routes) {
     await page.evaluate(() => document.querySelector('[role="dialog"][aria-labelledby="cc-title"]')?.remove());
     // Vite's lazy-chunk preloads are injected with absolute URLs of the temporary prerender origin; make every one root-relative.
     const html = ('<!doctype html>\n' + (await page.evaluate(() => document.documentElement.outerHTML))).split(`${origin}/assets/`).join('/assets/').split(origin).join(SITE);
-    const out = join(DIST, route === '/' ? 'index.html' : join(route, 'index.html'));
-    if (route === '/') await writeFile(join(DIST, 'index.prerendered.html'), html); // keep index.html as the SPA shell for fallback
+    const base = OUT_NAME ? join(DIST, OUT_NAME) : DIST;
+    const out = join(base, route === '/' ? 'index.html' : join(route, 'index.html'));
+    if (route === '/' && !OUT_NAME) await writeFile(join(DIST, 'index.prerendered.html'), html); // keep index.html as the SPA shell for fallback
     else { await mkdir(dirname(out), { recursive: true }); await writeFile(out, html); }
     console.log(`ok   ${route} (${(html.length / 1024).toFixed(0)} KB)`);
   } catch (e) {

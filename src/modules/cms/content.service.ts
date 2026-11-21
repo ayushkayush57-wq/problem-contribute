@@ -10,6 +10,8 @@ import {
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
 import { excludeSamples } from '../../common/sample-products';
+import { FigureService } from '../products/figure.service';
+import { renderFigures } from '../seo/figures';
 import { APP_ENV } from '../../config/config.module';
 import { Env } from '../../config/env';
 import { publicId } from '../../common/utils/ids';
@@ -108,6 +110,7 @@ export class ContentService implements OnModuleInit {
     private readonly audit: AuditService,
     private readonly jobs: JobsService,
     @Inject(APP_ENV) private readonly env: Env,
+    private readonly figures: FigureService,
   ) {}
 
   onModuleInit(): void {
@@ -415,14 +418,18 @@ export class ContentService implements OnModuleInit {
       where: { contentPageId: page.id, status: 'PUBLISHED' },
       select: { locale: true },
     });
+    // Quoted figures ([[fig:products.total=129]]) render as the live value in every text field readers and search
+    // engines see: body, excerpt, title AND the meta title and description (separate fields, easy to forget).
+    const live = await this.figures.live();
+    const f = (t: string | null | undefined) => (t ? renderFigures(t, live) : t);
     return {
       slug: p.slug,
       type: p.type,
       locale: tr ? tr.locale : 'en',
       availableLocales: ['en', ...available.map((a) => a.locale)],
-      title: p.title,
-      excerpt: p.excerpt,
-      html: renderMarkdown(p.bodyMarkdown),
+      title: f(p.title) ?? p.title,
+      excerpt: f(p.excerpt),
+      html: renderMarkdown(renderFigures(p.bodyMarkdown, live)),
       author: p.author,
       publishedAt: p.publishedAt,
       updatedAt: p.updatedAt,
@@ -430,8 +437,8 @@ export class ContentService implements OnModuleInit {
       breadcrumbs: crumbs,
       related,
       seo: {
-        title: p.metaTitle ?? p.title,
-        description: p.metaDescription,
+        title: f(p.metaTitle ?? p.title) ?? p.title,
+        description: f(p.metaDescription),
         canonical: p.canonicalPath ?? `/${p.slug}`,
         robots: p.noindex ? 'noindex, nofollow' : 'index, follow',
         og: {

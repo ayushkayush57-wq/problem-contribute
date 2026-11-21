@@ -1,0 +1,23 @@
+# syntax=docker/dockerfile:1
+# One-shot job: builds the SPA, prerenders the public routes against a running API, and publishes the set atomically
+# to a volume that the nginx image serves first (see web/nginx.conf.template and web/scripts/prerender-publish.sh).
+#
+#   docker build -f web/Dockerfile.prerender -t fincaploan-prerender ./web
+#   docker run --rm --network <compose-net> -v site-prerendered:/out \
+#     -e PRERENDER_API=http://api:3000 -e PRERENDER_SITE_URL=https://www.example.com fincaploan-prerender
+#
+# Mount the same volume in the web container at /usr/share/nginx/html/prerendered. Run it after every deploy, on a
+# schedule (nightly), and whenever the catalogue changes in bulk. A product added since the last run is served by the SPA
+# shell until the next run; the SEO tool flags that as "empty shell" on the Pages screen.
+# UNVERIFIED in this repository: the image was not built here (see docs/port-analysis.md, Phase 7).
+FROM mcr.microsoft.com/playwright:v1.64.1-noble
+WORKDIR /app
+RUN corepack enable
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile --ignore-workspace
+COPY . .
+ARG VITE_API_BASE_URL=""
+ARG VITE_SITE_URL=""
+RUN pnpm build
+ENV PRERENDER_API="" PRERENDER_SITE_URL=""
+ENTRYPOINT ["sh", "scripts/prerender-publish.sh", "/out"]

@@ -32,7 +32,11 @@ server {
   location = /offline.html { add_header Cache-Control "no-cache"; try_files $uri =404; }
 
   location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; try_files $uri =404; }
-  # Pre-rendered public routes (scripts/prerender.mjs) are served first; anything else is the SPA shell.
-  location = / { add_header Cache-Control "no-cache"; try_files /index.prerendered.html /index.html; }
-  location / { add_header Cache-Control "no-cache"; try_files $uri $uri/index.html /index.html; }
+  # Pre-rendered public routes (scripts/prerender.mjs --out prerendered) live on a volume mounted at
+  # /usr/share/nginx/html/prerendered, whose `live` entry is swapped atomically by scripts/prerender-publish.sh so
+  # the pages can be refreshed without rebuilding or restarting this image. They are served first; a route that was
+  # not prerendered (for example a product added since the last run) falls back to the SPA shell. Never reachable directly.
+  location /prerendered/ { return 404; }
+  location = / { add_header Cache-Control "no-cache"; try_files /prerendered/live/index.html /index.prerendered.html /index.html; }
+  location / { add_header Cache-Control "no-cache"; try_files /prerendered/live$uri/index.html $uri $uri/index.html /index.html; }
 }

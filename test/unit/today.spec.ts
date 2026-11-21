@@ -13,6 +13,8 @@ const prisma = {
   complaint: { count: count(7) },
   lead: { count: count(9) },
   privacyRequest: { count: count(0) },
+  payoutDispute: { count: count(0) },
+  seoAlert: { count: count(3) },
 };
 const data = {
   dataAudit: jest.fn().mockResolvedValue({
@@ -49,10 +51,14 @@ describe('TodayService', () => {
     expect(out[0]).toMatchObject({ key: 'data_quality', count: 2 });
   });
 
-  it('serves no SEO-alert counter: that feature does not exist yet, and a zero would claim all is well', async () => {
-    const out = await svc(
-      Array.from({ length: 50 }, (_, i) => `p${i}`).concat(['payouts:view']),
-    ).forUser('u');
-    expect(out.some((c) => /seo/i.test(c.key))).toBe(false);
+  it('counts open SEO alerts only for someone who may view the SEO tool', async () => {
+    expect((await svc(['seo:view']).forUser('u'))[0]).toMatchObject({
+      key: 'seo_alerts',
+      count: 3,
+      to: '/admin/seo/alerts',
+    });
+    expect(await svc(['payouts:view']).forUser('u')).not.toContainEqual(
+      expect.objectContaining({ key: 'seo_alerts' }),
+    );
   });
 });

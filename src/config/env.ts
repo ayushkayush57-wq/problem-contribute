@@ -30,6 +30,12 @@ export const envSchema = z.object({
    */
   PUBLIC_INCLUDE_SAMPLES: bool.default(false),
   /** Brand name used in consent wording shown to visitors (apply/quote gate). Changing it changes the stored text: bump the consent version. */
+  /** Where the SEO crawler fetches pages from (the public origin, or the prerender host). Defaults to PUBLIC_BASE_URL. */
+  SEO_CRAWL_BASE_URL: z.string().url().optional(),
+  /** The SEO scheduler runs the nightly and weekly jobs. Off by default; the jobs are claimed from the database, so enabling it on several processes still runs each job once. */
+  SEO_SCHEDULER: z.enum(['on', 'off']).default('off'),
+  /** Google PageSpeed Insights key. Optional: without it the API still answers at a low quota. */
+  PAGESPEED_API_KEY: z.string().min(10).optional(),
   SITE_NAME: z.string().trim().min(1).max(60).default('Fincaploan'),
   /** Number of proxy hops in front of the API (LB/CDN). 0 = trust nothing; wrong values break per-IP rate limits. */
   TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),

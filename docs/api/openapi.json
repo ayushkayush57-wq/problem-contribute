@@ -10901,6 +10901,788 @@
         ]
       }
     },
+    "/api/v1/admin/seo/overview": {
+      "get": {
+        "operationId": "SeoController_overview_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/report.csv": {
+      "get": {
+        "operationId": "SeoController_report_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/pages": {
+      "get": {
+        "operationId": "SeoController_pages_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      },
+      "post": {
+        "operationId": "SeoController_add_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddPageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/pages/sync": {
+      "post": {
+        "operationId": "SeoController_sync_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/crawl": {
+      "post": {
+        "operationId": "SeoController_crawl_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrawlDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/issues": {
+      "get": {
+        "operationId": "SeoController_issues_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/issues/{id}/dismiss": {
+      "post": {
+        "operationId": "SeoController_dismiss_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DismissDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/broken-links": {
+      "get": {
+        "operationId": "SeoController_broken_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/broken-links/redirect": {
+      "post": {
+        "operationId": "SeoController_redirect_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedirectDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/alerts": {
+      "get": {
+        "operationId": "SeoController_alerts_v1",
+        "parameters": [
+          {
+            "name": "state",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/alerts/{id}/dismiss": {
+      "post": {
+        "operationId": "SeoController_dismissAlert_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DismissDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/annotations": {
+      "get": {
+        "operationId": "SeoController_annotations_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      },
+      "post": {
+        "operationId": "SeoController_annotate_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnotDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/jobs": {
+      "get": {
+        "operationId": "SeoController_jobs_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/jobs/{job}/run": {
+      "post": {
+        "operationId": "SeoController_run_v1",
+        "parameters": [
+          {
+            "name": "job",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/suggestions": {
+      "get": {
+        "operationId": "SeoController_suggestions_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/suggestions/meta": {
+      "post": {
+        "operationId": "SeoController_proposeMeta_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/suggestions/links": {
+      "post": {
+        "operationId": "SeoController_proposeLinks_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/suggestions/{id}/decision": {
+      "post": {
+        "operationId": "SeoController_decide_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/gaps": {
+      "get": {
+        "operationId": "SeoController_gaps_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/gaps/sheet": {
+      "get": {
+        "operationId": "SeoController_gapSheet_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/content-sheet": {
+      "get": {
+        "operationId": "SeoController_sheet_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/content-sheet/import": {
+      "post": {
+        "operationId": "SeoController_importSheet_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/keywords": {
+      "get": {
+        "operationId": "SeoController_keywords_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      },
+      "post": {
+        "operationId": "SeoController_addKeyword_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeywordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/keywords/{id}": {
+      "delete": {
+        "operationId": "SeoController_delKeyword_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/competitors": {
+      "get": {
+        "operationId": "SeoController_competitors_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      },
+      "post": {
+        "operationId": "SeoController_addCompetitor_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompetitorDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/competitors/{id}": {
+      "delete": {
+        "operationId": "SeoController_delCompetitor_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/pagespeed": {
+      "get": {
+        "operationId": "SeoController_pagespeed_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/figures": {
+      "get": {
+        "operationId": "SeoController_figures_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/api/v1/admin/seo/figures/correct": {
+      "post": {
+        "operationId": "SeoController_correct_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyFiguresDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "seo"
+        ]
+      }
+    },
     "/api/v1/me/credit/consent": {
       "get": {
         "operationId": "CreditController_consentState_v1",
@@ -17178,6 +17960,34 @@
         "properties": {}
       },
       "DecisionDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "AddPageDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CrawlDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "DismissDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "AnnotDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "KeywordDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CompetitorDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "ApplyFiguresDto": {
         "type": "object",
         "properties": {}
       },

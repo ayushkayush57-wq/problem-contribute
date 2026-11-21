@@ -49,3 +49,21 @@ THROTTLE_LOGIN_PER_MINUTE=1000 THROTTLE_DEFAULT_PER_MINUTE=5000 THROTTLE_LEAD_PE
 cd web && API_PROXY=http://localhost:3400 pnpm exec vite --port 3002 &
 E2E_API_URL=http://localhost:3400/api/v1 E2E_BASE_URL=http://localhost:3002 E2E_API_LOG=$PWD/../api.log pnpm test:e2e
 ```
+
+## Prerendering (what search engines receive)
+
+The public site is a client-rendered SPA. Without prerendering, a crawler's first response is an empty shell: measured with
+the SEO tool against the built site, **all 172 registered pages were reported as `empty_shell` (172 critical)**. With the prerendered
+set served first, the same crawl reported 0 critical, 98 warnings and 54 notes (real title, meta description, canonical, H1 and
+body text on product, category, lender and city pages).
+
+How it is wired:
+- `web/scripts/prerender.mjs --out prerendered` renders each route from the API's sitemap in headless Chromium and writes it under `dist/prerendered/`.
+- `web/scripts/prerender-publish.sh <volume>` writes a timestamped set, swaps a `live` link to it atomically, keeps the previous set if prerendering fails, and prunes to five sets.
+- `web/nginx.conf.template` serves `/prerendered/live<path>/index.html` first and falls back to the SPA shell. `/prerendered/` itself is not reachable from outside.
+- `web/Dockerfile.prerender` is a one-shot job that builds, prerenders and publishes to a volume mounted in the web container at `/usr/share/nginx/html/prerendered`.
+- `web/scripts/serve-dist.mjs` applies the same lookup order locally.
+
+Decision: **prerender on a schedule, not server-side rendering per request.** The trade-off, stated plainly: a product or article added since the last run has no prerendered file and is served as the SPA shell until the next run, so schedule the job (nightly at minimum) and run it after bulk catalogue changes. Moving to real SSR is the answer if that window matters (`docs/ssr-decision.md`).
+
+Not verified here: `Dockerfile.prerender` and the compose wiring were not built or run; the prerender script, the publish script's logic, the nginx lookup order (via `serve-dist.mjs`) and the crawl results above were run locally.

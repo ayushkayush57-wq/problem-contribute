@@ -109,6 +109,7 @@ describe('admin information architecture', () => {
     const served = [
       'payout_requests',
       'disputes',
+      'seo_alerts',
       'approvals',
       'applications',
       'publishers',

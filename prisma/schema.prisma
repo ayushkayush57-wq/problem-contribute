@@ -4021,3 +4021,194 @@ model PayoutDispute {
   @@index([publisherId, createdAt])
   @@map("payout_disputes")
 }
+
+// ───────────────────────── Phase 7: SEO tool ─────────────────────────
+
+/// Every URL the site owns, registered with what it is and who owns it.
+model SeoPage {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  /// Path only, e.g. /products/some-slug
+  url           String    @unique
+  entityType    String    @map("entity_type") // product | category | lender | city | content | hub | other
+  entityKey     String?   @map("entity_key")
+  priority      Int       @default(3)
+  ownerId       String?   @map("owner_id") @db.Uuid
+  /// sitemap | manual
+  source        String    @default("sitemap")
+  active        Boolean   @default(true)
+  lastCrawledAt DateTime? @map("last_crawled_at") @db.Timestamptz
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  crawls SeoCrawl[]
+  issues SeoIssue[]
+
+  @@index([entityType])
+  @@map("seo_pages")
+}
+
+/// One fetch of a page as a crawler sees it (raw server response, no JavaScript).
+model SeoCrawl {
+  id              BigInt   @id @default(autoincrement())
+  pageId          String   @map("page_id") @db.Uuid
+  statusCode      Int?     @map("status_code")
+  redirectTo      String?  @map("redirect_to")
+  redirectHops    Int      @default(0) @map("redirect_hops")
+  ms              Int?
+  title           String?
+  metaDescription String?  @map("meta_description")
+  h1Count         Int?     @map("h1_count")
+  h1              String?
+  wordCount       Int?     @map("word_count")
+  canonical       String?
+  robots          String?
+  /// Internal link targets found on the page (paths).
+  links           Json     @default("[]")
+  /// True when the response is the empty single-page-app shell (nothing a crawler can read).
+  emptyShell      Boolean  @default(false) @map("empty_shell")
+  /// Set when the page could not be fetched at all (timeout, DNS). That is a warning, never a content verdict.
+  error           String?
+  crawledAt       DateTime @default(now()) @map("crawled_at") @db.Timestamptz
+
+  page SeoPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@index([pageId, crawledAt])
+  @@map("seo_crawls")
+}
+
+model SeoIssue {
+  id              String    @id @default(uuid(7)) @db.Uuid
+  pageId          String    @map("page_id") @db.Uuid
+  code            String
+  severity        String // critical | warning | info
+  detail          String
+  firstSeenAt     DateTime  @default(now()) @map("first_seen_at") @db.Timestamptz
+  lastSeenAt      DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz
+  resolvedAt      DateTime? @map("resolved_at") @db.Timestamptz
+  dismissedAt     DateTime? @map("dismissed_at") @db.Timestamptz
+  dismissedBy     String?   @map("dismissed_by") @db.Uuid
+  dismissedReason String?   @map("dismissed_reason")
+
+  page SeoPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@unique([pageId, code])
+  @@index([severity, resolvedAt])
+  @@map("seo_issues")
+}
+
+/// Result of checking one internal link target; shared by every page that links to it.
+model SeoLinkCheck {
+  url       String   @id
+  status    Int?
+  error     String?
+  checkedAt DateTime @default(now()) @map("checked_at") @db.Timestamptz
+
+  @@map("seo_link_checks")
+}
+
+model SeoAnnotation {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  at        DateTime @map("at") @db.Timestamptz
+  note      String
+  createdBy String?  @map("created_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([at])
+  @@map("seo_annotations")
+}
+
+model SeoAlert {
+  id              String    @id @default(uuid(7)) @db.Uuid
+  code            String
+  pageId          String?   @map("page_id") @db.Uuid
+  detail          String
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  dismissedAt     DateTime? @map("dismissed_at") @db.Timestamptz
+  dismissedBy     String?   @map("dismissed_by") @db.Uuid
+  dismissedReason String?   @map("dismissed_reason")
+
+  @@index([dismissedAt, createdAt])
+  @@map("seo_alerts")
+}
+
+/// A proposed change. Nothing here is ever applied without a human accepting it.
+model SeoSuggestion {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  /// meta_title | meta_description | internal_link
+  kind       String
+  /// product | content
+  targetType String    @map("target_type")
+  targetId   String    @map("target_id") @db.Uuid
+  targetUrl  String?   @map("target_url")
+  current    String?
+  proposed   String
+  /// For internal_link: the anchor text and the destination path.
+  anchor     String?
+  destination String?
+  reason     String
+  status     String    @default("PENDING") // PENDING | APPLIED | REJECTED
+  decidedBy  String?   @map("decided_by") @db.Uuid
+  decidedAt  DateTime? @map("decided_at") @db.Timestamptz
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([status, createdAt])
+  @@map("seo_suggestions")
+}
+
+model SeoKeyword {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  term      String
+  pageUrl   String?  @map("page_url")
+  isFocus   Boolean  @default(false) @map("is_focus")
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@unique([term, pageUrl])
+  @@map("seo_keywords")
+}
+
+model SeoCompetitor {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  topic         String
+  url           String    @unique
+  /// The page of ours this one competes with.
+  ourUrl        String?   @map("our_url")
+  lastFetchedAt DateTime? @map("last_fetched_at") @db.Timestamptz
+  title         String?
+  h1            String?
+  wordCount     Int?      @map("word_count")
+  error         String?
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  @@map("seo_competitors")
+}
+
+model SeoPageSpeed {
+  id        BigInt   @id @default(autoincrement())
+  url       String
+  template  String
+  strategy  String
+  perfScore Int?     @map("perf_score")
+  lcpMs     Int?     @map("lcp_ms")
+  cls       Float?
+  tbtMs     Int?     @map("tbt_ms")
+  error     String?
+  fetchedAt DateTime @default(now()) @map("fetched_at") @db.Timestamptz
+
+  @@index([template, fetchedAt])
+  @@map("seo_pagespeed")
+}
+
+model SeoJobRun {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  job        String
+  /// cron | manual | edit
+  trigger    String
+  status     String // RUNNING | OK | FAILED | SKIPPED | INTERRUPTED
+  startedAt  DateTime  @default(now()) @map("started_at") @db.Timestamptz
+  finishedAt DateTime? @map("finished_at") @db.Timestamptz
+  result     Json?
+  startedBy  String?   @map("started_by") @db.Uuid
+
+  @@index([job, startedAt])
+  @@map("seo_job_runs")
+}

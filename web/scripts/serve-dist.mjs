@@ -29,9 +29,10 @@ createServer(async (req, res) => {
     return;
   }
   const rel = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
+  // Same order as nginx: the prerendered volume (dist/prerendered) first, then the legacy in-place files, then the SPA shell.
   const candidates = url.pathname === '/'
-    ? [...(SPA_ONLY ? [] : ['index.prerendered.html']), 'index.html']
-    : [rel, ...(SPA_ONLY ? [] : [join(rel, 'index.html')]), 'index.html'];
+    ? [...(SPA_ONLY ? [] : ['prerendered/index.html', 'index.prerendered.html']), 'index.html']
+    : [...(SPA_ONLY ? [] : [join('prerendered', rel, 'index.html')]), rel, ...(SPA_ONLY ? [] : [join(rel, 'index.html')]), 'index.html'];
   let file = join(DIST, 'index.html');
   for (const c of candidates) { const f = join(DIST, c); if (await isFile(f)) { file = f; break; } }
   const type = MIME[extname(file)] ?? 'application/octet-stream';

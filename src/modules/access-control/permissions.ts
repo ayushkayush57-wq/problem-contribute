@@ -33,6 +33,8 @@ export const PERMISSIONS_CATALOG: Record<string, string> = {
   'leads:work': 'Update lead status, notes, follow-ups and contact log',
   'leads:assign': 'Assign and reassign leads',
   'leads:reveal_contact': "Reveal a lead's full phone/email (audited)",
+  'seo:view': 'View the SEO tool (register, crawl results, issues, alerts)',
+  'seo:run': 'Run SEO crawls and jobs on demand',
   'apply:view': 'View apply and quote clicks (applicant name and email masked)',
   'apply:reveal':
     'See the full applicant name and email on apply clicks, and export them (audited)',
@@ -337,7 +339,7 @@ export const SYSTEM_ROLES: Record<string, { name: string; permissions: string[] 
   },
   seo_manager: {
     name: 'SEO Manager',
-    permissions: ['cms:view', 'seo:manage'],
+    permissions: ['cms:view', 'seo:manage', 'seo:view', 'seo:run'],
   },
   support_manager: {
     name: 'Support Manager',

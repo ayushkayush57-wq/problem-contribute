@@ -459,4 +459,29 @@ export const SETTINGS: Record<string, SettingDef> = {
     default: true,
     requiresApproval: false,
   },
+  'seo.crawl_concurrency': {
+    description: 'How many pages the SEO crawler fetches at the same time',
+    schema: z.number().int().min(1).max(10),
+    default: 4,
+    requiresApproval: false,
+  },
+  'seo.max_pages_per_crawl': {
+    description: 'Upper bound on pages fetched in one SEO crawl (a safety stop, not a target)',
+    schema: z.number().int().min(10).max(5000),
+    default: 1000,
+    requiresApproval: false,
+  },
+  'seo.max_internal_links_per_page': {
+    description: 'The internal-link inserter never takes a page above this many internal links',
+    schema: z.number().int().min(1).max(100),
+    default: 8,
+    requiresApproval: false,
+  },
+  'seo.gsc_property': {
+    description:
+      'Search Console property (for example sc-domain:example.com). Search Console ingest needs OAuth credentials that are not configured by this setting',
+    schema: z.string().max(200),
+    default: '',
+    requiresApproval: false,
+  },
 };

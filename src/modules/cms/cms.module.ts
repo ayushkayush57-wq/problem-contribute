@@ -8,9 +8,10 @@ import {
 import { ContentService } from './content.service';
 import { TranslationsAdminController } from './translations.controller';
 import { DiscoveryModule } from '../discovery/discovery.module';
+import { ProductsModule } from '../products/products.module';
 
 @Module({
-  imports: [DiscoveryModule],
+  imports: [DiscoveryModule, ProductsModule],
   controllers: [
     CmsAdminController,
     MediaController,

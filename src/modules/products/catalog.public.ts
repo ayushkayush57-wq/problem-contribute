@@ -19,7 +19,9 @@ import { CatalogEvents } from '../../common/hooks/hooks.module';
 import { CacheService, SharedTtlCache } from '../../infrastructure/cache/cache.service';
 import { APP_ENV } from '../../config/config.module';
 import { Env } from '../../config/env';
-import { excludeSamples } from '../../common/sample-products';
+import { renderFigures } from '../seo/figures';
+import { CatalogVisibility } from './catalog-visibility';
+import { FigureService } from './figure.service';
 import { buttonLabel } from '../apply/consent';
 import { Public } from '../../common/decorators/auth.decorators';
 import { Prisma } from '../../generated/prisma/client';
@@ -400,6 +402,7 @@ export class CatalogQueries {
     events: CatalogEvents,
     @Inject(APP_ENV) private readonly env: Env,
     cache: CacheService,
+    private readonly visibility: CatalogVisibility,
   ) {
     // shared across instances when Redis is configured; per-process otherwise
     this.listCache = cache.shared('catalog:list', env.CATALOG_CACHE_TTL_MS);
@@ -413,15 +416,8 @@ export class CatalogQueries {
   }
 
   /** Visible = published + enabled + partner still approved + (insurance only while the compliance switch is on). */
-  async visibleWhere(): Promise<Prisma.ProductWhereInput> {
-    const ins = await this.settings.get<boolean>('compliance.insurance_distribution_enabled');
-    return {
-      status: 'PUBLISHED',
-      enabled: true,
-      ...excludeSamples(this.env),
-      partner: { status: 'APPROVED' },
-      category: { active: true, ...(ins ? {} : { vertical: { not: 'INSURANCE' as const } }) },
-    };
+  visibleWhere(): Promise<Prisma.ProductWhereInput> {
+    return this.visibility.where();
   }
 
   categories() {
@@ -573,7 +569,10 @@ export class CatalogQueries {
 @Public()
 @Controller({ version: '1' })
 export class CatalogController {
-  constructor(private readonly q: CatalogQueries) {}
+  constructor(
+    private readonly q: CatalogQueries,
+    private readonly figures: FigureService,
+  ) {}
 
   /** Public catalog data is identical for every caller, so it is safe for CDN caching. */
   /** Active categories visible to the public (insurance only while distribution is enabled). */
@@ -594,7 +593,18 @@ export class CatalogController {
     const [p] = await this.q.bySlugs([slug]);
     if (!p) throw new NotFoundException();
     res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300');
-    return { data: toPublic(p) };
+    // Quoted figures in copy ([[fig:...]]) render as the LIVE value, so a stored number can never be stale on a page.
+    const live = await this.figures.live();
+    const d = toPublic(p);
+    const f = (t: string | null) => (t ? renderFigures(t, live) : t);
+    return {
+      data: {
+        ...d,
+        summary: f(d.summary),
+        description: f(d.description),
+        seo: { title: f(d.seo.title) ?? d.seo.title, description: f(d.seo.description) },
+      },
+    };
   }
 }
 
