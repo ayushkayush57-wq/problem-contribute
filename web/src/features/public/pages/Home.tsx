@@ -1,25 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
-import { motion, useReducedMotion } from 'motion/react';
 import {
-  ArrowRight,
-  BadgeCheck,
-  BellOff,
-  Gauge,
   Landmark,
-  Lock,
-  ShieldHalf,
-  Wallet,
   Calculator,
   ClipboardList,
   GitCompareArrows,
   Search,
   ShieldCheck,
-  SlidersHorizontal,
 } from 'lucide-react';
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { getLenders, getCategoryRates, dk } from '@/features/discovery/api';
 import { Reveal } from '@/components/public/Reveal';
+import { HomeMockTop } from './HomeMock';
 import { Card } from '@/components/ui/primitives';
 import { Button } from '@/components/ui/button';
 import { getFaqs, listContent, listProducts, pk } from '../api';
@@ -27,7 +18,6 @@ import { categoriesOf, categoryPath, useCategories, type CategoryInfo } from '..
 import { FaqAccordion } from '../components/Accordion';
 import { ProductCard } from '../components/ProductCard';
 import { Seo } from '../components/Seo';
-import { useI18n } from '@/lib/i18n/I18nProvider';
 import {
   CardSkeletons,
   Container,
@@ -35,186 +25,6 @@ import {
   INDICATIVE_NOTICE,
   SectionHead,
 } from '../components/ui';
-
-function Hero() {
-  const nav = useNavigate();
-  const reduce = useReducedMotion();
-  const { t } = useI18n();
-  const { categories, insuranceEnabled } = useCategories();
-  const [chosen, setCat] = useState('');
-  const cat = chosen || categories[0]?.key || '';
-  const [amount, setAmount] = useState('');
-  const [city, setCity] = useState('');
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const sp = new URLSearchParams();
-    if (amount.trim()) sp.set('amount', amount.trim());
-    if (city.trim()) sp.set('city', city.trim());
-    const c = categories.find((x) => x.key === cat);
-    const qs = sp.toString();
-    nav(`${c ? categoryPath(c) : '/loans'}${qs ? `?${qs}` : ''}`);
-  };
-  return (
-    <section className="hero-dark relative isolate overflow-hidden bg-grad-hero">
-      <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
-      <span className="hero-orb hero-orb-a pub-float" aria-hidden="true" />
-      <span className="hero-orb hero-orb-b pub-float" aria-hidden="true" />
-      <Container className="relative grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-28">
-        <div className="pub-enter min-w-0">
-          <p className="glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold">
-            <SlidersHorizontal className="size-3.5 text-accent" aria-hidden />
-            {t('hero.badge')}
-          </p>
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight !text-white sm:text-5xl lg:text-6xl">
-            {t('hero.title')}
-          </h1>
-          <p className="mt-5 max-w-xl text-lg text-slate-200">{t('hero.body')}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild variant="accent" size="lg" className="glow-btn rounded-full">
-              <Link to="/loans">
-                {t('hero.explore')}
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="glass-dark rounded-full hover:bg-white/20"
-            >
-              <Link to="/calculators/emi">{t('hero.tryEmi')}</Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="glass-dark rounded-full hover:bg-white/20"
-            >
-              <Link to="/check-eligibility">Check your eligibility</Link>
-            </Button>
-          </div>
-        </div>
-        <div className="min-w-0 space-y-3">
-          <nav
-            aria-label="Quick start"
-            className="glass-dark flex flex-wrap gap-1 rounded-full p-1"
-          >
-            {[
-              ['/loans', 'Loans', Wallet],
-              ...(insuranceEnabled ? [['/insurance', 'Insurance', ShieldHalf]] : []),
-              ['/credit-score', 'Credit score', Gauge],
-            ].map(([to, label, I]) => {
-              const Icon = I as typeof Wallet;
-              return (
-                <Link
-                  key={String(to)}
-                  to={String(to)}
-                  className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
-                >
-                  <Icon className="size-4" aria-hidden />
-                  {String(label)}
-                </Link>
-              );
-            })}
-          </nav>
-          <motion.form
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            onSubmit={submit}
-            className="relative min-w-0 rounded-3xl border border-white/20 bg-surface p-6 shadow-pop ring-8 ring-white/10 sm:p-8"
-            aria-label="Find a product"
-          >
-            <h2 className="text-xl font-bold sm:text-2xl">{t('hero.formTitle')}</h2>
-            <div className="mt-4 space-y-3">
-              <label className="block text-sm font-medium text-navy">
-                {t('hero.productType')}
-                <select
-                  value={cat}
-                  onChange={(e) => setCat(e.target.value)}
-                  className="field mt-1 h-12 w-full rounded-xl border border-line bg-surface-alt px-3 text-sm text-ink"
-                >
-                  <optgroup label="Loans">
-                    {categoriesOf(categories, 'LOAN').map((c) => (
-                      <option key={c.key} value={c.key}>
-                        {c.label}
-                      </option>
-                    ))}
-                  </optgroup>
-                  {insuranceEnabled && (
-                    <optgroup label="Insurance">
-                      {categoriesOf(categories, 'INSURANCE').map((c) => (
-                        <option key={c.key} value={c.key}>
-                          {c.label}
-                        </option>
-                      ))}
-                    </optgroup>
-                  )}
-                </select>
-              </label>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <label className="block text-sm font-medium text-navy">
-                  {t('hero.amount')}
-                  <input
-                    inputMode="numeric"
-                    value={amount}
-                    onChange={(e) => setAmount(e.target.value)}
-                    placeholder="e.g. 500000"
-                    className="field mt-1 h-12 w-full rounded-xl border border-line bg-surface-alt px-3 text-sm text-ink"
-                  />
-                </label>
-                <label className="block text-sm font-medium text-navy">
-                  {t('hero.city')}
-                  <input
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    placeholder="e.g. Pune"
-                    className="field mt-1 h-12 w-full rounded-xl border border-line bg-surface-alt px-3 text-sm text-ink"
-                  />
-                </label>
-              </div>
-              <Button
-                type="submit"
-                variant="accent"
-                size="lg"
-                className="glow-btn w-full rounded-xl"
-              >
-                <Search className="size-4" aria-hidden />
-                {t('hero.show')}
-              </Button>
-            </div>
-            <p className="mt-3 text-xs text-muted">{t('hero.note')}</p>
-          </motion.form>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function TrustBar() {
-  const items: [typeof Lock, string][] = [
-    [Lock, 'Your data is encrypted'],
-    [BadgeCheck, 'Shared only with your consent'],
-    [BellOff, 'No spam calls'],
-    [Wallet, 'Free to use'],
-  ];
-  return (
-    <section className="border-b border-line bg-surface-alt" aria-label="Our promises">
-      <Container>
-        <ul className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map(([I, t]) => (
-            <li key={t} className="flex min-w-0 items-center gap-3 text-sm font-semibold text-navy">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-green text-accent-deep">
-                <I className="size-5" aria-hidden />
-              </span>
-              {t}
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
-  );
-}
 
 function LenderStrip() {
   const q = useQuery({ queryKey: dk.lenders, queryFn: getLenders, staleTime: 5 * 60_000 });
@@ -364,7 +174,7 @@ export default function Home() {
     staleTime: 5 * 60_000,
   });
   const articles = learn.data?.items ?? [];
-  const { categories, insuranceEnabled, isLoading: categoriesLoading } = useCategories();
+  const { categories, insuranceEnabled } = useCategories();
   const insuranceListed = categoriesOf(categories, 'INSURANCE').reduce(
     (n, c) => n + c.productCount,
     0,
@@ -377,15 +187,7 @@ export default function Home() {
         description="Discover and compare loans and insurance products with provider-supplied details, then send a single enquiry."
         canonical="/"
       />
-      <Hero />
-      <TrustBar />
-      <CategoryGrid
-        loading={categoriesLoading}
-        categories={categories}
-        vertical="LOAN"
-        title="Popular loan categories"
-        sub="Pick a category to see the products currently listed."
-      />
+      <HomeMockTop />
 
       <section className="section-y bg-surface-alt">
         <Container>

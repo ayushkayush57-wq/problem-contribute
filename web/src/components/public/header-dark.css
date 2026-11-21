@@ -1,0 +1,13 @@
+/* Dark navbar for the homepage (matches the supplied mock). Mega-menu panels keep the normal light theme. */
+.hm-nav.glass { background: rgb(5 11 34 / .94) !important; backdrop-filter: blur(14px); border-color: rgb(255 255 255 / .1); box-shadow: 0 8px 30px rgb(2 8 30 / .35); --text: #fff; --text-muted: #c8d3f5; --surface-blue: rgb(255 255 255 / .12); --brand-blue: #9db4ff; }
+.hm-nav .pub-enter { --text: #25304d; --text-muted: #566280; --surface-blue: #eef3ff; --brand-blue: #2250f4; }
+:root[data-theme='dark'] .hm-nav .pub-enter { --text: #d6deef; --text-muted: #9aa7c2; --surface-blue: #111f40; --brand-blue: #9db4ff; }
+.hm-nav img[alt='Fincaploan'] { filter: brightness(0) invert(1); }
+.hm-nav a.glow-btn { background: #fff !important; color: #0a1b52 !important; box-shadow: none !important; }
+.hm-nav input { background: rgb(255 255 255 / .1); color: #fff; border-color: rgb(255 255 255 / .18); }
+.hm-nav input::placeholder { color: rgb(255 255 255 / .6); }
+
+.hm-nav select, .hm-nav select option { background: #0b1538; color: #fff; border-color: rgb(255 255 255 / .18); }
+.hm-nav button[aria-label] { color: #fff; }
+.hm-nav button[aria-label] { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .2); }
+.hm-nav nav[aria-label='Primary'] { margin-left: 1.75rem; }

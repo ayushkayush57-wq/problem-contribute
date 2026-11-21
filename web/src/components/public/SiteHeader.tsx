@@ -11,6 +11,7 @@ import { buildNav } from './nav';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import './header-dark.css';
 
 export function Logo({ className = 'h-9' }: { className?: string }) {
   return (
@@ -81,7 +82,7 @@ export function SiteHeader() {
   return (
     <header
       ref={bar}
-      className="glass sticky top-0 z-40 border-x-0 border-t-0 shadow-[0_1px_0_rgb(10_22_51/.03),0_8px_24px_rgb(10_22_51/.04)]"
+      className={`glass sticky top-0 z-40 border-x-0 border-t-0 shadow-[0_1px_0_rgb(10_22_51/.03),0_8px_24px_rgb(10_22_51/.04)] ${loc.pathname === '/' ? 'hm-nav' : ''}`}
     >
       <a
         href="#main"
@@ -167,7 +168,7 @@ export function SiteHeader() {
           <HeaderSearch />
         </div>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
-          <div className="hidden sm:block">
+          <div className="hidden items-center gap-1 sm:flex">
             <LanguageSwitcher />
             <ThemeToggle />
           </div>

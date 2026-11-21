@@ -1,0 +1,14 @@
+/* Homepage sections styled after the supplied mock: deep navy, glass panels, gold accent. Scoped by .hm-* names. */
+.hm-hero { background: radial-gradient(70% 60% at 85% 20%, rgb(60 90 255 / .45), transparent 60%), radial-gradient(50% 50% at 10% 90%, rgb(30 60 160 / .5), transparent 60%), linear-gradient(180deg, #050b22 0%, #0a1b52 100%); color: #fff; }
+.hm-gold { background: linear-gradient(135deg, #f7d27a 0%, #e8b13c 55%, #c98f1f 100%); }
+.hm-gold-text { background: linear-gradient(180deg, #f9dc8c, #e5ad3a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hm-glass { background: linear-gradient(180deg, rgb(255 255 255 / .09), rgb(255 255 255 / .04)); border: 1px solid rgb(255 255 255 / .14); backdrop-filter: blur(16px); box-shadow: 0 20px 60px rgb(2 8 30 / .45), inset 0 1px 0 rgb(255 255 255 / .12); }
+.hm-tile { transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+.hm-tile:hover { transform: translateY(-4px); border-color: rgb(255 255 255 / .3); }
+.hm-products { background: radial-gradient(60% 50% at 80% 10%, rgb(110 130 255 / .22), transparent 60%), linear-gradient(180deg, #0a1b52 0%, #dfe7ff 18%, #eef2ff 100%); }
+:root[data-theme='dark'] .hm-products { background: radial-gradient(60% 50% at 80% 10%, rgb(110 130 255 / .22), transparent 60%), linear-gradient(180deg, #0a1b52 0%, #0b1736 22%, #0a1226 100%); }
+.hm-card { background: linear-gradient(180deg, #fff, #f3f6ff); border: 1px solid rgb(255 255 255 / .8); box-shadow: 0 18px 50px rgb(20 40 120 / .22); }
+:root[data-theme='dark'] .hm-card { background: linear-gradient(180deg, #121f40, #0e1933); border-color: rgb(255 255 255 / .1); }
+@keyframes hm-glow { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+.hm-window { animation: hm-glow 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hm-window { animation: none; } }
