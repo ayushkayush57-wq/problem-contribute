@@ -414,3 +414,41 @@ export const Field = ({ label, children }: { label: string; children: ReactNode 
 export const DetailGrid = ({ children }: { children: ReactNode }) => (
   <dl className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">{children}</dl>
 );
+
+/**
+ * The one KPI tile. Admin, growth and partner-portal screens used three near-identical copies (same gradient bar, label,
+ * figure and hint, differing only in type scale and hover); they now render this one. `tone` colours the figure.
+ */
+export function KpiTile({
+  label,
+  value,
+  hint,
+  tone,
+}: {
+  label: string;
+  value: ReactNode;
+  hint?: string;
+  tone?: 'danger' | 'success' | 'warning';
+}) {
+  return (
+    <Card className="relative min-w-0 overflow-hidden p-4 transition-all hover:-translate-y-0.5 hover:shadow-pop motion-reduce:transition-none sm:p-5">
+      <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-grad-brand" />
+      <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{label}</p>
+      <p
+        className={cn(
+          'mt-1.5 break-words font-display text-2xl font-extrabold tabular-nums',
+          tone === 'danger'
+            ? 'text-danger'
+            : tone === 'success'
+              ? 'text-success'
+              : tone === 'warning'
+                ? 'text-warning'
+                : 'text-ink',
+        )}
+      >
+        {value}
+      </p>
+      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
+    </Card>
+  );
+}

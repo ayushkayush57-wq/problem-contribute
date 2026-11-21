@@ -38,6 +38,10 @@
   --text: #d6deef;
   --text-muted: #9aa7c2;
   --border: #223156;
+  /* status colours re-tuned for a dark surface (the light values fall below 4.5:1 on it) */
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
 }
 
 @theme inline {

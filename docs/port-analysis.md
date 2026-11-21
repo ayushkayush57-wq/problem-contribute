@@ -455,3 +455,41 @@ After, the same questions: rate, fee, amount (`₹50,000 to ₹40,00,000`, from 
 - The extra SEO pages (eligibility, enquiry, compare, search, credit score, insurance quotes, complaints) were not registered, and the missing events (credit score, quotes, glossary, rates, lender pages) were not added to the taxonomy.
 - The Traffic screen was not changed; the usage counts appear on the Public features screen.
 - No screen manages the copy of Compare and Product search.
+
+---
+
+## Phase 10: UI pass
+
+### Findings first
+
+- **Dark mode could not be reached.** `styles/index.css` carried a full dark palette under `:root[data-theme='dark']`, and 20+ files had been restyled for it, but nothing in the app ever set that attribute and there was no `prefers-color-scheme` rule. Every earlier dark-mode claim was untestable. (My first dark screenshots showed a white page for exactly this reason.)
+- Status colours (success, warning, danger) fell below 4.5:1 on the dark surface.
+- Three KPI tile components in the admin, growth and partner-portal screens were near-identical copies.
+
+### Changed
+
+- `web/src/lib/theme.ts` and `ThemeToggle`: light, dark or follow-the-device, stored per browser, applied before first render so there is no flash. A toggle sits in the public header and the admin header; its label says what pressing it will do. 3 unit tests.
+- Dark-mode status colours re-tuned (`--success #4ade80`, `--warning #fbbf24`, `--danger #f87171`).
+- One `KpiTile` in `components/admin/kit.tsx`; the growth `Tile` and partner-portal `Stat` are now one-line aliases to it.
+
+### Checked (real browser, 390 px wide, light and dark)
+
+Six admin screens (Products, Apply clicks, Data audit, Fill in fields, Workbook, Disputes) and the public home page, in both themes: **0 px of horizontal overflow on all 14 views**; the dark body background resolved to `rgb(10, 18, 38)` (light `rgb(255, 255, 255)`). Screenshots read: dark Fill in fields and dark Data audit show correct contrast, the tab strip scrolls horizontally instead of overflowing, and the rail collapses behind the menu button. `web` totals after this phase: `tsc -b` and `eslint src` clean, vitest 287 of 287.
+
+### The standards, measured rather than asserted
+
+| Standard from the brief | State |
+|---|---|
+| One action-button class | Yes: `Button` (`components/ui/button.tsx`) with variants |
+| One table shell | **Partly**: `DataTable` is used on 68 files, but 33 files still hand-write a `<table>` |
+| One KPI tile | Yes for admin, growth and partner portal. The customer-facing stat blocks (account overview, complaints transparency, offer cards, calculators) are separate components with different content and were left alone |
+| One form field | **Partly**: the `Input`/`TextField` primitives are used in 87 files; 17 files still use a bare `<input>` |
+| Dark mode and mobile | Now reachable and checked on the screens above; **not** checked on every page |
+| Skeletons, not spinners | **Partly**: `PageSpinner` remains as the route-level fallback in 16 files; data views use skeletons |
+| Empty states say what to do next | Present on the new screens; not audited on the old ones |
+| Confirm dialogs on destructive actions | `ConfirmDialog` is used in 49 files; **not audited** for any destructive action that lacks one |
+| Sticky headers and keyboard navigation | Sticky headers are in `DataTable`; keyboard navigation inside tables was not tested |
+
+### Not done
+
+Migrating the 33 hand-written tables and 17 bare inputs, an audit of destructive actions for missing confirmations, replacing the route-level spinner, a keyboard-navigation pass, and screenshots of every screen (only 14 views were captured).

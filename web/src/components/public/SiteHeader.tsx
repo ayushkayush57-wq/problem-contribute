@@ -9,6 +9,7 @@ import { HeaderSearch } from './HeaderSearch';
 import { useCategories } from '@/features/public/categories';
 import { buildNav } from './nav';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 
 export function Logo({ className = 'h-9' }: { className?: string }) {
@@ -168,6 +169,7 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2 md:ml-0">
           <div className="hidden sm:block">
             <LanguageSwitcher />
+            <ThemeToggle />
           </div>
           <div className="hidden sm:block">
             <AccountButton />

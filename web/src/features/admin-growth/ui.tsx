@@ -1,10 +1,10 @@
+import { KpiTile } from '@/components/admin/kit';
 import { useMutation, useQueryClient, type QueryKey } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, Info } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ApiError } from '@/lib/api/client';
-import { Card } from '@/components/ui/primitives';
 import { formatPaise } from '@/lib/formatting';
 import { cn } from '@/lib/utils';
 import { shortId } from './api';
@@ -80,16 +80,8 @@ export const ShortId = ({ id }: { id: string | null | undefined }) => (
   </code>
 );
 
-export function Tile({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
-  return (
-    <Card className="relative min-w-0 overflow-hidden p-4 sm:p-5">
-      <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-grad-brand" />
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
-      <p className="mt-1.5 font-display text-2xl font-extrabold tabular-nums text-ink">{value}</p>
-      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
-    </Card>
-  );
-}
+/** Kept for call sites; renders the shared KPI tile. */
+export const Tile = KpiTile;
 export function FilterBar({ children }: { children: ReactNode }) {
   return (
     <div className="mb-5 flex flex-wrap items-end gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-3 shadow-card sm:p-4">

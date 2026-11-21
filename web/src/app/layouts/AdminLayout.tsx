@@ -6,6 +6,7 @@ import { Forbidden } from '@/lib/auth/guards';
 import { ADMIN_NAV, locate } from './adminNav';
 import { countFor, useToday } from '@/lib/admin/today';
 import { Button } from '@/components/ui/button';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { ErrorBoundary } from '@/components/feedback/feedback';
 import { cn } from '@/lib/utils';
 import symbol from '@/assets/logos/fincaploan-symbol.png';
@@ -178,6 +179,7 @@ export function AdminLayout() {
                 {staff?.roles.join(', ')}
               </div>
             </div>
+            <ThemeToggle />
             <Button
               variant="outline"
               size="sm"

@@ -1,6 +1,7 @@
+import { KpiTile } from '@/components/admin/kit';
 import { useState, type ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Card, Skeleton } from '@/components/ui/primitives';
+import { Skeleton } from '@/components/ui/primitives';
 import { ErrorState } from '@/components/feedback/feedback';
 import { Badge } from '@/components/ui/primitives';
 import { Button } from '@/components/ui/button';
@@ -57,16 +58,8 @@ export function QView({
   return <>{children}</>;
 }
 
-export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
-  return (
-    <Card className="relative min-w-0 overflow-hidden p-4 transition-all hover:-translate-y-0.5 hover:shadow-pop motion-reduce:transition-none">
-      <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-grad-brand opacity-80" />
-      <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{label}</p>
-      <p className="mt-1.5 break-words font-display text-2xl font-extrabold text-navy">{value}</p>
-      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
-    </Card>
-  );
-}
+/** Kept for call sites; renders the shared KPI tile. */
+export const Stat = KpiTile;
 
 const SLA_LABEL: Record<
   SlaState,
