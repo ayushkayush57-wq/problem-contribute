@@ -120,3 +120,52 @@ Decision recorded: extend this app (NestJS + Postgres + Vite). Not rebuilt.
 
 - Frontend checks: `tsc -b` clean, `eslint src` clean, vitest 275/275.
 - Full Playwright run (`/tmp/e2e-redesign.log`): group `core` finished with 54 passed, 1 failed (the failing test is identified in the Phase 1 commit notes). Remaining groups were still running when this was written.
+
+---
+
+## Phase 2: domain mapping and column specifications
+
+### Mapping table (used in code, URLs and copy)
+
+| Reference (credit card) | Loans | Insurance | Where it is stored |
+|---|---|---|---|
+| Card | Loan product (home, personal, business, LAP, gold, education, car, two-wheeler, balance transfer) | Policy/plan (term, health, motor, travel, home, personal accident, critical illness, savings) | `Product` + `LoanProductDetails` / `InsuranceProductDetails` |
+| Bank / issuer | Lender (bank, NBFC, HFC, fintech) | Insurer (IRDAI-registered) | `Partner` (`lender_kind`, `rbi_licence_no`, `irdai_reg_no`) |
+| Category | Loan type | Policy type | `ProductCategory` (`key`, `vertical`) |
+| Fees | Interest band, processing fee, prepayment/foreclosure, part-payment, legal/valuation | Premium (age band, sum insured, term), GST, loading, rider premium | `LoanProductDetails.*Bps`, `LoanProductFee` rows, `LoanRateSlab`; `InsuranceProductDetails.premium*` (**age-band premium table: no equivalent, gap**) |
+| Rewards | Rate concession, top-up, balance transfer | Riders, add-ons, NCB, restoration | `LoanProductDetails.topUpAvailable`, `balanceTransferEligible` (**rate concession: no equivalent, gap**); `InsuranceRider`, `ncbBps`, `restorationBenefit` |
+| Eligibility | Age, income, employment, bureau score, FOIR, vintage, LTV | Entry/exit age, waiting periods, room-rent cap, IDV | typed columns on the two detail tables plus `ProductEligibilityRule.rule` JSON. FOIR is applied by the eligibility engine, not stored per product |
+| Lounge / forex | dropped | dropped | no such field exists |
+| Apply link | Lender hand-off | Insurer hand-off | `Product.partnerApplyUrl` (set on 0 of 75 sample rows) |
+
+Regulated-data rule, as implemented in the specs: every numeric column carries `regulated: true`; claim-settlement, incurred-claim, solvency and persistency columns also carry `needsYear: true`. "Not published" is `NULL`; no spec example ever shows `0` as a placeholder.
+
+### Specification files
+
+`src/modules/catalog-data/column-specs/`: `loan.copy.ts`, `loan.structured.ts`, `insurance.copy.ts`, `insurance.structured.ts`, plus `shared.ts` (product-level columns), `structured.ts` (derives columns from the existing `category-schemas.ts` registry, so the two cannot disagree), `read-map.ts` (generated), `types.ts`, `index.ts`.
+
+Design decisions:
+- The copy sheet holds text, textarea, FAQ and prose-list columns; the structured sheet holds numbers, flags, enums, dates, urls and row sets (fee schedule, riders). The split is by column type.
+- `publicRead` comes from a literal scan of source (`scripts/column-read-map.ts`): a field is "read" if its name occurs in public web code, a decision engine, the public serializer, the Apply redirect or the chatbot builder. A unit test re-runs the scan, so the committed map cannot go stale. Limit: a field read only through a dynamic key would not be seen; `categoryDetails` fields are treated as page-read because the product page renders every described one generically.
+- "Verdict & USPs" has no home in the schema. `verdict`, `bestFor` and `watchOut` are stored as `ProductAttribute` rows (`copy:verdict` ...) and are **not scored** (`publicRead: false`) until a public page renders them.
+- Provenance key convention: `<group>:<field>` with a colon (`fees:minRateBps`, `gives:categoryDetails:...`). Never a dot.
+
+### Counts per group (real output of `scripts/column-spec-report.ts`)
+
+Total columns / scored columns:
+
+| Group | personal_loan | home_loan | gold_loan | health_ins. | term_ins. | car_ins. |
+|---|---|---|---|---|---|---|
+| Identity | 5 / 5 | 5 / 5 | 5 / 5 | 5 / 5 | 5 / 5 | 5 / 5 |
+| Fees & rates | 23 / 23 | 25 / 25 | 24 / 24 | 10 / 10 | 10 / 10 | 10 / 10 |
+| What the product gives | 14 / 14 | 18 / 18 | 15 / 15 | 43 / 43 | 22 / 22 | 24 / 24 |
+| Eligibility & documents | 16 / 16 | 16 / 16 | 15 / 15 | 1 / 1 | 1 / 1 | 1 / 1 |
+| Verdict & USPs | 3 / 0 | 3 / 0 | 3 / 0 | 8 / 5 | 8 / 5 | 8 / 5 |
+| Questions | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
+| Page & SEO | 3 / 2 | 3 / 2 | 3 / 2 | 3 / 2 | 3 / 2 | 3 / 2 |
+| Page body | 2 / 2 | 2 / 2 | 2 / 2 | 2 / 2 | 2 / 2 | 2 / 2 |
+| **All** | 67 / 63 | 73 / 69 | 68 / 64 | 73 / 69 | 52 / 48 | 54 / 50 |
+
+All 20 categories are covered by `test/unit/column-specs.spec.ts` (101 tests): unique keys, valid groups, every column mapped to an existing entity field, no dot in a provenance key, read map not stale.
+
+Open question: "scored" is 92 to 95 percent of columns, which is high because the literal scan counts a field as read if any public code, engine or the chatbot mentions it. That is a ceiling, not proof that every page shows the value. Phase 3 should score a field on whether the *public API actually returns a non-null value the page renders*; this needs a rendered-page check that does not exist yet.
