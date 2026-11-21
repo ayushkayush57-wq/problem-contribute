@@ -67,7 +67,7 @@ function MockHero() {
             </p>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-2xl lg:max-w-none">
+        <div className="hm-art-wrap relative mx-auto w-full max-w-2xl lg:max-w-none">
           <img
             src={heroArt}
             alt=""

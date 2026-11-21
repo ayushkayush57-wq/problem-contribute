@@ -14,7 +14,6 @@
 @media (prefers-reduced-motion: reduce) { .hm-window { animation: none; } }
 
 /* hero artwork: the supplied image, edges faded into the page background */
-.hm-art { -webkit-mask-image: radial-gradient(ellipse 58% 60% at 50% 50%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 58% 60% at 50% 50%, #000 58%, transparent 100%); }
 .hm-hero { background: radial-gradient(60% 60% at 80% 40%, rgb(40 70 200 / .45), transparent 65%), linear-gradient(180deg, #081338 0%, #0d1c58 60%, #0b1948 100%); }
 
 /* everything below the hero: the same navy, glass cards, light text. Re-pointing the theme variables restyles the
@@ -29,3 +28,8 @@
 
 .hm-products { background: radial-gradient(50% 45% at 20% 0%, rgb(70 100 255 / .22), transparent 60%), linear-gradient(180deg, #0b1948 0%, #0a1642 100%); }
 .hm-products .hm-hero { border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 20px 60px rgb(2 8 30 / .5); }
+
+/* hero artwork blends into the page: all four edges fade out together, over a glow of the artwork's own colour */
+.hm-art-wrap { position: relative; isolation: isolate; }
+.hm-art-wrap::before { content: ''; position: absolute; inset: -6% -10%; z-index: -1; background: radial-gradient(closest-side, rgb(46 70 190 / .55), rgb(26 44 120 / .35) 55%, transparent 100%); filter: blur(14px); }
+.hm-art { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 80%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 80%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%); mask-composite: intersect; }
