@@ -24,7 +24,7 @@ interface Ctx {
   requestId?: string;
 }
 
-const FULL = {
+export const FULL_PRODUCT_INCLUDE = {
   loan: true,
   insurance: true,
   attributes: true,
@@ -35,6 +35,7 @@ const FULL = {
   eligibilityRules: { orderBy: { version: 'desc' } },
   partner: { select: { id: true, publicId: true, displayName: true, type: true, status: true } },
 } satisfies Prisma.ProductInclude;
+const FULL = FULL_PRODUCT_INCLUDE;
 
 @Injectable()
 export class ProductsService implements OnModuleInit {

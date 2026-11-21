@@ -10326,6 +10326,195 @@
         ]
       }
     },
+    "/api/v1/admin/product-data/completeness": {
+      "get": {
+        "operationId": "CatalogDataController_completeness_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-data"
+        ]
+      }
+    },
+    "/api/v1/admin/product-data/products/{id}/fields": {
+      "get": {
+        "operationId": "CatalogDataController_fields_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-data"
+        ]
+      }
+    },
+    "/api/v1/admin/product-data/products/{id}/field": {
+      "patch": {
+        "operationId": "CatalogDataController_setField_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetFieldDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-data"
+        ]
+      }
+    },
+    "/api/v1/admin/product-data/products/{id}/impact": {
+      "get": {
+        "operationId": "CatalogDataController_impact_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-data"
+        ]
+      }
+    },
+    "/api/v1/admin/product-data/audit": {
+      "get": {
+        "operationId": "CatalogDataController_audit_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-data"
+        ]
+      }
+    },
+    "/api/v1/admin/product-data/changes": {
+      "get": {
+        "operationId": "CatalogDataController_changes_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-data"
+        ]
+      }
+    },
+    "/api/v1/admin/product-data/workbook/template": {
+      "get": {
+        "operationId": "CatalogDataController_template_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-data"
+        ]
+      }
+    },
+    "/api/v1/admin/product-data/workbook/import": {
+      "post": {
+        "operationId": "CatalogDataController_importWorkbook_v1",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-data"
+        ]
+      }
+    },
     "/api/v1/me/credit/consent": {
       "get": {
         "operationId": "CreditController_consentState_v1",
@@ -16575,6 +16764,10 @@
         "properties": {}
       },
       "TermCoverDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "SetFieldDto": {
         "type": "object",
         "properties": {}
       },

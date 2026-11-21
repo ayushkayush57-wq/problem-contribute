@@ -58,6 +58,22 @@ function exampleFor(d: FieldDef): string {
   }
 }
 
+/** Fields where a stored 0 is a genuine published value (nil charge, no co-pay, no waiting period). */
+export const ZERO_OK = new Set([
+  'foreclosureChargeBps',
+  'copayPercent',
+  'waitingPeriodDays',
+  'deductibleMinor',
+  'moratoriumMonths',
+  'processingFeeBpsMin',
+  'processingFeeBpsMax',
+  'spreadBps',
+  'noClaimBonusBps',
+  'ncbBps',
+  // a child or savings plan can genuinely accept a newborn (entry age 0); no loan has a minimum age of 0
+  'minEntryAge',
+]);
+
 const NUMERIC: ColumnType[] = ['money', 'percent', 'int', 'intlist'];
 const YEAR_REQUIRED = /(claimSettlement|csr|solvency|incurredClaim|persistency|icr)/i;
 
@@ -89,6 +105,10 @@ function fromField(family: Family, s: FieldSection, d: FieldDef): ColumnSpec {
       ? { model, field: 'categoryDetails', jsonKey: d.key }
       : ({ model, field: d.key } as ColumnSpec['target']),
     unit: d.unit,
+    options: d.options,
+    min: d.min,
+    max: d.max,
+    zeroOk: ZERO_OK.has(d.key) || undefined,
     regulated: NUMERIC.includes(type),
     needsYear: YEAR_REQUIRED.test(d.key) || undefined,
     readBy: isJson ? [] : readersFor(model, d.key),

@@ -464,6 +464,8 @@ model Product {
   status            ProductStatus @default(DRAFT)
   enabled           Boolean       @default(true)
   /// Invented dev/demo data. Hidden from every public query; visible and labelled in admin.
+  /// Per-field provenance: { "fees:minRateBps": { url, fact, year, note, by, at } }. Colon keys, never dots.
+  fieldSources      Json          @default("{}") @map("field_sources")
   isSample          Boolean       @default(false) @map("is_sample")
   sortOrder         Int           @default(0) @map("sort_order")
   /// Where the supplied numbers came from (rate card URL, partner email ref, ...)
@@ -510,6 +512,7 @@ model Product {
 
   @@index([status, enabled, categoryId])
   @@index([isSample, status, enabled])
+  @@index([fieldSources], type: Gin)
   @@index([partnerId])
   @@map("products")
 }

@@ -169,3 +169,51 @@ Total columns / scored columns:
 All 20 categories are covered by `test/unit/column-specs.spec.ts` (101 tests): unique keys, valid groups, every column mapped to an existing entity field, no dot in a provenance key, read map not stale.
 
 Open question: "scored" is 92 to 95 percent of columns, which is high because the literal scan counts a field as read if any public code, engine or the chatbot mentions it. That is a ceiling, not proof that every page shows the value. Phase 3 should score a field on whether the *public API actually returns a non-null value the page renders*; this needs a rendered-page check that does not exist yet.
+
+---
+
+## Phase 3: completeness engine, Fill in fields, workbook, audit, change log
+
+Built in `src/modules/catalog-data` (backend) and `web/src/features/admin-catalog` (screens), under the existing `products:view` / `products:edit` permissions.
+
+| Capability | Endpoint | Screen |
+|---|---|---|
+| Score per product, per group, catalogue and per-category average | `GET /admin/product-data/completeness` | Fill in fields (left list, lowest first) |
+| Per-field rows with value, filled, source, example | `GET /admin/product-data/products/:id/fields` | Fill in fields (editor) |
+| One-field save with source and optimistic version check | `PATCH /admin/product-data/products/:id/field` | Fill in fields |
+| Impact of editing a field on public pages | `GET .../products/:id/impact?key=` | "Impact" button per field |
+| Workbook template / export, dry-run and apply import | `GET .../workbook/template`, `POST .../workbook/import` | Workbook |
+| Data audit (8 rules) | `GET /admin/product-data/audit` | Data audit |
+| Field change log with before/after | `GET /admin/product-data/changes` | Change log |
+
+Rules that are enforced by code, not by convention:
+- A numeric column refuses `0` unless the field legitimately takes it (`zeroOk`: nil foreclosure charge, no co-pay, newborn entry age...). Blank means "not published".
+- A regulated figure needs a source URL on save (and a year for claim-settlement, solvency, incurred-claim). A sample product may carry a note instead, because its figures are invented.
+- Provenance is stored in `products.field_sources` (JSONB, GIN index), keyed `group:field` with a colon.
+- Lists split on newlines, never commas. FAQs are `question | answer` lines.
+- Editing is allowed only on DRAFT / IN_REVIEW products, the same rule as the full editor (any edit sends the product back to DRAFT, and the submitter cannot publish their own). A published product shows a "Revise to edit" confirmation: it is withdrawn from public pages until published again.
+- The workbook import is one transaction: a dry run executes the real writes and rolls them back, so it validates exactly what apply would do; any error at all refuses the whole upload. An empty cell leaves a field unchanged; `[clear]` records "not published".
+- A save that would create a contradiction (minimum above maximum, APR below the lowest rate) is rejected and rolled back.
+- Scores are memoised for 15 seconds and busted on any catalogue write; the catalogue is read in keyset pages of 200.
+
+Not done in this phase (stated, not hidden):
+- Fee-schedule rows (`LoanProductFee`) are not editable in Fill in fields or the workbook; they stay in the full product editor. Rider rows are editable in Fill in fields but not in the workbook.
+- The impact view lists pages by what a field's readers are (page, engine, chatbot). It does not render the public page to confirm the value appears.
+- Per-field saves bump the product version and write an audit row (before/after) but do not write a full `ProductRevision` snapshot each time; revisions still come from the full editor.
+- No integration test drives the endpoints against a database in CI yet; they were exercised by hand (below) and by 15 unit tests on scoring, codec and audit rules.
+
+### Acceptance check (real run, dev database)
+
+Product: `[DEV SAMPLE] Aster Trip Guard` (travel insurance), brought from 25% to 100% through the endpoints the panel uses, plus the panel itself for the revise and a field save.
+
+- Start: 25% (13 of 51 scored fields). Catalogue average 62%.
+- Revise: PUBLISHED to DRAFT (confirmation in the UI).
+- Refused as designed: `0` for minimum cover ("0 is not accepted..."), and a cover figure without a source ("A regulated figure needs a source URL").
+- One field with a sample note: 27%.
+- Workbook dry run of the filled sheet: 36 changes, 0 errors, and the score stayed at 27% afterwards (a dry run writes nothing).
+- Workbook apply: 36 changes, score 80%. Nine category-detail fields did not stick: a bug where several keys of the same JSON column were written in turn from the original value, so only the last survived. Fixed (the in-memory product is updated after each key); re-applied: 9 changes, no errors.
+- Riders through the field editor: 100% (51 of 51). Catalogue average 63%.
+- Round trip: exporting `travel_insurance` with data and importing it unchanged gave 0 changes, 0 errors.
+- Audit after the run: 0 contradictions, 0 out-of-band rates, 0 zeros-as-unknown, 1,006 unsourced regulated figures (every sample figure; expected), 14 missing document links.
+
+Honest caveat on the acceptance product: every value added is invented and labelled `DEV SAMPLE`. It proves the tooling, not the catalogue. The catalogue still has no real provider data.

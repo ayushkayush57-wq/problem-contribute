@@ -80,6 +80,16 @@ export interface ColumnSpec {
   example: string;
   target: ColumnTarget;
   unit?: string;
+  /** enum and constrained-list choices (from the category registry). */
+  options?: { value: string; label: string }[];
+  min?: number;
+  max?: number;
+  /**
+   * A literal 0 is a real published fact for this field ("nil foreclosure charge", "no co-pay"). For every other
+   * numeric column the editor refuses 0: the eligibility engine reads 0 as "no requirement", so 0 must never stand
+   * in for "not published" (leave the field empty instead).
+   */
+  zeroOk?: boolean;
   /**
    * Regulated figure: needs a source URL (and a year for claim-settlement, solvency, persistency) in provenance.
    * "Not published" is a valid state for these; 0 is never a stand-in for it.

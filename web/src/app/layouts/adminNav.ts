@@ -13,6 +13,12 @@ export const ADMIN_NAV: NavGroup[] = [
     { label: 'Exports', to: '/admin/exports', perm: 'data:export' },
     { label: 'Eligibility rules', to: '/admin/eligibility', perm: 'eligibility:rules_view' },
   ] },
+  { title: 'Product data', icon: ClipboardList, items: [
+    { label: 'Fill in fields', to: '/admin/product-data', perm: 'products:view' },
+    { label: 'Data audit', to: '/admin/product-data/audit', perm: 'products:view' },
+    { label: 'Workbook', to: '/admin/product-data/workbook', perm: 'products:view' },
+    { label: 'Change log', to: '/admin/product-data/changes', perm: 'products:view' },
+  ] },
   { title: 'Customers & leads', icon: Users, items: [
     { label: 'Leads', to: '/admin/leads' },
     { label: 'My follow-ups', to: '/admin/followups', perm: 'leads:work' },
