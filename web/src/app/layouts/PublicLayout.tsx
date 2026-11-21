@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { captureAttribution } from '@/features/public/attribution';
@@ -6,16 +7,50 @@ import { CookieBanner } from '@/components/public/CookieBanner';
 import { SiteFooter } from '@/components/public/SiteFooter';
 import { SiteHeader } from '@/components/public/SiteHeader';
 import { ChatLauncher } from '@/features/chatbot/ChatLauncher';
+import { featureFor } from '@/features/public/features';
+import { get } from '@/lib/api/client';
+import { track } from '@/lib/analytics';
 import '@/features/public/public.css';
 
 export function PublicLayout() {
   const { pathname, search } = useLocation();
-  useEffect(() => { captureAttribution(search); }, [search]);
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [pathname]);
+  useEffect(() => {
+    captureAttribution(search);
+  }, [search]);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pathname]);
+  // Admin can switch a feature off; a failed lookup never hides anything (the default is "on").
+  const flags = useQuery({
+    queryKey: ['config', 'features'],
+    queryFn: () => get<{ disabled: string[] }>('/config/features'),
+    staleTime: 60_000,
+    retry: 0,
+  });
+  const feature = featureFor(pathname);
+  const off = !!feature && !!flags.data?.disabled.includes(feature.key);
+  // One event per visit to a feature page, from the same table that decides the gate (consent-gated inside track()).
+  useEffect(() => {
+    if (feature?.event && !off) track(feature.event, { feature: feature.key });
+  }, [feature?.event, feature?.key, off, pathname]);
   return (
     <div className="flex min-h-screen flex-col bg-surface">
       <SiteHeader />
-      <main id="main" className="min-h-[100svh] flex-1 pb-20" tabIndex={-1}><Outlet /></main>
+      <main id="main" className="min-h-[100svh] flex-1 pb-20" tabIndex={-1}>
+        {off ? (
+          <div className="mx-auto max-w-xl px-4 py-24 text-center" role="status">
+            <h1 className="font-display text-3xl font-extrabold">
+              {feature!.label} is not available right now
+            </h1>
+            <p className="mt-3 text-muted">
+              We have switched this off for the moment. You can still browse products and request a
+              callback.
+            </p>
+          </div>
+        ) : (
+          <Outlet />
+        )}
+      </main>
       <SiteFooter />
       <CompareTray />
       <CookieBanner />

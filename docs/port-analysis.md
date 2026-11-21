@@ -413,3 +413,45 @@ After, the same questions: rate, fee, amount (`₹50,000 to ₹40,00,000`, from 
 - Public eligibility pages are not proven to count products through the same engine the chat uses (the chat does not run eligibility).
 - The knowledge builder and trending-question screens already exist and were not changed.
 - The value engine has an endpoint but no screen uses it yet.
+
+---
+
+## Phase 9: admin control for every public feature
+
+### What was built
+
+- `src/modules/public-features/registry.ts`: the inventory of 12 interactive public features, each with its SEO pattern, its analytics event and where its copy is managed.
+- A **kill switch per feature**: setting `features.disabled` (validated against the registry), public `GET /config/features`, and the public layout shows "<feature> is not available right now" instead of the page. A failed lookup never hides anything. The same path table (`web/src/features/public/features.ts`) decides which analytics event a visit records, so the gate and the tracking cannot disagree. Switch changes reach a visitor within about 30 seconds (HTTP cache) plus up to a minute on an already-open tab.
+- **Analytics that were defined but never sent.** The event taxonomy listed `calculator_use`, `eligibility_start`, `search`, `compare_add`, `category_view` and others, but the site emitted only `visit`, `product_view`, `offer_view`, `experiment_exposure` and `consent_given`. The layout now sends the matching event on a visit to each feature's page (consent-gated, as before, no personal data: the only property is the feature key). Verified in a browser: visiting `/calculators/emi` with consent sent `calculator_use` carrying `feature: calculators`.
+- Admin screen **Public features** (System): per feature the switch, where its copy is managed, how many SEO pages are registered, and the 30-day usage count, with gaps shown as gaps.
+
+### The inventory, as the live endpoint reports it (dev database)
+
+| Feature | Switch | Copy managed in | SEO pages | Usage event (30 days) |
+|---|---|---|---|---|
+| Calculators | yes | Pages & articles (copy), Settings (limits) | 18 | calculator_use: 6 |
+| Eligibility checker | yes | Eligibility rules, Consent texts | 0 | eligibility_start: 0 |
+| Enquiry form | yes | Consent texts | 0 | support_contact: 0 |
+| Compare products | yes | NONE | 0 | compare_add: 0 |
+| Product search | yes | NONE | 0 | search: 0 |
+| Credit score check | yes | Consent texts | 0 | no event defined |
+| Insurance quotes | yes | Integrations, Consent texts | 0 | no event defined |
+| Glossary | yes | Glossary | 1 | no event defined |
+| Rate tracker | yes | Rate tracker | 12 | no event defined |
+| Lender and insurer pages | yes | Lender pages | 12 | no event defined |
+| City landing pages | yes | Categories, Products | 33 | category_view: 0 |
+| Complaints | yes | Complaints, Consent texts | 0 | complaint: 0 |
+
+### Honest reading of that table
+
+- The **switch** is the only column that is now complete for all 12.
+- **Copy control**: 10 of 12 have a place in the admin where their text or rules are managed. **Compare** and **Product search** have none (their text is in code).
+- **SEO entity**: calculators (18), rate tracker (12), lender pages (12), city pages (33) and the glossary index (1) are registered. **Eligibility, enquiry, compare, search, credit score, insurance quotes and complaints have 0 registered pages**: they are not in the sitemap, so the register never learns of them. They are mostly forms that need no ranking, but the brief asks for an entity for each, and it is not met.
+- **Analytics**: 7 features now have an event that fires (calculators show 6 uses from the browser check above); **credit score, insurance quotes, glossary, rate tracker and lender pages have no event in the taxonomy at all**, so nothing can be recorded for them until the taxonomy is extended. Zero for the others means nothing has been used on this dev database, not that the event is broken.
+
+### Not done
+
+- Features that are components inside pages rather than routes (callback request, reviews and Q&A, save for later, price alerts, the apply hand-off, the chatbot launcher) are **not** in the inventory or the switch, except the chatbot, which already has `chatbot.enabled`.
+- The extra SEO pages (eligibility, enquiry, compare, search, credit score, insurance quotes, complaints) were not registered, and the missing events (credit score, quotes, glossary, rates, lender pages) were not added to the taxonomy.
+- The Traffic screen was not changed; the usage counts appear on the Public features screen.
+- No screen manages the copy of Compare and Product search.

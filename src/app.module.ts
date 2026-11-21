@@ -25,6 +25,7 @@ import { PartnersModule } from './modules/partners/partners.module';
 import { CatalogDataModule } from './modules/catalog-data/catalog-data.module';
 import { ApplyModule } from './modules/apply/apply.module';
 import { DisputesModule } from './modules/disputes/disputes.module';
+import { PublicFeaturesModule } from './modules/public-features/public-features.module';
 import { SeoModule } from './modules/seo/seo.module';
 import { TodayModule } from './modules/today/today.module';
 import { ProductsModule } from './modules/products/products.module';
@@ -164,6 +165,7 @@ import { ChatbotModule } from './modules/chatbot/chatbot.module';
     ApplyModule,
     DisputesModule,
     SeoModule,
+    PublicFeaturesModule,
     CxModule,
     CreditModule,
     ApplicationJourneyModule,

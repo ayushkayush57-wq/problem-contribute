@@ -11707,6 +11707,39 @@
         ]
       }
     },
+    "/api/v1/config/features": {
+      "get": {
+        "operationId": "PublicFeaturesController_features_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public-features"
+        ]
+      }
+    },
+    "/api/v1/admin/public-features": {
+      "get": {
+        "operationId": "PublicFeaturesController_inventory_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public-features"
+        ]
+      }
+    },
     "/api/v1/me/credit/consent": {
       "get": {
         "operationId": "CreditController_consentState_v1",

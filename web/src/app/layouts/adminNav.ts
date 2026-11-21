@@ -240,6 +240,7 @@ export const ADMIN_NAV: NavGroup[] = [
       { label: 'Roles & permissions', to: '/admin/roles', perm: 'roles:view' },
       { label: 'Audit log', to: '/admin/audit', perm: 'audit:view' },
       { label: 'Settings & flags', to: '/admin/settings', perm: 'settings:view' },
+      { label: 'Public features', to: '/admin/public-features', perm: 'settings:view' },
       { label: 'Teams & routing', to: '/admin/teams', perm: 'teams:manage' },
       { label: 'Lead workflow', to: '/admin/lead-workflow', perm: 'leads:configure' },
       { label: 'Integrations & webhooks', to: '/admin/integrations', perm: 'integrations:view' },

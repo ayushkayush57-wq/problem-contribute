@@ -484,4 +484,28 @@ export const SETTINGS: Record<string, SettingDef> = {
     default: '',
     requiresApproval: false,
   },
+  'features.disabled': {
+    description:
+      'Public features switched off (keys from the Public features screen). The site hides them; changing this is audited.',
+    schema: z
+      .array(
+        z.enum([
+          'calculators',
+          'eligibility',
+          'enquiry',
+          'compare',
+          'search',
+          'credit_score',
+          'insurance_quote',
+          'glossary',
+          'rates',
+          'lender_pages',
+          'city_pages',
+          'complaints',
+        ]),
+      )
+      .max(20),
+    default: [],
+    requiresApproval: false,
+  },
 };
