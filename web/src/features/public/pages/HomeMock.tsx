@@ -7,181 +7,231 @@ import { listProducts, pk } from '../api';
 import { categoriesOf, categoryPath, useCategories, type CategoryInfo } from '../categories';
 import './home-mock.css';
 
-/** Decorative night-time house for the hero. Purely illustrative (aria-hidden); it carries no claim about any product. */
-function HeroHouse() {
-  const win = (x: number, y: number, w: number, h: number, d = 0) => (
-    <rect
-      key={`${x}${y}`}
-      x={x}
-      y={y}
-      width={w}
-      height={h}
-      rx="2"
-      fill="url(#hmw)"
-      className="hm-window"
-      style={{ animationDelay: `${d}s` }}
-    />
+/** Decorative hero illustration: phone on a glowing podium, coins, a rising arrow, a house, a tree and a car. aria-hidden: it makes no claim. */
+function HeroArt() {
+  const coin = (x: number, y: number, r: number, rot: number) => (
+    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <ellipse rx={r} ry={r * 0.92} fill="url(#hac)" stroke="#b97d12" strokeWidth="2" />
+      <ellipse
+        rx={r * 0.7}
+        ry={r * 0.62}
+        fill="none"
+        stroke="#fff3c4"
+        strokeOpacity=".7"
+        strokeWidth="2"
+      />
+      <text textAnchor="middle" y={r * 0.28} fontSize={r * 0.9} fontWeight="800" fill="#9a6508">
+        ₹
+      </text>
+    </g>
   );
   return (
-    <svg viewBox="0 0 560 420" className="h-auto w-full" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 620 470" className="h-auto w-full" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="hmw" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffe9b0" />
-          <stop offset="1" stopColor="#f2a93b" />
+        <linearGradient id="hac" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffe9a0" />
+          <stop offset="1" stopColor="#e3a423" />
         </linearGradient>
-        <linearGradient id="hmb" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#1f2f66" />
-          <stop offset="1" stopColor="#0b1538" />
+        <linearGradient id="hap" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#4d7bff" />
+          <stop offset="1" stopColor="#2b3fc4" />
         </linearGradient>
-        <linearGradient id="hmg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0f3b2e" />
-          <stop offset="1" stopColor="#071d18" />
+        <linearGradient id="har" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#3158ff" />
+          <stop offset="1" stopColor="#8fb0ff" />
         </linearGradient>
-        <radialGradient id="hmh" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stopColor="#7d8cff" stopOpacity=".55" />
-          <stop offset="1" stopColor="#7d8cff" stopOpacity="0" />
+        <linearGradient id="hasc" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#e4eaff" />
+        </linearGradient>
+        <linearGradient id="hab" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2a3a8f" />
+          <stop offset="1" stopColor="#141f5c" />
+        </linearGradient>
+        <radialGradient id="hag" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stopColor="#5b7bff" stopOpacity=".55" />
+          <stop offset="1" stopColor="#5b7bff" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id="hat" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#bcd0ff" />
+          <stop offset="1" stopColor="#5d78d6" />
+        </linearGradient>
       </defs>
-      <ellipse cx="300" cy="190" rx="270" ry="200" fill="url(#hmh)" />
-      <path d="M0 365 Q140 325 300 350 T560 345 V420 H0Z" fill="url(#hmg)" />
-      <ellipse cx="300" cy="372" rx="210" ry="14" fill="#f2a93b" opacity=".18" />
+      <ellipse cx="310" cy="240" rx="300" ry="230" fill="url(#hag)" />
+      <ellipse
+        cx="310"
+        cy="235"
+        rx="250"
+        ry="200"
+        fill="none"
+        stroke="#6f8cff"
+        strokeOpacity=".25"
+      />
+      <ellipse
+        cx="310"
+        cy="235"
+        rx="200"
+        ry="165"
+        fill="none"
+        stroke="#6f8cff"
+        strokeOpacity=".18"
+      />
+      {/* arrow */}
       <g>
-        <path
-          d="M110 262 L110 140 L300 66 L480 140 L480 262Z"
-          fill="url(#hmb)"
-          stroke="#6f86ff"
-          strokeWidth="2"
-        />
-        <path
-          d="M92 146 L300 50 L498 146 L478 162 L300 84 L112 162Z"
-          fill="#33498f"
-          stroke="#8aa0ff"
-          strokeWidth="2"
-        />
-        <rect
-          x="136"
-          y="170"
-          width="92"
-          height="82"
-          rx="4"
-          fill="#0b1538"
-          stroke="#8aa0ff"
-          strokeWidth="2"
-        />
-        <rect
-          x="248"
-          y="170"
-          width="106"
-          height="82"
-          rx="4"
-          fill="#0b1538"
-          stroke="#8aa0ff"
-          strokeWidth="2"
-        />
-        <rect
-          x="374"
-          y="170"
-          width="84"
-          height="82"
-          rx="4"
-          fill="#0b1538"
-          stroke="#8aa0ff"
-          strokeWidth="2"
-        />
-        {win(142, 176, 80, 70, 0)}
-        {win(254, 176, 94, 70, 1)}
-        {win(380, 176, 72, 70, 2)}
-        <rect
-          x="286"
-          y="98"
-          width="30"
-          height="40"
-          rx="3"
-          fill="#0b1538"
-          stroke="#8aa0ff"
-          strokeWidth="2"
-        />
-        {win(290, 102, 22, 32, 1.5)}
-        <rect x="104" y="262" width="382" height="12" fill="#26397d" />
-        <rect x="80" y="274" width="430" height="10" rx="3" fill="#3b4f9c" />
-        <rect x="270" y="284" width="50" height="8" fill="#26397d" opacity=".7" />
+        <path d="M470 150 L560 62 L548 52 L598 40 L588 92 L576 80 L486 168Z" fill="url(#har)" />
       </g>
-      <g fill="#071d18">
-        <ellipse cx="58" cy="305" rx="38" ry="62" />
-        <ellipse cx="528" cy="295" rx="34" ry="72" />
-        <ellipse cx="512" cy="335" rx="40" ry="30" />
+      {/* house */}
+      <g>
+        <rect x="448" y="236" width="150" height="124" fill="#dfe6ff" />
+        <path d="M436 242 L520 170 L612 242Z" fill="#b5503a" />
+        <path d="M436 242 L520 170 L612 242 L600 246 L520 182 L448 246Z" fill="#7a2f22" />
+        <rect x="462" y="262" width="30" height="40" rx="3" fill="#ffd27a" />
+        <rect x="506" y="262" width="30" height="40" rx="3" fill="#ffd27a" />
+        <rect x="550" y="262" width="30" height="40" rx="3" fill="#ffd27a" />
+        <rect x="462" y="316" width="30" height="40" rx="3" fill="#ffd27a" />
+        <rect x="520" y="316" width="30" height="40" rx="3" fill="#8aa0e8" />
+        <rect x="440" y="352" width="170" height="10" fill="#8a96c4" />
       </g>
+      {/* tree */}
+      <g>
+        <rect x="104" y="318" width="12" height="54" fill="#5b3b24" />
+        <ellipse cx="110" cy="276" rx="46" ry="58" fill="#2f8a4a" />
+        <ellipse cx="96" cy="262" rx="24" ry="30" fill="#49b06a" opacity=".8" />
+      </g>
+      {/* podium */}
+      <ellipse cx="310" cy="408" rx="190" ry="40" fill="#cfd8ff" />
+      <ellipse cx="310" cy="398" rx="190" ry="40" fill="#e9eeff" stroke="#8fb0ff" strokeWidth="3" />
+      <ellipse cx="310" cy="394" rx="150" ry="28" fill="#c9d4ff" />
+      <ellipse
+        cx="310"
+        cy="392"
+        rx="190"
+        ry="42"
+        fill="none"
+        stroke="#7fa0ff"
+        strokeOpacity=".85"
+        strokeWidth="4"
+      />
+      {/* phone */}
+      <g transform="rotate(-4 310 230)">
+        <rect
+          x="205"
+          y="38"
+          width="210"
+          height="370"
+          rx="34"
+          fill="#0d163f"
+          stroke="#7d92d8"
+          strokeWidth="4"
+        />
+        <rect x="214" y="48" width="192" height="350" rx="26" fill="url(#hasc)" />
+        <rect x="278" y="56" width="64" height="16" rx="8" fill="#0d163f" />
+        <circle cx="310" cy="128" r="36" fill="#43c98a" />
+        <path
+          d="M293 128 L306 141 L330 114"
+          fill="none"
+          stroke="#fff"
+          strokeWidth="8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <text x="310" y="196" textAnchor="middle" fontSize="19" fontWeight="800" fill="#16225e">
+          Loan Approved!
+        </text>
+        <text x="310" y="242" textAnchor="middle" fontSize="30" fontWeight="800" fill="#16225e">
+          ₹5,00,000
+        </text>
+        <rect x="262" y="262" width="96" height="3" rx="2" fill="#c6d0ee" />
+        <rect x="236" y="300" width="148" height="44" rx="22" fill="url(#hap)" />
+        <text x="310" y="328" textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff">
+          Congratulations!
+        </text>
+      </g>
+      {/* coins */}
+      {coin(176, 96, 30, -18)}
+      {coin(180, 326, 34, 14)}
+      {/* car */}
+      <g transform="translate(420 330)">
+        <path
+          d="M8 56 Q14 26 52 22 L96 20 Q130 20 150 34 L176 40 Q196 44 196 62 L196 70 L8 70Z"
+          fill="url(#hat)"
+        />
+        <path d="M58 26 L94 22 Q116 22 132 34 L58 34Z" fill="#1d2a66" opacity=".85" />
+        <circle cx="52" cy="72" r="17" fill="#0b1235" />
+        <circle cx="52" cy="72" r="8" fill="#9aa8d8" />
+        <circle cx="150" cy="72" r="17" fill="#0b1235" />
+        <circle cx="150" cy="72" r="8" fill="#9aa8d8" />
+        <rect x="176" y="48" width="18" height="8" rx="3" fill="#ffe9a0" />
+      </g>
+      <circle cx="560" cy="40" r="3" fill="#ffe9a0" />
+      <circle cx="90" cy="180" r="2" fill="#cfe0ff" />
+      <circle cx="500" cy="120" r="2" fill="#cfe0ff" />
     </svg>
   );
 }
 
 function MockHero() {
+  const { categories } = useCategories();
+  const lenders = useQuery({ queryKey: dk.lenders, queryFn: getLenders, staleTime: 5 * 60_000 });
+  const products = categories.reduce((n, c) => n + c.productCount, 0);
+  const providers = lenders.data?.length ?? 0;
   return (
     <section className="relative isolate overflow-hidden">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 pb-12 pt-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:px-8 lg:pb-20 lg:pt-16">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 pb-10 pt-8 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:px-8 lg:pb-16 lg:pt-12">
         <div>
-          <span className="hm-glass inline-flex items-center rounded-full px-4 py-1.5 text-sm font-semibold text-white/90">
-            Secure • Simple • Smart
+          <span className="hm-glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white/90">
+            <ShieldCheck className="size-4 text-[#43c98a]" aria-hidden /> Compare loans and
+            insurance in one place
           </span>
-          <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight !text-white sm:text-6xl lg:text-[4.2rem]">
-            Unlock Your <span className="hm-gold-text block">Financial Freedom</span>
+          <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight !text-white sm:text-6xl lg:text-[4.4rem]">
+            Your Dream{' '}
+            <span className="block">
+              Loan, <span className="hm-mint-text">Made Easy</span>
+            </span>
           </h1>
-          <p className="mt-6 max-w-md text-lg text-white/85">
-            Get the best loan solutions tailored for your needs.
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/85">
+            Compare. Apply. Track. With full transparency on every rate, fee and date we show.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               to="/loans"
-              className="hm-gold inline-flex h-14 items-center gap-2 rounded-full px-8 text-base font-bold text-[#3a2a05] shadow-[0_10px_30px_rgb(232_177_60/.4)] transition hover:-translate-y-0.5 hover:brightness-105 active:scale-[.97]"
+              className="hm-blue inline-flex h-14 items-center gap-2 rounded-full px-9 text-base font-bold text-white shadow-[0_12px_34px_rgb(61_100_255/.5)] transition hover:-translate-y-0.5 hover:brightness-110 active:scale-[.97]"
             >
               Explore Loans <ArrowRight className="size-5" aria-hidden />
             </Link>
             <Link
               to="/calculators/emi"
-              className="hm-glass inline-flex h-14 items-center gap-3 rounded-full pl-2 pr-7 text-base font-semibold text-white transition hover:bg-white/15 active:scale-[.97]"
+              className="hm-glass inline-flex h-14 items-center gap-3 rounded-full px-7 text-base font-semibold text-white transition hover:bg-white/15 active:scale-[.97]"
             >
-              <span className="grid size-10 place-items-center rounded-full bg-white/15">
-                <Calculator className="size-5" aria-hidden />
-              </span>
-              Try EMI calculator
+              <Calculator className="size-5" aria-hidden /> Try EMI Calculator
             </Link>
           </div>
+          <div className="mt-10 flex items-center gap-4" aria-label="At a glance">
+            <span className="flex -space-x-3" aria-hidden="true">
+              {[Package, Star, Wallet, ShieldCheck].map((I, i) => (
+                <span
+                  key={i}
+                  className="grid size-11 place-items-center rounded-full border-2 border-[#0a1654] bg-gradient-to-br from-[#4f6bff] to-[#6d5efc] text-white"
+                >
+                  <I className="size-5" />
+                </span>
+              ))}
+            </span>
+            <p className="text-sm leading-snug text-white/85">
+              {products > 0 && providers > 0 ? (
+                <>
+                  <strong className="block text-base text-white">{products} products</strong>from{' '}
+                  {providers} lenders and insurers
+                </>
+              ) : (
+                <strong className="text-base text-white">Free to use</strong>
+              )}
+            </p>
+          </div>
         </div>
-        <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-          <HeroHouse />
+        <div className="relative mx-auto w-full max-w-2xl lg:max-w-none">
+          <HeroArt />
         </div>
-      </div>
-    </section>
-  );
-}
-
-/** Three figures, each computed from live data or a plain true statement. Nothing is invented. */
-function MockStats() {
-  const { categories } = useCategories();
-  const lenders = useQuery({ queryKey: dk.lenders, queryFn: getLenders, staleTime: 5 * 60_000 });
-  const products = categories.reduce((n, c) => n + c.productCount, 0);
-  const providers = lenders.data?.length ?? 0;
-  const items: { icon: typeof Star; big: string; small: string }[] = [
-    { icon: Package, big: products > 0 ? String(products) : '—', small: 'Products listed' },
-    { icon: Star, big: providers > 0 ? String(providers) : '—', small: 'Lenders & insurers' },
-    { icon: Wallet, big: 'Free', small: 'To use, always' },
-  ];
-  return (
-    <section className="pb-10" aria-label="At a glance">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ul className="hm-glass grid grid-cols-1 divide-y divide-white/10 rounded-[28px] p-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {items.map(({ icon: I, big, small }) => (
-            <li key={small} className="flex items-center gap-4 px-6 py-5">
-              <span className="hm-gold grid size-14 shrink-0 place-items-center rounded-full text-[#3a2a05]">
-                <I className="size-6" aria-hidden />
-              </span>
-              <span>
-                <span className="block font-display text-3xl font-extrabold text-white">{big}</span>
-                <span className="text-sm text-white/75">{small}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
@@ -334,7 +384,6 @@ export function HomeMockTop() {
     <>
       <div className="hm-hero">
         <MockHero />
-        <MockStats />
         <MockCategories categories={categories} />
       </div>
       <MockProducts categories={categories} />

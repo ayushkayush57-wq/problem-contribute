@@ -1,5 +1,7 @@
 /* Homepage sections styled after the supplied mock: deep navy, glass panels, gold accent. Scoped by .hm-* names. */
-.hm-hero { background: radial-gradient(70% 60% at 85% 20%, rgb(60 90 255 / .45), transparent 60%), radial-gradient(50% 50% at 10% 90%, rgb(30 60 160 / .5), transparent 60%), linear-gradient(180deg, #050b22 0%, #0a1b52 100%); color: #fff; }
+.hm-hero { background: radial-gradient(60% 55% at 78% 22%, rgb(70 100 255 / .5), transparent 62%), radial-gradient(45% 45% at 8% 85%, rgb(40 70 190 / .45), transparent 60%), linear-gradient(180deg, #060c2b 0%, #0a1a5c 100%); color: #fff; }
+.hm-blue { background: linear-gradient(135deg, #4d7bff 0%, #3b57f0 55%, #5a49f0 100%); }
+.hm-mint-text { background: linear-gradient(90deg, #5ee9a0 0%, #5bd8e8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hm-gold { background: linear-gradient(135deg, #f7d27a 0%, #e8b13c 55%, #c98f1f 100%); }
 .hm-gold-text { background: linear-gradient(180deg, #f9dc8c, #e5ad3a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hm-glass { background: linear-gradient(180deg, rgb(255 255 255 / .09), rgb(255 255 255 / .04)); border: 1px solid rgb(255 255 255 / .14); backdrop-filter: blur(16px); box-shadow: 0 20px 60px rgb(2 8 30 / .45), inset 0 1px 0 rgb(255 255 255 / .12); }

@@ -1,4 +1,4 @@
-import { ChevronDown, Menu, User } from 'lucide-react';
+import { ChevronDown, Menu, Search, User } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import symbol from '@/assets/logos/fincaploan-symbol.png';
@@ -105,7 +105,7 @@ export function SiteHeader() {
                 aria-expanded={open === m.id}
                 aria-controls={`mega-${m.id}`}
                 onClick={() => setOpen(open === m.id ? null : m.id)}
-                className="flex h-11 items-center gap-1 rounded-full px-3.5 text-sm font-semibold text-ink transition hover:bg-surface-blue hover:text-brand aria-expanded:bg-surface-blue aria-expanded:text-brand"
+                className="flex h-11 items-center gap-1 rounded-full px-2.5 text-sm font-semibold xl:px-3.5 text-ink transition hover:bg-surface-blue hover:text-brand aria-expanded:bg-surface-blue aria-expanded:text-brand"
               >
                 {m.label}
                 <ChevronDown
@@ -164,9 +164,17 @@ export function SiteHeader() {
             </div>
           ))}
         </nav>
-        <div className="ml-auto hidden w-64 md:block xl:w-80">
+        <div className="ml-auto hidden w-56 shrink-0 xl:block 2xl:w-64">
           <HeaderSearch />
         </div>
+        {/* Between md and xl the full search box does not fit beside the menu; a search link stands in for it. */}
+        <Link
+          to="/search"
+          aria-label="Search products"
+          className="ml-auto hidden size-11 shrink-0 items-center justify-center rounded-full border border-line text-ink transition hover:bg-surface-blue md:inline-flex xl:hidden"
+        >
+          <Search className="size-5" aria-hidden />
+        </Link>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
           <div className="hidden items-center gap-1 sm:flex">
             <LanguageSwitcher />
