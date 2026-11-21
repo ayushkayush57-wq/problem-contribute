@@ -27,7 +27,7 @@ export function CityPage() {
       <Seo title={title} description={`${d.category.name} options for ${d.city}: ${d.explicitCount} product${d.explicitCount === 1 ? '' : 's'} from ${d.lenders.length} lender${d.lenders.length === 1 ? '' : 's'}, with advertised rate ranges and the date they were verified.`} canonical={path} robots={d.indexable ? 'index, follow' : 'noindex, follow'}
         jsonLd={compact([breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Loans', path: '/loans' }, { name: d.category.name, path: `/loans/${d.category.key}` }, { name: d.city, path }]), faqLd(d.faqs)])} />
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Loans', to: '/loans' }, { name: d.category.name, to: `/loans/${d.category.key}` }, { name: d.city }]} />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">{title}</h1>
+      <h1 className="font-display text-4xl font-extrabold sm:text-5xl">{title}</h1>
       <p className="mt-2 max-w-3xl text-muted">Advertised rates for {d.category.name.toLowerCase()} products that serve {d.city}: {rateRange(d.rateRange.minRateBps, d.rateRange.maxRateBps)}. Your own rate depends on your profile and the lender’s decision.</p>
       <UpdatedOn date={d.updatedOn} label="Data last verified" />
       <section className="mt-6" aria-labelledby="cp-h"><h2 id="cp-h" className="mb-3 text-xl font-bold">Products serving {d.city}</h2>
@@ -63,7 +63,7 @@ export function LenderComparePage() {
       <Seo title={title} description={`Side-by-side facts for ${d.a.name} and ${d.b.name} ${d.category.name.toLowerCase()}: advertised rate ranges, amounts, tenures and fees with verification dates. Not a ranking.`} canonical={path}
         jsonLd={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Compare', path: '/compare' }, { name: title, path }])]} />
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Compare', to: '/compare' }, { name: `${d.a.name} vs ${d.b.name}` }]} />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">{d.a.name} vs {d.b.name}</h1>
+      <h1 className="font-display text-4xl font-extrabold sm:text-5xl">{d.a.name} vs {d.b.name}</h1>
       <p className="mt-2 text-muted">{d.category.name}. Facts as supplied by each lender; the better choice depends on your profile.</p>
       {d.commonCategories.length > 1 && <p className="mt-2 text-sm">Also compare: {d.commonCategories.filter((c) => c !== d.category.key).map((c) => <Link key={c} className="mr-3 text-brand underline" to={`/compare/${pair}?category=${c}`}>{c.replace(/_/g, ' ')}</Link>)}</p>}
       <div className="mt-6 overflow-x-auto rounded-xl border border-line">

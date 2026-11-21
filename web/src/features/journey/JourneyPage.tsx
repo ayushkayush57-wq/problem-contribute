@@ -22,10 +22,10 @@ const go = (url: string | null | undefined) => { if (url) window.location.assign
 
 function Step({ id, title, done, children, simulated }: { id: string; title: string; done: boolean; children: React.ReactNode; simulated?: boolean }) {
   return (
-    <Card className="p-5" role="region" aria-labelledby={id}>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        {done ? <CheckCircle2 className="size-5 text-success" aria-hidden /> : <Circle className="size-5 text-muted" aria-hidden />}
-        <h2 id={id} className="text-lg font-bold text-navy">{title}</h2>
+    <Card className={`p-5 sm:p-6 ${done ? 'border-accent-deep/40' : ''}`} role="region" aria-labelledby={id}>
+      <div className="mb-4 flex flex-wrap items-center gap-2.5">
+        {done ? <CheckCircle2 className="size-6 text-success" aria-hidden /> : <Circle className="size-6 text-muted" aria-hidden />}
+        <h2 id={id} className="font-display text-lg font-bold text-navy dark:text-white">{title}</h2>
         {done && <Badge tone="success">Done</Badge>}
         {simulated && <SimulatedBadge />}
       </div>
@@ -138,9 +138,10 @@ function Steps({ j, id, consents, refresh }: { j: Journey; id: string; consents:
     <div className="space-y-4">
       {anySim && <p className="rounded-lg bg-amber-50 p-3 text-sm text-warning" role="note"><strong>Simulated providers.</strong> Verification, signing and mandate steps below run against development simulators. Nothing is real.</p>}
       {dis && <p className="rounded-lg bg-surface-blue p-3 text-sm" role="status">This application is closed, so steps are read-only.</p>}
-      <Card className="p-5" role="region" aria-labelledby="s-check">
-        <h2 id="s-check" className="text-lg font-bold text-navy">Your checklist <span className="text-sm font-normal text-muted">({doneCount} of {j.checklist.length} done)</span></h2>
-        <ul className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">{j.checklist.map((c) => <li key={c.key} className="flex items-center gap-2 text-sm">{c.done ? <CheckCircle2 className="size-4 text-success" aria-hidden /> : <Circle className="size-4 text-muted" aria-hidden />}{c.label}<span className="sr-only">: {c.done ? 'done' : 'to do'}</span></li>)}</ul>
+      <Card className="bg-surface-blue p-5 sm:p-6" role="region" aria-labelledby="s-check">
+        <h2 id="s-check" className="font-display text-xl font-bold text-navy dark:text-white">Your checklist <span className="text-sm font-normal text-muted">({doneCount} of {j.checklist.length} done)</span></h2>
+        <div aria-hidden className="mt-3 h-2.5 overflow-hidden rounded-full bg-surface"><div className="h-full rounded-full bg-grad-brand transition-all duration-500" style={{ width: `${j.checklist.length ? (doneCount / j.checklist.length) * 100 : 0}%` }} /></div>
+        <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">{j.checklist.map((c) => <li key={c.key} className="flex items-center gap-2 rounded-xl bg-surface px-3 py-2 text-sm font-medium">{c.done ? <CheckCircle2 className="size-4 text-success" aria-hidden /> : <Circle className="size-4 text-muted" aria-hidden />}{c.label}<span className="sr-only">: {c.done ? 'done' : 'to do'}</span></li>)}</ul>
       </Card>
 
       <Step id="s-pan" title="PAN verification" done={done('PAN')} simulated={pan ? pan.simulated : undefined}>

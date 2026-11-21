@@ -1,6 +1,9 @@
 import type { RouteObject } from 'react-router-dom';
 
-const L = (loader: () => Promise<Record<string, unknown>>, exportName = 'default'): Pick<RouteObject, 'lazy'> => ({
+const L = (
+  loader: () => Promise<Record<string, unknown>>,
+  exportName = 'default',
+): Pick<RouteObject, 'lazy'> => ({
   lazy: () => loader().then((m) => ({ Component: m[exportName] as never })),
 });
 

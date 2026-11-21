@@ -2,30 +2,42 @@
 
 /* Brand tokens (sampled from the supplied Fincaploan logo; refine in docs/ui-design-system.md). */
 :root {
-  --brand-blue: #0866d9;
-  --brand-blue-deep: #123b78;
-  --brand-navy: #102747;
-  --brand-green: #20c77a;
-  --brand-green-deep: #079b64;
+  /* Premium palette v2 — token NAMES are stable, values changed. */
+  --brand-blue: #2250f4;
+  --brand-blue-deep: #1636a8;
+  --brand-navy: #0a1633;
+  --brand-ink: #060d22;
+  --brand-green: #12c98e;
+  --brand-green-deep: #057a55;
+  --brand-gold: #f4b740;
+  --brand-gold-deep: #8a5a00;
+  --brand-violet: #6d5efc;
   --surface: #ffffff;
-  --surface-blue: #f2f7ff;
-  --surface-green: #edfbf3;
-  --text: #344054;
-  --text-muted: #667085;
-  --border: #e4eaf2;
+  --surface-alt: #f6f8fd;
+  --surface-blue: #eef3ff;
+  --surface-green: #e9faf3;
+  --surface-gold: #fff6e0;
+  --text: #25304d;
+  --text-muted: #566280;
+  --border: #e1e7f3;
   --success: #067647;
-  --warning: #b54708;
+  --warning: #a24100;
   --danger: #b42318;
-  --shadow-card: 0 1px 2px rgb(16 39 71 / 0.06), 0 4px 16px rgb(16 39 71 / 0.06);
-  --shadow-pop: 0 8px 32px rgb(16 39 71 / 0.14);
+  --grad-brand: linear-gradient(135deg, #2250f4 0%, #6d5efc 100%);
+  --grad-hero: radial-gradient(60% 80% at 80% 0%, rgb(109 94 252 / .45), transparent 60%), radial-gradient(50% 70% at 0% 30%, rgb(18 201 142 / .28), transparent 60%), linear-gradient(160deg, #0a1633 0%, #12296b 100%);
+  --shadow-card: 0 1px 2px rgb(10 22 51 / .05), 0 6px 24px rgb(10 22 51 / .06);
+  --shadow-pop: 0 18px 50px rgb(10 22 51 / .16);
+  --shadow-glow: 0 10px 30px rgb(34 80 244 / .35);
 }
 :root[data-theme='dark'] {
-  --surface: #0b1730;
-  --surface-blue: #112243;
-  --surface-green: #0e2a2a;
-  --text: #d0d9e8;
-  --text-muted: #98a4bb;
-  --border: #223557;
+  --surface: #0a1226;
+  --surface-alt: #0d172e;
+  --surface-blue: #111f40;
+  --surface-green: #0c2a27;
+  --surface-gold: #2a2210;
+  --text: #d6deef;
+  --text-muted: #9aa7c2;
+  --border: #223156;
 }
 
 @theme inline {
@@ -45,14 +57,20 @@
   --color-danger: var(--danger);
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', system-ui, sans-serif;
-  --radius-card: 14px;
+  --radius-card: 18px;
+  --color-gold: var(--brand-gold);
+  --color-gold-deep: var(--brand-gold-deep);
+  --color-violet: var(--brand-violet);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-gold: var(--surface-gold);
+  --color-ink-deep: var(--brand-ink);
   --shadow-card: var(--shadow-card);
   --shadow-pop: var(--shadow-pop);
 }
 
 html { scroll-behavior: smooth; }
 body { background: var(--surface); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-h1, h2, h3, h4 { font-family: var(--font-display); color: var(--brand-navy); letter-spacing: -0.01em; }
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--brand-navy); letter-spacing: -0.02em; font-weight: 700; }
 :root[data-theme='dark'] h1, :root[data-theme='dark'] h2, :root[data-theme='dark'] h3, :root[data-theme='dark'] h4 { color: #fff; }
 :focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; border-radius: 4px; }
 
@@ -61,3 +79,18 @@ h1, h2, h3, h4 { font-family: var(--font-display); color: var(--brand-navy); let
 }
 .skeleton { background: linear-gradient(90deg, var(--surface-blue) 25%, var(--border) 37%, var(--surface-blue) 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; border-radius: 8px; }
 @keyframes shimmer { 0% { background-position: 100% 0 } 100% { background-position: 0 0 } }
+
+/* ---- shared premium utilities (use these instead of inventing new ones) ---- */
+.bg-grad-brand { background: var(--grad-brand); }
+.bg-grad-hero { background: var(--grad-hero); color: #fff; }
+.text-grad { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.glass { background: color-mix(in srgb, var(--surface) 72%, transparent); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid color-mix(in srgb, var(--border) 80%, transparent); }
+.glass-dark { background: rgb(255 255 255 / .08); backdrop-filter: blur(14px); border: 1px solid rgb(255 255 255 / .16); color: #fff; }
+.card-premium { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.card-premium:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); border-color: color-mix(in srgb, var(--brand-blue) 30%, var(--border)); }
+.glow-btn { box-shadow: var(--shadow-glow); }
+.eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-blue); }
+.section-y { padding-block: clamp(3rem, 7vw, 6rem); }
+
+/* text-navy is used widely for headings; keep it readable on dark surfaces. */
+:root[data-theme='dark'] .text-navy { color: #fff; }

@@ -18,13 +18,30 @@ export const SOLICITATION = 'Insurance is the subject matter of solicitation.';
 
 function Progress({ titles, index }: { titles: string[]; index: number }) {
   return (
-    <ol className="mb-6 flex items-center gap-2" aria-label="Progress">
+    <ol
+      className="mb-6 flex items-center gap-2 rounded-2xl border border-line bg-surface p-3 shadow-card"
+      aria-label="Progress"
+    >
       {titles.map((t, i) => (
-        <li key={t} aria-current={i === index ? 'step' : undefined} className="flex flex-1 items-center gap-2 text-sm">
-          <span className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold ${i <= index ? 'bg-brand text-white' : 'bg-surface-blue text-muted'}`}>{i < index ? '✓' : i + 1}</span>
-          <span className={i === index ? 'font-semibold text-navy' : 'hidden text-muted md:inline'}>{t}<span className="sr-only">{i < index ? ' (completed)' : i === index ? ' (current step)' : ' (upcoming)'}</span></span>
+        <li
+          key={t}
+          aria-current={i === index ? 'step' : undefined}
+          className="flex flex-1 items-center gap-2 text-sm"
+        >
+          <span
+            className={`grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold transition-colors ${i < index ? 'bg-accent-deep text-white' : i === index ? 'bg-grad-brand text-white ring-4 ring-brand/20' : 'bg-surface-blue text-muted'}`}
+          >
+            {i < index ? '✓' : i + 1}
+          </span>
+          <span className={i === index ? 'font-semibold text-navy' : 'hidden text-muted md:inline'}>
+            {t}
+            <span className="sr-only">
+              {i < index ? ' (completed)' : i === index ? ' (current step)' : ' (upcoming)'}
+            </span>
+          </span>
           {i < titles.length - 1 && <span className="h-px flex-1 bg-line" aria-hidden />}
-        </li>))}
+        </li>
+      ))}
     </ol>
   );
 }
@@ -51,11 +68,20 @@ function QuoteForm({ vertical }: { vertical: keyof typeof VERTICAL_DEFS }) {
   const [drift, setDrift] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
-  const consent = useQuery({ queryKey: qk.consent('QUOTE_PROCESSING'), queryFn: () => fetchConsent('QUOTE_PROCESSING'), staleTime: 0, refetchOnWindowFocus: true });
+  const consent = useQuery({
+    queryKey: qk.consent('QUOTE_PROCESSING'),
+    queryFn: () => fetchConsent('QUOTE_PROCESSING'),
+    staleTime: 0,
+    refetchOnWindowFocus: true,
+  });
 
   // autosave answers (never contact details) once the user has started
-  useEffect(() => { if (!resumeAsked) saveDraft(vertical, values, step); }, [values, step, vertical, resumeAsked]);
-  useEffect(() => { heading.current?.focus(); }, [step]);
+  useEffect(() => {
+    if (!resumeAsked) saveDraft(vertical, values, step);
+  }, [values, step, vertical, resumeAsked]);
+  useEffect(() => {
+    heading.current?.focus();
+  }, [step]);
 
   const titles = useMemo(() => [...steps.map((s) => s.title), 'Contact and consent'], [steps]);
   const isContact = step === steps.length;
@@ -64,8 +90,18 @@ function QuoteForm({ vertical }: { vertical: keyof typeof VERTICAL_DEFS }) {
   const send = useMutation({
     meta: { silent: true },
     mutationFn: async () => {
-      const c = consent.data; if (!c) throw new Error('consent unavailable');
-      const body = { vertical, inputs: def.toRequest(values), contact: { name: contact.name.trim(), mobile: contact.mobile.trim(), ...(contact.email.trim() ? { email: contact.email.trim() } : {}) }, consents: [{ purpose: c.purpose, version: c.version, granted: true }] };
+      const c = consent.data;
+      if (!c) throw new Error('consent unavailable');
+      const body = {
+        vertical,
+        inputs: def.toRequest(values),
+        contact: {
+          name: contact.name.trim(),
+          mobile: contact.mobile.trim(),
+          ...(contact.email.trim() ? { email: contact.email.trim() } : {}),
+        },
+        consents: [{ purpose: c.purpose, version: c.version, granted: true }],
+      };
       return createQuote(body);
     },
     onSuccess: (r) => {
@@ -75,11 +111,33 @@ function QuoteForm({ vertical }: { vertical: keyof typeof VERTICAL_DEFS }) {
       nav(`/insurance/quote/${vertical}/results/${r.publicId}`);
     },
     onError: (e) => {
-      if (!(e instanceof ApiError)) { setFormError('We could not reach the server. Check your connection and try again; your answers are kept.'); return; }
-      if (e.status === 409) { setDrift(true); setAgree(false); setFormError(null); void consent.refetch(); return; }
-      if (e.status === 429) { setFormError('Too many requests. Please wait a minute and try again.'); return; }
-      if (e.status === 404) { setFormError('Insurance quotes are not available right now.'); return; }
-      if (e.status === 503) { setFormError('We cannot accept quote requests right now because the consent text is not configured. Please try again later.'); return; }
+      if (!(e instanceof ApiError)) {
+        setFormError(
+          'We could not reach the server. Check your connection and try again; your answers are kept.',
+        );
+        return;
+      }
+      if (e.status === 409) {
+        setDrift(true);
+        setAgree(false);
+        setFormError(null);
+        void consent.refetch();
+        return;
+      }
+      if (e.status === 429) {
+        setFormError('Too many requests. Please wait a minute and try again.');
+        return;
+      }
+      if (e.status === 404) {
+        setFormError('Insurance quotes are not available right now.');
+        return;
+      }
+      if (e.status === 503) {
+        setFormError(
+          'We cannot accept quote requests right now because the consent text is not configured. Please try again later.',
+        );
+        return;
+      }
       setFormError(e.message);
     },
   });
@@ -88,7 +146,10 @@ function QuoteForm({ vertical }: { vertical: keyof typeof VERTICAL_DEFS }) {
     setFormError(null);
     if (isContact) {
       const errs = validateStep(contactSchema, contact);
-      if (Object.keys(errs).length) { setErrors(errs); return; }
+      if (Object.keys(errs).length) {
+        setErrors(errs);
+        return;
+      }
       setErrors({});
       send.mutate();
       return;
@@ -98,67 +159,239 @@ function QuoteForm({ vertical }: { vertical: keyof typeof VERTICAL_DEFS }) {
     if (Object.keys(errs).length === 0) setStep(step + 1);
   }
 
-  const patch = (p: Values) => { setValues((v) => ({ ...v, ...p })); setErrors({}); };
+  const patch = (p: Values) => {
+    setValues((v) => ({ ...v, ...p }));
+    setErrors({});
+  };
 
   if (resumeAsked && draft)
     return (
       <Container className="max-w-2xl py-10">
         <Seo title={`${def.title} quote`} robots="noindex, follow" />
-        <Card className="p-6" role="region" aria-label="Resume your quote">
+        <Card
+          className="rounded-3xl p-6 shadow-pop sm:p-8"
+          role="region"
+          aria-label="Resume your quote"
+        >
           <h1 className="text-xl font-bold">Continue where you left off?</h1>
-          <p className="mt-2 text-sm text-muted">You started a {def.title.toLowerCase()} quote on this device. Your answers are saved here only, and contact details are never saved.</p>
+          <p className="mt-2 text-sm text-muted">
+            You started a {def.title.toLowerCase()} quote on this device. Your answers are saved
+            here only, and contact details are never saved.
+          </p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Button onClick={() => { setValues({ ...def.defaults(), ...draft.values }); setStep(Math.min(draft.step, steps.length - 1)); setResumeAsked(false); }}>Resume</Button>
-            <Button variant="outline" onClick={() => { clearDraft(vertical); setResumeAsked(false); }}>Start over</Button>
+            <Button
+              onClick={() => {
+                setValues({ ...def.defaults(), ...draft.values });
+                setStep(Math.min(draft.step, steps.length - 1));
+                setResumeAsked(false);
+              }}
+            >
+              Resume
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                clearDraft(vertical);
+                setResumeAsked(false);
+              }}
+            >
+              Start over
+            </Button>
           </div>
         </Card>
       </Container>
     );
 
   return (
-    <Container className="max-w-2xl py-8">
-      <Seo title={`${def.title}: get quotes`} description={def.blurb} canonical={`/insurance/quote/${vertical}`} robots="noindex, follow" />
-      <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Insurance', to: '/insurance' }, { name: def.title }]} />
-      <h1 ref={heading} tabIndex={-1} className="mb-1 text-2xl font-extrabold outline-none sm:text-3xl">{def.title}: get quotes</h1>
-      <p className="mb-5 text-sm text-muted">{def.blurb} Step {step + 1} of {total}.</p>
+    <Container className="max-w-2xl py-8 sm:py-12">
+      <Seo
+        title={`${def.title}: get quotes`}
+        description={def.blurb}
+        canonical={`/insurance/quote/${vertical}`}
+        robots="noindex, follow"
+      />
+      <Breadcrumbs
+        items={[
+          { name: 'Home', to: '/' },
+          { name: 'Insurance', to: '/insurance' },
+          { name: def.title },
+        ]}
+      />
+      <h1
+        ref={heading}
+        tabIndex={-1}
+        className="mb-1 font-display text-3xl font-extrabold outline-none sm:text-4xl"
+      >
+        {def.title}: get quotes
+      </h1>
+      <p className="mb-5 text-sm text-muted">
+        {def.blurb} Step {step + 1} of {total}.
+      </p>
       <Progress titles={titles} index={step} />
 
-      <Card className="p-5 sm:p-6">
+      <Card className="rounded-3xl p-5 shadow-pop sm:p-8">
         {!isContact && cur ? (
-          <form noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
-            <h2 className="mb-1 text-lg font-bold">{cur.title}</h2>
+          <form
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              next();
+            }}
+          >
+            <h2 className="mb-1 text-xl font-bold">{cur.title}</h2>
             {cur.blurb && <p className="mb-4 text-sm text-muted">{cur.blurb}</p>}
-            <StepFields fields={cur.fields} values={values} errors={errors} onChange={patch} vertical={vertical} />
+            <StepFields
+              fields={cur.fields}
+              values={values}
+              errors={errors}
+              onChange={patch}
+              vertical={vertical}
+            />
             <div className="mt-6 flex flex-wrap gap-2">
-              {step > 0 && <Button type="button" variant="outline" onClick={() => { setErrors({}); setStep(step - 1); }}>Back</Button>}
-              <Button type="submit">Continue</Button>
+              {step > 0 && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => {
+                    setErrors({});
+                    setStep(step - 1);
+                  }}
+                >
+                  Back
+                </Button>
+              )}
+              <Button type="submit" className="glow-btn rounded-full">
+                Continue
+              </Button>
             </div>
           </form>
         ) : (
-          <form noValidate onSubmit={(e) => { e.preventDefault(); next(); }} className="space-y-4">
-            <h2 className="flex items-center gap-2 text-lg font-bold"><ShieldCheck className="size-5 text-brand" aria-hidden />Contact and consent</h2>
-            <p className="text-sm text-muted">We use these to show your quotes and, only if you choose a plan, to follow up. We never ask for OTPs, card numbers or PAN here.</p>
-            <TextField label="Full name" autoComplete="name" required value={contact.name} error={errors.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
-            <TextField label="Mobile number" type="tel" inputMode="tel" autoComplete="tel" required hint="Indian mobile number, with or without +91" value={contact.mobile} error={errors.mobile} onChange={(e) => setContact({ ...contact, mobile: e.target.value })} />
-            <TextField label="Email (optional)" type="email" autoComplete="email" value={contact.email} error={errors.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
-            {drift && <p role="alert" className="flex gap-2 rounded-lg bg-amber-50 p-3 text-sm text-warning"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />The consent text was updated while you were filling this in. Please read it again and accept to continue.</p>}
-            {consent.isLoading ? <div className="space-y-2"><Skeleton className="h-4" /><Skeleton className="h-4" /><Skeleton className="h-4 w-2/3" /></div>
-              : consent.isError ? <ErrorState compact error={consent.error} onRetry={() => void consent.refetch()} />
-              : consent.data === null ? <p role="alert" className="rounded-lg bg-amber-50 p-4 text-sm text-warning">Quotes are temporarily unavailable because our consent notice is not published. We cannot process your details without it.</p>
-              : consent.data && (
-                <div className="rounded-xl border border-line p-4">
+          <form
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              next();
+            }}
+            className="space-y-4"
+          >
+            <h2 className="flex items-center gap-2 text-lg font-bold">
+              <ShieldCheck className="size-5 text-brand" aria-hidden />
+              Contact and consent
+            </h2>
+            <p className="text-sm text-muted">
+              We use these to show your quotes and, only if you choose a plan, to follow up. We
+              never ask for OTPs, card numbers or PAN here.
+            </p>
+            <TextField
+              label="Full name"
+              autoComplete="name"
+              required
+              value={contact.name}
+              error={errors.name}
+              onChange={(e) => setContact({ ...contact, name: e.target.value })}
+            />
+            <TextField
+              label="Mobile number"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              required
+              hint="Indian mobile number, with or without +91"
+              value={contact.mobile}
+              error={errors.mobile}
+              onChange={(e) => setContact({ ...contact, mobile: e.target.value })}
+            />
+            <TextField
+              label="Email (optional)"
+              type="email"
+              autoComplete="email"
+              value={contact.email}
+              error={errors.email}
+              onChange={(e) => setContact({ ...contact, email: e.target.value })}
+            />
+            {drift && (
+              <p
+                role="alert"
+                className="flex gap-2 rounded-lg bg-surface-gold p-3 text-sm text-warning dark:text-amber-300"
+              >
+                <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
+                The consent text was updated while you were filling this in. Please read it again
+                and accept to continue.
+              </p>
+            )}
+            {consent.isLoading ? (
+              <div className="space-y-2">
+                <Skeleton className="h-4" />
+                <Skeleton className="h-4" />
+                <Skeleton className="h-4 w-2/3" />
+              </div>
+            ) : consent.isError ? (
+              <ErrorState compact error={consent.error} onRetry={() => void consent.refetch()} />
+            ) : consent.data === null ? (
+              <p
+                role="alert"
+                className="rounded-lg bg-surface-gold p-4 text-sm text-warning dark:text-amber-300"
+              >
+                Quotes are temporarily unavailable because our consent notice is not published. We
+                cannot process your details without it.
+              </p>
+            ) : (
+              consent.data && (
+                <div className="rounded-2xl border border-line bg-surface-alt p-4">
                   <p className="whitespace-pre-line text-sm">{consent.data.text}</p>
                   <p className="mt-1 text-xs text-muted">Version {consent.data.version}</p>
-                  <label className="mt-3 flex items-start gap-2 text-sm font-medium text-navy"><input type="checkbox" className="mt-1" checked={agree} onChange={(e) => setAgree(e.target.checked)} aria-required />I have read and agree to the above</label>
-                </div>)}
-            {formError && <p role="alert" className="text-sm text-danger">{formError}</p>}
+                  <label className="mt-3 flex items-start gap-2 text-sm font-medium text-navy">
+                    <input
+                      type="checkbox"
+                      className="mt-1"
+                      checked={agree}
+                      onChange={(e) => setAgree(e.target.checked)}
+                      aria-required
+                    />
+                    I have read and agree to the above
+                  </label>
+                </div>
+              )
+            )}
+            {formError && (
+              <p role="alert" className="text-sm text-danger">
+                {formError}
+              </p>
+            )}
             <div className="flex flex-wrap gap-2">
-              <Button type="button" variant="outline" disabled={send.isPending} onClick={() => { setErrors({}); setStep(step - 1); }}>Back</Button>
-              <Button type="submit" loading={send.isPending} disabled={!agree || !consent.data || send.isPending}>Get quotes</Button>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={send.isPending}
+                onClick={() => {
+                  setErrors({});
+                  setStep(step - 1);
+                }}
+              >
+                Back
+              </Button>
+              <Button
+                type="submit"
+                className="glow-btn rounded-full"
+                loading={send.isPending}
+                disabled={!agree || !consent.data || send.isPending}
+              >
+                Get quotes
+              </Button>
             </div>
-          </form>)}
+          </form>
+        )}
       </Card>
-      <div className="mt-4"><Disclosure>{SOLICITATION} Quotes are generated from the details you enter; the insurer decides the final premium after underwriting. <Link className="underline" to="/insurance">Browse insurance plans</Link>.</Disclosure></div>
+      <div className="mt-4">
+        <Disclosure>
+          {SOLICITATION} Quotes are generated from the details you enter; the insurer decides the
+          final premium after underwriting.{' '}
+          <Link className="underline" to="/insurance">
+            Browse insurance plans
+          </Link>
+          .
+        </Disclosure>
+      </div>
     </Container>
   );
 }

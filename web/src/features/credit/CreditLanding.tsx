@@ -15,13 +15,13 @@ export default function CreditLanding() {
   const guide = useQuery({ queryKey: cq.guide, queryFn: getGuide, staleTime: 3_600_000 });
   const isCustomer = principal?.type === 'CUSTOMER';
   const cta = isCustomer
-    ? <Button asChild size="lg"><Link to="/account/credit">Check my credit score</Link></Button>
-    : <Button asChild size="lg"><Link to="/login" state={{ from: '/account/credit' }}>Verify my mobile and check my score</Link></Button>;
+    ? <Button asChild size="lg" className="glow-btn rounded-full"><Link to="/account/credit">Check my credit score</Link></Button>
+    : <Button asChild size="lg" className="glow-btn rounded-full"><Link to="/login" state={{ from: '/account/credit' }}>Verify my mobile and check my score</Link></Button>;
   return (
-    <Container className="max-w-4xl py-10">
+    <Container className="max-w-4xl py-12 sm:py-16">
       <Seo title="Check your credit score for free" description="See your credit score and report with a soft enquiry that does not affect your score, understand what drives it, and get a plan to improve it." canonical="/credit-score" />
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Credit score' }]} />
-      <h1 className="text-3xl font-extrabold">Check your credit score for free</h1>
+      <h1 className="font-display text-4xl font-extrabold sm:text-5xl">Check your credit score for <span className="text-grad">free</span></h1>
       <p className="mt-2 max-w-2xl text-muted">See your score, understand what drives it, try “what if” scenarios and get a step-by-step plan. Checking your own score is a <strong>soft enquiry</strong>, so it never lowers your score.</p>
       <div className="mt-5">{cta}</div>
 
@@ -32,7 +32,7 @@ export default function CreditLanding() {
             [ShieldCheck, '1. Verify your mobile', 'Sign in with a one-time code sent to your phone.'],
             [Lock, '2. Give consent', 'Read the consent text and agree, or decline. Nothing is fetched until you agree. Withdraw any time.'],
             [TrendingUp, '3. See your report', 'Enter your PAN and date of birth. We show your score, report, simulator and improvement plan.'],
-          ].map(([Icon, t, b]) => { const I = Icon as typeof ShieldCheck; return <li key={t as string}><Card className="h-full p-4"><I className="size-6 text-brand" aria-hidden /><h3 className="mt-2 font-bold">{t as string}</h3><p className="text-sm text-muted">{b as string}</p></Card></li>; })}
+          ].map(([Icon, t, b]) => { const I = Icon as typeof ShieldCheck; return <li key={t as string}><Card className="h-full p-5 transition hover:-translate-y-1 hover:shadow-pop"><span className="grid size-11 place-items-center rounded-xl bg-grad-brand text-white"><I className="size-5" aria-hidden /></span><h3 className="mt-3 font-display text-lg font-bold">{t as string}</h3><p className="text-sm text-muted">{b as string}</p></Card></li>; })}
         </ol>
       </section>
 
@@ -46,7 +46,7 @@ export default function CreditLanding() {
         <h2 id="weights" className="text-xl font-bold">What affects a credit score</h2>
         {guide.isLoading ? <Skeleton className="mt-3 h-40" /> : guide.isError ? <ErrorState compact error={guide.error} onRetry={() => guide.refetch()} /> : (
           <>
-            <ul className="mt-3 space-y-2">{guide.data!.weights.map((w) => <li key={w.key} className="rounded-lg border border-line p-3"><p className="font-semibold">{w.label} <span className="font-normal text-muted">(about {w.weightPct}%)</span></p><p className="text-sm text-muted">{w.description}</p></li>)}</ul>
+            <ul className="mt-3 space-y-2">{guide.data!.weights.map((w) => <li key={w.key} className="rounded-2xl border border-line bg-surface-alt p-4"><p className="font-semibold">{w.label} <span className="font-normal text-muted">(about {w.weightPct}%)</span></p><p className="text-sm text-muted">{w.description}</p></li>)}</ul>
             <p className="mt-2 text-xs text-muted">{guide.data!.weightsNote}</p>
             <h3 className="mt-6 text-lg font-bold">Score bands</h3>
             <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Score bands table"><table className="w-full text-left text-sm"><caption className="sr-only">Score bands</caption><thead><tr className="border-b border-line text-xs text-muted"><th scope="col" className="py-2 pr-3">Band</th><th scope="col" className="py-2">Range</th></tr></thead><tbody>{guide.data!.bands.map((b) => <tr key={b.band} className="border-b border-line/60"><th scope="row" className="py-2 pr-3 font-semibold">{BAND_META[b.band].label}</th><td className="py-2">{b.min} to {b.max}</td></tr>)}</tbody></table></div>

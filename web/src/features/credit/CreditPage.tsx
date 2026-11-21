@@ -17,8 +17,8 @@ import type { ConsentState } from './types';
 
 function Section({ title, children, id }: { title: string; children: React.ReactNode; id: string }) {
   return (
-    <Card className="p-5" aria-labelledby={id} role="region">
-      <h2 id={id} className="mb-3 text-lg font-bold text-navy">{title}</h2>
+    <Card className="p-5 sm:p-6" aria-labelledby={id} role="region">
+      <h2 id={id} className="mb-4 font-display text-xl font-bold text-navy dark:text-white">{title}</h2>
       {children}
     </Card>
   );
@@ -85,8 +85,8 @@ function Dashboard({ consent }: { consent: ConsentState }) {
   const canRefresh = new Date(r.nextEligiblePullAt).getTime() <= now;
   return (
     <div className="space-y-4">
-      <Card className="p-5">
-        <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[18rem_1fr]">
+      <Card className="relative overflow-hidden bg-gradient-to-br from-surface-blue via-surface to-surface-green p-6 shadow-pop sm:p-8">
+        <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[18rem_1fr] [&>*]:min-w-0">
           <ScoreGauge score={r.score} band={r.band} />
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">

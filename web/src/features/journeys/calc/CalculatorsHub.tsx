@@ -17,7 +17,7 @@ export default function CalculatorsHub() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <Seo title="Loan, tax and cover calculators" description="EMI, part-payment, foreclosure, loan comparison, home loan eligibility, tax benefit, EMI vs rent, step-up EMI, health cover and motor IDV calculators. Illustrative only." canonical="/calculators" />
-      <h1 className="text-3xl font-extrabold">{t('calc.hubTitle')}</h1>
+      <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t('calc.hubTitle')}</h1>
       <p className="mt-2 max-w-2xl text-muted">{t('calc.hubIntro')}</p>
       {CALC_GROUP_ORDER.map((g) => {
         const items = CALCULATORS.filter((c) => c.group === g);
@@ -28,8 +28,8 @@ export default function CalculatorsHub() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((c) => (
                 <Link key={c.slug} to={`/calculators/${c.slug}`} className="group rounded-[var(--radius-card)] focus-visible:outline-2">
-                  <Card className="h-full p-5 transition-shadow group-hover:shadow-pop">
-                    <Calculator className="size-6 text-brand" aria-hidden />
+                  <Card className="h-full p-5 transition duration-200 group-hover:-translate-y-1 group-hover:border-brand/40 group-hover:shadow-pop">
+                    <span className="grid size-11 place-items-center rounded-xl bg-grad-brand text-white shadow-md"><Calculator className="size-5" aria-hidden /></span>
                     <h3 className="mt-3 text-lg font-bold">{c.title}</h3>
                     <p className="mt-1 text-sm text-muted">{c.blurb}</p>
                     <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand">{t('calc.open')} <ArrowRight className="size-4" aria-hidden /></span>

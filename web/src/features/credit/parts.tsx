@@ -32,15 +32,15 @@ export function ScoreGauge({ score, band }: { score: number; band: ScoreBand }) 
     <figure className="mx-auto w-full max-w-[18rem]">
       <svg viewBox="0 0 220 128" role="img" aria-label={`Credit score ${score} out of ${SCORE_MAX}, band ${BAND_META[band].label}`} className="h-auto w-full">
         {BAND_ORDER.map((b, i) => (
-          <path key={b} d={arcPath(scoreFraction(SEG_BOUNDS[i]!) + 0.004, scoreFraction(SEG_BOUNDS[i + 1]!) - 0.004, cx, cy, r)} fill="none" stroke={BAND_META[b].color} strokeWidth={14} strokeLinecap="butt" opacity={b === band ? 1 : 0.35} />
+          <path key={b} d={arcPath(scoreFraction(SEG_BOUNDS[i]!) + 0.004, scoreFraction(SEG_BOUNDS[i + 1]!) - 0.004, cx, cy, r)} fill="none" stroke={BAND_META[b].color} strokeWidth={b === band ? 18 : 12} strokeLinecap="butt" opacity={b === band ? 1 : 0.3} />
         ))}
-        <circle cx={dot.x} cy={dot.y} r={9} fill="#0f172a" stroke="#fff" strokeWidth={3} />
-        <text x={cx} y={cy - 18} textAnchor="middle" className="fill-navy" style={{ fontSize: 40, fontWeight: 800 }}>{score}</text>
+        <circle cx={dot.x} cy={dot.y} r={10} fill="#0a1633" stroke="#fff" strokeWidth={3.5} style={{ filter: 'drop-shadow(0 2px 4px rgb(0 0 0 / .35))' }} />
+        <text x={cx} y={cy - 18} textAnchor="middle" className="fill-navy dark:fill-white" style={{ fontSize: 42, fontWeight: 800, fontFamily: 'var(--font-display)' }}>{score}</text>
         <text x={cx} y={cy + 4} textAnchor="middle" className="fill-muted" style={{ fontSize: 12 }}>out of {SCORE_MAX}</text>
         <text x={cx - r} y={cy + 20} textAnchor="middle" className="fill-muted" style={{ fontSize: 10 }}>{SCORE_MIN}</text>
         <text x={cx + r} y={cy + 20} textAnchor="middle" className="fill-muted" style={{ fontSize: 10 }}>{SCORE_MAX}</text>
       </svg>
-      <figcaption className="text-center text-lg font-bold text-navy">{BAND_META[band].label}</figcaption>
+      <figcaption className="mx-auto mt-1 w-fit rounded-full px-4 py-1 text-center text-base font-bold text-navy dark:text-white" style={{ background: `color-mix(in srgb, ${BAND_META[band].color} 18%, transparent)` }}>{BAND_META[band].label}</figcaption>
     </figure>
   );
 }

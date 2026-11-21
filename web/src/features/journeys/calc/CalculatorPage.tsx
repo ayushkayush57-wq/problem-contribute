@@ -15,10 +15,11 @@ import { Seo } from '@/features/public/components/Seo';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 import type { ViewResult } from './api';
 
-const C = { brand: '#0866d9', accent: '#20c77a', navy: '#102747', warn: '#b54708' };
+const C = { brand: '#2250f4', accent: '#12c98e', navy: '#0a1633', warn: '#b54708' };
 
 function Stat({ label, children, big }: { label: string; children: React.ReactNode; big?: boolean }) {
-  return <div className="rounded-xl bg-surface-blue p-4"><p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p><p className={big ? 'mt-1 text-3xl font-extrabold text-navy' : 'mt-1 text-xl font-bold text-navy'}>{children}</p></div>;
+  if (big) return <div className="relative overflow-hidden rounded-2xl bg-grad-hero p-5 text-white shadow-pop"><span aria-hidden className="pointer-events-none absolute -right-8 -top-8 size-32 rounded-full bg-white/10 blur-2xl" /><p className="relative text-xs font-semibold uppercase tracking-wider text-white/80">{label}</p><p className="relative mt-1 font-display text-4xl font-extrabold text-white sm:text-5xl">{children}</p></div>;
+  return <div className="rounded-2xl border border-line bg-surface-alt p-4"><p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p><p className="mt-1 font-display text-xl font-bold text-navy dark:text-white">{children}</p></div>;
 }
 function Notes({ version, disclaimer, assumptions }: { version: string; disclaimer: string; assumptions?: string[] }) {
   return (
@@ -46,8 +47,9 @@ function EmiView({ r }: { r: EmiResult }) {
     <>
       <Stat label="Monthly EMI" big><Money paise={r.emiMinor} /></Stat>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"><Stat label="Total interest"><Money paise={r.totalInterestMinor} /></Stat><Stat label="Total payable"><Money paise={r.totalPayableMinor} /></Stat></div>
-      <div className="mt-4 h-56" role="img" aria-label={`Of ${formatPaise(r.totalPayableMinor)} payable, ${formatPaise(principal)} is principal and ${formatPaise(r.totalInterestMinor)} is interest.`}>
+      <div className="relative mt-4 h-60" role="img" aria-label={`Of ${formatPaise(r.totalPayableMinor)} payable, ${formatPaise(principal)} is principal and ${formatPaise(r.totalInterestMinor)} is interest.`}>
         <ResponsiveContainer><PieChart><Pie data={data} dataKey="value" nameKey="name" innerRadius="60%" outerRadius="85%" paddingAngle={2} isAnimationActive={false}>{data.map((d) => <Cell key={d.name} fill={d.fill} />)}</Pie><Tooltip formatter={(v) => formatPaise(Number(v))} /><Legend /></PieChart></ResponsiveContainer>
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[38%] text-center"><p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Interest share</p><p className="font-display text-2xl font-extrabold text-navy dark:text-white">{Math.round((r.totalInterestMinor / Math.max(1, r.totalPayableMinor)) * 100)}%</p></div>
       </div>
       <Notes version={r.version} disclaimer={r.disclaimer} />
     </>
@@ -62,8 +64,8 @@ function ScheduleView({ r }: { r: ScheduleResult }) {
       <Stat label="Monthly EMI" big><Money paise={r.emiMinor} /></Stat>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"><Stat label="Total interest"><Money paise={r.totalInterestMinor} /></Stat><Stat label="Total payable"><Money paise={r.totalPayableMinor} /></Stat></div>
       <div className="mt-4 h-64" role="img" aria-label="Chart of outstanding balance reducing month by month; the schedule table below has the exact figures.">
-        <ResponsiveContainer><AreaChart data={chart} margin={{ left: 0, right: 8 }}><CartesianGrid strokeDasharray="3 3" stroke="#e4eaf2" /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis tickFormatter={(v) => formatPaiseCompact(Number(v))} width={64} tick={{ fontSize: 11 }} /><Tooltip formatter={(v) => formatPaise(Number(v))} labelFormatter={(m) => `Month ${m}`} /><Legend />
-          <Area type="monotone" dataKey="balance" name="Closing balance" stroke={C.brand} fill={C.brand} fillOpacity={0.15} isAnimationActive={false} /></AreaChart></ResponsiveContainer>
+        <ResponsiveContainer><AreaChart data={chart} margin={{ left: 0, right: 8 }}><CartesianGrid strokeDasharray="3 3" stroke="var(--border)" /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis tickFormatter={(v) => formatPaiseCompact(Number(v))} width={64} tick={{ fontSize: 11 }} /><Tooltip formatter={(v) => formatPaise(Number(v))} labelFormatter={(m) => `Month ${m}`} /><Legend />
+          <Area type="monotone" dataKey="balance" name="Closing balance" stroke={C.brand} fill={C.brand} fillOpacity={0.2} isAnimationActive={false} /></AreaChart></ResponsiveContainer>
       </div>
       <div className="mt-4 max-h-96 overflow-auto rounded-xl border border-line">
         <table className="w-full text-right text-sm tabular-nums">
@@ -99,7 +101,7 @@ function BtView({ r }: { r: BalanceTransferResult }) {
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"><Stat label="Transfer costs"><Money paise={r.transferCostsMinor} /></Stat><Stat label={saving ? 'Net difference (lower cost)' : 'Net difference (higher cost)'} big><Money paise={Math.abs(r.netSavingsMinor)} /></Stat></div>
       <p className="mt-3 rounded-lg bg-surface-blue p-3 text-sm" role="status">{r.worthConsidering ? 'On these inputs, a balance transfer may be worth considering.' : 'On these inputs, a balance transfer does not appear to lower your total cost.'}</p>
       <div className="mt-4 h-52" role="img" aria-label={`Total cost: current loan ${formatPaise(data[0]!.total)}, new loan with costs ${formatPaise(data[1]!.total)}.`}>
-        <ResponsiveContainer><BarChart data={data}><CartesianGrid strokeDasharray="3 3" stroke="#e4eaf2" /><XAxis dataKey="name" tick={{ fontSize: 11 }} /><YAxis tickFormatter={(v) => formatPaiseCompact(Number(v))} width={64} tick={{ fontSize: 11 }} /><Tooltip formatter={(v) => formatPaise(Number(v))} /><Bar dataKey="total" name="Total cost" isAnimationActive={false}>{data.map((d, i) => <Cell key={d.name} fill={i === 0 ? C.navy : C.brand} />)}</Bar></BarChart></ResponsiveContainer>
+        <ResponsiveContainer><BarChart data={data}><CartesianGrid strokeDasharray="3 3" stroke="var(--border)" /><XAxis dataKey="name" tick={{ fontSize: 11 }} /><YAxis tickFormatter={(v) => formatPaiseCompact(Number(v))} width={64} tick={{ fontSize: 11 }} /><Tooltip formatter={(v) => formatPaise(Number(v))} /><Bar dataKey="total" name="Total cost" isAnimationActive={false}>{data.map((d, i) => <Cell key={d.name} fill={i === 0 ? C.navy : C.brand} />)}</Bar></BarChart></ResponsiveContainer>
       </div>
       <Notes version={r.version} disclaimer={r.disclaimer} assumptions={r.assumptions} />
     </>
@@ -196,21 +198,21 @@ function Inner({ def }: { def: CalcDef }) {
   ) : <NumberSlider key={f.key} field={f} value={values[f.key] ?? null} onChange={(v) => set(f.key, v)} />;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       <Seo title={def.title} description={def.blurb} canonical={`/calculators/${def.slug}`}
         jsonLd={[{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: '/' }, { '@type': 'ListItem', position: 2, name: 'Calculators', item: '/calculators' }, { '@type': 'ListItem', position: 3, name: def.title, item: `/calculators/${def.slug}` }] }]} />
       <nav aria-label="Breadcrumb" className="mb-3 text-xs text-muted no-print"><Link className="hover:underline" to="/calculators">{t('calc.breadcrumb')}</Link> / {def.title}</nav>
-      <h1 className="text-3xl font-extrabold">{def.title}</h1>
+      <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{def.title}</h1>
       <p className="mt-2 max-w-2xl text-muted">{def.blurb}</p>
       <p className="hidden text-xs text-muted print:block">{typeof window !== 'undefined' ? window.location.href : ''}</p>
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
-        <Card className="space-y-5 p-5 sm:p-6 no-print">
+        <Card className="space-y-5 p-5 sm:p-7 no-print">
           {blocks.map((b, i) => {
             if (!b.section) return b.fields.map(renderField);
             const keys = b.fields.map((f) => f.key);
             const on = !b.section.optional || values[keys[0]!] !== null;
             return (
-              <fieldset key={`${b.section.id}-${i}`} className="space-y-4 rounded-xl border border-line p-4">
+              <fieldset key={`${b.section.id}-${i}`} className="space-y-4 rounded-2xl border border-line p-4">
                 <legend className="px-1 text-sm font-bold text-navy">{b.section.title}</legend>
                 {b.section.optional && <label className="flex items-center gap-2 text-sm text-ink"><input type="checkbox" checked={on} onChange={(e) => setMany(keys, e.target.checked)} />Include this</label>}
                 {on && b.fields.map(renderField)}
@@ -219,7 +221,7 @@ function Inner({ def }: { def: CalcDef }) {
           })}
           {formErrors.map(([k, m]) => <p key={k} role="alert" className="text-sm text-danger">{m}</p>)}
         </Card>
-        <Card className="p-5 sm:p-6" aria-live="polite" aria-busy={loading}>
+        <Card className="p-5 sm:p-7 lg:sticky lg:top-24 lg:self-start" aria-live="polite" aria-busy={loading}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold">{t('calc.result')}</h2>
             <div className="flex flex-wrap gap-2 no-print">

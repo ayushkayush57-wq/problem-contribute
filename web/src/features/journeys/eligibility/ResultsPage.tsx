@@ -53,7 +53,7 @@ function Results({ r, token }: { r: EligibilityResult; token: string | null }) {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
       <Helmet><title>Your loan eligibility results · Fincaploan</title><meta name="robots" content="noindex,nofollow" /><meta name="referrer" content="no-referrer" /></Helmet>
-      <h1 className="text-2xl font-extrabold sm:text-3xl">{matches > 0 ? `${matches} ${matches === 1 ? 'lender' : 'lenders'} you may qualify with` : 'No matching lenders right now'}</h1>
+      <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{matches > 0 ? `${matches} ${matches === 1 ? 'lender' : 'lenders'} you may qualify with` : 'No matching lenders right now'}</h1>
       <p className="mt-1 text-sm text-muted">Based on the answers you gave, checked {new Date(r.evaluatedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}. This is not a credit check and does not affect your score.</p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         {slug && <Button asChild variant="outline" size="sm"><Link to={`/check-eligibility/${slug}`}><Pencil className="size-4" aria-hidden />Edit my answers</Link></Button>}
@@ -70,7 +70,7 @@ function Results({ r, token }: { r: EligibilityResult; token: string | null }) {
       )}
 
       <section aria-labelledby="ranked-h" className="mt-8">
-        <h2 id="ranked-h" className="text-lg font-bold">Best matches for you</h2>
+        <h2 id="ranked-h" className="font-display text-xl font-bold">Best matches for you</h2>
         {r.offers.length === 0 ? (
           <div className="mt-3"><EmptyState title={r.sponsored.length ? 'No other matches' : 'No lender matches your answers yet'} body={r.ineligible.length ? 'See below why the available lenders did not match. Changing your amount, tenure or income details may help.' : 'We do not have lenders listed for this loan type yet. Please check back soon.'} /></div>
         ) : (

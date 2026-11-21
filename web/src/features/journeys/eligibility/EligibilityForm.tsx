@@ -19,12 +19,12 @@ const CONSENT_STEP: StepDef = { id: 'consent', title: 'Your consent', fields: []
 
 function Progress({ steps, idx }: { steps: StepDef[]; idx: number }) {
   return (
-    <ol className="mb-6 flex items-center gap-1.5" aria-label="Progress">
+    <ol className="mb-8 flex items-center gap-2" aria-label="Progress">
       {steps.map((s, i) => (
         <li key={s.id} aria-current={i === idx ? 'step' : undefined} className="flex flex-1 items-center gap-1.5 text-sm">
-          <span className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold ${i <= idx ? 'bg-brand text-white' : 'bg-surface-blue text-muted'}`}>{i < idx ? '✓' : i + 1}</span>
+          <span className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold transition ${i < idx ? 'bg-accent-deep text-white' : i === idx ? 'bg-grad-brand text-white shadow-[var(--shadow-glow)] ring-4 ring-brand/15' : 'border border-line bg-surface-alt text-muted'}`}>{i < idx ? '✓' : i + 1}</span>
           <span className={i === idx ? 'hidden font-semibold text-navy sm:inline' : 'hidden text-muted lg:inline'}>{s.title}<span className="sr-only">{i < idx ? ' (completed)' : i === idx ? ' (current step)' : ' (upcoming)'}</span></span>
-          {i < steps.length - 1 && <span className="h-px flex-1 bg-line" aria-hidden />}
+          {i < steps.length - 1 && <span className={`h-1 flex-1 rounded-full ${i < idx ? 'bg-accent-deep' : 'bg-line'}`} aria-hidden />}
         </li>
       ))}
     </ol>
@@ -124,7 +124,7 @@ function FormBody({ slug }: { slug: string }) {
     <div className="mx-auto max-w-2xl px-4 py-8 sm:py-12">
       <Helmet><title>{`${cat.title}: check eligibility · Fincaploan`}</title><meta name="description" content={`Find ${cat.title.toLowerCase()} options you may qualify for, with indicative amount, EMI and rate. No impact on your credit score.`} /></Helmet>
       <nav aria-label="Breadcrumb" className="mb-3 text-sm"><Link to="/check-eligibility" className="u-link text-brand">All loan types</Link></nav>
-      <h1 className="text-2xl font-extrabold sm:text-3xl">{cat.title}: check eligibility</h1>
+      <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{cat.title}: check eligibility</h1>
       <p className="mt-1 text-sm text-muted">{cat.blurb} Takes about 2 minutes. This is not a credit check and does not affect your credit score.</p>
 
       {resumed && (
@@ -134,9 +134,9 @@ function FormBody({ slug }: { slug: string }) {
         </div>
       )}
 
-      <Card className="mt-6 p-5 sm:p-7">
+      <Card className="mt-6 p-5 shadow-pop sm:p-9">
         <Progress steps={steps} idx={idx} />
-        <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold outline-none">{step.title}</h2>
+        <h2 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold outline-none">{step.title}</h2>
         {step.intro && <p className="mt-1 text-sm text-muted">{step.intro}</p>}
 
         {errList.length > 0 && (
@@ -160,8 +160,8 @@ function FormBody({ slug }: { slug: string }) {
               </details>
             )}
             <div className="flex items-center justify-between gap-3 pt-2">
-              {idx > 0 ? <Button type="button" variant="outline" onClick={back}><ArrowLeft className="size-4" aria-hidden />Back</Button> : <span />}
-              <Button type="submit">Continue<ArrowRight className="size-4" aria-hidden /></Button>
+              {idx > 0 ? <Button type="button" variant="outline" className="rounded-full" onClick={back}><ArrowLeft className="size-4" aria-hidden />Back</Button> : <span />}
+              <Button type="submit" size="lg" className="glow-btn rounded-full">Continue<ArrowRight className="size-4" aria-hidden /></Button>
             </div>
           </form>
         ) : (
@@ -190,7 +190,7 @@ function FormBody({ slug }: { slug: string }) {
               <Button type="button" variant="outline" onClick={back}><ArrowLeft className="size-4" aria-hidden />Back</Button>
               <div className="flex flex-wrap items-center gap-3">
                 <Button asChild variant="ghost"><Link to="/loans">No, thanks</Link></Button>
-                <Button type="submit" loading={submit.isPending} disabled={!consent.data}><Lock className="size-4" aria-hidden />Check my eligibility</Button>
+                <Button type="submit" size="lg" className="glow-btn rounded-full" loading={submit.isPending} disabled={!consent.data}><Lock className="size-4" aria-hidden />Check my eligibility</Button>
               </div>
             </div>
           </form>

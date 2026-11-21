@@ -92,9 +92,9 @@ export default function CoApplicantSection({ appId, open: appOpen }: { appId: st
   const reinvite = useMutation({ mutationFn: (id: string) => api.reinviteCoApplicant(appId, id), onSuccess: (r) => { if (r.inviteUrl) setInvite(r.inviteUrl); refresh(); } });
   const income = hint.data?.coApplicantMonthlyIncomeMinor;
   return (
-    <Card className="p-5" role="region" aria-labelledby="s-coapp">
+    <Card className="p-5 sm:p-6" role="region" aria-labelledby="s-coapp">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 id="s-coapp" className="text-lg font-bold text-navy">Co-applicant</h2>
+        <h2 id="s-coapp" className="font-display text-lg font-bold text-navy dark:text-white">Co-applicant</h2>
         <Button size="sm" variant="outline" disabled={!appOpen} onClick={() => setAdding(true)}><UserPlus className="size-4" aria-hidden />Add co-applicant</Button>
       </div>
       <p className="text-sm text-muted">Adding a co-applicant, such as a spouse or parent, can improve what you are eligible for. They get their own invitation and must agree before any of their details are used.</p>

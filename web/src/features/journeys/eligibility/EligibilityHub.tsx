@@ -16,7 +16,7 @@ export default function EligibilityHub() {
         <title>Check loan eligibility · Fincaploan</title>
         <meta name="description" content="See which lenders you may qualify with, with indicative amount, EMI and rate, in about two minutes. No credit score impact." />
       </Helmet>
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Check your loan eligibility</h1>
+      <h1 className="font-display text-4xl font-extrabold sm:text-5xl">Check your loan eligibility</h1>
       <p className="mt-3 max-w-2xl text-muted">Answer a few questions and see which lenders&rsquo; rules you meet, with an indicative amount, EMI and rate for each and the reason behind every result. Takes about two minutes.</p>
       <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted">
         <li className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-accent-deep" aria-hidden />Not a credit check: no impact on your score</li>
@@ -30,8 +30,8 @@ export default function EligibilityHub() {
           return (
             <li key={c.slug}>
               <Link to={`/check-eligibility/${c.slug}`} className="hover-lift block h-full">
-                <Card className="flex h-full flex-col gap-2 p-5">
-                  <Icon className="size-7 text-accent-deep" aria-hidden />
+                <Card className="flex h-full flex-col gap-2 p-6 transition hover:border-brand/40 hover:shadow-pop">
+                  <span className="mb-1 grid size-12 place-items-center rounded-2xl bg-surface-green text-accent-deep"><Icon className="size-6" aria-hidden /></span>
                   <span className="text-lg font-bold text-navy">{c.title}</span>
                   <span className="text-sm text-muted">{c.blurb}</span>
                   <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-brand">Check eligibility<ArrowRight className="size-4" aria-hidden /></span>

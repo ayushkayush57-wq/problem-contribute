@@ -83,8 +83,8 @@ export default function ContinuePage() {
     return (
       <div className="mx-auto max-w-lg px-4 py-12">
         <Helmet><title>Continue · Fincaploan</title><meta name="robots" content="noindex,nofollow" /></Helmet>
-        <Card className="p-6 sm:p-8">
-          <h1 className="text-2xl font-extrabold">Sign in to continue</h1>
+        <Card className="p-6 shadow-pop sm:p-8">
+          <h1 className="font-display text-2xl font-extrabold">Sign in to continue</h1>
           <p className="mt-2 text-sm text-muted">We will text a one-time code to your mobile number so we can save your result and start your application. You will come straight back to this page.</p>
           <Button asChild className="mt-5 w-full"><Link to="/login" state={{ from }}>Sign in with mobile OTP</Link></Button>
         </Card>
@@ -100,7 +100,7 @@ export default function ContinuePage() {
     return (
       <div className="mx-auto max-w-lg px-4 py-12">
         <Helmet><title>Application started · Fincaploan</title><meta name="robots" content="noindex,nofollow" /></Helmet>
-        <Card className="p-6 sm:p-8">
+        <Card className="p-6 shadow-pop sm:p-8">
           <CheckCircle2 className="size-8 text-success" aria-hidden />
           <h1 className="mt-3 text-2xl font-extrabold" tabIndex={-1} ref={(el) => el?.focus()}>Your application with {offer.lender.name} has started</h1>
           <p className="mt-2 text-sm text-muted">We have shared the details you agreed to with {offer.lender.name}. This is a request, not an approval: the lender decides after its own checks and will contact you.</p>

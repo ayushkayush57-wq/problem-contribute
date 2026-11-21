@@ -11,7 +11,7 @@ const ICON: Record<CheckStatus, typeof CheckCircle2> = { pass: CheckCircle2, fai
 const ICON_CLS: Record<CheckStatus, string> = { pass: 'text-success', fail: 'text-danger', unknown: 'text-warning', near: 'text-warning' };
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  return <div><dt className="text-xs text-muted">{label}</dt><dd className="font-bold text-navy">{value}</dd>{hint && <dd className="text-xs text-muted">{hint}</dd>}</div>;
+  return <div><dt className="text-xs text-muted">{label}</dt><dd className="font-display text-lg font-bold text-navy dark:text-white">{value}</dd>{hint && <dd className="text-xs text-muted">{hint}</dd>}</div>;
 }
 
 export function AffordabilityBar({ offer }: { offer: Offer }) {
@@ -40,7 +40,8 @@ export function OfferCard({ offer, resultId, token, compared, canCompare, onTogg
   const eligible = offer.verdict === 'ELIGIBLE';
   const q = token ? `?t=${encodeURIComponent(token)}` : '';
   return (
-    <Card className={`p-5 ${offer.placement === 'SPONSORED_SLOT' ? 'border-brand/50' : ''}`}>
+    <Card className={`relative overflow-hidden p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-pop sm:p-6 ${offer.placement === 'SPONSORED_SLOT' ? 'border-brand/50' : ''} ${offer.rank === 1 ? 'border-accent-deep/60 ring-1 ring-accent/30' : ''}`}>
+      {offer.rank === 1 && <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-accent to-brand" />}
       <article aria-label={`${offer.productName} by ${offer.lender.name}`}>
         <header className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
@@ -49,13 +50,13 @@ export function OfferCard({ offer, resultId, token, compared, canCompare, onTogg
               {offer.rank !== null && <Badge tone="neutral">#{offer.rank}</Badge>}
               <Badge tone={eligible ? 'success' : 'warning'}>{eligible ? <CheckCircle2 className="size-3.5" aria-hidden /> : <CircleHelp className="size-3.5" aria-hidden />}{VERDICT_LABEL[offer.verdict]}</Badge>
             </div>
-            <h3 className="mt-2 break-words text-lg font-bold">{offer.productName}</h3>
+            <h3 className="mt-2 break-words font-display text-xl font-bold">{offer.productName}</h3>
             <p className="text-sm text-muted">{offer.lender.name}</p>
           </div>
-          <div className="text-right text-xs text-muted"><span className="block text-2xl font-extrabold text-navy">{offer.matchScore}<span className="text-sm font-semibold text-muted">/100</span></span>match score</div>
+          <div className="min-w-24 text-right text-xs text-muted"><span className="block font-display text-3xl font-extrabold text-navy dark:text-white">{offer.matchScore}<span className="text-sm font-semibold text-muted">/100</span></span>match score<span aria-hidden className="mt-1.5 block h-1.5 w-full overflow-hidden rounded-full bg-surface-blue"><span className={`block h-full rounded-full ${offer.matchScore >= 75 ? 'bg-accent-deep' : offer.matchScore >= 50 ? 'bg-brand' : 'bg-warning'}`} style={{ width: `${Math.max(4, Math.min(100, offer.matchScore))}%` }} /></span></div>
         </header>
 
-        <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
+        <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 rounded-2xl bg-surface-alt p-4 sm:grid-cols-3 [&>*]:min-w-0">
           <Stat label={amount.label} value={amount.value} />
           <Stat label="EMI a month" value={formatPaise(offer.emiMinor)} />
           <Stat label={rate.label} value={rate.value} />
@@ -77,7 +78,7 @@ export function OfferCard({ offer, resultId, token, compared, canCompare, onTogg
               <input type="checkbox" className="size-4 accent-[var(--color-brand)]" checked={compared} disabled={!compared && !canCompare} onChange={onToggleCompare} />
               Compare<span className="sr-only"> {offer.productName}</span>
             </label>
-            <Button asChild><Link to={`/check-eligibility/continue/${resultId}/${offer.productSlug}${q}`}>Continue<span className="sr-only"> with {offer.productName}</span></Link></Button>
+            <Button asChild className="glow-btn rounded-full"><Link to={`/check-eligibility/continue/${resultId}/${offer.productSlug}${q}`}>Continue<span className="sr-only"> with {offer.productName}</span></Link></Button>
           </div>
         </div>
 

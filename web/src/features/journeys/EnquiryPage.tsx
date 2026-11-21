@@ -21,12 +21,12 @@ const STEPS: { id: Step; label: string }[] = [{ id: 'details', label: 'Your deta
 function Progress({ step }: { step: Step }) {
   const idx = STEPS.findIndex((s) => s.id === step);
   return (
-    <ol className="mb-6 flex items-center gap-2" aria-label="Progress">
+    <ol className="mb-8 flex items-center gap-2" aria-label="Progress">
       {STEPS.map((s, i) => (
         <li key={s.id} aria-current={i === idx ? 'step' : undefined} className="flex flex-1 items-center gap-2 text-sm">
-          <span className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold ${i <= idx ? 'bg-brand text-white' : 'bg-surface-blue text-muted'}`}>{i < idx ? '✓' : i + 1}</span>
+          <span className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold transition ${i < idx ? 'bg-accent-deep text-white' : i === idx ? 'bg-grad-brand text-white shadow-[var(--shadow-glow)] ring-4 ring-brand/15' : 'border border-line bg-surface-alt text-muted'}`}>{i < idx ? '✓' : i + 1}</span>
           <span className={`${i === idx ? 'font-semibold text-navy' : 'hidden text-muted sm:inline'}`}>{s.label}<span className="sr-only">{i < idx ? ' (completed)' : i === idx ? ' (current step)' : ' (upcoming)'}</span></span>
-          {i < STEPS.length - 1 && <span className="h-px flex-1 bg-line" aria-hidden />}
+          {i < STEPS.length - 1 && <span className={`h-1 flex-1 rounded-full ${i < idx ? 'bg-accent-deep' : 'bg-line'}`} aria-hidden />}
         </li>))}
     </ol>
   );
@@ -93,14 +93,14 @@ export default function EnquiryPage() {
     <Shell title={title}>
       <Progress step={step} />
       {step !== 'done' && (
-        <Card className="mb-4 p-4 text-sm">
+        <Card className="mb-4 border-brand/20 bg-surface-blue p-4 text-sm">
           {slug && product.isLoading ? <Skeleton className="h-10" /> : (
             <p><span className="font-semibold text-navy">{name}</span>{product.data && <> · {product.data.provider.name} · {product.data.category.name}</>}</p>)}
           {product.data?.notice && <p className="mt-1 text-xs text-muted">{product.data.notice}</p>}
         </Card>)}
 
       {step === 'details' && (
-        <Card className="p-5 sm:p-6">
+        <Card className="p-5 shadow-pop sm:p-8">
           <form noValidate className="space-y-4" onSubmit={form.handleSubmit(() => { setFormError(null); setStep('consent'); })}>
             <p className="text-sm text-muted">Tell us how to reach you. We will never ask for your password, OTP, card number or PAN here.</p>
             <TextField label="Full name" autoComplete="name" required error={form.formState.errors.name?.message} {...form.register('name')} />
@@ -112,12 +112,12 @@ export default function EnquiryPage() {
             </div>
             <TextField label="Promo code (optional)" error={form.formState.errors.promoCode?.message} {...form.register('promoCode')} />
             {formError && <p role="alert" className="text-sm text-danger">{formError}</p>}
-            <Button type="submit" className="w-full sm:w-auto">Continue</Button>
+            <Button type="submit" size="lg" className="glow-btn w-full rounded-full sm:w-auto">Continue</Button>
           </form>
         </Card>)}
 
       {step === 'consent' && (
-        <Card className="p-5 sm:p-6">
+        <Card className="p-5 shadow-pop sm:p-8">
           <h2 className="flex items-center gap-2 text-lg font-bold"><ShieldCheck className="size-5 text-brand" aria-hidden />Review and consent</h2>
           {drift && <p role="alert" className="mt-3 flex gap-2 rounded-lg bg-amber-50 p-3 text-sm text-warning"><AlertTriangle className="size-4 shrink-0 mt-0.5" aria-hidden />The consent text was updated while you were filling this in. Please read it again and accept to continue.</p>}
           {lead.isLoading ? <div className="mt-4 space-y-2"><Skeleton className="h-4" /><Skeleton className="h-4" /><Skeleton className="h-4 w-2/3" /></div>
@@ -131,14 +131,14 @@ export default function EnquiryPage() {
           {formError && <p role="alert" className="mt-4 text-sm text-danger">{formError}</p>}
           <div className="mt-6 flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => { setStep('details'); setFormError(null); }} disabled={send.isPending}>Back</Button>
-            <Button loading={send.isPending} disabled={consentDisabled || leadMissing} onClick={() => { setFormError(null); setDrift(false); send.mutate(); }}>Submit enquiry</Button>
+            <Button size="lg" className="glow-btn rounded-full" loading={send.isPending} disabled={consentDisabled || leadMissing} onClick={() => { setFormError(null); setDrift(false); send.mutate(); }}>Submit enquiry</Button>
           </div>
         </Card>)}
 
       {step === 'done' && (
         <Card className="p-6 text-center sm:p-8" role="status">
-          <CheckCircle2 className="mx-auto size-12 text-accent-deep" aria-hidden />
-          <h2 className="mt-3 text-2xl font-extrabold">Enquiry received</h2>
+          <span className="mx-auto grid size-20 place-items-center rounded-full bg-surface-green"><CheckCircle2 className="size-12 text-accent-deep" aria-hidden /></span>
+          <h2 className="mt-3 font-display text-3xl font-extrabold">Enquiry received</h2>
           <p className="mt-2 text-sm text-muted">Your reference</p>
           <p className="mt-1 select-all font-mono text-lg font-bold text-navy">{reference}</p>
           <div className="mx-auto mt-6 max-w-md text-left text-sm text-ink">
@@ -160,19 +160,19 @@ export default function EnquiryPage() {
 
 function ConsentBlock({ c, checked, onChange, label, required }: { c: ConsentCurrent; checked: boolean; onChange: (v: boolean) => void; label: string; required?: boolean }) {
   return (
-    <div className="rounded-xl border border-line p-4">
+    <div className="rounded-2xl border border-line bg-surface-alt p-4">
       <p className="whitespace-pre-line text-sm text-ink">{c.text}</p>
       <p className="mt-1 text-xs text-muted">Version {c.version}</p>
-      <label className="mt-3 flex items-start gap-2 text-sm font-medium text-navy"><input type="checkbox" className="mt-1" checked={checked} onChange={(e) => onChange(e.target.checked)} aria-required={required} />{label}</label>
+      <label className="mt-3 flex items-start gap-2 text-sm font-medium text-navy"><input type="checkbox" className="mt-0.5 size-5 accent-[var(--color-brand)]" checked={checked} onChange={(e) => onChange(e.target.checked)} aria-required={required} />{label}</label>
     </div>
   );
 }
 
 function Shell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
       <Helmet><title>{`${title} · Fincaploan`}</title><meta name="robots" content="noindex,follow" /></Helmet>
-      <h1 className="mb-4 text-2xl font-extrabold">{title}</h1>
+      <h1 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">{title}</h1>
       {children}
       <div className="mt-6 flex flex-wrap items-center gap-3 rounded-xl bg-surface-blue p-4 text-sm"><span>Would you rather talk to someone?</span><RequestCallback topic="ELIGIBILITY_HELP" /></div>
     </div>

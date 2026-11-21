@@ -26,7 +26,7 @@ export function GlossaryIndex() {
       <Seo title="Finance glossary" description="Plain-language explanations of loan, credit and insurance terms such as EMI, APR, FOIR, LTV, IDV and claim settlement ratio." canonical="/glossary"
         robots={q ? 'noindex, follow' : 'index, follow'} jsonLd={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Glossary', path: '/glossary' }])]} />
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Glossary' }]} />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Finance glossary</h1>
+      <h1 className="font-display text-4xl font-extrabold sm:text-5xl">Finance glossary</h1>
       <p className="mt-2 max-w-2xl text-muted">Short, plain-language definitions. They are general information, not advice.</p>
       <form role="search" aria-label="Search the glossary" className="mt-6 max-w-md" onSubmit={(e) => e.preventDefault()}>
         <label className="block text-xs font-medium text-navy">Search terms<Input className="mt-1" value={q} onChange={(e) => setQ(e.target.value)} maxLength={60} placeholder="e.g. APR" /></label>
@@ -39,9 +39,9 @@ export function GlossaryIndex() {
           : letters.map((l) => (
             <section key={l} id={`letter-${l === '#' ? 'num' : l}`} className="mb-8" aria-labelledby={`h-${l}`}>
               <h2 id={`h-${l}`} className="mb-2 text-xl font-extrabold text-navy">{l}</h2>
-              <dl className="divide-y divide-line rounded-xl border border-line">
+              <dl className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
                 {groups.get(l)!.map((t) => (
-                  <div key={t.slug} className="p-4">
+                  <div key={t.slug} className="p-4 transition hover:bg-surface-blue sm:p-5">
                     <dt className="font-bold"><Link to={`/glossary/${t.slug}`} className="u-link text-brand">{t.term}</Link></dt>
                     <dd className="mt-1 line-clamp-2 text-sm text-muted" lang={t.locale}>{t.definition}</dd>
                   </div>))}
@@ -67,7 +67,7 @@ export function GlossaryTermPage() {
         jsonLd={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Glossary', path: '/glossary' }, { name: t.term, path }]), definedTermLd({ term: t.term, definition: t.definition, path })]} />
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Glossary', to: '/glossary' }, { name: t.term }]} />
       <article lang={t.locale}>
-        <h1 className="text-3xl font-extrabold sm:text-4xl">{t.term}</h1>
+        <h1 className="font-display text-4xl font-extrabold sm:text-5xl">{t.term}</h1>
         <p className="mt-4 text-lg leading-relaxed">{t.definition}</p>
         <p className="mt-3 text-xs text-muted">Last updated {formatDate(t.updatedAt)}</p>
       </article>

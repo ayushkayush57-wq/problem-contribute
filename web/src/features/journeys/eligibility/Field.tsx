@@ -1,7 +1,7 @@
 import type { FieldDef } from './config';
 import { formatRupees, inWords, parseRupees } from './inputs';
 
-const input = 'w-full rounded-xl border border-line bg-surface px-3.5 h-11 text-sm text-ink placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none disabled:bg-surface-blue aria-[invalid=true]:border-danger';
+const input = 'w-full rounded-xl border border-line bg-surface-alt px-4 h-13 min-h-12 text-base text-ink placeholder:text-muted transition focus:border-brand focus:bg-surface focus:ring-4 focus:ring-brand/15 outline-none disabled:bg-surface-blue aria-[invalid=true]:border-danger';
 
 export const fieldId = (name: string) => `fld-${name}`;
 
@@ -31,10 +31,10 @@ export function Field({ def, value, error, onChange }: { def: FieldDef; value: s
   if (def.kind === 'radio') {
     return (
       <fieldset className="space-y-1.5" aria-describedby={describedBy} aria-required={def.required || undefined}>
-        <legend className="text-sm font-medium text-navy">{label}</legend>
+        <legend className="text-sm font-semibold text-navy dark:text-white">{label}</legend>
         <div className="flex flex-wrap gap-2">
           {(def.options ?? []).map((o, i) => (
-            <label key={o.value} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3.5 text-sm ${value === o.value ? 'border-brand bg-surface-blue font-semibold text-navy' : 'border-line bg-surface'}`}>
+            <label key={o.value} className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border-2 px-4 text-sm transition hover:border-brand/50 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${value === o.value ? 'border-brand bg-surface-blue font-semibold text-navy shadow-sm dark:text-white' : 'border-line bg-surface-alt'}`}>
               <input type="radio" name={def.name} id={i === 0 ? id : undefined} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="size-4 accent-[var(--color-brand)]" />
               {o.label}
             </label>
@@ -47,7 +47,7 @@ export function Field({ def, value, error, onChange }: { def: FieldDef; value: s
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-navy">{label}</label>
+      <label htmlFor={id} className="block text-sm font-semibold text-navy dark:text-white">{label}</label>
       {def.kind === 'select' ? (
         <select {...common} className={input} value={value} onChange={(e) => onChange(e.target.value)}>
           <option value="">{optional ? 'Not sure / skip' : 'Choose…'}</option>

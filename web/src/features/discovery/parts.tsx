@@ -41,7 +41,7 @@ export function UpdatedOn({ date, label = 'Rates last updated' }: { date: string
 }
 
 export function Notice({ children }: { children: React.ReactNode }) {
-  return <p className="flex gap-2 rounded-xl border border-line bg-surface-blue/60 p-4 text-xs leading-relaxed text-muted"><Info className="mt-0.5 size-4 shrink-0" aria-hidden /><span>{children}</span></p>;
+  return <p className="flex gap-2 rounded-2xl border border-line bg-surface-blue p-4 text-xs leading-relaxed text-muted"><Info className="mt-0.5 size-4 shrink-0" aria-hidden /><span>{children}</span></p>;
 }
 
 /** Editorial block from the CMS: sanitised HTML from the API, with its sources. */
@@ -78,7 +78,7 @@ export function CalcLinks({ category }: { category?: string }) {
   return (
     <section className="mt-8" aria-labelledby="calc-h">
       <h2 id="calc-h" className="text-xl font-bold">Calculators that may help</h2>
-      <ul className="mt-2 flex flex-wrap gap-2">{links.map((l) => <li key={l.to}><Link to={l.to} className="inline-flex rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-medium text-brand hover:bg-surface-blue">{l.label}</Link></li>)}</ul>
+      <ul className="mt-2 flex flex-wrap gap-2">{links.map((l) => <li key={l.to}><Link to={l.to} className="inline-flex rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-medium text-brand transition hover:border-brand/40 hover:bg-surface-blue hover:shadow-card">{l.label}</Link></li>)}</ul>
     </section>
   );
 }

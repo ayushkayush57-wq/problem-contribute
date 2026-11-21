@@ -1,6 +1,10 @@
 import type { RouteObject } from 'react-router-dom';
 
-const L = <T extends Record<string, unknown>>(load: () => Promise<T>, name: keyof T | 'default' = 'default'): RouteObject['lazy'] =>
+const L =
+  <T extends Record<string, unknown>>(
+    load: () => Promise<T>,
+    name: keyof T | 'default' = 'default',
+  ): RouteObject['lazy'] =>
   async () => ({ Component: (await load())[name as keyof T] as never });
 
 /** Mounted inside the admin layout at /admin/... */

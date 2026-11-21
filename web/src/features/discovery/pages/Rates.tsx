@@ -24,7 +24,7 @@ export function RatesIndex() {
     <Container className="py-10">
       <Seo title="Interest rate tracker" description="Advertised loan interest-rate ranges by lender with the date each was updated, a history chart and rate-drop alerts." canonical="/rates" jsonLd={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Rate tracker', path: '/rates' }])]} />
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Rate tracker' }]} />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Interest rate tracker</h1>
+      <h1 className="font-display text-4xl font-extrabold sm:text-5xl">Interest rate tracker</h1>
       <p className="mt-2 max-w-2xl text-muted">Advertised ranges supplied by lenders, each with an “updated on” date, plus how they have moved. Pick a loan type.</p>
       {loans.length === 0 ? <div className="mt-8"><EmptyState title="No loan categories yet" /></div> : (
         <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{loans.map((c) => (
@@ -106,7 +106,7 @@ export function CategoryRatesPage() {
       <Seo title={`${d.category.name} interest rates by lender`} description={`Advertised ${d.category.name.toLowerCase()} interest-rate ranges for ${d.lenders.length} lender${d.lenders.length === 1 ? '' : 's'}, with updated-on dates and rate history.`} canonical={path}
         jsonLd={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Rate tracker', path: '/rates' }, { name: d.category.name, path }])]} />
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Rate tracker', to: '/rates' }, { name: d.category.name }]} />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">{d.category.name} interest rates</h1>
+      <h1 className="font-display text-4xl font-extrabold sm:text-5xl">{d.category.name} interest rates</h1>
       <UpdatedOn date={d.updatedOn} />
       <section className="mt-6" aria-labelledby="by-lender"><h2 id="by-lender" className="mb-3 text-xl font-bold">By lender</h2>
         {d.lenders.length === 0 ? <EmptyState title="No lenders list rates for this category yet" /> : (

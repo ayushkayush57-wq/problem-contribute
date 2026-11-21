@@ -5,7 +5,7 @@ import { useI18n } from '@/lib/i18n/I18nProvider';
 import type { Metric, ViewChart, ViewResult, ViewStat, ViewTable } from './api';
 import { Money } from './ui';
 
-const SERIES_COLORS = ['#0866d9', '#20c77a', '#102747', '#b54708'];
+const SERIES_COLORS = ['#2250f4', '#12c98e', '#6d5efc', '#b54708'];
 
 export function formatMetric(m: Metric): string {
   switch (m.kind) {
@@ -20,10 +20,18 @@ const MetricValue = ({ m }: { m: Metric }) => (m.kind === 'money' ? <Money paise
 
 function Stat({ s, big }: { s: ViewStat; big?: boolean }) {
   return (
-    <div className="rounded-xl bg-surface-blue p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">{s.label}</p>
-      <p className={big ? 'mt-1 text-3xl font-extrabold text-navy' : 'mt-1 text-xl font-bold text-navy'}><MetricValue m={s.value} /></p>
-    </div>
+    big ? (
+      <div className="relative overflow-hidden rounded-2xl bg-grad-hero p-5 text-white shadow-pop">
+        <span aria-hidden className="pointer-events-none absolute -right-8 -top-8 size-32 rounded-full bg-white/10 blur-2xl" />
+        <p className="relative text-xs font-semibold uppercase tracking-wider text-white/80">{s.label}</p>
+        <p className="relative mt-1 font-display text-4xl font-extrabold text-white sm:text-5xl"><MetricValue m={s.value} /></p>
+      </div>
+    ) : (
+      <div className="rounded-2xl border border-line bg-surface-alt p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{s.label}</p>
+        <p className="mt-1 font-display text-xl font-bold text-navy dark:text-white"><MetricValue m={s.value} /></p>
+      </div>
+    )
   );
 }
 
@@ -31,7 +39,7 @@ function Chart({ c }: { c: ViewChart }) {
   const fmt = (v: unknown) => (c.money ? formatPaise(Number(v)) : String(v));
   const common = (
     <>
-      <CartesianGrid strokeDasharray="3 3" stroke="#e4eaf2" />
+      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
       <XAxis dataKey={c.xKey} tick={{ fontSize: 11 }} />
       <YAxis tickFormatter={(v) => (c.money ? formatPaiseCompact(Number(v)) : String(v))} width={64} tick={{ fontSize: 11 }} />
       <Tooltip formatter={(v) => fmt(v)} />

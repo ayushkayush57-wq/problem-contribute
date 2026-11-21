@@ -18,16 +18,16 @@ export function LendersIndex() {
       <Seo title="Lenders and insurers" description="Profiles of the lenders and insurers on Fincaploan: products, advertised rate ranges with the date they were verified, eligibility summary and customer care." canonical="/lenders"
         jsonLd={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Lenders', path: '/lenders' }])]} />
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Lenders' }]} />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Lenders and insurers</h1>
+      <h1 className="font-display text-4xl font-extrabold sm:text-5xl">Lenders and insurers</h1>
       <p className="mt-2 max-w-2xl text-muted">Everything shown comes from the provider and carries the date it was last verified. The list is alphabetical, not a ranking.</p>
       <div className="mt-8">
         {q.isLoading ? <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading lenders">{Array.from({ length: 6 }, (_, i) => <li key={i}><Skeleton className="h-32" /></li>)}</ul>
           : q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} />
           : !q.data || q.data.length === 0 ? <EmptyState title="No lenders are listed yet" body="Please check back soon." />
           : <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{q.data.map((l) => (
-            <li key={l.slug}><Link to={`/lenders/${l.slug}`} className="hover-lift block h-full rounded-2xl border border-line bg-surface p-5">
-              <Building2 className="size-6 text-brand" aria-hidden />
-              <h2 className="mt-2 text-lg font-bold text-navy">{l.name}</h2>
+            <li key={l.slug}><Link to={`/lenders/${l.slug}`} className="hover-lift block h-full rounded-[var(--radius-card)] border border-line bg-surface p-6 shadow-card transition hover:border-brand/40 hover:shadow-pop">
+              <span className="grid size-12 place-items-center rounded-2xl bg-grad-brand text-white"><Building2 className="size-6" aria-hidden /></span>
+              <h2 className="mt-3 font-display text-lg font-bold text-navy dark:text-white">{l.name}</h2>
               {l.description && <p className="mt-1 line-clamp-2 text-sm text-muted">{l.description}</p>}
               <p className="mt-3 text-xs text-muted">{l.productCount} product{l.productCount === 1 ? '' : 's'}: {l.categories.map((c) => c.name).join(', ')}</p>
             </Link></li>))}</ul>}
@@ -51,7 +51,7 @@ export function LenderDetail() {
       <Seo title={`${l.name}: products, rates and contact`} description={`${l.name} on Fincaploan: ${l.products.length} listed product${l.products.length === 1 ? '' : 's'}, advertised rate ranges with verification dates, eligibility summary, customer care and grievance contacts.`} canonical={path}
         jsonLd={compact([breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Lenders', path: '/lenders' }, { name: l.name, path }]), organizationLd({ name: l.name, legalName: l.legalName, websiteUrl: l.websiteUrl, path, phone: l.customerCare.phone, email: l.customerCare.email }), faqLd(l.faqs), ...l.products.slice(0, 5).map(financialProductLd)])} />
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Lenders', to: '/lenders' }, { name: l.name }]} />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">{l.name}</h1>
+      <h1 className="font-display text-4xl font-extrabold sm:text-5xl">{l.name}</h1>
       {l.legalName !== l.name && <p className="text-sm text-muted">{l.legalName}</p>}
       {l.description && <p className="mt-3 max-w-3xl text-muted">{l.description}</p>}
       <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
@@ -88,14 +88,14 @@ export function LenderDetail() {
       </section>
 
       <section className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2" aria-label="Contact">
-        <Card className="p-5"><h2 className="text-lg font-bold">Customer care</h2>
+        <Card className="p-5 sm:p-6"><h2 className="text-lg font-bold">Customer care</h2>
           <ul className="mt-2 space-y-1 text-sm">
             {l.customerCare.phone && <li className="flex items-center gap-2"><Phone className="size-4 text-brand" aria-hidden /><a className="underline" href={`tel:${l.customerCare.phone}`}>{l.customerCare.phone}</a></li>}
             {l.customerCare.email && <li className="flex items-center gap-2"><Mail className="size-4 text-brand" aria-hidden /><a className="underline" href={`mailto:${l.customerCare.email}`}>{l.customerCare.email}</a></li>}
             {l.customerCare.url && <li className="flex items-center gap-2"><Globe className="size-4 text-brand" aria-hidden /><a className="underline" href={l.customerCare.url} rel="noopener noreferrer nofollow" target="_blank">Customer care page</a></li>}
             {!l.customerCare.phone && !l.customerCare.email && !l.customerCare.url && <li className="text-muted">Not provided yet. Use the provider’s official website.</li>}
           </ul></Card>
-        <Card className="p-5"><h2 className="flex items-center gap-2 text-lg font-bold"><ShieldAlert className="size-5 text-brand" aria-hidden />Grievance officer</h2>
+        <Card className="p-5 sm:p-6"><h2 className="flex items-center gap-2 text-lg font-bold"><ShieldAlert className="size-5 text-brand" aria-hidden />Grievance officer</h2>
           <ul className="mt-2 space-y-1 text-sm">
             {l.grievanceOfficer.name && <li>{l.grievanceOfficer.name}</li>}
             {l.grievanceOfficer.email && <li><a className="underline" href={`mailto:${l.grievanceOfficer.email}`}>{l.grievanceOfficer.email}</a></li>}

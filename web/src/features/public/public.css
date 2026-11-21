@@ -32,3 +32,12 @@
   body { background: #fff; }
   main { min-height: 0 !important; }
 }
+
+/* Homepage hero */
+.hero-grid { background-image: linear-gradient(rgb(255 255 255 / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .05) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent 80%); }
+.hero-orb { position: absolute; z-index: -10; border-radius: 9999px; filter: blur(60px); pointer-events: none; }
+.hero-orb-a { width: 22rem; height: 22rem; right: -6rem; top: -6rem; background: rgb(109 94 252 / .45); }
+.hero-orb-b { width: 18rem; height: 18rem; left: -5rem; bottom: -5rem; background: rgb(18 201 142 / .3); animation-delay: -3s; }
+.hero-dark .field { color-scheme: light dark; }
+.hero-dark .field:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pub-float, .pub-enter { animation: none; } }
