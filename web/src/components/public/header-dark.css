@@ -12,5 +12,21 @@
 .hm-nav button[aria-label] { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .2); }
 .hm-nav nav[aria-label='Primary'] { margin-left: .75rem; }
 @media (min-width: 1360px) { .hm-nav nav[aria-label='Primary'] { margin-left: 2.25rem; } }
-/* below 1360px the wordmark would push the menu past the viewport; the symbol alone stays */
-@media (max-width: 1359px) and (min-width: 1024px) { .hm-nav img[alt='Fincaploan'] { display: none; } }
+/* a little more air around the logo; the wordmark stays visible (language and theme controls were removed, freeing the room) */
+.hm-nav a[aria-label='Fincaploan home'] { margin-right: .75rem; }
+
+/* ── mega-menu panel: dark glass with a coloured highlight on the item under the cursor ── */
+.hm-nav .pub-enter { --surface: #0b1745; --surface-alt: #0e1d56; --text: #fff; --text-muted: #b7c3f3; --surface-blue: rgb(255 255 255 / .09); --border: rgb(255 255 255 / .14); --brand-blue: #6d8dff; --brand-deep: #8fb0ff;
+  background: linear-gradient(180deg, #0c1a50 0%, #081338 100%) !important; border-bottom: 1px solid rgb(111 140 255 / .35); box-shadow: 0 30px 70px rgb(2 8 30 / .6); }
+.hm-nav .pub-enter .group:hover { background: linear-gradient(135deg, rgb(77 123 255 / .28), rgb(122 90 255 / .2)); box-shadow: inset 0 0 0 1px rgb(143 176 255 / .45); }
+.hm-nav .pub-enter .group > span:first-child { background: linear-gradient(135deg, rgb(77 123 255 / .35), rgb(109 94 252 / .25)); color: #cfdcff; }
+.hm-nav .pub-enter .group:hover > span:first-child { background: linear-gradient(135deg, #4d7bff, #7a5aff); color: #fff; }
+.hm-nav [aria-expanded='true'] { background: linear-gradient(135deg, rgb(77 123 255 / .35), rgb(122 90 255 / .28)) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgb(143 176 255 / .5); }
+.hm-nav nav[aria-label='Primary'] button:hover, .hm-nav nav[aria-label='Primary'] a:hover { background: rgb(255 255 255 / .1); }
+.hm-nav a[aria-label='Search products'], .hm-nav button[aria-label] { color: #fff; background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .2); }
+.hm-nav a[aria-label='Search products']:hover, .hm-nav button[aria-label]:hover { background: linear-gradient(135deg, rgb(77 123 255 / .4), rgb(122 90 255 / .3)); }
+
+/* mobile menu drawer on the homepage */
+.hm-drawer { --surface: #0b1745; --text: #fff; --text-muted: #b7c3f3; --surface-blue: rgb(255 255 255 / .1); --border: rgb(255 255 255 / .14); --brand-blue: #8fb0ff; background: linear-gradient(180deg, #0c1a50, #081338) !important; color: #fff; }
+.hm-drawer h2, .hm-drawer h3 { color: #fff; }
+.hm-drawer a:hover { background: linear-gradient(135deg, rgb(77 123 255 / .3), rgb(122 90 255 / .22)); }

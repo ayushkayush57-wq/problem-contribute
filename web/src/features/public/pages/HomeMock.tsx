@@ -5,170 +5,8 @@ import { getLenders, dk } from '@/features/discovery/api';
 import { formatBps } from '@/lib/formatting';
 import { listProducts, pk } from '../api';
 import { categoriesOf, categoryPath, useCategories, type CategoryInfo } from '../categories';
+import heroArt from '@/assets/hero-art.png';
 import './home-mock.css';
-
-/** Decorative hero illustration: phone on a glowing podium, coins, a rising arrow, a house, a tree and a car. aria-hidden: it makes no claim. */
-function HeroArt() {
-  const coin = (x: number, y: number, r: number, rot: number) => (
-    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
-      <ellipse rx={r} ry={r * 0.92} fill="url(#hac)" stroke="#b97d12" strokeWidth="2" />
-      <ellipse
-        rx={r * 0.7}
-        ry={r * 0.62}
-        fill="none"
-        stroke="#fff3c4"
-        strokeOpacity=".7"
-        strokeWidth="2"
-      />
-      <text textAnchor="middle" y={r * 0.28} fontSize={r * 0.9} fontWeight="800" fill="#9a6508">
-        ₹
-      </text>
-    </g>
-  );
-  return (
-    <svg viewBox="0 0 620 470" className="h-auto w-full" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="hac" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffe9a0" />
-          <stop offset="1" stopColor="#e3a423" />
-        </linearGradient>
-        <linearGradient id="hap" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4d7bff" />
-          <stop offset="1" stopColor="#2b3fc4" />
-        </linearGradient>
-        <linearGradient id="har" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#3158ff" />
-          <stop offset="1" stopColor="#8fb0ff" />
-        </linearGradient>
-        <linearGradient id="hasc" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#e4eaff" />
-        </linearGradient>
-        <linearGradient id="hab" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2a3a8f" />
-          <stop offset="1" stopColor="#141f5c" />
-        </linearGradient>
-        <radialGradient id="hag" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stopColor="#5b7bff" stopOpacity=".55" />
-          <stop offset="1" stopColor="#5b7bff" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="hat" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#bcd0ff" />
-          <stop offset="1" stopColor="#5d78d6" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="310" cy="240" rx="300" ry="230" fill="url(#hag)" />
-      <ellipse
-        cx="310"
-        cy="235"
-        rx="250"
-        ry="200"
-        fill="none"
-        stroke="#6f8cff"
-        strokeOpacity=".25"
-      />
-      <ellipse
-        cx="310"
-        cy="235"
-        rx="200"
-        ry="165"
-        fill="none"
-        stroke="#6f8cff"
-        strokeOpacity=".18"
-      />
-      {/* arrow */}
-      <g>
-        <path d="M470 150 L560 62 L548 52 L598 40 L588 92 L576 80 L486 168Z" fill="url(#har)" />
-      </g>
-      {/* house */}
-      <g>
-        <rect x="448" y="236" width="150" height="124" fill="#dfe6ff" />
-        <path d="M436 242 L520 170 L612 242Z" fill="#b5503a" />
-        <path d="M436 242 L520 170 L612 242 L600 246 L520 182 L448 246Z" fill="#7a2f22" />
-        <rect x="462" y="262" width="30" height="40" rx="3" fill="#ffd27a" />
-        <rect x="506" y="262" width="30" height="40" rx="3" fill="#ffd27a" />
-        <rect x="550" y="262" width="30" height="40" rx="3" fill="#ffd27a" />
-        <rect x="462" y="316" width="30" height="40" rx="3" fill="#ffd27a" />
-        <rect x="520" y="316" width="30" height="40" rx="3" fill="#8aa0e8" />
-        <rect x="440" y="352" width="170" height="10" fill="#8a96c4" />
-      </g>
-      {/* tree */}
-      <g>
-        <rect x="104" y="318" width="12" height="54" fill="#5b3b24" />
-        <ellipse cx="110" cy="276" rx="46" ry="58" fill="#2f8a4a" />
-        <ellipse cx="96" cy="262" rx="24" ry="30" fill="#49b06a" opacity=".8" />
-      </g>
-      {/* podium */}
-      <ellipse cx="310" cy="408" rx="190" ry="40" fill="#cfd8ff" />
-      <ellipse cx="310" cy="398" rx="190" ry="40" fill="#e9eeff" stroke="#8fb0ff" strokeWidth="3" />
-      <ellipse cx="310" cy="394" rx="150" ry="28" fill="#c9d4ff" />
-      <ellipse
-        cx="310"
-        cy="392"
-        rx="190"
-        ry="42"
-        fill="none"
-        stroke="#7fa0ff"
-        strokeOpacity=".85"
-        strokeWidth="4"
-      />
-      {/* phone */}
-      <g transform="rotate(-4 310 230)">
-        <rect
-          x="205"
-          y="38"
-          width="210"
-          height="370"
-          rx="34"
-          fill="#0d163f"
-          stroke="#7d92d8"
-          strokeWidth="4"
-        />
-        <rect x="214" y="48" width="192" height="350" rx="26" fill="url(#hasc)" />
-        <rect x="278" y="56" width="64" height="16" rx="8" fill="#0d163f" />
-        <circle cx="310" cy="128" r="36" fill="#43c98a" />
-        <path
-          d="M293 128 L306 141 L330 114"
-          fill="none"
-          stroke="#fff"
-          strokeWidth="8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <text x="310" y="196" textAnchor="middle" fontSize="19" fontWeight="800" fill="#16225e">
-          Loan Approved!
-        </text>
-        <text x="310" y="242" textAnchor="middle" fontSize="30" fontWeight="800" fill="#16225e">
-          ₹5,00,000
-        </text>
-        <rect x="262" y="262" width="96" height="3" rx="2" fill="#c6d0ee" />
-        <rect x="236" y="300" width="148" height="44" rx="22" fill="url(#hap)" />
-        <text x="310" y="328" textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff">
-          Congratulations!
-        </text>
-      </g>
-      {/* coins */}
-      {coin(176, 96, 30, -18)}
-      {coin(180, 326, 34, 14)}
-      {/* car */}
-      <g transform="translate(420 330)">
-        <path
-          d="M8 56 Q14 26 52 22 L96 20 Q130 20 150 34 L176 40 Q196 44 196 62 L196 70 L8 70Z"
-          fill="url(#hat)"
-        />
-        <path d="M58 26 L94 22 Q116 22 132 34 L58 34Z" fill="#1d2a66" opacity=".85" />
-        <circle cx="52" cy="72" r="17" fill="#0b1235" />
-        <circle cx="52" cy="72" r="8" fill="#9aa8d8" />
-        <circle cx="150" cy="72" r="17" fill="#0b1235" />
-        <circle cx="150" cy="72" r="8" fill="#9aa8d8" />
-        <rect x="176" y="48" width="18" height="8" rx="3" fill="#ffe9a0" />
-      </g>
-      <circle cx="560" cy="40" r="3" fill="#ffe9a0" />
-      <circle cx="90" cy="180" r="2" fill="#cfe0ff" />
-      <circle cx="500" cy="120" r="2" fill="#cfe0ff" />
-    </svg>
-  );
-}
 
 function MockHero() {
   const { categories } = useCategories();
@@ -230,7 +68,14 @@ function MockHero() {
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-2xl lg:max-w-none">
-          <HeroArt />
+          <img
+            src={heroArt}
+            alt=""
+            width={1294}
+            height={1048}
+            className="hm-art h-auto w-full select-none"
+            draggable={false}
+          />
         </div>
       </div>
     </section>
@@ -344,7 +189,7 @@ function MockProducts({ categories }: { categories: CategoryInfo[] }) {
   return (
     <section className="hm-products py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-extrabold !text-ink sm:text-4xl">Popular Loan Products</h2>
+        <h2 className="text-3xl font-extrabold !text-white sm:text-4xl">Popular Loan Products</h2>
         <p className="mt-2 text-muted sm:text-lg">
           Rates are provider-supplied and indicative; the lender decides for each applicant.
         </p>

@@ -188,236 +188,237 @@ export default function Home() {
         canonical="/"
       />
       <HomeMockTop />
-
-      <section className="section-y bg-surface-alt">
-        <Container>
-          <SectionHead
-            title="Featured products"
-            sub="Shown in editorial order. This is not a ranking or a recommendation."
-            action={
-              <Link to="/products" className="u-link text-sm font-semibold text-brand">
-                Browse all
-              </Link>
-            }
-          />
-          {featured.isLoading ? (
-            <CardSkeletons n={3} />
-          ) : featured.isError || !featured.data?.items.length ? (
-            <p className="rounded-xl border border-dashed border-line bg-surface p-8 text-center text-sm text-muted">
-              {featured.isError
-                ? 'Products could not be loaded right now.'
-                : 'No products are listed right now.'}
-            </p>
-          ) : (
-            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.data.items.map((p, i) => (
-                <Reveal as="li" key={p.slug} index={i}>
-                  <ProductCard product={p} />
-                </Reveal>
-              ))}
-            </ul>
-          )}
-        </Container>
-      </section>
-
-      <LenderStrip />
-      <RatesStrip categoryKey={categoriesOf(categories, 'LOAN')[0]?.key} />
-      {insuranceEnabled && (
-        <CategoryGrid
-          categories={categories}
-          vertical="INSURANCE"
-          title="Insurance categories"
-          sub="Insurance is listed only where available."
-        />
-      )}
-      {insuranceEnabled && insuranceListed === 0 && (
-        <Container>
-          <p className="-mt-6 mb-6 text-sm text-muted">
-            Insurance products are not available right now.
-          </p>
-        </Container>
-      )}
-
-      <section className="py-14">
-        <Container>
-          <div className="bg-grad-hero relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[28px] p-8 text-white shadow-pop md:grid-cols-2 md:p-14">
-            <div>
-              <GitCompareArrows className="size-8 text-accent" aria-hidden />
-              <h2 className="mt-3 text-3xl font-extrabold !text-white">Compare side by side</h2>
-              <p className="mt-3 text-slate-200">
-                Add 2 to 4 products from the same category and see where they differ, and where they
-                are the same. Anything a provider has not supplied is shown as "Not supplied", never
-                as zero.
-              </p>
-              <Button asChild variant="accent" className="mt-5">
-                <Link to="/compare">Open compare</Link>
-              </Button>
-            </div>
-            <ul className="grid gap-3 text-sm">
-              {[
-                'Differences highlighted row by row',
-                'Shareable link to your comparison',
-                'Order is yours, not a ranking',
-              ].map((t) => (
-                <li key={t} className="glass-dark rounded-2xl p-4">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Container>
-      </section>
-
-      <section className="pb-6">
-        <Container>
-          <SectionHead title="Calculators" sub="Illustrative estimates to help you plan." />
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ['EMI calculator', '/calculators/emi', 'Monthly instalment and total interest.'],
-              ['Affordability', '/calculators/affordability', 'What EMI fits your income.'],
-              [
-                'Balance transfer',
-                '/calculators/balance-transfer',
-                'See if moving a loan could help.',
-              ],
-              ['Term cover', '/calculators/term-cover', 'A starting point for life cover.'],
-            ].map(([t, to, b], i) => (
-              <Reveal as="li" key={to} index={i}>
-                <Link to={to!} className="card-premium block h-full p-5">
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-surface-green text-accent-deep">
-                    <Calculator className="size-5" aria-hidden />
-                  </span>
-                  <span className="mt-3 block font-bold text-navy">{t}</span>
-                  <span className="mt-1 block text-sm text-muted">{b}</span>
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section className="section-y">
-        <Container>
-          <SectionHead title="How it works" />
-          <ol className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {[
-              [
-                Search,
-                'Discover',
-                'Browse categories or search by product name and narrow by city or amount.',
-              ],
-              [
-                GitCompareArrows,
-                'Compare',
-                'Put similar products side by side using the details providers have supplied.',
-              ],
-              [
-                ClipboardList,
-                'Enquire',
-                'Send one enquiry. The provider decides on eligibility and final terms.',
-              ],
-            ].map(([I, t, b], i) => {
-              const Icon = I as typeof Search;
-              return (
-                <Reveal as="li" key={String(t)} index={i}>
-                  <Card className="card-premium h-full p-7">
-                    <span className="bg-grad-brand flex size-10 items-center justify-center rounded-full font-bold text-white">
-                      {i + 1}
-                    </span>
-                    <Icon className="mt-4 size-6 text-brand" aria-hidden />
-                    <h3 className="mt-2 text-lg font-bold">{String(t)}</h3>
-                    <p className="mt-1 text-sm text-muted">{String(b)}</p>
-                  </Card>
-                </Reveal>
-              );
-            })}
-          </ol>
-        </Container>
-      </section>
-
-      <section className="bg-surface-green section-y">
-        <Container>
-          <SectionHead title="Why use Fincaploan" />
-          <ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {[
-              [
-                'Provider-supplied details',
-                'We show figures as supplied by providers, with the source and the date they were last verified.',
-              ],
-              [
-                'No hidden ranking',
-                'Products are listed in editorial order or the order you choose. Nothing is ranked as "best".',
-              ],
-              ['Honest gaps', 'If a detail is not supplied we say so instead of guessing.'],
-            ].map(([t, b], i) => (
-              <Reveal as="li" key={t} index={i}>
-                <div className="flex gap-3">
-                  <ShieldCheck className="mt-1 size-6 shrink-0 text-accent-deep" aria-hidden />
-                  <div>
-                    <h3 className="font-bold">{t}</h3>
-                    <p className="mt-1 text-sm">{b}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {articles.length > 0 && (
-        <section className="section-y">
+      <div className="hm-rest">
+        <section className="section-y bg-surface-alt">
           <Container>
             <SectionHead
-              title="Learn"
-              sub="Guides from our editorial team."
+              title="Featured products"
+              sub="Shown in editorial order. This is not a ranking or a recommendation."
               action={
-                <Link to="/learn" className="u-link text-sm font-semibold text-brand">
-                  All guides
+                <Link to="/products" className="u-link text-sm font-semibold text-brand">
+                  Browse all
                 </Link>
               }
             />
-            <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {articles.map((a, i) => (
-                <Reveal as="li" key={a.slug} index={i}>
-                  <Link to={`/content/${a.slug}`} className="card-premium block h-full p-5">
-                    <h3 className="font-bold text-navy">{a.title}</h3>
-                    {a.excerpt && (
-                      <p className="mt-2 line-clamp-3 text-sm text-muted">{a.excerpt}</p>
-                    )}
+            {featured.isLoading ? (
+              <CardSkeletons n={3} />
+            ) : featured.isError || !featured.data?.items.length ? (
+              <p className="rounded-xl border border-dashed border-line bg-surface p-8 text-center text-sm text-muted">
+                {featured.isError
+                  ? 'Products could not be loaded right now.'
+                  : 'No products are listed right now.'}
+              </p>
+            ) : (
+              <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {featured.data.items.map((p, i) => (
+                  <Reveal as="li" key={p.slug} index={i}>
+                    <ProductCard product={p} />
+                  </Reveal>
+                ))}
+              </ul>
+            )}
+          </Container>
+        </section>
+
+        <LenderStrip />
+        <RatesStrip categoryKey={categoriesOf(categories, 'LOAN')[0]?.key} />
+        {insuranceEnabled && (
+          <CategoryGrid
+            categories={categories}
+            vertical="INSURANCE"
+            title="Insurance categories"
+            sub="Insurance is listed only where available."
+          />
+        )}
+        {insuranceEnabled && insuranceListed === 0 && (
+          <Container>
+            <p className="-mt-6 mb-6 text-sm text-muted">
+              Insurance products are not available right now.
+            </p>
+          </Container>
+        )}
+
+        <section className="py-14">
+          <Container>
+            <div className="bg-grad-hero relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[28px] p-8 text-white shadow-pop md:grid-cols-2 md:p-14">
+              <div>
+                <GitCompareArrows className="size-8 text-accent" aria-hidden />
+                <h2 className="mt-3 text-3xl font-extrabold !text-white">Compare side by side</h2>
+                <p className="mt-3 text-slate-200">
+                  Add 2 to 4 products from the same category and see where they differ, and where
+                  they are the same. Anything a provider has not supplied is shown as "Not
+                  supplied", never as zero.
+                </p>
+                <Button asChild variant="accent" className="mt-5">
+                  <Link to="/compare">Open compare</Link>
+                </Button>
+              </div>
+              <ul className="grid gap-3 text-sm">
+                {[
+                  'Differences highlighted row by row',
+                  'Shareable link to your comparison',
+                  'Order is yours, not a ranking',
+                ].map((t) => (
+                  <li key={t} className="glass-dark rounded-2xl p-4">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Container>
+        </section>
+
+        <section className="pb-6">
+          <Container>
+            <SectionHead title="Calculators" sub="Illustrative estimates to help you plan." />
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ['EMI calculator', '/calculators/emi', 'Monthly instalment and total interest.'],
+                ['Affordability', '/calculators/affordability', 'What EMI fits your income.'],
+                [
+                  'Balance transfer',
+                  '/calculators/balance-transfer',
+                  'See if moving a loan could help.',
+                ],
+                ['Term cover', '/calculators/term-cover', 'A starting point for life cover.'],
+              ].map(([t, to, b], i) => (
+                <Reveal as="li" key={to} index={i}>
+                  <Link to={to!} className="card-premium block h-full p-5">
+                    <span className="flex size-11 items-center justify-center rounded-xl bg-surface-green text-accent-deep">
+                      <Calculator className="size-5" aria-hidden />
+                    </span>
+                    <span className="mt-3 block font-bold text-navy">{t}</span>
+                    <span className="mt-1 block text-sm text-muted">{b}</span>
                   </Link>
                 </Reveal>
               ))}
             </ul>
           </Container>
         </section>
-      )}
 
-      {faqs.data && faqs.data.length > 0 && (
         <section className="section-y">
-          <Container className="max-w-3xl">
-            <SectionHead
-              title="Frequently asked questions"
-              action={
-                <Link to="/faqs" className="u-link text-sm font-semibold text-brand">
-                  All FAQs
-                </Link>
-              }
-            />
-            <FaqAccordion
-              items={faqs.data
-                .slice(0, 6)
-                .map((f, i) => ({ id: String(i), q: f.question, a: f.answer }))}
-            />
+          <Container>
+            <SectionHead title="How it works" />
+            <ol className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {[
+                [
+                  Search,
+                  'Discover',
+                  'Browse categories or search by product name and narrow by city or amount.',
+                ],
+                [
+                  GitCompareArrows,
+                  'Compare',
+                  'Put similar products side by side using the details providers have supplied.',
+                ],
+                [
+                  ClipboardList,
+                  'Enquire',
+                  'Send one enquiry. The provider decides on eligibility and final terms.',
+                ],
+              ].map(([I, t, b], i) => {
+                const Icon = I as typeof Search;
+                return (
+                  <Reveal as="li" key={String(t)} index={i}>
+                    <Card className="card-premium h-full p-7">
+                      <span className="bg-grad-brand flex size-10 items-center justify-center rounded-full font-bold text-white">
+                        {i + 1}
+                      </span>
+                      <Icon className="mt-4 size-6 text-brand" aria-hidden />
+                      <h3 className="mt-2 text-lg font-bold">{String(t)}</h3>
+                      <p className="mt-1 text-sm text-muted">{String(b)}</p>
+                    </Card>
+                  </Reveal>
+                );
+              })}
+            </ol>
           </Container>
         </section>
-      )}
 
-      <Container className="pb-4">
-        <Disclosure>
-          {INDICATIVE_NOTICE} Calculators and comparisons are illustrative and are not an offer or a
-          recommendation.
-        </Disclosure>
-      </Container>
+        <section className="bg-surface-green section-y">
+          <Container>
+            <SectionHead title="Why use Fincaploan" />
+            <ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {[
+                [
+                  'Provider-supplied details',
+                  'We show figures as supplied by providers, with the source and the date they were last verified.',
+                ],
+                [
+                  'No hidden ranking',
+                  'Products are listed in editorial order or the order you choose. Nothing is ranked as "best".',
+                ],
+                ['Honest gaps', 'If a detail is not supplied we say so instead of guessing.'],
+              ].map(([t, b], i) => (
+                <Reveal as="li" key={t} index={i}>
+                  <div className="flex gap-3">
+                    <ShieldCheck className="mt-1 size-6 shrink-0 text-accent-deep" aria-hidden />
+                    <div>
+                      <h3 className="font-bold">{t}</h3>
+                      <p className="mt-1 text-sm">{b}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </Container>
+        </section>
+
+        {articles.length > 0 && (
+          <section className="section-y">
+            <Container>
+              <SectionHead
+                title="Learn"
+                sub="Guides from our editorial team."
+                action={
+                  <Link to="/learn" className="u-link text-sm font-semibold text-brand">
+                    All guides
+                  </Link>
+                }
+              />
+              <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {articles.map((a, i) => (
+                  <Reveal as="li" key={a.slug} index={i}>
+                    <Link to={`/content/${a.slug}`} className="card-premium block h-full p-5">
+                      <h3 className="font-bold text-navy">{a.title}</h3>
+                      {a.excerpt && (
+                        <p className="mt-2 line-clamp-3 text-sm text-muted">{a.excerpt}</p>
+                      )}
+                    </Link>
+                  </Reveal>
+                ))}
+              </ul>
+            </Container>
+          </section>
+        )}
+
+        {faqs.data && faqs.data.length > 0 && (
+          <section className="section-y">
+            <Container className="max-w-3xl">
+              <SectionHead
+                title="Frequently asked questions"
+                action={
+                  <Link to="/faqs" className="u-link text-sm font-semibold text-brand">
+                    All FAQs
+                  </Link>
+                }
+              />
+              <FaqAccordion
+                items={faqs.data
+                  .slice(0, 6)
+                  .map((f, i) => ({ id: String(i), q: f.question, a: f.answer }))}
+              />
+            </Container>
+          </section>
+        )}
+
+        <Container className="pb-4">
+          <Disclosure>
+            {INDICATIVE_NOTICE} Calculators and comparisons are illustrative and are not an offer or
+            a recommendation.
+          </Disclosure>
+        </Container>
+      </div>
     </>
   );
 }

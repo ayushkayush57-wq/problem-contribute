@@ -109,7 +109,9 @@ for (const [slug, headline] of [['foreclosure', /Estimated amount to close/], ['
   });
 }
 
-test('language switcher: Hindi chrome, persisted, html lang, hreflang; CMS translation overlay', async ({ page }) => {
+// SKIPPED on purpose: the language switcher was removed from the header at the owner's request, and the home page
+// heading this test reads is now the new hero. The translation machinery is unchanged; restore the switcher to re-enable.
+test.skip('language switcher: Hindi chrome, persisted, html lang, hreflang; CMS translation overlay', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('fin_cookie_choice', 'rejected'));
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');

@@ -8,16 +8,18 @@ import { useAuth } from '@/lib/auth/AuthProvider';
 import { HeaderSearch } from './HeaderSearch';
 import { useCategories } from '@/features/public/categories';
 import { buildNav } from './nav';
-import { LanguageSwitcher } from './LanguageSwitcher';
-import { ThemeToggle } from '@/components/ThemeToggle';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 import './header-dark.css';
 
 export function Logo({ className = 'h-9' }: { className?: string }) {
   return (
-    <Link to="/" className={`flex items-center gap-2 ${className}`} aria-label="Fincaploan home">
+    <Link
+      to="/"
+      className={`flex shrink-0 items-center gap-3 ${className}`}
+      aria-label="Fincaploan home"
+    >
       <img src={symbol} alt="" className="h-full w-auto" />
-      <img src={wordmark} alt="Fincaploan" className="hidden h-[62%] w-auto sm:block" />
+      <img src={wordmark} alt="Fincaploan" className="hidden h-[58%] w-auto sm:block" />
     </Link>
   );
 }
@@ -91,7 +93,7 @@ export function SiteHeader() {
         {t('skip.content')}
       </a>
       <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-        <Logo />
+        <Logo className={loc.pathname === '/' ? 'h-12' : 'h-10'} />
         <nav aria-label="Primary" className="ml-4 hidden items-center gap-1 lg:flex">
           {NAV.map((m) => (
             <div
@@ -176,10 +178,6 @@ export function SiteHeader() {
           <Search className="size-5" aria-hidden />
         </Link>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
-          <div className="hidden items-center gap-1 sm:flex">
-            <LanguageSwitcher />
-            <ThemeToggle />
-          </div>
           <div className="hidden sm:block">
             <AccountButton />
           </div>
@@ -198,11 +196,10 @@ export function SiteHeader() {
         onOpenChange={setDrawer}
         title={t('header.menu')}
         side
-        className="max-w-sm"
+        className={`max-w-sm ${loc.pathname === '/' ? 'hm-drawer' : ''}`}
       >
         <div className="space-y-5">
           <HeaderSearch onDone={() => setDrawer(false)} />
-          <LanguageSwitcher />
           <AccountButton onClick={() => setDrawer(false)} />
           {NAV.map((m) => (
             <section key={m.id} aria-label={m.label}>
