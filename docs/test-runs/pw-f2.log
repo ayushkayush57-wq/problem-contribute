@@ -1,12 +1,37 @@
 
 Running 7 tests using 1 worker
 
-  ✓  1 [desktop] › e2e/e4-eligibility.spec.ts:59:1 › 1. hub lists every loan type; the form validates, autosaves, restores and never asks for PAN (4.8s)
-  ✓  2 [desktop] › e2e/e4-eligibility.spec.ts:108:1 › 2. personal flow: consent is unticked, results are ranked and explained, sponsored and ineligible are honest (1.6m)
-  ✓  3 [desktop] › e2e/e4-eligibility.spec.ts:177:1 › 3. continue -> OTP sign-in -> consent -> lead + draft; resume link works only for the owner; lead is visible in admin (42.3s)
-  ✓  4 [desktop] › e2e/e4-eligibility.spec.ts:248:1 › 4. home loan flow: property step, results with LTV-aware amount, 320px clean (4.4s)
-  ✓  5 [desktop] › e2e/e4-eligibility.spec.ts:278:1 › 5. an expired or unknown result link shows a clear message, and a category without lenders says so (1.5s)
-  ✓  6 [desktop] › e2e/e4-eligibility.spec.ts:287:1 › 6. admin: rules editor (schema-aware form, sandbox, JSON, diff), submit, different approver activates, frozen after (1.7m)
-  ✓  7 [desktop] › e2e/e4-eligibility.spec.ts:363:1 › 7. a11y of the new public pages (8.1s)
+  ✓  1 [desktop] › e2e/e4-eligibility.spec.ts:59:1 › 1. hub lists every loan type; the form validates, autosaves, restores and never asks for PAN (6.2s)
+  ✘  2 [desktop] › e2e/e4-eligibility.spec.ts:108:1 › 2. personal flow: consent is unticked, results are ranked and explained, sponsored and ineligible are honest (22.1s)
+  -  3 [desktop] › e2e/e4-eligibility.spec.ts:177:1 › 3. continue -> OTP sign-in -> consent -> lead + draft; resume link works only for the owner; lead is visible in admin
+  -  4 [desktop] › e2e/e4-eligibility.spec.ts:248:1 › 4. home loan flow: property step, results with LTV-aware amount, 320px clean
+  -  5 [desktop] › e2e/e4-eligibility.spec.ts:278:1 › 5. an expired or unknown result link shows a clear message, and a category without lenders says so
+  -  6 [desktop] › e2e/e4-eligibility.spec.ts:287:1 › 6. admin: rules editor (schema-aware form, sandbox, JSON, diff), submit, different approver activates, frozen after
+  -  7 [desktop] › e2e/e4-eligibility.spec.ts:363:1 › 7. a11y of the new public pages
 
-  7 passed (5.2m)
+
+  1) [desktop] › e2e/e4-eligibility.spec.ts:108:1 › 2. personal flow: consent is unticked, results are ranked and explained, sponsored and ineligible are honest 
+
+    TimeoutError: locator.waitFor: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Authenticator code') to be visible
+
+
+       at helpers.ts:50
+
+      48 |   await page.getByRole('button', { name: 'Continue' }).click();
+      49 |   const state = load();
+    > 50 |   await page.getByLabel('Authenticator code').waitFor();
+         |                                               ^
+      51 |   if ((await page.getByText('Set up your authenticator').count()) > 0) {
+      52 |     const secret = (await page.locator('code').first().innerText()).trim();
+      53 |     state[u.email] = { secret }; save(state);
+        at staffLogin (/Users/mac/Desktop/loan/web/e2e/helpers.ts:50:47)
+        at /Users/mac/Desktop/loan/web/e2e/e4-eligibility.spec.ts:110:3
+
+    Error Context: ../../../../../tmp/fincaploan-e2e/f2.pw/e4-eligibility-2-personal--8b5b1-d-and-ineligible-are-honest-desktop/error-context.md
+
+  1 failed
+    [desktop] › e2e/e4-eligibility.spec.ts:108:1 › 2. personal flow: consent is unticked, results are ranked and explained, sponsored and ineligible are honest 
+  5 did not run
+  1 passed (2.0m)
