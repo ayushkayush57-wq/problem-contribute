@@ -54,3 +54,54 @@
 .hm-rest .hm-light .card-premium, .hm-rest .hm-light .bg-surface { background: #fff; backdrop-filter: none; }
 .hm-rest .hm-light .bg-white { background: #fff; }
 .hm-rest .hm-light a.text-brand, .hm-rest .hm-light .text-brand { color: #2250f4; }
+
+/* light hero (reference: photo right, copy left, stats band) */
+.hm-lhero { background: #f9f8f6; color: #0a1633; }
+.hm-lhero-fade { background: linear-gradient(90deg, #f9f8f6 0%, rgb(249 248 246 / .6) 7%, rgb(249 248 246 / 0) 18%), linear-gradient(0deg, rgb(241 245 253 / .6) 0%, transparent 10%); }
+
+/* topic banners: the photo fades into the banner colour (down on mobile, leftwards on desktop) */
+.hb-photo { -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 45%, transparent 100%); }
+@media (min-width: 768px) { .hb-photo { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%); } }
+
+/* category rows: light tile behind each 3D image (after the reference), and a hidden mobile swipe scrollbar */
+.hc-tile { transition: transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+.hc-c0 { background: linear-gradient(160deg, #f1f6ff, #e3ecfd); } .hc-c1 { background: linear-gradient(160deg, #eefaf4, #dcf3e7); }
+.hc-c2 { background: linear-gradient(160deg, #fff5ec, #fde6d2); } .hc-c3 { background: linear-gradient(160deg, #f5f1ff, #e7defc); }
+.hc-c4 { background: linear-gradient(160deg, #fffbea, #fbf0c4); } .hc-c5 { background: linear-gradient(160deg, #fff1f4, #fbdde4); }
+.hc-c6 { background: linear-gradient(160deg, #ecfbfb, #d5f1f2); } .hc-c7 { background: linear-gradient(160deg, #f3f5f9, #e3e8f1); }
+a:hover > .hc-tile, a:focus-visible > .hc-tile { transform: translateY(-3px); filter: saturate(1.15); box-shadow: 0 12px 24px rgb(10 22 51 / .1); }
+.hc-strip { scrollbar-width: none; } .hc-strip::-webkit-scrollbar { display: none; }
+
+/* calculator sliders */
+.ht-range { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 9999px; outline: none; cursor: pointer; }
+.ht-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 9999px; background: #fff; border: 5px solid #1f5bff; box-shadow: 0 4px 10px rgb(31 91 255 / .35); }
+.ht-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 9999px; background: #fff; border: 5px solid #1f5bff; box-shadow: 0 4px 10px rgb(31 91 255 / .35); }
+.ht-range:focus-visible::-webkit-slider-thumb { outline: 3px solid rgb(31 91 255 / .35); outline-offset: 2px; }
+
+/* offers carousel: centre card full, neighbours peek in faded. --w card width, --g gap, --i active index */
+.ho-viewport { --w: min(88vw, 1000px); --g: 24px; }
+@media (min-width: 768px) { .ho-viewport { --w: min(72vw, 1000px); --g: 32px; } }
+.ho-track { margin-left: calc(50% - var(--w) / 2); transform: translateX(calc(var(--i) * -1 * (var(--w) + var(--g)) + var(--dx, 0px))); gap: var(--g); }
+.ho-viewport { touch-action: pan-y; cursor: grab; } .ho-viewport:active { cursor: grabbing; }
+.ho-card { width: var(--w); min-height: 380px; opacity: .45; transform: scale(.94); transition: opacity .6s ease, transform .6s ease, box-shadow .6s ease; }
+.ho-card.ho-active { opacity: 1; transform: none; box-shadow: 0 24px 60px rgb(10 22 51 / .14); }
+@media (max-width: 767px) { .ho-card { min-height: 0; } }
+.ho-tabs { scrollbar-width: none; } .ho-tabs::-webkit-scrollbar { display: none; }
+
+/* popular loans: section on the navbar's navy gradient. On hover-capable screens the title (from the top) and the
+   button (from the bottom) slide in with their fades on hover/focus; touch screens have no hover, so they stay visible. */
+.pp-section { background: radial-gradient(55% 45% at 85% 0%, rgb(70 100 255 / .22), transparent 60%), linear-gradient(90deg, #060c2b, #0c1c5c); }
+.pp-shade { background: linear-gradient(180deg, rgb(6 12 43 / .92) 0%, rgb(6 12 43 / .66) 26%, rgb(6 12 43 / 0) 50%, rgb(6 12 43 / 0) 66%, rgb(6 12 43 / .6) 100%); transition: opacity .45s ease; }
+.pp-reveal { transition: opacity .45s ease, transform .45s cubic-bezier(.22,.8,.2,1); }
+@media (hover: hover) {
+  .pp-shade { opacity: 0; }
+  .pp-reveal { opacity: 0; }
+  .pp-from-top { transform: translateY(-24px); }
+  .pp-from-bottom { transform: translateY(24px); }
+  .pp-card:hover .pp-shade, .pp-card:focus-visible .pp-shade { opacity: 1; }
+  .pp-card:hover .pp-reveal, .pp-card:focus-visible .pp-reveal { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pp-reveal { transform: none !important; } }
+.pp-card { box-shadow: 0 18px 40px rgb(0 0 0 / .35); transition: transform .35s ease, box-shadow .35s ease; }
+.pp-card:hover { transform: translateY(-6px); box-shadow: 0 28px 56px rgb(0 0 0 / .45); }
+.pp-strip { scrollbar-width: none; } .pp-strip::-webkit-scrollbar { display: none; }

@@ -1,20 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
-import {
-  Landmark,
-  Calculator,
-  ClipboardList,
-  GitCompareArrows,
-  Search,
-  ShieldCheck,
-} from 'lucide-react';
+import { Landmark, GitCompareArrows } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getLenders, getCategoryRates, dk } from '@/features/discovery/api';
 import { Reveal } from '@/components/public/Reveal';
 import { HomeMockTop } from './HomeMock';
-import { Card } from '@/components/ui/primitives';
+import { HomeCalculators, HomeHowItWorks, HomeWhy } from './HomeTools';
 import { Button } from '@/components/ui/button';
 import { getFaqs, listContent, listProducts, pk } from '../api';
-import { categoriesOf, categoryPath, useCategories, type CategoryInfo } from '../categories';
+import { categoriesOf, useCategories } from '../categories';
 import { FaqAccordion } from '../components/Accordion';
 import { ProductCard } from '../components/ProductCard';
 import { Seo } from '../components/Seo';
@@ -103,64 +96,6 @@ function RatesStrip({ categoryKey }: { categoryKey: string | undefined }) {
   );
 }
 
-function CategoryGrid({
-  categories,
-  vertical,
-  title,
-  sub,
-  loading,
-}: {
-  categories: readonly CategoryInfo[];
-  vertical: 'LOAN' | 'INSURANCE';
-  title: string;
-  sub: string;
-  loading?: boolean;
-}) {
-  const list = categoriesOf(categories, vertical);
-  // Reserve the section's height while categories load so the content below does not jump (CLS).
-  if (list.length === 0)
-    return loading ? (
-      <section className="py-14" aria-hidden>
-        <Container>
-          <div className="h-[26rem] sm:h-[20rem]" />
-        </Container>
-      </section>
-    ) : null;
-  return (
-    <section className="section-y">
-      <Container>
-        <SectionHead
-          title={title}
-          sub={sub}
-          action={
-            <Link
-              to={vertical === 'LOAN' ? '/loans' : '/insurance'}
-              className="u-link text-sm font-semibold text-brand"
-            >
-              View all
-            </Link>
-          }
-        />
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {list.map((c, i) => (
-            <Reveal as="li" key={c.key} index={i}>
-              <Link to={categoryPath(c)} className="card-premium group flex h-full gap-4 p-5">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-surface-blue text-brand transition group-hover:bg-grad-brand group-hover:text-white">
-                  <c.icon className="size-5" aria-hidden />
-                </span>
-                <span>
-                  <span className="block font-bold text-navy">{c.label}</span>
-                  <span className="mt-1 block text-sm text-muted">{c.blurb}</span>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-      </Container>
-    </section>
-  );
-}
-
 export default function Home() {
   const featured = useQuery({
     queryKey: pk.products({ pageSize: 6 }),
@@ -174,11 +109,7 @@ export default function Home() {
     staleTime: 5 * 60_000,
   });
   const articles = learn.data?.items ?? [];
-  const { categories, insuranceEnabled } = useCategories();
-  const insuranceListed = categoriesOf(categories, 'INSURANCE').reduce(
-    (n, c) => n + c.productCount,
-    0,
-  );
+  const { categories } = useCategories();
 
   return (
     <>
@@ -223,22 +154,6 @@ export default function Home() {
 
         <LenderStrip />
         <RatesStrip categoryKey={categoriesOf(categories, 'LOAN')[0]?.key} />
-        {insuranceEnabled && (
-          <CategoryGrid
-            categories={categories}
-            vertical="INSURANCE"
-            title="Insurance categories"
-            sub="Insurance is listed only where available."
-          />
-        )}
-        {insuranceEnabled && insuranceListed === 0 && (
-          <Container>
-            <p className="-mt-6 mb-6 text-sm text-muted">
-              Insurance products are not available right now.
-            </p>
-          </Container>
-        )}
-
         <section className="py-14">
           <Container>
             <div className="bg-grad-hero relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[28px] p-8 text-white shadow-pop md:grid-cols-2 md:p-14">
@@ -269,101 +184,10 @@ export default function Home() {
           </Container>
         </section>
 
-        <section className="pb-6">
-          <Container>
-            <SectionHead title="Calculators" sub="Illustrative estimates to help you plan." />
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                ['EMI calculator', '/calculators/emi', 'Monthly instalment and total interest.'],
-                ['Affordability', '/calculators/affordability', 'What EMI fits your income.'],
-                [
-                  'Balance transfer',
-                  '/calculators/balance-transfer',
-                  'See if moving a loan could help.',
-                ],
-                ['Term cover', '/calculators/term-cover', 'A starting point for life cover.'],
-              ].map(([t, to, b], i) => (
-                <Reveal as="li" key={to} index={i}>
-                  <Link to={to!} className="card-premium block h-full p-5">
-                    <span className="flex size-11 items-center justify-center rounded-xl bg-surface-green text-accent-deep">
-                      <Calculator className="size-5" aria-hidden />
-                    </span>
-                    <span className="mt-3 block font-bold text-navy">{t}</span>
-                    <span className="mt-1 block text-sm text-muted">{b}</span>
-                  </Link>
-                </Reveal>
-              ))}
-            </ul>
-          </Container>
-        </section>
+        <HomeCalculators />
+        <HomeHowItWorks />
 
-        <section className="section-y">
-          <Container>
-            <SectionHead title="How it works" />
-            <ol className="grid grid-cols-1 gap-5 md:grid-cols-3">
-              {[
-                [
-                  Search,
-                  'Discover',
-                  'Browse categories or search by product name and narrow by city or amount.',
-                ],
-                [
-                  GitCompareArrows,
-                  'Compare',
-                  'Put similar products side by side using the details providers have supplied.',
-                ],
-                [
-                  ClipboardList,
-                  'Enquire',
-                  'Send one enquiry. The provider decides on eligibility and final terms.',
-                ],
-              ].map(([I, t, b], i) => {
-                const Icon = I as typeof Search;
-                return (
-                  <Reveal as="li" key={String(t)} index={i}>
-                    <Card className="card-premium h-full p-7">
-                      <span className="bg-grad-brand flex size-10 items-center justify-center rounded-full font-bold text-white">
-                        {i + 1}
-                      </span>
-                      <Icon className="mt-4 size-6 text-brand" aria-hidden />
-                      <h3 className="mt-2 text-lg font-bold">{String(t)}</h3>
-                      <p className="mt-1 text-sm text-muted">{String(b)}</p>
-                    </Card>
-                  </Reveal>
-                );
-              })}
-            </ol>
-          </Container>
-        </section>
-
-        <section className="bg-surface-green section-y">
-          <Container>
-            <SectionHead title="Why use Fincaploan" />
-            <ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
-              {[
-                [
-                  'Provider-supplied details',
-                  'We show figures as supplied by providers, with the source and the date they were last verified.',
-                ],
-                [
-                  'No hidden ranking',
-                  'Products are listed in editorial order or the order you choose. Nothing is ranked as "best".',
-                ],
-                ['Honest gaps', 'If a detail is not supplied we say so instead of guessing.'],
-              ].map(([t, b], i) => (
-                <Reveal as="li" key={t} index={i}>
-                  <div className="flex gap-3">
-                    <ShieldCheck className="mt-1 size-6 shrink-0 text-accent-deep" aria-hidden />
-                    <div>
-                      <h3 className="font-bold">{t}</h3>
-                      <p className="mt-1 text-sm">{b}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </ul>
-          </Container>
-        </section>
+        <HomeWhy />
 
         {articles.length > 0 && (
           <section className="section-y">

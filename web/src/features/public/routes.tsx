@@ -27,6 +27,7 @@ export const routes: RouteObject[] = [
   { path: 'learn', ...lazyPage(() => import('./pages/Learn')) },
   { path: 'faqs', ...lazyPage(() => import('./pages/Faqs')) },
   { path: 'search', ...lazyPage(() => import('./pages/Search')) },
+  { path: 'explore/:group', ...lazyPage(() => import('./pages/Explore')) },
   {
     path: 'privacy/withdraw',
     lazy: () => import('./apply/WithdrawConsent').then((m) => ({ Component: m.default })),

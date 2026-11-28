@@ -1,7 +1,11 @@
-onlyBuiltDependencies:
-  - "@embedded-postgres/darwin-x64"
-  - "@prisma/engines"
-  - prisma
+allowBuilds:
+  '@embedded-postgres/windows-x64': true
+  '@parcel/watcher': true
+  '@prisma/engines': true
+  '@scarf/scarf': true
+  esbuild: true
+  prisma: true
+  unrs-resolver: true
 overrides:
   js-yaml: ">=5.4.1"
   body-parser: ">=2.4.0"
