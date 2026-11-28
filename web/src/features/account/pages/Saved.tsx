@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, EmptyState } from '@/components/ui/primitives';
 import { ErrorState } from '@/components/feedback/feedback';
 import { formatBps, formatPaiseCompact } from '@/lib/formatting';
+import { CategoryArt } from '@/features/public/components/ProviderLogo';
 import { acc, getProductCard, getSaved, unsave } from '../api';
 import { ListSkeleton, Page } from './common';
 
@@ -55,12 +56,22 @@ export default function Saved() {
             return (
               <li key={s.slug}>
                 <Card className="flex h-full flex-col gap-2 p-5">
-                  <Link
-                    to={`/products/${s.slug}`}
-                    className="text-lg font-bold text-ink hover:underline"
-                  >
-                    {p?.name ?? s.name}
-                  </Link>
+                  <div className="flex items-center gap-3">
+                    {p && (
+                      <CategoryArt
+                        categoryKey={p.category.key}
+                        vertical={p.category.vertical}
+                        className="size-14 shrink-0 rounded-xl"
+                        imgClassName="p-1.5"
+                      />
+                    )}
+                    <Link
+                      to={`/products/${s.slug}`}
+                      className="min-w-0 text-lg font-bold text-ink hover:underline"
+                    >
+                      {p?.name ?? s.name}
+                    </Link>
+                  </div>
                   {c?.isLoading ? (
                     <p className="text-sm text-muted">Loading details…</p>
                   ) : p ? (

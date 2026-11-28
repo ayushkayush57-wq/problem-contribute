@@ -1,6 +1,10 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
+import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { LIMITS, schedule } from '../calculators/calculators';
+import { DiscoveryService } from '../discovery/discovery.service';
 import { CatalogQueries } from '../products/catalog.public';
+import { activeSlabWhere } from '../products/rate-slabs';
+import { catalogAnswer, CatalogReply, CatalogSnapshot, toCatProduct } from './catalog-answers';
 import { inr, inrRound, pct } from './chunk-builders';
 import { Locale, T } from './guardrails';
 import { factAnswer, FactProduct, nameWords, pickFact } from './product-facts';
@@ -119,9 +123,84 @@ interface ListedProduct {
   insurance?: { policyType: string };
 }
 
+const SNAPSHOT_TTL_MS = 60_000;
+
 @Injectable()
 export class ChatTools {
-  constructor(private readonly catalog: CatalogQueries) {}
+  private snap: { at: number; value: Promise<CatalogSnapshot> } | null = null;
+  private loader: (() => Promise<CatalogSnapshot>) | null = null;
+
+  constructor(
+    private readonly catalog: CatalogQueries,
+    @Optional() private readonly prisma?: PrismaService,
+    @Optional() private readonly discovery?: DiscoveryService,
+  ) {}
+
+  /** Replaces the database snapshot loader (the offline eval harness serves fixture products this way). */
+  useSnapshot(loader: () => Promise<CatalogSnapshot>): void {
+    this.loader = loader;
+    this.snap = null;
+  }
+
+  invalidateSnapshot(): void {
+    this.snap = null;
+  }
+
+  /** The public catalogue (same visibility rules as the product pages), cached briefly. */
+  snapshot(): Promise<CatalogSnapshot> {
+    if (this.snap && Date.now() - this.snap.at < SNAPSHOT_TTL_MS) return this.snap.value;
+    const value = (this.loader ?? (() => this.loadSnapshot()))();
+    this.snap = { at: Date.now(), value };
+    value.catch(() => {
+      if (this.snap?.value === value) this.snap = null;
+    });
+    return value;
+  }
+
+  private async loadSnapshot(): Promise<CatalogSnapshot> {
+    if (!this.prisma) return { products: [], categories: [] };
+    const [rows, cats, lenders] = await Promise.all([
+      this.prisma.product.findMany({
+        where: await this.catalog.visibleWhere(),
+        include: {
+          category: true,
+          partner: true,
+          loan: true,
+          insurance: true,
+          loanFees: { orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }] },
+          rateSlabs: {
+            where: activeSlabWhere(new Date()),
+            orderBy: [{ minScore: 'asc' }, { rateBps: 'asc' }],
+          },
+          riders: { orderBy: [{ sortOrder: 'asc' }, { key: 'asc' }] },
+        },
+        orderBy: [{ sortOrder: 'asc' }, { slug: 'asc' }],
+      }),
+      this.catalog.categories(),
+      this.discovery ? this.discovery.lenders().catch(() => ({ data: [] })) : { data: [] },
+    ]);
+    const slugByName = new Map(lenders.data.map((l) => [l.name, l.slug]));
+    return {
+      products: rows.map((r) =>
+        toCatProduct(
+          r as unknown as Record<string, unknown>,
+          slugByName.get(r.partner.displayName) ?? null,
+        ),
+      ),
+      categories: cats.data.map((c) => ({ key: c.key, name: c.name, vertical: c.vertical })),
+    };
+  }
+
+  /** Structured catalogue answers (rankings, lists, comparisons, per-product facts). Null when not a catalogue question. */
+  async catalogAnswer(
+    message: string,
+    previousUser: string | null,
+    opts: { advice: boolean; locale: Locale },
+  ): Promise<CatalogReply | null> {
+    if (opts.locale !== 'en') return null;
+    const snap = await this.snapshot();
+    return catalogAnswer(message, snap, { previousUser, advice: opts.advice });
+  }
 
   emi(message: string, previousUser: string | null, locale: Locale): ToolResult {
     const merged: EmiInput = { ...parseEmiInput(previousUser ?? ''), ...parseEmiInput(message) };

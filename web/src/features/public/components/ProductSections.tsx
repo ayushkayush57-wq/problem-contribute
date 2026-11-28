@@ -1,6 +1,7 @@
 import { AlertTriangle, ExternalLink, FileText, Phone, ShieldCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Badge } from '@/components/ui/primitives';
+import { ProviderLogo } from './ProviderLogo';
 import { formatBps, formatDate, formatPaise } from '@/lib/formatting';
 import {
   FEE_KIND_LABEL,
@@ -351,14 +352,7 @@ export function LenderBlock({
   return (
     <Panel title={`About ${provider.name}`} id="lender">
       <div className="flex items-start gap-4">
-        {provider.logoUrl && (
-          <img
-            src={provider.logoUrl}
-            alt={`${provider.name} logo`}
-            className="h-12 w-auto max-w-32 rounded object-contain"
-            loading="lazy"
-          />
-        )}
+        <ProviderLogo name={provider.name} logoUrl={provider.logoUrl} size="lg" />
         <div className="min-w-0">
           {provider.kind && <Badge tone="neutral">{human(provider.kind)}</Badge>}
           {provider.description && <p className="mt-2 text-sm">{provider.description}</p>}

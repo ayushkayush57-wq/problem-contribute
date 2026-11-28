@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Landmark, GitCompareArrows } from 'lucide-react';
+import { GitCompareArrows } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getLenders, getCategoryRates, dk } from '@/features/discovery/api';
 import { Reveal } from '@/components/public/Reveal';
@@ -10,6 +10,7 @@ import { getFaqs, listContent, listProducts, pk } from '../api';
 import { categoriesOf, useCategories } from '../categories';
 import { FaqAccordion } from '../components/Accordion';
 import { ProductCard } from '../components/ProductCard';
+import { ProviderLogo } from '../components/ProviderLogo';
 import { Seo } from '../components/Seo';
 import {
   CardSkeletons,
@@ -39,9 +40,9 @@ function LenderStrip() {
             <Reveal as="li" key={l.slug} index={i}>
               <Link
                 to={`/lenders/${l.slug}`}
-                className="card-premium flex min-h-20 min-w-0 flex-col items-center justify-center gap-1 p-3 text-center"
+                className="card-premium flex min-h-28 min-w-0 flex-col items-center justify-center gap-2 p-3 text-center"
               >
-                <Landmark className="size-5 text-brand" aria-hidden />
+                <ProviderLogo name={l.name} logoUrl={l.logoUrl} size="md" decorative />
                 <span className="line-clamp-2 break-words text-sm font-bold text-navy">
                   {l.name}
                 </span>

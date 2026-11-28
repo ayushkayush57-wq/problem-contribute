@@ -98,3 +98,17 @@ h1, h2, h3, h4 { font-family: var(--font-display); color: var(--brand-navy); let
 
 /* text-navy is used widely for headings; keep it readable on dark surfaces. */
 :root[data-theme='dark'] .text-navy { color: #fff; }
+
+/* Category artwork (see categoryImages.ts): a soft tinted stage behind square cut-outs. */
+.cat-stage { position: relative; overflow: hidden; isolation: isolate; }
+.cat-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 75% at 72% 55%, rgb(255 255 255 / .95), transparent 70%); }
+.cat-tint-loan { background: linear-gradient(135deg, #eef3ff 0%, #dde7ff 100%); }
+.cat-tint-ins { background: linear-gradient(135deg, #e9f8f2 0%, #d5f0e6 100%); }
+.cat-tint-other { background: linear-gradient(135deg, #f3f5fa 0%, #e6eaf3 100%); }
+:root[data-theme='dark'] .cat-tint-loan { background: linear-gradient(135deg, #14234a 0%, #0f1b3a 100%); }
+:root[data-theme='dark'] .cat-tint-ins { background: linear-gradient(135deg, #0f2e2a 0%, #0c221f 100%); }
+:root[data-theme='dark'] .cat-tint-other { background: linear-gradient(135deg, #172036 0%, #111a2e 100%); }
+:root[data-theme='dark'] .cat-stage::before { background: radial-gradient(55% 70% at 72% 55%, rgb(255 255 255 / .16), transparent 70%); }
+.cat-art { filter: drop-shadow(0 10px 14px rgb(10 22 51 / .16)); transition: transform .5s ease; }
+.group:hover .cat-art { transform: scale(1.05) translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .cat-art, .group:hover .cat-art { transition: none; transform: none; } }

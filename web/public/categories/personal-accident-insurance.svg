@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 384 384" role="img" aria-label="Shield with a medical cross protecting a person">
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7bff"/><stop offset="1" stop-color="#1546c9"/></linearGradient>
+    <linearGradient id="cross" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a7a"/><stop offset="1" stop-color="#e03131"/></linearGradient>
+    <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0a1633" stop-opacity=".2"/><stop offset="1" stop-color="#0a1633" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="192" cy="336" rx="130" ry="16" fill="url(#sh)"/>
+  <!-- shield -->
+  <path d="M192 40l118 40v86c0 78-50 136-118 164C124 302 74 244 74 166V80z" fill="url(#shield)"/>
+  <path d="M192 62l96 32v72c0 64-40 112-96 138-56-26-96-74-96-138V94z" fill="#fff" fill-opacity=".14"/>
+  <!-- person -->
+  <circle cx="192" cy="140" r="30" fill="#fff"/>
+  <path d="M132 260c4-46 30-74 60-74s56 28 60 74z" fill="#fff"/>
+  <!-- bandage cross badge -->
+  <g transform="translate(282 248)">
+    <circle r="44" fill="#fff"/>
+    <circle r="38" fill="url(#cross)"/>
+    <rect x="-9" y="-24" width="18" height="48" rx="4" fill="#fff"/>
+    <rect x="-24" y="-9" width="48" height="18" rx="4" fill="#fff"/>
+  </g>
+  <!-- sparkle -->
+  <path d="M86 58l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ffc94a"/>
+</svg>

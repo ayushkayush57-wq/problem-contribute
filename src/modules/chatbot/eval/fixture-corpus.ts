@@ -12,6 +12,7 @@ import {
 import { Bm25Index, Hit, IndexedChunk } from '../retrieval';
 import { Retriever, ToolBox } from '../answer-engine';
 import { ChatTools } from '../tools';
+import { CatalogSnapshot, toCatProduct } from '../catalog-answers';
 import { CatalogQueries } from '../../products/catalog.public';
 
 /**
@@ -379,5 +380,34 @@ export function fixtureTools(): ToolBox {
         })),
       }),
   };
-  return new ChatTools(stub as unknown as CatalogQueries);
+  const tools = new ChatTools(stub as unknown as CatalogQueries);
+  tools.useSnapshot(() => Promise.resolve(fixtureSnapshot(cats)));
+  return tools;
 }
+
+/** The fixture products as the catalogue snapshot the structured catalogue answers read. */
+export function fixtureSnapshot(
+  cats: { key: string; name: string; vertical: string }[] = FIXTURE_CATEGORIES,
+): CatalogSnapshot {
+  return {
+    categories: cats,
+    products: FIXTURE_PRODUCTS.map((p) =>
+      toCatProduct(
+        {
+          ...p,
+          category: { ...p.category, key: cats.find((c) => c.name === p.category.name)?.key ?? '' },
+        } as unknown as Record<string, unknown>,
+        p.partner.displayName === '[DEV SAMPLE] Sample Bank Alpha' ? 'sample-bank-alpha' : null,
+      ),
+    ),
+  };
+}
+
+const FIXTURE_CATEGORIES = [
+  { key: 'personal_loan', name: 'Personal Loan', vertical: 'LOAN' },
+  { key: 'home_loan', name: 'Home Loan', vertical: 'LOAN' },
+  { key: 'gold_loan', name: 'Gold Loan', vertical: 'LOAN' },
+  { key: 'car_loan', name: 'Car Loan', vertical: 'LOAN' },
+  { key: 'health_insurance', name: 'Health Insurance', vertical: 'INSURANCE' },
+  { key: 'term_insurance', name: 'Term Insurance', vertical: 'INSURANCE' },
+];

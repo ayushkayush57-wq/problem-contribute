@@ -12,6 +12,11 @@ docker compose up -d postgres   # or: pnpm dev:db   (embedded Postgres, no Docke
 pnpm prisma migrate deploy
 pnpm seed:dev                   # placeholder consent texts + categories (dev only)
 ADMIN_EMAIL=you@example.com ADMIN_NAME="You" ADMIN_PASSWORD='long-unique-password' pnpm create-admin
+pnpm seed:dev-quotes            # sample quote insurers and plans (dev only)
+pnpm seed:showcase              # 50 fully populated showcase products (25 loans + 25 insurance, fictional providers)
+pnpm seed:showcase-logos        # monogram logos for the showcase providers
+pnpm chatbot:reindex            # build the chatbot knowledge index (also rebuilds itself on start-up)
+# set PUBLIC_INCLUDE_SAMPLES=true in .env to show the showcase products on the site and in the chatbot (local only)
 pnpm start:dev                  # http://localhost:3000/api/v1/health/live ; Swagger at /api/docs when SWAGGER_ENABLED=true
 WORKER_ENABLED=true pnpm start:dev   # or run `pnpm build && pnpm start:worker` for background jobs
 ```

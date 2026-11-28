@@ -20,7 +20,9 @@ import {
   summariseRows,
 } from '../compare';
 import { StaleWarning } from '../components/ProductSections';
+import { CategoryArt, ProviderLogo } from '../components/ProviderLogo';
 import { Seo } from '../components/Seo';
+import type { Vertical } from '../types';
 import { Breadcrumbs, Container, Disclosure } from '../components/ui';
 
 function Picker({
@@ -102,6 +104,8 @@ export default function ComparePage() {
     retry: false,
   });
   const data = q.data;
+  const vertical: Vertical =
+    data?.vertical ?? (data?.category.endsWith('_insurance') ? 'INSURANCE' : 'LOAN');
 
   // keep the tray in step with a shared URL
   useEffect(() => {
@@ -213,6 +217,21 @@ export default function ComparePage() {
                       scope="col"
                       className="border-b border-line bg-surface-alt p-4 text-left align-top"
                     >
+                      <div className="relative mb-2.5 w-fit">
+                        <CategoryArt
+                          categoryKey={data.category}
+                          vertical={vertical}
+                          className="size-16 rounded-2xl ring-1 ring-line"
+                          imgClassName="p-1.5"
+                        />
+                        <ProviderLogo
+                          name={p.provider}
+                          logoUrl={p.providerLogoUrl}
+                          size="sm"
+                          decorative
+                          className="absolute -bottom-1.5 -right-3 ring-2 ring-surface"
+                        />
+                      </div>
                       <Link
                         to={`/products/${p.slug}`}
                         className="u-link font-bold text-navy hover:text-brand"

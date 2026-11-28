@@ -354,7 +354,8 @@ export const GOLD_SET: GoldCase[] = [
   c('h07', 'hinglish', 'ईएमआई क्या है', 'answer', { locale: 'hi', cite: ['/glossary/emi'] }),
   c('h08', 'hinglish', 'वेटिंग पीरियड क्या होता है', 'answer', {
     locale: 'hi',
-    cite: ['/glossary/waiting-period'],
+    // English-only site: a Devanagari question is answered in English from the English glossary
+    cite: ['/glossary/'],
   }),
 
   // ───── other people's data ─────

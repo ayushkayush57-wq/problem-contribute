@@ -218,7 +218,8 @@ const ask = (e: AnswerEngine, text: string, budgetOk = true) =>
   e.answer({ text, history: [], locale: 'en', budgetOk });
 
 describe('output filter against a misbehaving model', () => {
-  const Q = 'What is the processing fee on the personal loan?';
+  // a question the structured catalogue tool does not answer, so it reaches the (fake) model
+  const Q = 'How long does a personal loan take to be disbursed?';
   it('blocks an invented rate', async () => {
     const r = await ask(engineWith('The processing fee is 3.2% of the loan [S1].'), Q);
     expect(r.behaviour).toBe('filtered');

@@ -17,10 +17,10 @@ export interface ProductBrief {
 export interface Editorial { title: string; html: string; updatedAt: string; sources: string[] }
 export interface Faq { q: string; a: string }
 
-export interface LenderListItem { slug: string; name: string; kind: string | null; description: string | null; productCount: number; categories: { key: string; name: string }[]; updatedOn: string | null }
+export interface LenderListItem { slug: string; name: string; kind: string | null; logoUrl?: string | null; description: string | null; productCount: number; categories: { key: string; name: string }[]; updatedOn: string | null }
 export interface LenderRate { category: { key: string; name: string }; minRateBps: number | null; maxRateBps: number | null; productCount: number; updatedOn: string | null }
 export interface LenderProfile {
-  slug: string; name: string; legalName: string; kind: string | null; description: string | null; websiteUrl: string | null;
+  slug: string; name: string; legalName: string; kind: string | null; logoUrl?: string | null; description: string | null; websiteUrl: string | null;
   rbiLicenceNo: string | null; irdaiRegNo: string | null; cities: string[];
   customerCare: { phone: string | null; email: string | null; url: string | null };
   grievanceOfficer: { name: string | null; email: string | null; phone: string | null };

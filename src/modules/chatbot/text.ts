@@ -25,6 +25,13 @@ const STOP = new Set(
 /** Hinglish / Hindi surface forms mapped to the canonical English index terms. */
 const CONCEPTS: Record<string, string[]> = {
   dar: ['rate'],
+  // acronyms whose glossary entry spells them out
+  ncb: ['bonu', 'claim', 'ncb'],
+  // Devanagari transliterations of English terms, so a Hindi-script question still finds the English glossary
+  वेटिंग: ['waiting', 'wait'],
+  पीरियड: ['period'],
+  क्लेम: ['claim'],
+  कवर: ['cover'],
   borrow: ['amount'],
   byaj: ['interest', 'rate'],
   byaaj: ['interest', 'rate'],

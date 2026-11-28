@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { Building2, Globe, Mail, Phone, ShieldAlert } from 'lucide-react';
+import { Globe, Mail, Phone, ShieldAlert } from 'lucide-react';
 import { ErrorState } from '@/components/feedback/feedback';
 import { Card, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { ApiError } from '@/lib/api/client';
 import { formatPaiseCompact } from '@/lib/formatting';
+import { ProviderLogo } from '@/features/public/components/ProviderLogo';
 import { Seo } from '@/features/public/components/Seo';
 import { Breadcrumbs, Container } from '@/features/public/components/ui';
 import { dk, getLender, getLenders } from '../api';
@@ -26,7 +27,7 @@ export function LendersIndex() {
           : !q.data || q.data.length === 0 ? <EmptyState title="No lenders are listed yet" body="Please check back soon." />
           : <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{q.data.map((l) => (
             <li key={l.slug}><Link to={`/lenders/${l.slug}`} className="hover-lift block h-full rounded-[var(--radius-card)] border border-line bg-surface p-6 shadow-card transition hover:border-brand/40 hover:shadow-pop">
-              <span className="grid size-12 place-items-center rounded-2xl bg-grad-brand text-white"><Building2 className="size-6" aria-hidden /></span>
+              <ProviderLogo name={l.name} logoUrl={l.logoUrl} decorative />
               <h2 className="mt-3 font-display text-lg font-bold text-navy dark:text-white">{l.name}</h2>
               {l.description && <p className="mt-1 line-clamp-2 text-sm text-muted">{l.description}</p>}
               <p className="mt-3 text-xs text-muted">{l.productCount} product{l.productCount === 1 ? '' : 's'}: {l.categories.map((c) => c.name).join(', ')}</p>
@@ -51,7 +52,7 @@ export function LenderDetail() {
       <Seo title={`${l.name}: products, rates and contact`} description={`${l.name} on Fincaploan: ${l.products.length} listed product${l.products.length === 1 ? '' : 's'}, advertised rate ranges with verification dates, eligibility summary, customer care and grievance contacts.`} canonical={path}
         jsonLd={compact([breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Lenders', path: '/lenders' }, { name: l.name, path }]), organizationLd({ name: l.name, legalName: l.legalName, websiteUrl: l.websiteUrl, path, phone: l.customerCare.phone, email: l.customerCare.email }), faqLd(l.faqs), ...l.products.slice(0, 5).map(financialProductLd)])} />
       <Breadcrumbs items={[{ name: 'Home', to: '/' }, { name: 'Lenders', to: '/lenders' }, { name: l.name }]} />
-      <h1 className="font-display text-4xl font-extrabold sm:text-5xl">{l.name}</h1>
+      <div className="flex items-center gap-4"><ProviderLogo name={l.name} logoUrl={l.logoUrl} size="lg" decorative /><h1 className="min-w-0 font-display text-4xl font-extrabold sm:text-5xl">{l.name}</h1></div>
       {l.legalName !== l.name && <p className="text-sm text-muted">{l.legalName}</p>}
       {l.description && <p className="mt-3 max-w-3xl text-muted">{l.description}</p>}
       <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">

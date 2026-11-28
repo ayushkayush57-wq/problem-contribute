@@ -13,7 +13,13 @@ export class SimulatorLlm implements LlmPort {
   readonly model = 'simulator-extractive-v1';
 
   complete(req: LlmRequest): Promise<LlmResult> {
-    const locale = req.locale === 'hi' || hasDevanagari(req.question) ? 'hi' : 'en';
+    const locale = req.locale
+      ? req.locale === 'hi'
+        ? 'hi'
+        : 'en'
+      : hasDevanagari(req.question)
+        ? 'hi'
+        : 'en';
     const text = req.grounding.length
       ? composeExtractive(req.question, req.grounding, locale)
       : 'NOT_IN_SOURCES';

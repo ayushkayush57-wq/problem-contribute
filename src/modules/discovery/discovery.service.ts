@@ -183,6 +183,7 @@ export class DiscoveryService {
         slug: e.slug,
         name: e.partner.displayName,
         kind: e.partner.lenderKind ?? null,
+        logoUrl: e.partner.logoMediaId ? `/api/v1/media/${e.partner.logoMediaId}` : null,
         description: e.partner.description ?? null,
         productCount: e.products.length,
         categories: [
@@ -225,6 +226,7 @@ export class DiscoveryService {
         name: pt.displayName,
         legalName: pt.legalName,
         kind: pt.lenderKind ?? null,
+        logoUrl: pt.logoMediaId ? `/api/v1/media/${pt.logoMediaId}` : null,
         description: pt.description ?? null,
         websiteUrl: pt.websiteUrl ?? null,
         rbiLicenceNo: pt.rbiLicenceNo ?? null,

@@ -235,6 +235,12 @@ HARD RULES
 STYLE
 - Reply in the user's language (English, Hindi or Hinglish). Be concise: at most 120 words. Plain text, short sentences, no markdown headings.`;
 
+/** The site is English-only: same rules, but every reply is in English (a short intro, then "- " bullet points). */
+export const SYSTEM_PROMPT_EN = SYSTEM_PROMPT.replace(
+  "- Reply in the user's language (English, Hindi or Hinglish). Be concise: at most 120 words. Plain text, short sentences, no markdown headings.",
+  '- Always reply in English, even if the question is in Hindi or Hinglish. Be concise: at most 150 words. Start with one short sentence, then use "- " bullet points for several facts. No markdown headings or tables.',
+);
+
 export function buildSourcesBlock(
   chunks: { ref: string; title: string; url: string | null; text: string }[],
 ): string {
@@ -296,6 +302,17 @@ export function unsupportedNumbers(answer: string, allowedSources: string[]): st
 }
 
 /** Applies every post-model rule. `allowed` is all text the answer may legitimately draw numbers from. */
+/**
+ * Extractive (no-model) answers copy published sentences verbatim; marketing copy such as "you'll get a refund" would
+ * trip the outcome-promise rule and sink the whole reply. Drop just the offending bullet lines instead.
+ */
+export function dropViolatingLines(text: string): string {
+  return text
+    .split('\n')
+    .filter((l) => !OUTPUT_VIOLATIONS.some((v) => v.rx.test(l)))
+    .join('\n');
+}
+
 export function filterOutput(raw: string, allowed: string[], locale: Locale): FilterResult {
   const flags: FilterResult['flags'] = {};
   let text = raw.trim();

@@ -18,7 +18,7 @@ export const getPrivacyRequests = () => get<PrivacyRequest[]>('/me/privacy-reque
 export const createPrivacyRequest = (b: { type: PrivacyType; details?: string }) => post<{ id: string; type: PrivacyType; status: string; dueAt: string }>('/me/privacy-requests', b);
 export const getSaved = () => get<SavedProductRef[]>('/me/saved-products');
 export const unsave = (slug: string) => del(`/me/saved-products/${encodeURIComponent(slug)}`);
-export interface SavedProductCard { slug: string; name: string; summary: string | null; category: { name: string }; provider: { name: string }; loan?: { minRateBps: number | null; maxAmountMinor: string | null } }
+export interface SavedProductCard { slug: string; name: string; summary: string | null; category: { key: string; name: string; vertical: 'LOAN' | 'INSURANCE' | 'OTHER' }; provider: { name: string; logoUrl?: string | null }; loan?: { minRateBps: number | null; maxAmountMinor: string | null } }
 export const getProductCard = (slug: string) => get<SavedProductCard>(`/products/${encodeURIComponent(slug)}`);
 export const getMyLeads = () => get<MyLead[]>('/me/leads');
 export const getMyApplications = () => get<MyApplicationSummary[]>('/me/applications');

@@ -1,20 +1,9 @@
 import * as D from '@radix-ui/react-dialog';
 import { useMutation } from '@tanstack/react-query';
-import {
-  Bot,
-  Languages,
-  Loader2,
-  PhoneCall,
-  RotateCcw,
-  Send,
-  ThumbsDown,
-  ThumbsUp,
-  X,
-} from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { Bot, Loader2, PhoneCall, RotateCcw, Send, ThumbsDown, ThumbsUp, X } from 'lucide-react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ApiError } from '@/lib/api/client';
-import { useI18n } from '@/lib/i18n/I18nProvider';
 import {
   closeSession,
   escalate,
@@ -41,7 +30,8 @@ interface Msg {
   rating?: 1 | -1;
   error?: boolean;
 }
-type Lang = 'en' | 'hi';
+/** The site is English-only: the widget and the assistant always use English. */
+type Lang = 'en';
 
 const L: Record<Lang, Record<string, string>> = {
   en: {
@@ -71,42 +61,80 @@ const L: Record<Lang, Record<string, string>> = {
     welcome:
       'Hi! Ask me about loans, insurance, rates, documents or EMIs. I answer from published information and show my sources.',
   },
-  hi: {
-    title: 'Fincaploan सहायक',
-    send: 'भेजें',
-    placeholder: 'लोन या बीमा के बारे में पूछें',
-    label: 'आपका संदेश',
-    sources: 'स्रोत',
-    human: 'किसी व्यक्ति से बात करें',
-    newChat: 'नई चैट',
-    close: 'चैट बंद करें',
-    thinking: 'सहायक लिख रहा है',
-    save: 'यह चैट ट्रांसक्रिप्ट सहेजें (निजी जानकारी छिपी रहेगी)',
-    warn: 'यह PAN, आधार, कार्ड नंबर या OTP जैसा लगता है। कृपया साझा न करें; प्रोसेस से पहले इसे हटा दिया जाता है।',
-    helpful: 'काम का',
-    notHelpful: 'काम का नहीं',
-    phone: 'मोबाइल नंबर',
-    callConsent:
-      'मैं सहमत हूँ कि Fincaploan मेरी पूछताछ के बारे में इस नंबर पर मुझे कॉल कर सकता है। यह मेरी माँगी हुई सर्विस कॉल है।',
-    request: 'कॉलबैक माँगें',
-    done: 'कॉलबैक का अनुरोध हो गया। संदर्भ',
-    cancel: 'रद्द करें',
-    retry: 'कुछ गड़बड़ हुई। कृपया फिर कोशिश करें।',
-    tooMany:
-      'आप बहुत तेज़ी से संदेश भेज रहे हैं या सीमा पूरी हो गई है। कृपया रुकें, या कॉलबैक माँगें।',
-    ended: 'यह चैट समाप्त हो गई। नई चैट शुरू हो रही है।',
-    welcome:
-      'नमस्ते! लोन, बीमा, दरों, दस्तावेज़ों या EMI के बारे में पूछें। मैं प्रकाशित जानकारी से जवाब देता हूँ और स्रोत दिखाता हूँ।',
-  },
 };
 const STARTERS: Record<Lang, string[]> = {
   en: [
+    'Which personal loan has the lowest interest rate?',
+    'Documents needed for a home loan',
+    'Which health insurance has the highest claim settlement ratio?',
     'What is an EMI?',
-    'Documents needed for a personal loan',
-    'EMI for 5 lakh at 10% for 3 years',
   ],
-  hi: ['EMI क्या होती है?', 'पर्सनल लोन के दस्तावेज़', '5 लाख, 10% पर 3 साल की EMI'],
 };
+
+/** **bold** inside a line. Everything else stays plain text (no HTML is ever interpreted). */
+function inline(text: string): ReactNode[] {
+  return text
+    .split(/(\*\*[^*]+\*\*)/g)
+    .map((part, i) =>
+      /^\*\*[^*]+\*\*$/.test(part) ? (
+        <strong key={i}>{part.slice(2, -2)}</strong>
+      ) : (
+        <Fragment key={i}>{part}</Fragment>
+      ),
+    );
+}
+
+/** Renders the assistant's light formatting: paragraphs, "- " bullets (two-space indent nests), "1. " lists, **bold**. */
+export function FormattedReply({ text }: { text: string }) {
+  const blocks: ReactNode[] = [];
+  let list: { nested: boolean; ordered: boolean; text: string }[] = [];
+  const flush = () => {
+    if (!list.length) return;
+    const ordered = list[0]!.ordered;
+    const items: ReactNode[] = [];
+    list.forEach((it, i) => {
+      if (it.nested && items.length) return;
+      const kids = [];
+      for (let j = i + 1; j < list.length && list[j]!.nested; j++) kids.push(list[j]!);
+      items.push(
+        <li key={i}>
+          {inline(it.text)}
+          {kids.length > 0 && (
+            <ul className="ml-4 list-[circle] space-y-0.5">
+              {kids.map((k, n) => (
+                <li key={n}>{inline(k.text)}</li>
+              ))}
+            </ul>
+          )}
+        </li>,
+      );
+    });
+    const cls = 'ml-4 space-y-1 ' + (ordered ? 'list-decimal' : 'list-disc');
+    blocks.push(
+      ordered ? (
+        <ol key={blocks.length} className={cls}>
+          {items}
+        </ol>
+      ) : (
+        <ul key={blocks.length} className={cls}>
+          {items}
+        </ul>
+      ),
+    );
+    list = [];
+  };
+  for (const line of text.split('\n')) {
+    const m = /^(\s*)(?:[-•]|(\d+)\.)\s+(.*)$/.exec(line);
+    if (m) {
+      list.push({ nested: m[1]!.length >= 2, ordered: !!m[2] && !m[1], text: m[3]! });
+      continue;
+    }
+    flush();
+    if (line.trim()) blocks.push(<p key={blocks.length}>{inline(line)}</p>);
+  }
+  flush();
+  return <div className="space-y-2 break-words">{blocks}</div>;
+}
 let uid = 0;
 const nid = () => `m${++uid}`;
 
@@ -119,8 +147,7 @@ export default function ChatPanel({
   open: boolean;
   onOpenChange: (o: boolean) => void;
 }) {
-  const { locale } = useI18n();
-  const [lang, setLang] = useState<Lang>(locale === 'hi' ? 'hi' : 'en');
+  const lang: Lang = 'en';
   const t = L[lang];
   const [session, setSession] = useState<ChatSession | null>(null);
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -232,17 +259,6 @@ export default function ChatPanel({
             <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
-                className="flex h-9 items-center gap-1 rounded-lg px-2 text-xs font-semibold hover:bg-white/20"
-                aria-label={
-                  lang === 'en' ? 'हिंदी (switch to Hindi)' : 'English (switch to English)'
-                }
-              >
-                <Languages className="size-4" aria-hidden />
-                {lang === 'en' ? 'हिंदी' : 'English'}
-              </button>
-              <button
-                type="button"
                 onClick={reset}
                 className="flex size-9 items-center justify-center rounded-lg hover:bg-white/20"
                 aria-label={t.newChat}
@@ -307,16 +323,16 @@ export default function ChatPanel({
                   key={m.id}
                   className="mr-4 space-y-2 rounded-2xl rounded-bl-md border border-line bg-surface px-3.5 py-2.5 shadow-sm"
                 >
-                  <p className="whitespace-pre-wrap break-words">
+                  <div>
                     <span className="sr-only">Assistant: </span>
-                    {m.content}
-                  </p>
+                    <FormattedReply text={m.content} />
+                  </div>
                   {m.citations && m.citations.length > 0 && (
                     <div className="text-xs">
                       <span className="font-semibold">{t.sources}: </span>
                       <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
-                        {m.citations.map((c) => (
-                          <li key={c.url}>
+                        {m.citations.map((c, ci) => (
+                          <li key={`${c.url}-${ci}`}>
                             <Link to={c.url} className="text-brand underline">
                               {c.ref ? `[${c.ref}] ` : ''}
                               {c.title}
@@ -357,7 +373,7 @@ export default function ChatPanel({
                         <button
                           key={q}
                           type="button"
-                          onClick={() => (/human|व्यक्ति/i.test(q) ? setForm(true) : submit(q))}
+                          onClick={() => (/talk to a human/i.test(q) ? setForm(true) : submit(q))}
                           className="rounded-full border border-line px-3 py-1 text-xs hover:bg-surface-blue"
                         >
                           {q}

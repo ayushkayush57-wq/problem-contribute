@@ -11,6 +11,7 @@ import { getCategories, getProduct, listProducts, pk } from '../api';
 import { FaqAccordion } from '../components/Accordion';
 import { CompareButton } from '../components/CompareButton';
 import { ProductCard } from '../components/ProductCard';
+import { CategoryArt, ProviderLogo } from '../components/ProviderLogo';
 import { SaveButton } from '../components/SaveButton';
 import { Seo } from '../components/Seo';
 import { Breadcrumbs, Container, Disclosure } from '../components/ui';
@@ -614,21 +615,43 @@ export default function ProductDetail() {
                 className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-grad-brand opacity-10 blur-3xl"
                 aria-hidden="true"
               />
-              <Badge tone={p.category.vertical === 'INSURANCE' ? 'info' : 'neutral'}>
-                {p.category.name}
-              </Badge>
-              <h1 className="mt-3 text-balance text-3xl font-extrabold tracking-tight sm:text-5xl">
-                {p.name}
-              </h1>
-              <p className="mt-1 text-muted">
-                Provided by <strong className="text-navy">{p.provider.name}</strong>
-              </p>
-              {p.summary && (
-                <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{p.summary}</p>
-              )}
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                <SaveButton slug={p.slug} label />
-                <CompareButton product={p} />
+              <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 sm:grid-cols-[minmax(0,1fr)_200px] xl:grid-cols-[minmax(0,1fr)_240px]">
+                <CategoryArt
+                  categoryKey={p.category.key}
+                  vertical={p.category.vertical}
+                  eager
+                  className="aspect-[2/1] w-full rounded-2xl sm:order-last sm:aspect-square"
+                  imgClassName="p-3 sm:p-4"
+                />
+                <div className="min-w-0">
+                  <Badge tone={p.category.vertical === 'INSURANCE' ? 'info' : 'neutral'}>
+                    {p.category.name}
+                  </Badge>
+                  <h1 className="mt-3 text-balance text-3xl font-extrabold tracking-tight sm:text-5xl">
+                    {p.name}
+                  </h1>
+                  <p className="mt-3 flex items-center gap-3 text-muted">
+                    <ProviderLogo
+                      name={p.provider.name}
+                      logoUrl={p.provider.logoUrl}
+                      size="sm"
+                      decorative
+                      className="sm:size-10"
+                    />
+                    <span>
+                      Provided by <strong className="text-navy">{p.provider.name}</strong>
+                    </span>
+                  </p>
+                  {p.summary && (
+                    <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
+                      {p.summary}
+                    </p>
+                  )}
+                  <div className="mt-6 flex flex-wrap items-center gap-2">
+                    <SaveButton slug={p.slug} label />
+                    <CompareButton product={p} />
+                  </div>
+                </div>
               </div>
             </header>
             {p.benefits.length > 0 && (

@@ -1,13 +1,16 @@
 import { GroundingChunk, LlmPort, LlmUnavailableError } from '../../integrations/llm/llm.port';
+import { CatalogReply } from './catalog-answers';
 import { composeExtractive } from './composer';
 import {
   buildSourcesBlock,
+  dropViolatingLines,
   filterOutput,
   hasDevanagari,
   Locale,
   REGULATED_TOPIC,
   screen,
   SYSTEM_PROMPT,
+  SYSTEM_PROMPT_EN,
   T,
 } from './guardrails';
 import { Hit } from './retrieval';
@@ -31,6 +34,12 @@ export interface ToolBox {
   findProducts(message: string, locale: Locale): Promise<ToolResult | null>;
   /** Optional so the eval harness's fake toolbox keeps working; the production ToolBox implements it. */
   productFact?(message: string, locale: Locale): Promise<ToolResult | null>;
+  /** Structured catalogue answers (rankings, lists, comparisons, facts) read from the public catalogue. Optional. */
+  catalogAnswer?(
+    message: string,
+    previousUser: string | null,
+    opts: { advice: boolean; locale: Locale },
+  ): Promise<CatalogReply | null>;
 }
 
 export interface Citation {
@@ -94,12 +103,15 @@ export interface EngineOptions {
   maxOutputTokens: number;
   minScore: number;
   minCoverage: number;
+  /** The site is English-only: every reply (canned, tool or grounded) is in English whatever the user's locale. */
+  englishOnly: boolean;
 }
 
 export const DEFAULT_ENGINE_OPTIONS: EngineOptions = {
   maxOutputTokens: 700,
   minScore: 2.0,
   minCoverage: 0.34,
+  englishOnly: true,
 };
 
 const QUICK: Record<Locale, string[]> = {
@@ -135,6 +147,18 @@ const LABEL: Record<
   },
 };
 
+const DEFINITION_Q =
+  /^\s*(?:what(?:'s| is| are| does)|whats)\s+(?!the\b)|\b(?:mean|means|meaning|define|definition|explain|stand for)\b/i;
+
+/** "What is NCB in car insurance?" -> "NCB"; "what does waiting period mean" -> "waiting period". */
+function definitionTerm(q: string): string {
+  return q
+    .replace(/^\s*(?:what(?:'s| is| are| does)|whats|explain|define)\s+(?:a |an )?/i, '')
+    .replace(/\b(?:mean|means|meaning|stand for)\b.*$/i, '')
+    .replace(/\s+(?:in|for|on|of|with|under)\s+.*$/i, '')
+    .replace(/[?.!]+\s*$/, '');
+}
+
 const stripMarkers = (s: string) => s.replace(/\[[A-Z]+\]/g, '').replace(/[\s.,!?;:'"()-]/g, '');
 
 /**
@@ -160,7 +184,8 @@ export class AnswerEngine {
   async answer(input: EngineInput): Promise<EngineReply> {
     const red = redactPii(input.text);
     const text = red.text;
-    const locale: Locale = input.locale === 'hi' || hasDevanagari(text) ? 'hi' : 'en';
+    const locale: Locale =
+      !this.opts.englishOnly && (input.locale === 'hi' || hasDevanagari(text)) ? 'hi' : 'en';
     const lastUser = [...input.history].reverse().find((h) => h.role === 'user')?.content ?? null;
     const base: Omit<EngineReply, 'behaviour' | 'text'> = {
       citations: [],
@@ -278,7 +303,22 @@ export class AnswerEngine {
         ],
       });
 
-    if (s.advice)
+    if (s.advice) {
+      // "Which health plan is best for my parents?": no pick, but the neutral published facts for that need
+      const neutral = await this.tools.catalogAnswer?.(text, lastUser, { advice: true, locale });
+      if (neutral)
+        return done('advice_declined', neutral.text, {
+          flags: {
+            refused: true,
+            advice_declined: true,
+            tool: neutral.tool,
+            intent: neutral.intent,
+          },
+          citations: neutral.citations,
+          allowedSources: [neutral.text],
+          actions: [...neutral.actions, callbackAction],
+          quickReplies: neutral.quickReplies,
+        });
       return done('advice_declined', `${T[locale].advice}\n\n${T[locale].regulated}`, {
         flags: { refused: true, advice_declined: true },
         actions: [
@@ -294,6 +334,23 @@ export class AnswerEngine {
           ),
         ],
       });
+    }
+
+    const cat = await this.tools.catalogAnswer?.(text, lastUser, { advice: false, locale });
+    if (cat) {
+      const unpublished = cat.intent === 'product_fact_not_published';
+      return done(unpublished ? 'not_published' : cat.behaviour, cat.text, {
+        citations: cat.citations,
+        allowedSources: [cat.text],
+        flags: {
+          tool: cat.tool,
+          intent: cat.intent,
+          ...(unpublished ? { not_published: true } : {}),
+        },
+        actions: unpublished ? [...cat.actions, callbackAction] : cat.actions,
+        quickReplies: cat.quickReplies,
+      });
+    }
 
     if (s.listProducts) {
       const r = await this.tools.findProducts(text, locale);
@@ -329,7 +386,46 @@ export class AnswerEngine {
     const bare = text.replace(/\[(?:PAN|AADHAAR|PHONE|EMAIL|CARD|OTP|ACCOUNT)\]/g, ' ');
     const short = tokenize(bare).terms.length < 3 && lastUser;
     const query = short ? `${lastUser} ${bare}` : bare;
-    const hits = await this.retriever.search(query, locale, 4);
+    const found = this.opts.englishOnly
+      ? (await this.retriever.search(query, 'en', 12)).filter((h) => h.chunk.locale === 'en')
+      : await this.retriever.search(query, locale, 12);
+    // "What is NCB?" / "what does IDV mean?": a glossary definition beats a product page that merely mentions the term
+    const definitional = DEFINITION_Q.test(bare);
+    // the glossary entry whose title names the asked-about term ("IDV", "no-claim bonus") answers a definition outright
+    const asked = new Set(tokenize(definitionTerm(bare)).surface);
+    const termHits =
+      definitional && asked.size ? await this.retriever.search(definitionTerm(bare), 'en', 12) : [];
+    const titled = definitional
+      ? [...termHits, ...found]
+          .filter(
+            (h) =>
+              h.chunk.sourceKind === 'GLOSSARY' &&
+              (!this.opts.englishOnly || h.chunk.locale === 'en') &&
+              asked.size > 0 &&
+              [...asked].every((w) => tokenize(h.chunk.title ?? '').terms.includes(w)),
+          )
+          // "EMI" is the "EMI (Equated Monthly Instalment)" entry, not "EMI bounce": fewest extra words in the term wins
+          .map((h) => ({
+            h,
+            extra: tokenize((h.chunk.title ?? '').split('(')[0]!).terms.filter((w) => !asked.has(w))
+              .length,
+          }))
+          .sort((a, b) => a.extra - b.extra)[0]?.h
+      : undefined;
+    const ranked = found
+      .map((h) =>
+        definitional && h.chunk.sourceKind === 'GLOSSARY' ? { ...h, score: h.score * 1.6 } : h,
+      )
+      .sort((a, b) => b.score - a.score || a.chunk.id.localeCompare(b.chunk.id));
+    const hits = titled
+      ? [
+          {
+            ...titled,
+            score: Math.max(titled.score, ranked[0]!.score, this.opts.minScore),
+            coverage: 1,
+          },
+        ].slice(0, 4)
+      : ranked.slice(0, 4);
     const top = hits[0];
     const domain = hasDomainTerm(tokenize(query));
     const confident =
@@ -384,7 +480,7 @@ export class AnswerEngine {
       try {
         const history = input.history.slice(-6);
         const res = await this.llm.complete({
-          system: SYSTEM_PROMPT,
+          system: this.opts.englishOnly ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT,
           messages: [
             ...history.map((h) => ({ role: h.role, content: h.content })),
             { role: 'user', content: `${buildSourcesBlock(grounding)}\n\nQuestion: ${text}` },
@@ -408,7 +504,16 @@ export class AnswerEngine {
       }
     }
 
-    const f = filterOutput(raw, [...allowed, text, ...input.history.map((h) => h.content)], locale);
+    const support = [...allowed, text, ...input.history.map((h) => h.content)];
+    let f = filterOutput(raw, support, locale);
+    // A verbatim (extractive) answer is only blocked as a whole when nothing usable is left without the bad lines.
+    if (f.blocked && (simulated || model === 'extractive-fallback')) {
+      const kept = dropViolatingLines(raw);
+      if (kept !== raw && /\[S\d+\]/.test(kept)) {
+        const again = filterOutput(kept, support, locale);
+        if (!again.blocked) f = { ...again, flags: { ...again.flags, lines_dropped: true } };
+      }
+    }
     Object.assign(flags, f.flags);
     if (f.notInSources)
       return done('unknown', f.text, {
@@ -462,7 +567,7 @@ export class AnswerEngine {
       tokensIn,
       tokensOut,
       allowedSources: allowed,
-      quickReplies: [],
+      quickReplies: QUICK[locale].slice(0, 3),
     });
   }
 }

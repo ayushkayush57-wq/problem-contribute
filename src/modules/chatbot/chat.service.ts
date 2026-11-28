@@ -102,7 +102,10 @@ export class ChatService implements OnModuleInit {
     this.engine = new AnswerEngine(knowledge, tools, llm, {
       ...DEFAULT_ENGINE_OPTIONS,
       maxOutputTokens: env.CHATBOT_MAX_OUTPUT_TOKENS,
+      englishOnly: true,
     });
+    // a rebuilt knowledge base means the catalogue changed: drop the tools' cached catalogue snapshot too
+    knowledge.onRebuilt(() => tools.invalidateSnapshot());
   }
 
   onModuleInit(): void {
@@ -123,7 +126,8 @@ export class ChatService implements OnModuleInit {
       enabled,
       simulated: this.llm.isSimulator,
       provider: this.llm.provider,
-      locales: ['en', 'hi'],
+      // The site is English-only: the assistant always replies in English.
+      locales: ['en'],
       maxMessageChars: MAX_MESSAGE_CHARS,
       disclosure:
         'You are chatting with an AI assistant. It answers only from information published on this site, can make mistakes, and does not give personal financial advice. Please do not share PAN, Aadhaar, card numbers or OTPs.',
@@ -178,7 +182,7 @@ export class ChatService implements OnModuleInit {
         publicId: pid,
         customerId,
         anonTokenHash: sha256(token),
-        locale: input.locale === 'hi' ? 'hi' : 'en',
+        locale: 'en',
         consentRecordId,
         expiresAt: new Date(Date.now() + SESSION_IDLE_MS),
       },
@@ -332,8 +336,7 @@ export class ChatService implements OnModuleInit {
     this.bumpIp(ctx.ip, 'msgs', MAX_PER_IP_PER_DAY);
 
     const history = await this.history(s);
-    const locale =
-      input.locale === 'hi' || (input.locale === undefined && s.locale === 'hi') ? 'hi' : 'en';
+    const locale = 'en' as const; // English-only site, whatever locale the client sends
     const reply = await this.engine.answer({
       text,
       history,

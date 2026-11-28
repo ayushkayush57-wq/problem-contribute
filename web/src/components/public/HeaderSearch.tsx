@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { listProducts } from '@/features/public/api';
 import { addRecent, clearRecent, getRecent } from '@/features/public/recentSearches';
+import { CategoryArt } from '@/features/public/components/ProviderLogo';
 
 function useDebounced<T>(v: T, ms: number) {
   const [d, setD] = useState(v);
@@ -105,7 +106,7 @@ export function HeaderSearch({ onDone, className }: { onDone?: () => void; class
                   <li key={p.slug}>
                     <button
                       type="button"
-                      className="flex w-full flex-col px-3 py-2 text-left hover:bg-surface-blue"
+                      className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-surface-blue"
                       onClick={() => {
                         addRecent(term);
                         setOpen(false);
@@ -114,9 +115,17 @@ export function HeaderSearch({ onDone, className }: { onDone?: () => void; class
                         nav(`/products/${p.slug}`);
                       }}
                     >
-                      <span className="text-sm font-semibold text-ink">{p.name}</span>
-                      <span className="text-xs text-muted">
-                        {p.provider.name} · {p.category.name}
+                      <CategoryArt
+                        categoryKey={p.category.key}
+                        vertical={p.category.vertical}
+                        className="size-10 shrink-0 rounded-lg"
+                        imgClassName="p-1"
+                      />
+                      <span className="flex min-w-0 flex-col">
+                        <span className="truncate text-sm font-semibold text-ink">{p.name}</span>
+                        <span className="truncate text-xs text-muted">
+                          {p.provider.name} · {p.category.name}
+                        </span>
                       </span>
                     </button>
                   </li>

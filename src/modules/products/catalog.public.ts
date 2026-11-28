@@ -1417,10 +1417,12 @@ export class ComparisonsController {
     return {
       data: {
         category: first.category.key,
+        vertical,
         products: found.map((p) => ({
           slug: p.slug,
           name: p.name,
           provider: p.partner.displayName,
+          providerLogoUrl: p.partner.logoMediaId ? `/api/v1/media/${p.partner.logoMediaId}` : null,
           freshness: freshness(p.lastVerifiedAt),
         })),
         rows: [

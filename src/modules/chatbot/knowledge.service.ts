@@ -1,11 +1,16 @@
 import { randomUUID } from 'node:crypto';
 import {
   BadRequestException,
+  Inject,
   Injectable,
   Logger,
   NotFoundException,
+  OnApplicationBootstrap,
   OnModuleInit,
 } from '@nestjs/common';
+import { APP_ENV } from '../../config/config.module';
+import { Env } from '../../config/env';
+import { GLOSSARY_SEED } from '../glossary/glossary.seed';
 import { CatalogEvents } from '../../common/hooks/hooks.module';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
@@ -38,6 +43,8 @@ export const ALL_KINDS: SourceKind[] = [
   'POLICY',
 ];
 const INDEX_TTL_MS = 60_000;
+/** Without a worker, the API process itself re-checks freshness at most this often (on retrieval). */
+const STALE_CHECK_MS = 60_000;
 /** Chunks created by staff in the admin FAQ editor carry this source-id prefix and are never touched by the indexer. */
 export const ADMIN_PREFIX = 'admin:';
 
@@ -55,11 +62,18 @@ export interface ReindexResult {
  * Never reads customers, leads, applications, documents or any PII table.
  */
 @Injectable()
-export class KnowledgeService implements OnModuleInit {
+export class KnowledgeService implements OnModuleInit, OnApplicationBootstrap {
   private readonly log = new Logger(KnowledgeService.name);
   private cache: { at: number; index: Bm25Index } | null = null;
   /** Optional vector provider. Not configured today; the retrieval layer blends cosine when present. */
   private embedder: EmbeddingPort | null = null;
+  private running: Promise<ReindexResult> | null = null;
+  private lastStaleCheck = 0;
+  /** Newest public-source change already covered by a rebuild in this process (unchanged text keeps old chunk dates). */
+  private indexedUpTo: Date | null = null;
+  private debounce?: NodeJS.Timeout;
+  /** Called after every rebuild (the chat tools drop their catalogue snapshot). */
+  private readonly listeners: (() => void)[] = [];
 
   constructor(
     private readonly prisma: PrismaService,
@@ -68,7 +82,61 @@ export class KnowledgeService implements OnModuleInit {
     private readonly jobs: JobsService,
     private readonly events: CatalogEvents,
     private readonly audit: AuditService,
+    @Inject(APP_ENV) private readonly env: Env,
   ) {}
+
+  onRebuilt(fn: () => void): void {
+    this.listeners.push(fn);
+  }
+
+  /**
+   * Builds the index on start when it is empty or older than the public sources. Without this, a fresh database (or a
+   * dev setup with no worker) has an empty knowledge base and every question is answered "I don't know".
+   * Skipped in unit/e2e tests, which reindex explicitly.
+   */
+  onApplicationBootstrap(): void {
+    if (this.env.NODE_ENV === 'test') return;
+    void this.refreshIfStale(true).catch((e) =>
+      this.log.warn(`initial reindex failed: ${e instanceof Error ? e.message : e}`),
+    );
+  }
+
+  /** True when there are no chunks, or a public source changed after the newest chunk was written. */
+  async isStale(): Promise<boolean> {
+    const [newest, sources] = await Promise.all([
+      this.prisma.knowledgeChunk.aggregate({
+        where: { NOT: { sourceId: { startsWith: ADMIN_PREFIX } } },
+        _max: { updatedAt: true },
+      }),
+      this.sourcesChangedAt(),
+    ]);
+    const chunkAt = newest._max.updatedAt;
+    if (!chunkAt) return true;
+    const at = this.indexedUpTo && this.indexedUpTo > chunkAt ? this.indexedUpTo : chunkAt;
+    return !!sources && sources > at;
+  }
+
+  private async sourcesChangedAt(): Promise<Date | null> {
+    const [product, glossary, faq, content] = await Promise.all([
+      this.prisma.product.aggregate({ _max: { updatedAt: true } }),
+      this.prisma.glossaryTerm.aggregate({ _max: { updatedAt: true } }),
+      this.prisma.faq.aggregate({ _max: { updatedAt: true } }),
+      this.prisma.contentPage.aggregate({ _max: { updatedAt: true } }),
+    ]);
+    const dates = [product, glossary, faq, content]
+      .map((a) => a._max.updatedAt)
+      .filter((d): d is Date => !!d);
+    return dates.length ? new Date(Math.max(...dates.map((d) => d.getTime()))) : null;
+  }
+
+  /** Reindexes (once at a time) when stale. `force` skips the rate limit on the freshness check. */
+  async refreshIfStale(force = false): Promise<ReindexResult | null> {
+    if (!force && Date.now() - this.lastStaleCheck < STALE_CHECK_MS) return null;
+    this.lastStaleCheck = Date.now();
+    if (this.running) return this.running;
+    if (!(await this.isStale())) return null;
+    return this.reindex();
+  }
 
   onModuleInit(): void {
     this.jobs.register('chatbot.reindex', () => this.reindex().then(() => undefined), {
@@ -77,6 +145,19 @@ export class KnowledgeService implements OnModuleInit {
     // Catalogue publish/unpublish and compliance switches change what is public: refresh shortly after, debounced by the dedupe key.
     this.events.onChange(() => {
       this.invalidate();
+      if (!this.env.WORKER_ENABLED) {
+        // no worker in this process (typical local dev): rebuild here, debounced
+        if (this.debounce) clearTimeout(this.debounce);
+        this.debounce = setTimeout(() => {
+          void this.reindex().catch((e) =>
+            this.log.warn(
+              `reindex after catalogue change failed: ${e instanceof Error ? e.message : e}`,
+            ),
+          );
+        }, 5_000);
+        this.debounce.unref?.();
+        return;
+      }
       void this.jobs
         .enqueue(
           'chatbot.reindex',
@@ -122,7 +203,14 @@ export class KnowledgeService implements OnModuleInit {
       where: { status: 'PUBLISHED' },
       orderBy: [{ slug: 'asc' }, { locale: 'asc' }],
     });
-    return rows.map(glossaryChunk);
+    if (rows.length) return rows.map(glossaryChunk);
+    // A database whose glossary was never seeded still gets the built-in definitions (the same text `seedDefaults`
+    // publishes), linked to the glossary index rather than to term pages that do not exist yet.
+    if ((await this.prisma.glossaryTerm.count()) > 0) return [];
+    return GLOSSARY_SEED.map((g) => ({
+      ...glossaryChunk({ ...g, locale: 'en' }),
+      url: '/glossary',
+    }));
   }
 
   private async faqDrafts(): Promise<ChunkDraft[]> {
@@ -204,7 +292,21 @@ export class KnowledgeService implements OnModuleInit {
    * "disabled" switch); changed text replaces the row but inherits "disabled"; vanished sources are deleted.
    */
   async reindex(kinds: SourceKind[] = ALL_KINDS): Promise<ReindexResult> {
+    // one rebuild at a time: a second caller waits for the running one, then runs its own
+    while (this.running) await this.running.catch(() => undefined);
+    const run = this.reindexNow(kinds);
+    this.running = run;
+    try {
+      return await run;
+    } finally {
+      if (this.running === run) this.running = null;
+      for (const fn of this.listeners) fn();
+    }
+  }
+
+  private async reindexNow(kinds: SourceKind[]): Promise<ReindexResult> {
     const started = Date.now();
+    const upTo = await this.sourcesChangedAt();
     const desired = await this.drafts(kinds);
     const existing = await this.prisma.knowledgeChunk.findMany({
       where: { sourceKind: { in: kinds }, NOT: { sourceId: { startsWith: ADMIN_PREFIX } } },
@@ -266,6 +368,7 @@ export class KnowledgeService implements OnModuleInit {
         await tx.knowledgeChunk.createMany({ data: toCreate, skipDuplicates: true });
     });
     await this.embedNew();
+    if (kinds.length === ALL_KINDS.length) this.indexedUpTo = upTo;
     this.invalidate();
     const created = toCreate.length - updated;
     const deleted = stale.length - updated;
@@ -295,6 +398,8 @@ export class KnowledgeService implements OnModuleInit {
   // ───────────────────────────── retrieval ─────────────────────────────
 
   private async index(): Promise<Bm25Index> {
+    if (!this.env.WORKER_ENABLED && this.env.NODE_ENV !== 'test')
+      void this.refreshIfStale().catch(() => undefined);
     if (this.cache && Date.now() - this.cache.at < INDEX_TTL_MS) return this.cache.index;
     const rows = await this.prisma.knowledgeChunk.findMany({
       where: { active: true },

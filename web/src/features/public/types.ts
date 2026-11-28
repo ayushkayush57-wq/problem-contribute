@@ -284,7 +284,14 @@ export interface CompareRow {
 }
 export interface Comparison {
   category: string;
-  products: { slug: string; name: string; provider: string; freshness?: Freshness }[];
+  vertical?: Vertical;
+  products: {
+    slug: string;
+    name: string;
+    provider: string;
+    providerLogoUrl?: string | null;
+    freshness?: Freshness;
+  }[];
   rows: CompareRow[];
   ranking: string;
   notice: string;

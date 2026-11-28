@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 384 384" role="img" aria-label="Scooter with a rupee coin">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7bff"/><stop offset="1" stop-color="#1546c9"/></linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#f0a92b"/></linearGradient>
+    <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0a1633" stop-opacity=".22"/><stop offset="1" stop-color="#0a1633" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="190" cy="318" rx="150" ry="18" fill="url(#sh)"/>
+  <!-- wheels -->
+  <g>
+    <circle cx="104" cy="272" r="44" fill="#1d2333"/><circle cx="104" cy="272" r="22" fill="#cfd6e4"/><circle cx="104" cy="272" r="8" fill="#1d2333"/>
+    <circle cx="282" cy="272" r="44" fill="#1d2333"/><circle cx="282" cy="272" r="22" fill="#cfd6e4"/><circle cx="282" cy="272" r="8" fill="#1d2333"/>
+  </g>
+  <!-- body -->
+  <path d="M60 250c6-40 40-62 86-62h66l22-62h26l-24 78c40 2 74 22 86 56H232c-6-22-26-36-50-36h-44c-30 0-52 12-62 26z" fill="url(#body)"/>
+  <path d="M120 188c4-20 22-32 48-32h34c10 0 16 8 12 18l-6 14z" fill="#0b2f8f"/>
+  <rect x="112" y="150" width="96" height="16" rx="8" fill="#0a1633"/>
+  <path d="M248 112h44" stroke="#0a1633" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="306" cy="208" r="10" fill="#ffe08a"/>
+  <path d="M82 236h40" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+  <!-- coin -->
+  <g transform="translate(296 92)">
+    <circle r="46" fill="url(#coin)"/><circle r="36" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>
+    <text y="17" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="48" font-weight="800" fill="#8a5300">&#8377;</text>
+  </g>
+</svg>
