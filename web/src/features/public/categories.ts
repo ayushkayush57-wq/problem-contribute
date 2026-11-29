@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Briefcase, Building2, Car, Coins, GraduationCap, HeartPulse, Home, ShieldCheck, User, Landmark, type LucideIcon } from 'lucide-react';
+import { Activity, Bike, Briefcase, Building2, Car, CarFront, Coins, CreditCard, GraduationCap, HeartPulse, Home, HousePlus, LineChart, PiggyBank, Plane, Repeat, ShieldCheck, ShieldPlus, User, Landmark, type LucideIcon } from 'lucide-react';
 import { getCategories, pk } from './api';
 import type { ApiCategory, Vertical } from './types';
 
@@ -24,6 +24,17 @@ const PRESENTATION: Record<string, { icon: LucideIcon; blurb: string }> = {
   education_loan: { icon: GraduationCap, blurb: 'Funding for tuition and study costs.' },
   term_insurance: { icon: ShieldCheck, blurb: 'Pure life cover for your family.' },
   health_insurance: { icon: HeartPulse, blurb: 'Cover for hospital and medical expenses.' },
+  credit_card: { icon: CreditCard, blurb: 'Cards for rewards, cashback, travel and everyday spends.' },
+  home_loan_balance_transfer: { icon: Repeat, blurb: 'Move your home loan to a lower rate and save on interest.' },
+  loan_against_securities: { icon: LineChart, blurb: 'Borrow against shares, mutual funds or bonds you hold.' },
+  two_wheeler_loan: { icon: Bike, blurb: 'Finance for a new or used bike or scooter.' },
+  car_insurance: { icon: CarFront, blurb: 'Comprehensive and third-party cover for your car.' },
+  two_wheeler_insurance: { icon: Bike, blurb: 'Cover for your bike or scooter against damage and theft.' },
+  travel_insurance: { icon: Plane, blurb: 'Medical emergencies, delays and lost baggage on trips.' },
+  home_insurance: { icon: HousePlus, blurb: 'Protect your home and belongings from fire, theft and more.' },
+  critical_illness_insurance: { icon: Activity, blurb: 'A lump sum if you are diagnosed with a listed illness.' },
+  personal_accident_insurance: { icon: ShieldPlus, blurb: 'Cover for accidental injury, disability or death.' },
+  savings_insurance: { icon: PiggyBank, blurb: 'Plans that combine life cover with guaranteed savings.' },
 };
 const FALLBACK_ICON = Landmark;
 

@@ -40,6 +40,18 @@ function AccountButton({ onClick }: { onClick?: () => void }) {
   );
 }
 
+/** Icon tile colours for mega-menu links, cycled per item (after the reference). */
+const NAV_TONES = [
+  'linear-gradient(135deg,#3b82f6,#1d4ed8)',
+  'linear-gradient(135deg,#ec4899,#be185d)',
+  'linear-gradient(135deg,#22d3ee,#0891b2)',
+  'linear-gradient(135deg,#f87171,#dc2626)',
+  'linear-gradient(135deg,#34d399,#059669)',
+  'linear-gradient(135deg,#fbbf24,#d97706)',
+  'linear-gradient(135deg,#a78bfa,#7c3aed)',
+  'linear-gradient(135deg,#fb923c,#ea580c)',
+];
+
 export function SiteHeader() {
   const loc = useLocation();
   const { categories, insuranceEnabled } = useCategories();
@@ -118,48 +130,65 @@ export function SiteHeader() {
               {open === m.id && (
                 <div
                   id={`mega-${m.id}`}
-                  className="pub-enter absolute left-0 right-0 top-[68px] border-b border-line bg-surface shadow-pop"
+                  className="absolute inset-x-0 top-[68px] px-4 pt-2 sm:px-6 lg:px-8"
                   onMouseEnter={() => enter(m.id)}
                   onMouseLeave={leave}
                 >
-                  <div className="mx-auto grid grid-cols-1 max-w-7xl gap-6 px-8 py-6 lg:grid-cols-[250px_1fr]">
-                    <div className="flex flex-col justify-between gap-5 self-start rounded-2xl bg-gradient-to-br from-surface-blue to-surface-alt p-5 ring-1 ring-line lg:self-stretch">
-                      <p className="font-display text-lg font-bold text-ink">{m.label}</p>
-                      <p className="mt-1 text-sm text-muted">{m.intro}</p>
-                      <Link
-                        to={m.to}
-                        className="mt-auto inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white transition hover:brightness-110"
-                      >
-                        {t('nav.view', { name: m.label })}
-                      </Link>
-                    </div>
-                    <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2 xl:grid-cols-3">
-                      {m.links.map((l) => (
+                  <div className="pub-enter nv-panel mx-auto grid max-w-6xl grid-cols-1 gap-6 rounded-3xl border border-line bg-surface p-6 shadow-pop lg:grid-cols-[1fr_300px] lg:p-7">
+                    <ul className="grid grid-cols-1 content-start gap-1 sm:grid-cols-2">
+                      {m.links.map((l, li) => (
                         <li key={l.to + l.label}>
                           <Link
                             to={l.to}
-                            className="group flex gap-3 rounded-2xl p-3 transition hover:bg-surface-blue hover:shadow-card"
+                            className="group flex gap-3.5 rounded-2xl p-3 transition hover:bg-surface-blue"
                           >
                             {l.icon && (
                               <span
-                                className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-blue text-brand transition group-hover:bg-brand group-hover:text-white"
+                                className="nv-ico grid size-11 shrink-0 place-items-center rounded-xl text-white shadow-[0_6px_14px_rgb(10_22_51/.18)] transition group-hover:scale-105"
+                                style={{ ['--ico' as string]: NAV_TONES[li % NAV_TONES.length] }}
                                 aria-hidden="true"
                               >
                                 <l.icon className="size-5" aria-hidden />
                               </span>
                             )}
-                            <span className="min-w-0">
-                              <span className="block text-sm font-semibold text-ink">
+                            <span className="min-w-0 pt-0.5">
+                              <span className="block text-[15px] font-bold text-ink">
                                 {l.label}
                               </span>
                               {l.blurb && (
-                                <span className="block text-xs text-muted">{l.blurb}</span>
+                                <span className="mt-0.5 block text-[13px] leading-snug text-muted">
+                                  {l.blurb}
+                                </span>
                               )}
                             </span>
                           </Link>
                         </li>
                       ))}
                     </ul>
+                    {m.feature && (
+                      <div className="hidden lg:block">
+                        <img
+                          src={m.feature.img}
+                          alt=""
+                          width={600}
+                          height={400}
+                          loading="lazy"
+                          className="aspect-[1.55] w-full rounded-2xl object-cover"
+                        />
+                        <p className="mt-4 font-display text-lg font-bold text-ink">
+                          {m.feature.title}
+                        </p>
+                        <p className="mt-1 text-[13px] leading-relaxed text-muted">
+                          {m.feature.text}
+                        </p>
+                        <Link
+                          to={m.to}
+                          className="mt-4 inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-brand px-5 text-sm font-semibold text-white transition hover:brightness-110"
+                        >
+                          {t('nav.view', { name: m.label })}
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 </div>
               )}

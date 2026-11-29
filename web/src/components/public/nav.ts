@@ -4,12 +4,24 @@ import { translate } from '@/lib/i18n/core';
 import type { MessageKey } from '@/lib/i18n/locales/en';
 
 export interface NavLink { label: string; to: string; blurb?: string; icon?: LucideIcon }
-export interface NavMenu { id: string; label: string; to: string; intro: string; links: NavLink[] }
+export interface NavFeature { img: string; title: string; text: string }
+export interface NavMenu { id: string; label: string; to: string; intro: string; links: NavLink[]; feature?: NavFeature }
+
+/** Right-hand image card per menu (photos already used on the site; Unsplash License). */
+const FEATURES: Record<string, NavFeature> = {
+  loans: { img: '/popular/home.jpg', title: 'Every Loan. One Place.', text: 'Compare personal, home, car, business and gold loans from verified banks and NBFCs.' },
+  insurance: { img: '/banners/home.jpg', title: 'Protect What Matters.', text: 'Compare health, term, motor and travel insurance plans side by side.' },
+  calculators: { img: '/how/side.jpg', title: 'Plan Before You Apply.', text: 'Free calculators for EMI, eligibility, part-payment and tax benefits.' },
+  compare: { img: '/popular/car.jpg', title: 'Compare With Confidence.', text: 'Rates, fees and tenures as providers supply them, never ranked as “best”.' },
+  learn: { img: '/banners/education.jpg', title: 'Borrow Smarter.', text: 'Plain-language guides, a finance glossary and answers to common questions.' },
+};
 type T = (key: MessageKey, vars?: Record<string, string | number>) => string;
 
 /** Menus built from live categories; Insurance only appears when the API reports it enabled. */
 export function buildNav(categories: readonly CategoryInfo[], insuranceEnabled: boolean, t: T = (k, v) => translate(null, k, v)): NavMenu[] {
-  return NAV_BASE(categories, t).filter((m) => m.id !== 'insurance' || insuranceEnabled);
+  return NAV_BASE(categories, t)
+    .filter((m) => m.id !== 'insurance' || insuranceEnabled)
+    .map((m) => ({ ...m, feature: FEATURES[m.id] }));
 }
 
 const NAV_BASE = (categories: readonly CategoryInfo[], t: T): NavMenu[] => [
