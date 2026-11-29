@@ -1,0 +1,6 @@
+/* Footer: the navbar's navy gradient; CTA banner overlaps its top edge. */
+.ft-navy { background: linear-gradient(90deg, #060c2b, #0c1c5c); }
+.ft-cta { background: radial-gradient(70% 90% at 100% 100%, #e3ecfd 0%, transparent 60%), linear-gradient(135deg, #fff 0%, #f3f6fb 100%); }
+.ft-visual { background: radial-gradient(70% 80% at 70% 20%, #3d6dff, transparent 60%), linear-gradient(135deg, #0c1c5c, #1f4fc9 70%, #3b6cff); box-shadow: 0 24px 60px rgb(10 22 51 / .18); }
+/* keep the coloured symbol, turn the dark wordmark white on navy */
+.ft-logo img[alt='Fincaploan'] { filter: brightness(0) invert(1); display: block; }

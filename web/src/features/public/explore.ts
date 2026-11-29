@@ -82,7 +82,7 @@ export const EXPLORE_GROUPS: ExploreGroup[] = [
       { label: 'Term Life Insurance', to: '/insurance/quote/term', img: 'in-term', desc: 'Pure life cover that protects your family’s future at an affordable premium.' },
       { label: 'Car Insurance', to: '/insurance/quote/car', img: 'in-car', desc: 'Comprehensive and third-party car insurance with no-claim bonus.' },
       { label: 'Two-Wheeler Insurance', to: '/insurance/quote/two_wheeler', img: 'in-bike', cover: true, desc: 'Protect your bike or scooter against accidents, theft and damage.' },
-      { label: 'Travel Insurance', to: '/insurance/quote/travel', img: 'in-travel', desc: 'Cover for medical emergencies, trip delays and lost baggage when you travel.' },
+      { label: 'Travel Insurance', to: '/insurance/quote/travel', img: 'in-travel', blend: true, desc: 'Cover for medical emergencies, trip delays and lost baggage when you travel.' },
       { label: 'Family Health Insurance', to: '/insurance/quote/health', img: 'in-family', desc: 'One floater plan that covers your spouse, children and parents.' },
       { label: 'Health Cover Estimator', to: '/calculators/health-cover', img: 'in-cover', desc: 'A rule-of-thumb health cover for your family and city.' },
       { label: 'Term Cover Estimate', to: '/calculators/term-cover', img: 'in-termcover', desc: 'Estimate how much life cover your family would need.' },

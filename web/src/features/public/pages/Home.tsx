@@ -9,7 +9,7 @@ import { HomeCalculators, HomeFaq, HomeHowItWorks, HomeWhy } from './HomeTools';
 import { getFaqs, listContent, pk } from '../api';
 import { ProviderLogo } from '../components/ProviderLogo';
 import { Seo } from '../components/Seo';
-import { Container, Disclosure, INDICATIVE_NOTICE, SectionHead } from '../components/ui';
+import { Container, SectionHead } from '../components/ui';
 
 const KIND_LABEL: Record<string, string> = {
   BANK: 'banks',
@@ -347,12 +347,6 @@ export default function Home() {
 
         <HomeFaq items={faqs.data?.map((f) => ({ q: f.question, a: f.answer }))} />
 
-        <Container className="pb-4">
-          <Disclosure>
-            {INDICATIVE_NOTICE} Calculators and comparisons are illustrative and are not an offer or
-            a recommendation.
-          </Disclosure>
-        </Container>
       </div>
     </>
   );

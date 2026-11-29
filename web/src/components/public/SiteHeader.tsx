@@ -96,7 +96,7 @@ export function SiteHeader() {
   return (
     <header
       ref={bar}
-      className={`glass sticky top-0 z-40 border-x-0 border-t-0 shadow-[0_1px_0_rgb(10_22_51/.03),0_8px_24px_rgb(10_22_51/.04)] ${loc.pathname === '/' ? 'hm-nav' : ''}`}
+      className={`glass relative z-40 border-x-0 border-t-0 shadow-[0_1px_0_rgb(10_22_51/.03),0_8px_24px_rgb(10_22_51/.04)] hm-nav`}
     >
       <a
         href="#main"
@@ -105,7 +105,7 @@ export function SiteHeader() {
         {t('skip.content')}
       </a>
       <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-        <Logo className={loc.pathname === '/' ? 'h-12' : 'h-10'} />
+        <Logo className="h-12" />
         <nav aria-label="Primary" className="ml-4 hidden items-center gap-1 lg:flex">
           {NAV.map((m) => (
             <div
@@ -225,7 +225,7 @@ export function SiteHeader() {
         onOpenChange={setDrawer}
         title={t('header.menu')}
         side
-        className={`max-w-sm ${loc.pathname === '/' ? 'hm-drawer' : ''}`}
+        className={`max-w-sm hm-drawer`}
       >
         <div className="space-y-5">
           <HeaderSearch onDone={() => setDrawer(false)} />

@@ -487,142 +487,79 @@ export function HomeHowItWorks() {
 interface Reason {
   icon: LucideIcon;
   title: string;
+  /** Image shown on the left when this card is selected. */
+  img: string;
+  imgAlt: string;
   text: string;
   tone: string;
   ink: string;
-  /** Left-panel content shown when this card is selected. */
-  detail: {
-    heading: string;
-    body: string;
-    points: [string, string, string];
-    cta: { label: string; to: string };
-  };
 }
-
-const OVERVIEW = {
-  heading: 'Compare Loans and Insurance with Confidence',
-  body: 'Clear, provider-supplied information so you can choose the right loan or policy for you, without pressure.',
-  points: [
-    'Transparent rates and fees',
-    'Compare side by side',
-    'Apply only when you are ready',
-  ] as [string, string, string],
-  cta: { label: 'About Fincaploan', to: '/about' },
-};
 
 const REASONS: Reason[] = [
   {
     icon: BadgeCheck,
     title: 'Provider-supplied details',
+    img: '/why/provider-details.jpg',
+    imgAlt: 'Smiling professional reviewing growth figures on a tablet',
     text: 'Rates and fees are shown as the provider supplied them, with the source and the date last verified.',
     tone: '#e3ecfd',
     ink: '#1f5bff',
-    detail: {
-      heading: 'Figures Straight from the Provider',
-      body: 'Every interest rate, processing fee and tenure on Fincaploan comes from the bank, NBFC or insurer itself, so you see what they actually offer.',
-      points: [
-        'Source shown for each figure',
-        'Date each detail was last verified',
-        'No numbers edited or estimated by us',
-      ],
-      cta: { label: 'See indicative rates', to: '/rates' },
-    },
   },
   {
     icon: ListOrdered,
     title: 'No hidden ranking',
+    img: '/why/no-ranking.jpg',
+    imgAlt: 'Man puzzled by confusing loan rankings on his phone',
     text: 'Products appear in editorial order or the order you choose. Nothing is labelled “best”.',
     tone: '#dcf3e7',
     ink: '#11865a',
-    detail: {
-      heading: 'You Decide What Comes First',
-      body: 'We never rank lenders as “best” or push a product up the list. Sort and filter by what matters to you: rate, fees, tenure or amount.',
-      points: [
-        'No paid “top pick” badges',
-        'Sort by rate, fee or tenure',
-        'Editorial order is clearly labelled',
-      ],
-      cta: { label: 'Browse all loans', to: '/loans' },
-    },
   },
   {
     icon: Eye,
     title: 'Honest gaps',
+    img: '/why/honest-gaps.jpg',
+    imgAlt: 'Two professionals shaking hands across a desk',
     text: 'If a provider has not supplied a detail, we show “Not supplied” instead of guessing.',
     tone: '#fde6d2',
     ink: '#c25a12',
-    detail: {
-      heading: 'Missing Details Stay Visible',
-      body: 'When a provider has not shared a figure, we say “Not supplied” rather than filling in a guess or showing zero, so you know exactly what to ask.',
-      points: [
-        '“Not supplied”, never zero',
-        'No assumed fees or rates',
-        'Ask the provider before you commit',
-      ],
-      cta: { label: 'Compare products', to: '/compare' },
-    },
   },
   {
     icon: Wallet,
     title: 'Free to compare',
+    img: '/why/free-compare.jpg',
+    imgAlt: 'Balance scale on financial charts',
     text: 'Browse categories, use the calculators and compare products at no cost.',
     tone: '#fbf0c4',
     ink: '#9a6a00',
-    detail: {
-      heading: 'Free for You, Every Step',
-      body: 'Browsing categories, using our EMI and eligibility calculators and comparing products costs you nothing, with no sign-up needed.',
-      points: [
-        'No charge to compare or calculate',
-        'No sign-up to browse',
-        'No obligation to apply',
-      ],
-      cta: { label: 'Try the calculators', to: '/calculators' },
-    },
   },
   {
     icon: Send,
     title: 'One enquiry, your choice',
+    img: '/why/one-enquiry.jpg',
+    imgAlt: 'Man thinking about which provider to choose',
     text: 'Send a single enquiry to the provider you pick. They decide on eligibility and final terms.',
     tone: '#e7defc',
     ink: '#6a3fd8',
-    detail: {
-      heading: 'One Enquiry, Only Where You Choose',
-      body: 'Pick the provider you like and send one enquiry. Your details go only to them, and they confirm your eligibility and final terms.',
-      points: [
-        'Your enquiry goes to one provider',
-        'No spam calls from many lenders',
-        'The provider confirms final terms',
-      ],
-      cta: { label: 'Check eligibility', to: '/check-eligibility' },
-    },
   },
   {
     icon: Lock,
     title: 'Your data, your consent',
+    img: '/why/data-consent.jpg',
+    imgAlt: 'Team reviewing financial documents with a calculator',
     text: 'Your details are encrypted and shared with a provider only when you choose to enquire.',
     tone: '#fbdde4',
     ink: '#c2335a',
-    detail: {
-      heading: 'Your Data Stays in Your Control',
-      body: 'Your personal details are encrypted and shared with a provider only after you consent. You can withdraw that consent at any time.',
-      points: [
-        'Encrypted personal details',
-        'Shared only with your consent',
-        'Withdraw consent whenever you like',
-      ],
-      cta: { label: 'Read our privacy policy', to: '/privacy-policy' },
-    },
   },
 ];
 
 export function HomeWhy() {
-  const [sel, setSel] = useState<number | null>(null);
-  const r = sel === null ? null : REASONS[sel]!;
-  const d = r ? r.detail : OVERVIEW;
+  // the first card is selected by default, so the image panel is never empty
+  const [sel, setSel] = useState(0);
+  const r = REASONS[sel]!;
   return (
     <section className="bg-[#f3f6fb] py-16 sm:py-20" aria-labelledby="ht-why">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.4fr] lg:gap-14 lg:px-8">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="lg:sticky lg:top-8 lg:self-start">
           <span className="text-xs font-bold uppercase tracking-[.18em] text-[#1f5bff]">
             Why Fincaploan
           </span>
@@ -630,54 +567,17 @@ export function HomeWhy() {
           <h2 id="ht-why" className="sr-only">
             Why Fincaploan: Compare Loans and Insurance with Confidence
           </h2>
-          {/* keyed so the panel re-animates on every change */}
-          <div key={sel ?? 'overview'} className="wy-swap" aria-live="polite">
-            {r && (
-              <span
-                className="mt-4 grid size-14 place-items-center rounded-2xl"
-                style={{ background: r.tone, color: r.ink }}
-                aria-hidden
-              >
-                <r.icon className="size-7" />
-              </span>
-            )}
-            <p
-              className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-[#0a1633] sm:text-4xl"
-              aria-hidden={!r}
-            >
-              {d.heading}
-            </p>
-            <p className="mt-4 text-lg leading-relaxed text-[#4a5675]">{d.body}</p>
-            <ul className="mt-6 space-y-3">
-              {d.points.map((t) => (
-                <li key={t} className="flex items-center gap-3 font-semibold text-[#1d2a4d]">
-                  <span
-                    className="grid size-6 shrink-0 place-items-center rounded-full text-[#fff]"
-                    style={{ background: r ? r.ink : '#1fd39a' }}
-                  >
-                    <Check className="size-4" strokeWidth={3} aria-hidden />
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to={d.cta.to}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0a1633] px-7 py-3.5 font-bold text-[#fff] transition hover:-translate-y-0.5 hover:bg-[#1a2a55]"
-              >
-                {d.cta.label} <ArrowRight className="size-4" aria-hidden />
-              </Link>
-              {r && (
-                <button
-                  type="button"
-                  onClick={() => setSel(null)}
-                  className="text-sm font-semibold text-[#4a5675] underline-offset-4 hover:text-[#0a1633] hover:underline"
-                >
-                  Back to overview
-                </button>
-              )}
-            </div>
+          {/* keyed so the image re-animates on every change */}
+          <div
+            key={sel}
+            className="wy-swap relative mt-5 aspect-[0.8] w-full overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgb(10_22_51/.14)]"
+          >
+            <img
+              src={r.img}
+              alt={r.imgAlt}
+              loading="lazy"
+              className="absolute inset-0 size-full object-cover"
+            />
           </div>
         </div>
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -688,7 +588,7 @@ export function HomeWhy() {
                 <button
                   type="button"
                   aria-pressed={on}
-                  onClick={() => setSel(on ? null : i)}
+                  onClick={() => setSel(i)}
                   className={`group block h-full w-full rounded-3xl bg-[#fff] p-6 text-left transition hover:-translate-y-1 hover:shadow-[0_18px_40px_rgb(10_22_51/.1)] sm:p-7 ${
                     on
                       ? 'shadow-[0_18px_40px_rgb(10_22_51/.12)] ring-2'

@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Skeleton, Card } from '@/components/ui/primitives';
 import { cn } from '@/lib/utils';
@@ -8,29 +8,70 @@ export const Container = ({ className, children }: { className?: string; childre
   <div className={cn('mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8', className)}>{children}</div>
 );
 
-export function Breadcrumbs({ items }: { items: { name: string; to?: string }[] }) {
+/**
+ * Back button: goes to the previous page in this tab's history, or to the fallback link when the visitor
+ * landed here directly (e.g. from Google), so it never leaves the site.
+ */
+export function BackButton({
+  fallback = '/',
+  className,
+}: {
+  fallback?: string;
+  className?: string;
+}) {
+  const navigate = useNavigate();
+  const back = () => {
+    const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+    if (idx > 0) navigate(-1);
+    else navigate(fallback);
+  };
   return (
-    <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted">
-      <ol className="flex flex-wrap items-center gap-1">
-        {items.map((b, i) => (
-          <li key={`${b.name}-${i}`} className="flex items-center gap-1">
-            {b.to && i < items.length - 1 ? (
-              <Link to={b.to} className="u-link hover:text-brand">
-                {b.name}
-              </Link>
-            ) : (
-              <span
-                aria-current={i === items.length - 1 ? 'page' : undefined}
-                className={i === items.length - 1 ? 'text-navy' : ''}
-              >
-                {b.name}
-              </span>
-            )}
-            {i < items.length - 1 && <ChevronRight className="size-3.5" aria-hidden />}
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <button
+      type="button"
+      onClick={back}
+      aria-label="Go back"
+      title="Go back"
+      className={cn(
+        'inline-flex shrink-0 items-center text-ink transition hover:-translate-x-1 hover:text-brand',
+        className,
+      )}
+    >
+      <ArrowLeft className="size-6" strokeWidth={2.25} aria-hidden />
+    </button>
+  );
+}
+
+export function Breadcrumbs({ items }: { items: { name: string; to?: string }[] }) {
+  const parent =
+    [...items]
+      .slice(0, -1)
+      .reverse()
+      .find((b) => b.to)?.to ?? '/';
+  return (
+    <div className="mb-4 flex flex-col items-start gap-3">
+      <BackButton fallback={parent} />
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
+        <ol className="flex flex-wrap items-center gap-1">
+          {items.map((b, i) => (
+            <li key={`${b.name}-${i}`} className="flex items-center gap-1">
+              {b.to && i < items.length - 1 ? (
+                <Link to={b.to} className="u-link hover:text-brand">
+                  {b.name}
+                </Link>
+              ) : (
+                <span
+                  aria-current={i === items.length - 1 ? 'page' : undefined}
+                  className={i === items.length - 1 ? 'text-navy' : ''}
+                >
+                  {b.name}
+                </span>
+              )}
+              {i < items.length - 1 && <ChevronRight className="size-3.5" aria-hidden />}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
   );
 }
 

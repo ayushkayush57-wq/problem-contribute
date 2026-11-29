@@ -34,7 +34,7 @@ export function PublicLayout() {
     if (feature?.event && !off) track(feature.event, { feature: feature.key });
   }, [feature?.event, feature?.key, off, pathname]);
   return (
-    <div className="flex min-h-screen flex-col bg-surface">
+    <div className={`flex min-h-screen flex-col ${pathname === '/' || pathname.startsWith('/explore/') ? 'bg-[#fff]' : 'bg-surface'}`}>
       <SiteHeader />
       <main id="main" className="min-h-[100svh] flex-1 pb-20" tabIndex={-1}>
         {off ? (
