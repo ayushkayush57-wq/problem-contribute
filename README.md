@@ -13,13 +13,12 @@ pnpm prisma migrate deploy
 pnpm seed:dev                   # placeholder consent texts + categories (dev only)
 ADMIN_EMAIL=you@example.com ADMIN_NAME="You" ADMIN_PASSWORD='long-unique-password' pnpm create-admin
 pnpm seed:dev-quotes            # sample quote insurers and plans (dev only)
-pnpm seed:showcase              # 50 fully populated showcase products (25 loans + 25 insurance, fictional providers)
-pnpm seed:showcase-logos        # monogram logos for the showcase providers
-pnpm chatbot:reindex            # build the chatbot knowledge index (also rebuilds itself on start-up)
-# set PUBLIC_INCLUDE_SAMPLES=true in .env to show the showcase products on the site and in the chatbot (local only)
 pnpm start:dev                  # http://localhost:3000/api/v1/health/live ; Swagger at /api/docs when SWAGGER_ENABLED=true
 WORKER_ENABLED=true pnpm start:dev   # or run `pnpm build && pnpm start:worker` for background jobs
 ```
+
+### Showcase catalogue (automatic in development)
+`pnpm start:dev` first runs `scripts/dev-bootstrap.ts`, which reads `.env` itself, applies pending migrations and, when they are missing, seeds the 50 showcase products (25 loans + 25 insurance across all 20 categories, fictional providers, every field filled) and their provider logos. With `NODE_ENV=development`, `PUBLIC_INCLUDE_SAMPLES` defaults to true, so the products appear on the site and in the chatbot right after `git pull`. Production always hides them. Manual commands: `pnpm seed:showcase [-- --refresh]`, `pnpm seed:showcase-logos`, `pnpm chatbot:reindex`; skip the bootstrap with `DEV_BOOTSTRAP=false`.
 
 ## Web frontend
 `web/` holds the React app (public site, customer account, partner portal, admin). Run it with `cd web && pnpm install --ignore-workspace && API_PROXY=http://localhost:3000 pnpm dev`. Docs: `docs/frontend-*.md`, deployment in `docs/frontend-deployment.md`.

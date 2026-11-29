@@ -15,7 +15,9 @@
  * Usage: pnpm seed:showcase-logos
  */
 import 'reflect-metadata';
+import '../src/load-dev-env';
 import { createHash } from 'node:crypto';
+import { INestApplicationContext } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/infrastructure/database/prisma.service';
@@ -82,11 +84,11 @@ export function monogramSvg(name: string, colour: [string, string]): string {
 `;
 }
 
-async function main(): Promise<void> {
+/** Generates the logos using an existing Nest context (left open). Returns a one-line summary. */
+export async function seedShowcaseLogos(app: INestApplicationContext): Promise<string> {
   if (process.env.NODE_ENV === 'production')
     throw new Error('seed-showcase-logos must not run in production');
-  const app = await NestFactory.createApplicationContext(AppModule, { logger: ['error'] });
-  try {
+  {
     const prisma = app.get(PrismaService);
     const storage = app.get<StoragePort>(STORAGE_PORT);
     const admin = await prisma.user.findFirst({
@@ -157,10 +159,17 @@ async function main(): Promise<void> {
       }
       created++;
     }
-    console.log(
+    return (
       `showcase logos: ${created} generated/updated, ${unchanged} unchanged, ${keptReal} real logos kept ` +
-        `(${partners.length} providers, ${showcase.length} showcase)`,
+      `(${partners.length} providers, ${showcase.length} showcase)`
     );
+  }
+}
+
+async function main(): Promise<void> {
+  const app = await NestFactory.createApplicationContext(AppModule, { logger: ['error'] });
+  try {
+    console.log(await seedShowcaseLogos(app));
   } finally {
     await app.close();
   }

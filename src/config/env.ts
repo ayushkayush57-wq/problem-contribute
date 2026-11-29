@@ -25,8 +25,9 @@ export const envSchema = z.object({
   DEV_STAFF_PASSWORD_ONLY: bool.default(false),
   /**
    * LOCAL DEVELOPMENT AND E2E ONLY: let `is_sample` products (invented "[DEV SAMPLE]" figures) appear on public
-   * pages, search, sitemap and the chatbot. Off by default so invented loan/insurance figures can never be indexed.
-   * Refused at boot in production.
+   * pages, search, sitemap and the chatbot. Defaults to true only when NODE_ENV=development (see validateEnv), so the
+   * seeded showcase catalogue shows after a fresh clone; off in test and production so invented loan/insurance
+   * figures can never be indexed. Refused at boot in production.
    */
   PUBLIC_INCLUDE_SAMPLES: bool.default(false),
   /** Brand name used in consent wording shown to visitors (apply/quote gate). Changing it changes the stored text: bump the consent version. */
@@ -213,14 +214,18 @@ export type Env = z.infer<typeof envSchema>;
 
 export function validateEnv(input: Record<string, unknown>): Env {
   // In production an unset messaging provider means "channel disabled", never "simulator".
-  const raw =
+  const raw: Record<string, unknown> =
     input.NODE_ENV === 'production'
       ? {
           ...input,
           WHATSAPP_PROVIDER: input.WHATSAPP_PROVIDER ?? 'none',
           PUSH_PROVIDER: input.PUSH_PROVIDER ?? 'none',
         }
-      : input;
+      : { ...input };
+  // Local development shows the seeded showcase catalogue by default (it is all `is_sample`); test and production
+  // keep samples hidden unless set explicitly, and production refuses an explicit true below.
+  if (raw.PUBLIC_INCLUDE_SAMPLES === undefined && (raw.NODE_ENV ?? 'development') === 'development')
+    raw.PUBLIC_INCLUDE_SAMPLES = 'true';
   const parsed = envSchema.safeParse(raw);
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');

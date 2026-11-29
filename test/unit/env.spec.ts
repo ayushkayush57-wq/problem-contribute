@@ -14,6 +14,16 @@ describe('validateEnv', () => {
     );
   });
 
+  it('shows sample products by default only in development', () => {
+    expect(validateEnv({ ...base }).PUBLIC_INCLUDE_SAMPLES).toBe(true);
+    expect(validateEnv({ ...base, NODE_ENV: 'development' }).PUBLIC_INCLUDE_SAMPLES).toBe(true);
+    expect(validateEnv({ ...base, NODE_ENV: 'test' }).PUBLIC_INCLUDE_SAMPLES).toBe(false);
+    expect(
+      validateEnv({ ...base, NODE_ENV: 'development', PUBLIC_INCLUDE_SAMPLES: 'false' })
+        .PUBLIC_INCLUDE_SAMPLES,
+    ).toBe(false);
+  });
+
   it('applies defaults', () => {
     const env = validateEnv(base);
     expect(env.PORT).toBe(3000);

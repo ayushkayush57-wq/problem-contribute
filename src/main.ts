@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import './load-dev-env';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { APP_ENV } from './config/config.module';
