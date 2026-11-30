@@ -253,7 +253,7 @@ export class RatesService implements OnModuleInit {
           select: { key: true, name: true },
         });
         title = `Lower rates for ${cat?.name ?? 'your watched category'}`;
-        link = cat ? `/rates/${cat.key}` : '/rates';
+        link = cat ? `/loans/${cat.key}` : '/loans';
       }
       const pct = (b: number) => `${(b / 100).toFixed(2)}%`;
       await this.prisma.$transaction([

@@ -1,4 +1,4 @@
-import { BookA, Building, Calculator, FileText, GitCompareArrows, HelpCircle, Home, Info, Landmark, LineChart, Mail, ShieldCheck, TrendingDown, UserRound, type LucideIcon } from 'lucide-react';
+import { BookA, Building, Calculator, FileText, GitCompareArrows, HelpCircle, Home, Info, Landmark, Mail, ShieldCheck, TrendingDown, UserRound, type LucideIcon } from 'lucide-react';
 import { categoriesOf, categoryPath, type CategoryInfo } from '@/features/public/categories';
 import { translate } from '@/lib/i18n/core';
 import type { MessageKey } from '@/lib/i18n/locales/en';
@@ -39,7 +39,6 @@ const NAV_BASE = (categories: readonly CategoryInfo[], t: T): NavMenu[] => [
   { id: 'compare', label: t('nav.compare'), to: '/compare', intro: t('nav.compareIntro'), links: [
     { label: t('nav.compareProducts'), to: '/compare', blurb: 'Add products with the Compare button on any listing.', icon: GitCompareArrows },
     { label: t('nav.lenders'), to: '/lenders', blurb: 'Lender profiles, rates and contact details.', icon: Building },
-    { label: t('nav.rates'), to: '/rates', blurb: 'Advertised rate ranges by lender, with history.', icon: LineChart },
     { label: t('nav.browseAll'), to: '/products', icon: Home },
   ] },
   { id: 'learn', label: t('nav.learn'), to: '/learn', intro: t('nav.learnIntro'), links: [

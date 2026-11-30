@@ -6,7 +6,7 @@ import { publicRoutes as complaintRoutes } from '../complaints/routes';
 const lazyPage = (load: () => Promise<{ default: React.ComponentType }>) => ({
   lazy: () => load().then((m) => ({ Component: m.default })),
 });
-const staticPage = (slug: 'about' | 'privacy-policy' | 'terms' | 'contact'): RouteObject => ({
+const staticPage = (slug: 'about' | 'privacy-policy' | 'terms'): RouteObject => ({
   path: slug,
   lazy: () =>
     import('./pages/StaticPage').then((m) => ({ Component: () => <m.default slug={slug} /> })),
@@ -35,7 +35,7 @@ export const routes: RouteObject[] = [
   staticPage('about'),
   staticPage('privacy-policy'),
   staticPage('terms'),
-  staticPage('contact'),
+  { path: 'contact', ...lazyPage(() => import('./pages/Contact')) },
   ...discoveryRoutes,
   ...complaintRoutes,
   // Unowned paths: redirect table, then CMS page at /<slug>, else a branded not-found state.

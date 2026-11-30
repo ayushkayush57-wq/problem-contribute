@@ -1,0 +1,26 @@
+/* Product list pages (/loans/*, /insurance/*, /products): always the site's light theme, whatever the OS colour scheme,
+   so they match the homepage and category pages. Values mirror :root in styles/index.css. */
+.pl-light { --surface: #ffffff; --surface-alt: #f6f8fd; --surface-blue: #eef3ff; --surface-green: #e9faf3; --surface-gold: #fff6e0;
+  --text: #25304d; --text-muted: #566280; --border: #e1e7f3; --brand-navy: #0a1633; --brand-blue: #2250f4; --brand-blue-deep: #1636a8;
+  --shadow-card: 0 1px 2px rgb(10 22 51 / .05), 0 6px 24px rgb(10 22 51 / .06); --shadow-pop: 0 18px 50px rgb(10 22 51 / .16);
+  background: #fff; color: var(--text); color-scheme: light; }
+
+/* breadcrumb and back arrow sit on the dark banner */
+.pl-banner .pl-crumbs, .pl-banner .pl-crumbs nav, .pl-banner .pl-crumbs a, .pl-banner .pl-crumbs button { color: rgb(255 255 255 / .75); }
+.pl-banner .pl-crumbs a:hover, .pl-banner .pl-crumbs button:hover { color: #fff; }
+.pl-banner .pl-crumbs [aria-current='page'] { color: #fff; font-weight: 600; }
+.pl-pills { scrollbar-width: none; flex-wrap: wrap; } .pl-pills::-webkit-scrollbar { display: none; }
+@media (max-width: 639px) { .pl-pills { flex-wrap: nowrap; } }
+
+/* Tailwind colour tokens resolve var(--text) etc. where they are declared (:root), so re-point them here too,
+   otherwise text-ink / text-muted / bg-surface keep the dark-mode values inside .pl-light. */
+.pl-light { --color-brand: var(--brand-blue); --color-brand-deep: var(--brand-blue-deep); --color-navy: var(--brand-navy);
+  --color-surface: var(--surface); --color-surface-alt: var(--surface-alt); --color-surface-blue: var(--surface-blue);
+  --color-surface-green: var(--surface-green); --color-surface-gold: var(--surface-gold);
+  --color-ink: var(--text); --color-muted: var(--text-muted); --color-line: var(--border);
+  --success: #067647; --warning: #a24100; --danger: #b42318;
+  --color-success: var(--success); --color-warning: var(--warning); --color-danger: var(--danger); }
+
+/* login page: soft light backdrop and a navy panel */
+.lg-page { background: radial-gradient(45% 70% at 100% 0%, rgb(31 91 255 / .08), transparent 70%), radial-gradient(40% 60% at 0% 100%, rgb(95 211 255 / .1), transparent 70%), #f5f8ff; }
+.lg-panel { background: linear-gradient(150deg, #060c2b 0%, #0c1c5c 50%, #1f4fc9 100%); }

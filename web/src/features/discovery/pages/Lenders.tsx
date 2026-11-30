@@ -69,7 +69,7 @@ export function LenderDetail() {
               <caption className="sr-only">Advertised interest rate range by category</caption>
               <thead className="bg-surface-blue text-xs text-muted"><tr><th scope="col" className="p-3">Category</th><th scope="col" className="p-3">Advertised rate range</th><th scope="col" className="p-3">Products</th><th scope="col" className="p-3">Updated on</th></tr></thead>
               <tbody>{l.rates.map((r) => (
-                <tr key={r.category.key} className="border-t border-line"><th scope="row" className="p-3 font-semibold"><Link className="u-link text-brand" to={`/rates/${r.category.key}`}>{r.category.name}</Link></th><td className="p-3">{rateRange(r.minRateBps, r.maxRateBps)}</td><td className="p-3">{r.productCount}</td><td className="p-3">{r.updatedOn ? new Date(r.updatedOn).toLocaleDateString('en-IN') : '—'}</td></tr>
+                <tr key={r.category.key} className="border-t border-line"><th scope="row" className="p-3 font-semibold"><Link className="u-link text-brand" to={`/loans/${r.category.key}`}>{r.category.name}</Link></th><td className="p-3">{rateRange(r.minRateBps, r.maxRateBps)}</td><td className="p-3">{r.productCount}</td><td className="p-3">{r.updatedOn ? new Date(r.updatedOn).toLocaleDateString('en-IN') : '—'}</td></tr>
               ))}</tbody>
             </table>
           </div>)}

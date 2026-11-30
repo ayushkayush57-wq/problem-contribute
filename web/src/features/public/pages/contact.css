@@ -1,0 +1,10 @@
+/* Contact page: soft light-blue hero, navy form card (after the reference, in the site's own colours). */
+.ct-page { background: #fff; }
+.ct-hero { background: radial-gradient(45% 80% at 100% 0%, rgb(31 91 255 / .1), transparent 70%), radial-gradient(40% 70% at 0% 100%, rgb(95 211 255 / .12), transparent 70%), linear-gradient(180deg, #f5f8ff 0%, #fff 100%); }
+.ct-form { background: radial-gradient(60% 50% at 100% 100%, rgb(122 90 255 / .35), transparent 60%), linear-gradient(160deg, #0a1440 0%, #101e56 55%, #1b2a78 100%); box-shadow: 0 24px 60px rgb(10 22 51 / .25); }
+.ct-input { display: block; width: 100%; min-height: 3rem; border-radius: .75rem; border: 1px solid rgb(255 255 255 / .14); background: rgb(255 255 255 / .1); padding: 0 1rem; color: #fff; outline: none; transition: border-color .2s, background .2s, box-shadow .2s; }
+.ct-input::placeholder { color: rgb(255 255 255 / .45); }
+.ct-input:focus, .ct-input:focus-within { border-color: #5fd3ff; background: rgb(255 255 255 / .14); box-shadow: 0 0 0 3px rgb(95 211 255 / .25); }
+.ct-input option { color: #0a1633; }
+.ct-input.ct-row { display: flex; align-items: stretch; padding: 0; overflow: hidden; }
+textarea.ct-input { padding-top: .75rem; padding-bottom: .75rem; }

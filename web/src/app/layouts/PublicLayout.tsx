@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { captureAttribution } from '@/features/public/attribution';
 import { CompareTray } from '@/components/public/CompareTray';
@@ -8,9 +8,13 @@ import { SiteFooter } from '@/components/public/SiteFooter';
 import { SiteHeader } from '@/components/public/SiteHeader';
 import { ChatLauncher } from '@/features/chatbot/ChatLauncher';
 import { featureFor } from '@/features/public/features';
+import { pinLight } from '@/lib/theme';
 import { get } from '@/lib/api/client';
 import { track } from '@/lib/analytics';
 import '@/features/public/public.css';
+
+/** Pages designed light-only: they keep a white page background even in OS dark mode. */
+const LIGHT_PAGES = /^\/($|(explore|loans|insurance|products|category|contact|calculators|login)(\/|$))/;
 
 export function PublicLayout() {
   const { pathname, search } = useLocation();
@@ -20,6 +24,12 @@ export function PublicLayout() {
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [pathname]);
+  // Light-only pages ignore the device's dark mode; leaving them restores the visitor's theme.
+  const lightOnly = LIGHT_PAGES.test(pathname);
+  useLayoutEffect(() => {
+    pinLight(lightOnly);
+    return () => pinLight(false);
+  }, [lightOnly]);
   // Admin can switch a feature off; a failed lookup never hides anything (the default is "on").
   const flags = useQuery({
     queryKey: ['config', 'features'],
@@ -34,7 +44,7 @@ export function PublicLayout() {
     if (feature?.event && !off) track(feature.event, { feature: feature.key });
   }, [feature?.event, feature?.key, off, pathname]);
   return (
-    <div className={`flex min-h-screen flex-col ${pathname === '/' || pathname.startsWith('/explore/') ? 'bg-[#fff]' : 'bg-surface'}`}>
+    <div className={`flex min-h-screen flex-col ${lightOnly ? 'bg-[#fff]' : 'bg-surface'}`}>
       <SiteHeader />
       <main id="main" className="min-h-[100svh] flex-1 pb-20" tabIndex={-1}>
         {off ? (

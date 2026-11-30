@@ -36,7 +36,7 @@ export function CityPage() {
       <EditorialBlock e={d.editorial} />
       <Faqs faqs={d.faqs} />
       <CalcLinks category={d.category.key} />
-      <p className="mt-6 text-sm"><Link className="u-link text-brand" to="/rates">See rate trends</Link> · <Link className="u-link text-brand" to="/lenders">All lenders</Link></p>
+      <p className="mt-6 text-sm"><Link className="u-link text-brand" to="/lenders">All lenders</Link></p>
       <div className="mt-6"><Notice>{d.notice}</Notice></div>
     </Container>
   );

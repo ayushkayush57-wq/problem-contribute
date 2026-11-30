@@ -11,6 +11,7 @@ import { useCalculation, useLimits, type AffordabilityResult, type BalanceTransf
 import { calcBySlug, defaultValues, type CalcDef, type FieldDef, type Values } from './defs';
 import { Money, NumberSlider, SelectInput } from './ui';
 import { GenericView } from './GenericView';
+import { CalcBanner } from './CalcBanner';
 import { Seo } from '@/features/public/components/Seo';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 import type { ViewResult } from './api';
@@ -198,12 +199,16 @@ function Inner({ def }: { def: CalcDef }) {
   ) : <NumberSlider key={f.key} field={f} value={values[f.key] ?? null} onChange={(v) => set(f.key, v)} />;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="pl-light">
       <Seo title={def.title} description={def.blurb} canonical={`/calculators/${def.slug}`}
         jsonLd={[{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: '/' }, { '@type': 'ListItem', position: 2, name: 'Calculators', item: '/calculators' }, { '@type': 'ListItem', position: 3, name: def.title, item: `/calculators/${def.slug}` }] }]} />
-      <nav aria-label="Breadcrumb" className="mb-3 text-xs text-muted no-print"><Link className="hover:underline" to="/calculators">{t('calc.breadcrumb')}</Link> / {def.title}</nav>
-      <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{def.title}</h1>
-      <p className="mt-2 max-w-2xl text-muted">{def.blurb}</p>
+      <CalcBanner
+        title={def.title}
+        blurb={def.blurb}
+        group={def.group}
+        crumbs={[{ name: 'Home', to: '/' }, { name: t('calc.breadcrumb'), to: '/calculators' }, { name: def.title }]}
+      />
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <p className="hidden text-xs text-muted print:block">{typeof window !== 'undefined' ? window.location.href : ''}</p>
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         <Card className="space-y-5 p-5 sm:p-7 no-print">
@@ -221,7 +226,7 @@ function Inner({ def }: { def: CalcDef }) {
           })}
           {formErrors.map(([k, m]) => <p key={k} role="alert" className="text-sm text-danger">{m}</p>)}
         </Card>
-        <Card className="p-5 sm:p-7 lg:sticky lg:top-24 lg:self-start" aria-live="polite" aria-busy={loading}>
+        <Card className="p-5 sm:p-7 lg:sticky lg:top-8 lg:self-start" aria-live="polite" aria-busy={loading}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold">{t('calc.result')}</h2>
             <div className="flex flex-wrap gap-2 no-print">
@@ -234,6 +239,7 @@ function Inner({ def }: { def: CalcDef }) {
             : data ? <div className={loading ? 'opacity-60 transition-opacity' : 'transition-opacity'}><ResultView slug={def.slug} data={data} /><LoansCta /></div>
             : <div className="space-y-3"><Skeleton className="h-16" /><Skeleton className="h-16" /><Skeleton className="h-40" /></div>}
         </Card>
+      </div>
       </div>
     </div>
   );

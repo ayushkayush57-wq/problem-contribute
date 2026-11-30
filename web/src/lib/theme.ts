@@ -19,9 +19,17 @@ const systemDark = () =>
 export const resolved = (c: ThemeChoice = read()): 'light' | 'dark' =>
   c === 'system' ? (systemDark() ? 'dark' : 'light') : c;
 
+/** Pages designed light-only (the marketing pages) pin the light theme while they are shown. */
+let pinnedLight = false;
+export function pinLight(on: boolean): void {
+  pinnedLight = on;
+  apply();
+}
+
 export function apply(c: ThemeChoice = read()): void {
-  document.documentElement.setAttribute('data-theme', resolved(c));
-  document.documentElement.style.colorScheme = resolved(c);
+  const t = pinnedLight ? 'light' : resolved(c);
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.style.colorScheme = t;
 }
 
 export function setTheme(c: ThemeChoice): void {

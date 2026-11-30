@@ -120,7 +120,6 @@ export function SiteFooter() {
               { label: 'EMI Calculator', to: '/calculators/emi' },
               { label: 'Check Eligibility', to: '/check-eligibility' },
               { label: t('nav.compareProducts'), to: '/compare' },
-              { label: t('nav.rates'), to: '/rates' },
               { label: t('nav.lenders'), to: '/lenders' },
               { label: t('nav.allCalculators'), to: '/calculators' },
             ])}

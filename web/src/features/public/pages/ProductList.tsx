@@ -21,7 +21,40 @@ import {
   INDICATIVE_NOTICE,
 } from '../components/ui';
 import { Link } from 'react-router-dom';
+import './product-list.css';
+import './home-mock.css';
 import type { Vertical } from '../types';
+
+/** Banner theme per vertical (matches the category landing pages). */
+const BANNER = {
+  LOAN: { bg: 'linear-gradient(120deg, #060c2b 0%, #0c1c5c 45%, #1f4fc9 100%)', accent: '#5fd3ff' },
+  INSURANCE: {
+    bg: 'linear-gradient(120deg, #1a0b3d 0%, #3a1d7a 45%, #6a3fd8 100%)',
+    accent: '#ffb8d2',
+  },
+};
+
+/** Banner image per category: the same artwork as its homepage tile. */
+const CAT_IMG: Record<
+  string,
+  { src: string; standing: boolean; cover?: boolean; blend?: boolean }
+> = {
+  personal_loan: { src: '/explore-img/pl-instant.png', standing: false },
+  home_loan: { src: '/explore-img/ln-home.png', standing: false },
+  car_loan: { src: '/explore-img/ln-car.png', standing: false },
+  business_loan: { src: '/explore-img/ln-business.png', standing: false },
+  education_loan: { src: '/explore-img/ln-education.png', standing: false },
+  gold_loan: { src: '/explore-img/ln-gold.png', standing: false },
+  loan_against_property: { src: '/explore-img/ln-lap.png', standing: false },
+  home_loan_balance_transfer: { src: '/explore-img/ln-transfer.png', standing: false },
+  loan_against_securities: { src: '/explore-img/ln-compare.png', standing: false },
+  two_wheeler_loan: { src: '/explore-img/in-bike.png', standing: false, cover: true },
+  health_insurance: { src: '/explore-img/in-health.png', standing: false },
+  term_insurance: { src: '/explore-img/in-term.png', standing: false },
+  car_insurance: { src: '/explore-img/in-car.png', standing: false },
+  two_wheeler_insurance: { src: '/explore-img/in-bike.png', standing: false, cover: true },
+  travel_insurance: { src: '/explore-img/in-travel.png', standing: false, blend: true },
+};
 
 export default function ProductList({ vertical }: { vertical?: Vertical }) {
   const { categoryKey, key } = useParams();
@@ -55,9 +88,15 @@ export default function ProductList({ vertical }: { vertical?: Vertical }) {
   const filtered = !!(values.q || values.city || values.amount);
   const showAmount = scopeVertical !== 'INSURANCE';
   const peers = scopeVertical ? categoriesOf(categories, scopeVertical) : [];
+  const theme = scopeVertical === 'INSURANCE' ? BANNER.INSURANCE : BANNER.LOAN;
+  const heroImg =
+    (category ? CAT_IMG[category] : undefined) ??
+    (scopeVertical === 'INSURANCE'
+      ? { src: '/explore-img/in-family.png', standing: false }
+      : { src: '/explore-img/banner-man.png', standing: true });
 
   return (
-    <>
+    <div className="pl-light">
       <Seo
         title={title}
         description={
@@ -75,43 +114,86 @@ export default function ProductList({ vertical }: { vertical?: Vertical }) {
         }
         robots={page > 1 || filtered ? 'noindex, follow' : 'index, follow'}
       />
-      <div className="hero-bg relative overflow-hidden border-b border-line">
-        <Container className="py-8 sm:py-12">
-          <Breadcrumbs
-            items={[
-              { name: 'Home', to: '/' },
-              ...(vertical || scopeVertical
-                ? [
-                    {
-                      name: scopeVertical === 'INSURANCE' ? 'Insurance' : 'Loans',
-                      to: scopeVertical === 'INSURANCE' ? '/insurance' : '/loans',
-                    },
-                  ]
-                : []),
-              { name: title },
-            ]}
-          />
-          <h1 className="pub-enter font-display text-3xl font-extrabold tracking-tight text-navy sm:text-5xl">
-            {title}
-          </h1>
-          {info?.blurb && <p className="mt-2 max-w-2xl text-muted">{info.blurb}</p>}
-          {peers.length > 1 && (
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Categories">
-              {peers.map((c) => (
-                <li key={c.key}>
-                  <Link
-                    to={categoryPath(c)}
-                    aria-current={c.key === category ? 'page' : undefined}
-                    className={`inline-flex h-11 items-center rounded-full border px-5 text-sm font-medium transition ${c.key === category ? 'border-brand bg-brand text-white glow-btn' : 'border-line bg-surface text-navy hover:border-brand hover:bg-surface-blue'}`}
-                  >
-                    {c.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+      <section
+        className="pl-banner relative isolate overflow-hidden text-white"
+        style={{ background: theme.bg }}
+      >
+        <span aria-hidden className="ex-grid absolute inset-0 -z-10" />
+        <span
+          aria-hidden
+          className="absolute -right-24 -top-24 -z-10 size-[26rem] rounded-full border border-white/10"
+        />
+        <span
+          aria-hidden
+          className="absolute -bottom-32 left-1/3 -z-10 size-[24rem] rounded-full opacity-30 blur-3xl"
+          style={{ background: theme.accent }}
+        />
+        <Container className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.4fr_0.6fr]">
+          <div className="py-7 lg:py-9">
+            <div className="pl-crumbs">
+              <Breadcrumbs
+                items={[
+                  { name: 'Home', to: '/' },
+                  ...(vertical || scopeVertical
+                    ? [
+                        {
+                          name: scopeVertical === 'INSURANCE' ? 'Insurance' : 'Loans',
+                          to: scopeVertical === 'INSURANCE' ? '/insurance' : '/loans',
+                        },
+                      ]
+                    : []),
+                  { name: title },
+                ]}
+              />
+            </div>
+            <h1 className="font-display text-3xl font-extrabold tracking-tight !text-white sm:text-4xl lg:text-[2.6rem]">
+              {title}
+            </h1>
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-white/80">
+              {info?.blurb ??
+                (scopeVertical === 'INSURANCE'
+                  ? 'Compare insurance plans from leading insurers, with details supplied by each provider.'
+                  : 'Compare loans from verified banks and NBFCs on rate, fees and tenure.')}
+            </p>
+            {peers.length > 1 && (
+              <ul className="pl-pills mt-5 flex gap-2 overflow-x-auto pb-1" aria-label="Categories">
+                {peers.map((c) => (
+                  <li key={c.key} className="shrink-0">
+                    <Link
+                      to={categoryPath(c)}
+                      aria-current={c.key === category ? 'page' : undefined}
+                      className={`inline-flex h-9 items-center whitespace-nowrap rounded-full px-4 text-sm font-semibold transition ${c.key === category ? 'bg-white text-[#0a1633] shadow-[0_6px_16px_rgb(0_0_0/.2)]' : 'bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20'}`}
+                    >
+                      {c.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div className="relative hidden h-full min-h-[240px] lg:block" aria-hidden>
+            <span
+              className="absolute left-1/2 top-1/2 size-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-2xl"
+              style={{ background: theme.accent }}
+            />
+            {heroImg.standing ? (
+              <img
+                src={heroImg.src}
+                alt=""
+                className="absolute bottom-0 left-1/2 h-[250px] w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-[0_18px_30px_rgb(2_8_30/.35)]"
+              />
+            ) : (
+              <span className="hc-c0 absolute left-1/2 top-1/2 grid size-[200px] -translate-x-1/2 -translate-y-1/2 rotate-3 place-items-center overflow-hidden rounded-[28px] shadow-[0_20px_44px_rgb(2_8_30/.4)] ring-4 ring-white/20">
+                <img
+                  src={heroImg.src}
+                  alt=""
+                  className={`size-full ${heroImg.cover ? 'object-cover' : 'object-contain'} ${heroImg.blend ? 'mix-blend-multiply' : ''}`}
+                />
+              </span>
+            )}
+          </div>
         </Container>
-      </div>
+      </section>
       {scopeVertical === 'INSURANCE' && <QuoteEntryStrip />}
       <Container className="py-8">
         <div className="grid grid-cols-1 gap-0 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start lg:gap-8">
@@ -252,7 +334,7 @@ export default function ProductList({ vertical }: { vertical?: Vertical }) {
           <Disclosure>{INDICATIVE_NOTICE}</Disclosure>
         </div>
       </Container>
-    </>
+    </div>
   );
 }
 

@@ -20,6 +20,13 @@ const OTP_TTL_MS = 5 * 60_000;
 const COOLDOWN_MS = 30_000;
 const MAX_PER_HOUR = 5;
 const MAX_ATTEMPTS = 5;
+/**
+ * Outside production, the OTP is this fixed value so testers can sign in without a real SMS. It is NEVER used
+ * when NODE_ENV=production, so a real deployment always issues a random one-time code. The rest of the flow
+ * (expiry, attempt cap, single-use, hashing) is identical either way.
+ */
+const DEV_OTP = '123456';
+const isProd = () => process.env.NODE_ENV === 'production';
 
 @Injectable()
 export class CustomerAuthService {
@@ -54,7 +61,7 @@ export class CustomerAuthService {
         'Too many codes requested. Try again later',
         HttpStatus.TOO_MANY_REQUESTS,
       );
-    const code = String(randomInt(100_000, 1_000_000));
+    const code = isProd() ? String(randomInt(100_000, 1_000_000)) : DEV_OTP;
     const ch = await this.prisma.otpChallenge.create({
       data: {
         phoneHash: phone.hash,

@@ -202,7 +202,7 @@ function RateCard({ k, label, tall = false }: { k: string; label: string; tall?:
   const max = rows.length ? Math.max(...rows.map((x) => x.maxRateBps ?? x.minRateBps!)) : null;
   return (
     <Link
-      to={`/rates/${k}`}
+      to={`/loans/${k}`}
       className={`ir-card group flex flex-col items-center justify-center rounded-[22px] bg-[#fff] px-6 py-8 text-center transition hover:-translate-y-1 ${tall ? 'lg:min-h-[270px]' : 'lg:min-h-[200px]'}`}
     >
       <span className="text-xs font-semibold uppercase tracking-[.16em] text-[#6b7694]">
@@ -280,10 +280,10 @@ function RatesStrip() {
             rate for each applicant based on their profile.
           </p>
           <Link
-            to="/rates"
+            to="/loans"
             className="inline-flex items-center gap-2 rounded-full bg-[#fff] px-6 py-3 text-sm font-bold text-[#0b1747] transition hover:-translate-y-0.5"
           >
-            View all rates <ArrowRight className="size-4" aria-hidden />
+            Compare all loans <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
       </div>

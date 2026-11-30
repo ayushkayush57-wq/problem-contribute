@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button';
 import { BadgeCheck, Lock, ShieldCheck, Smartphone } from 'lucide-react';
 import { TextField } from '@/components/ui/primitives';
 import { normalizeIndianMobile } from './lead/schema';
+import '@/features/public/pages/product-list.css';
+import '@/features/public/pages/home-mock.css';
 
 const RESEND_COOLDOWN = 30;
 
@@ -62,28 +64,31 @@ export default function CustomerLogin() {
   };
 
   return (
-    <div className="mx-auto grid min-h-[calc(100vh-8rem)] max-w-5xl grid-cols-1 overflow-hidden px-0 sm:px-4 sm:py-10 lg:grid-cols-2 lg:gap-0 lg:rounded-[28px] lg:border lg:border-line lg:p-0 lg:shadow-pop [&>*]:min-w-0">
+    <div className="lg-page pl-light flex min-h-[calc(100svh-70px)] items-center">
+    <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-12">
+    <div className="grid grid-cols-1 overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_rgb(10_22_51/.14)] ring-1 ring-[#e6ecf6] lg:grid-cols-2 [&>*]:min-w-0">
       <Helmet><title>Sign in · Fincaploan</title><meta name="robots" content="noindex,nofollow" /></Helmet>
-      <aside aria-hidden="true" className="bg-grad-hero relative hidden flex-col justify-between overflow-hidden p-10 lg:flex">
-        <span className="pointer-events-none absolute -bottom-24 -left-16 size-72 rounded-full bg-white/10 blur-3xl" />
-        <div className="relative">
-          <span className="grid size-14 place-items-center rounded-2xl bg-white/15 text-white"><Smartphone className="size-7" /></span>
-          <p className="mt-8 font-display text-4xl font-extrabold leading-tight text-white">Your loans, offers and credit, in one secure place.</p>
-        </div>
-        <ul className="relative space-y-3 text-sm text-white/90">
-          <li className="flex items-center gap-3"><ShieldCheck className="size-5 text-accent" />Passwordless one-time code sign in</li>
-          <li className="flex items-center gap-3"><Lock className="size-5 text-accent" />Bank-grade encryption of your data</li>
-          <li className="flex items-center gap-3"><BadgeCheck className="size-5 text-accent" />Never shared without your consent</li>
+      <aside aria-hidden="true" className="lg-panel relative isolate hidden min-h-[560px] flex-col overflow-hidden p-10 pb-0 text-white lg:flex">
+        <span className="ex-grid absolute inset-0 -z-10" />
+        <span className="absolute -right-24 -top-24 -z-10 size-[22rem] rounded-full border border-white/10" />
+        <span className="absolute -bottom-24 left-1/4 -z-10 size-72 rounded-full bg-[#5fd3ff] opacity-30 blur-3xl" />
+        <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[.16em] text-[#8fd8ff] ring-1 ring-white/15"><Smartphone className="size-4" />Secure sign in</span>
+        <p className="mt-6 font-display text-[2.1rem] font-extrabold leading-tight text-white">Your loans, offers and credit, in one secure place.</p>
+        <ul className="mt-6 space-y-3 text-sm text-white/90">
+          <li className="flex items-center gap-3"><ShieldCheck className="size-5 text-[#5fd3ff]" />Passwordless one-time code sign in</li>
+          <li className="flex items-center gap-3"><Lock className="size-5 text-[#5fd3ff]" />Bank-grade encryption of your data</li>
+          <li className="flex items-center gap-3"><BadgeCheck className="size-5 text-[#5fd3ff]" />Never shared without your consent</li>
         </ul>
+        <img src="/explore-img/banner-man.png" alt="" className="mx-auto mt-auto h-[230px] w-auto object-contain pt-6 drop-shadow-[0_18px_30px_rgb(2_8_30/.35)]" />
       </aside>
-      <section className="flex flex-col justify-center bg-surface p-6 sm:p-10">
-        <h1 className="font-display text-3xl font-extrabold">Sign in</h1>
-        <p className="mt-1 text-sm text-muted">We will text a one-time code to your mobile number. No password needed. We never ask for your card number or PAN.</p>
+      <section className="flex flex-col justify-center bg-white p-6 sm:p-10">
+        <h1 className="font-display text-3xl font-extrabold !text-[#0a1633] sm:text-4xl">Sign in</h1>
+        <p className="mt-2 text-[15px] leading-relaxed text-[#4a5675]">We will text a one-time code to your mobile number. No password needed. We never ask for your card number or PAN.</p>
         {phase === 'phone' ? (
           <form className="mt-6 space-y-4" noValidate onSubmit={(e) => { e.preventDefault(); void request(); }}>
             <TextField label="Mobile number" type="tel" inputMode="tel" autoComplete="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} hint="Indian mobile number, with or without +91" />
             {err && <p role="alert" className="text-sm text-danger">{err}</p>}
-            <Button type="submit" size="lg" className="glow-btn w-full rounded-full" loading={busy} disabled={resendIn > 0 && !!err}>{resendIn > 0 && err ? `Wait ${resendIn}s` : 'Send code'}</Button>
+            <Button type="submit" size="lg" className="w-full rounded-full !bg-[#1f5bff] hover:!bg-[#1a4fe0]" loading={busy} disabled={resendIn > 0 && !!err}>{resendIn > 0 && err ? `Wait ${resendIn}s` : 'Send code'}</Button>
           </form>
         ) : (
           <form className="mt-6 space-y-4" noValidate onSubmit={(e) => { e.preventDefault(); void verify(); }}>
@@ -91,13 +96,18 @@ export default function CustomerLogin() {
             <TextField label="6-digit code" className="h-14 text-center font-display text-2xl font-bold tracking-[0.5em]" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
             <TextField label="Your name (optional, for new accounts)" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
             {err && <p role="alert" className="text-sm text-danger">{err}</p>}
-            <Button type="submit" size="lg" className="glow-btn w-full rounded-full" loading={busy}>Verify and sign in</Button>
+            <Button type="submit" size="lg" className="w-full rounded-full !bg-[#1f5bff] hover:!bg-[#1a4fe0]" loading={busy}>Verify and sign in</Button>
             <div className="flex items-center justify-between text-sm">
               <button type="button" className="font-semibold text-brand underline underline-offset-2" onClick={() => { setPhase('phone'); setErr(''); }}>Change number</button>
               <button type="button" className="text-brand hover:underline disabled:text-muted disabled:no-underline" disabled={resendIn > 0 || busy} onClick={() => void request()}>{resendIn > 0 ? `Resend in ${resendIn}s` : 'Resend code'}</button>
             </div>
           </form>)}
+        <p className="mt-8 border-t border-[#e6ecf6] pt-5 text-xs leading-relaxed text-[#6b7694]">
+          By signing in you agree to our <a href="/terms" className="font-semibold text-[#1f5bff] hover:underline">Terms</a> and <a href="/privacy-policy" className="font-semibold text-[#1f5bff] hover:underline">Privacy Policy</a>.
+        </p>
       </section>
+    </div>
+    </div>
     </div>
   );
 }

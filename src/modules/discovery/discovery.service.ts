@@ -460,8 +460,8 @@ export class DiscoveryService {
     const byCategory = new Map<string, P[]>();
     for (const p of products)
       byCategory.set(p.category.key, [...(byCategory.get(p.category.key) ?? []), p]);
-    for (const [key, rows] of byCategory)
-      out.push({ loc: `/rates/${key}`, lastmod: newest(rows) ?? now });
+    // Rate tracker pages are hidden on the site (they redirect), so they are left out of the sitemap.
+    void byCategory;
     for (const c of (await this.cities()).data)
       if (c.indexable) out.push({ loc: `/loans/${c.category.key}/in/${c.slug}`, lastmod: now });
     // Comparison pages: bounded pairs of lenders per shared category.

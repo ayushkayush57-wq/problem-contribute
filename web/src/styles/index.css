@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+/* dark: utilities follow the site's own theme (data-theme on <html>), not the OS setting directly, so a page that pins
+   the light theme (or a visitor who chose light) never gets dark-only text colours. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /* Brand tokens (sampled from the supplied Fincaploan logo; refine in docs/ui-design-system.md). */
 :root {

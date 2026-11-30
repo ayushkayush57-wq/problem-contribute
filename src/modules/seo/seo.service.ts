@@ -10,7 +10,7 @@ import { DiscoveryService } from '../discovery/discovery.service';
 import { SettingsService } from '../settings/settings.service';
 import { CODES, duplicateFindings, findingsFor, Finding, PageFacts, parseHtml } from './seo.rules';
 
-const HUBS = ['/', '/loans', '/calculators', '/rates', '/lenders', '/glossary', '/learn'];
+const HUBS = ['/', '/loans', '/calculators', '/lenders', '/glossary', '/learn'];
 const UA = 'FincaploanSEO/1.0 (+site audit)';
 const FETCH_TIMEOUT_MS = 10_000;
 const MAX_HOPS = 5;
