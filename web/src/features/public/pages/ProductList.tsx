@@ -11,7 +11,7 @@ import { useUrlFilters } from '@/lib/api/hooks';
 import { listProducts, pk } from '../api';
 import { categoryByKey, categoriesOf, categoryPath, useCategories } from '../categories';
 import { buildProductQuery, LIST_DEFAULTS, PAGE_SIZE, SORT_OPTIONS } from '../filters';
-import { ProductCard } from '../components/ProductCard';
+import { ProductRow } from '../components/ProductCard';
 import { Seo } from '../components/Seo';
 import {
   Breadcrumbs,
@@ -312,10 +312,10 @@ export default function ProductList({ vertical }: { vertical?: Vertical }) {
                     {q.data.total} product{q.data.total === 1 ? '' : 's'}
                     {values.sort ? '' : ' · shown in editorial order, not a quality ranking'}
                   </p>
-                  <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+                  <ul className="flex flex-col gap-4">
                     {q.data.items.map((p, i) => (
                       <Reveal as="li" key={p.slug} index={i} className="min-w-0">
-                        <ProductCard product={p} />
+                        <ProductRow product={p} />
                       </Reveal>
                     ))}
                   </ul>

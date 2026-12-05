@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BadgeCheck,
@@ -375,109 +375,290 @@ export function HomeCalculators() {
   );
 }
 
-const STEPS: { icon: LucideIcon; title: string; text: string; to: string }[] = [
+const STEPS: {
+  icon: LucideIcon;
+  title: string;
+  text: string;
+  to: string;
+  img: string;
+  imgAlt: string;
+}[] = [
   {
     icon: Search,
     title: 'Discover',
     text: 'Browse loan and insurance categories, or search by product, and narrow down by city, amount or tenure.',
     to: '/loans',
+    img: '/explore-img/pl-instant.png',
+    imgAlt: 'Person browsing loan options on a phone',
   },
   {
     icon: GitCompareArrows,
     title: 'Compare',
     text: 'Put similar products side by side on interest rate, fees and tenure, using details the providers supply.',
     to: '/compare',
+    img: '/explore-img/ln-compare.png',
+    imgAlt: 'Two loan products compared side by side',
   },
   {
     icon: ClipboardList,
     title: 'Check Eligibility',
     text: 'Answer a few questions to see which lenders you may qualify with, before you apply anywhere.',
     to: '/check-eligibility',
+    img: '/explore-img/pl-eligibility.png',
+    imgAlt: 'Checklist for loan eligibility',
   },
   {
     icon: Send,
     title: 'Enquire',
     text: 'Send one enquiry to the provider you choose. They confirm eligibility, final terms and disbursal.',
     to: '/loans',
+    img: '/explore-img/pl-self.png',
+    imgAlt: 'Customer and lender finalising a loan enquiry',
   },
 ];
 
-/** Photos in /public/how (Unsplash License: free for commercial use, no attribution required). */
+/**
+ * "How it works": an auto-advancing vertical stepper. The active step is a filled card and its
+ * illustration shows on the right; it moves to the next step every 3s and loops. Clicking a step
+ * (or focusing/hovering the section) pauses the timer and jumps to that step.
+ */
 export function HomeHowItWorks() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % STEPS.length), 3000);
+    return () => clearInterval(id);
+  }, [paused]);
+
+  const current = STEPS[active]!;
+
   return (
-    <section className="bg-[#f3f6fb] py-16 sm:py-20" aria-labelledby="ht-how">
+    <section className="hw-dark py-16 sm:py-20" aria-labelledby="ht-how">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#0a1633] px-4 py-1.5 text-xs font-semibold uppercase tracking-[.22em] text-[#1d2a4d]">
-              <span className="size-2 rounded-full bg-[#1fd39a]" aria-hidden /> How it works
-            </span>
-            <h2
-              id="ht-how"
-              className="mt-5 text-3xl font-extrabold leading-tight !text-[#0a1633] sm:text-5xl"
-            >
-              From Search to Loan Enquiry in 4 Simple Steps
-            </h2>
-            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-[#4a5675]">
-              Fincaploan helps you find and compare loans and insurance from verified banks and
-              NBFCs, check your eligibility, and enquire with the provider you choose. Free to use,
-              with no obligation to apply.
-            </p>
-          </div>
-          <div className="hw-panel relative aspect-[2.1] w-full overflow-hidden rounded-2xl shadow-[0_18px_40px_rgb(10_22_51/.16)]">
-            <span className="hw-ring absolute -right-16 -top-20 size-72 rounded-full" aria-hidden />
-            <span className="hw-ring absolute -bottom-24 left-6 size-56 rounded-full" aria-hidden />
-            <img
-              src="/how/couple.png"
-              alt="Couple celebrating after finding the right loan on a laptop"
-              width={1345}
-              height={970}
-              loading="lazy"
-              decoding="async"
-              className="absolute bottom-0 left-1/2 h-[96%] w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-[0_16px_28px_rgb(2_8_30/.35)]"
-            />
-          </div>
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.22em] text-white/80">
+            <span className="size-2 rounded-full bg-[#1fd39a]" aria-hidden /> How it works
+          </span>
+          <h2
+            id="ht-how"
+            className="mt-5 text-[1.75rem] font-extrabold leading-tight !text-white sm:text-4xl lg:whitespace-nowrap lg:text-[2.5rem]"
+          >
+            From Search to Loan Enquiry in 4 Simple Steps
+          </h2>
+          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-white/70">
+            Find and compare loans and insurance from verified banks and NBFCs, check your
+            eligibility, and enquire with the provider you choose — free, with no obligation.
+          </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-12 lg:grid-cols-[0.55fr_2fr] lg:gap-10">
-          <img
-            src="/how/side.jpg"
-            alt="Couple comparing loan options on a phone"
-            width={640}
-            height={820}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-full w-full rounded-2xl object-cover shadow-[0_18px_40px_rgb(10_22_51/.12)] lg:block"
-          />
-          <ol className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-0">
-            {STEPS.map((s, i) => (
-              <li
-                key={s.title}
-                className="hw-step relative flex flex-col"
-                style={{ ['--i' as string]: i }}
-              >
-                <span className="grid size-14 place-items-center rounded-2xl bg-[#e3ecfd] text-[#1f5bff]">
-                  <s.icon className="size-7" strokeWidth={1.7} aria-hidden />
-                </span>
-                <h3 className="mt-4 text-xl font-extrabold !text-[#0a1633] sm:text-2xl lg:whitespace-nowrap lg:text-[1.35rem]">
-                  {s.title}
-                </h3>
-                {/* timeline: the fill flows from step 1 to step 4 in turn, lighting each marker as it arrives */}
-                <span className="hw-track relative my-6 block h-[3px] bg-[#dbe3f2]" aria-hidden>
-                  <span className="hw-fill absolute inset-y-0 left-0 bg-[#1f5bff]" />
-                  <span className="hw-dot absolute -top-[7px] left-0 size-[17px] rounded-full border-[3px] border-[#fff] bg-[#0a1633]" />
-                </span>
-                <p className="text-[15px] leading-relaxed text-[#4a5675]">{s.text}</p>
-                <Link
-                  to={s.to}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1f5bff] hover:underline"
-                >
-                  {s.title === 'Enquire' ? 'Start now' : s.title}{' '}
-                  <ArrowRight className="size-4" aria-hidden />
-                </Link>
-              </li>
-            ))}
+        <div
+          className="mt-10 grid grid-cols-1 items-center gap-8 lg:mt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+        >
+          {/* steps */}
+          <ol className="relative flex flex-col gap-3">
+            {STEPS.map((s, i) => {
+              const on = i === active;
+              return (
+                <li key={s.title} className="relative">
+                  {i < STEPS.length - 1 && (
+                    <span
+                      aria-hidden
+                      className="absolute left-[42px] top-[43px] bottom-[-55px] w-0.5 bg-white/20"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setActive(i)}
+                    aria-current={on ? 'step' : undefined}
+                    className={`hw-row flex w-full items-start gap-4 rounded-2xl p-4 text-left transition-colors duration-300 ${
+                      on ? 'hw-row-on' : 'hover:bg-white/5'
+                    }`}
+                  >
+                    <span
+                      className={`grid size-[54px] shrink-0 place-items-center rounded-xl transition-colors duration-300 ${
+                        on ? 'bg-white/20 text-white' : 'bg-white/10 text-white/70'
+                      }`}
+                    >
+                      <s.icon className="size-6" strokeWidth={1.8} aria-hidden />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span
+                        className={`text-xs font-bold uppercase tracking-[.18em] ${
+                          on ? 'text-white/80' : 'text-white/45'
+                        }`}
+                      >
+                        Step {i + 1}
+                      </span>
+                      <span
+                        className={`mt-0.5 block text-lg font-extrabold ${on ? 'text-white' : 'text-white/85'}`}
+                      >
+                        {s.title}
+                      </span>
+                      <span
+                        className={`mt-1 block text-[14.5px] leading-relaxed transition-all duration-300 ${
+                          on
+                            ? 'max-h-24 text-white/80 opacity-100'
+                            : 'max-h-0 overflow-hidden text-white/0 opacity-0 lg:text-white/55 lg:opacity-100 lg:max-h-none'
+                        }`}
+                      >
+                        {s.text}
+                      </span>
+                      {on && (
+                        <Link
+                          to={s.to}
+                          className="mt-2.5 inline-flex items-center gap-1.5 text-sm font-bold text-[#8fd3ff] hover:underline"
+                        >
+                          {s.title === 'Enquire' ? 'Start now' : s.title}
+                          <ArrowRight className="size-4" aria-hidden />
+                        </Link>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
           </ol>
+
+          {/* illustration, changes per step */}
+          <div className="hw-stage relative aspect-[4/3] w-full overflow-hidden rounded-[28px]">
+            <span className="hw-blob hw-blob-a absolute -right-10 -top-10 size-64 rounded-full" aria-hidden />
+            <span className="hw-blob hw-blob-b absolute -bottom-12 -left-6 size-56 rounded-full" aria-hidden />
+            {STEPS.map((s, i) => (
+              <img
+                key={s.title}
+                src={s.img}
+                alt={i === active ? s.imgAlt : ''}
+                aria-hidden={i !== active}
+                width={384}
+                height={384}
+                loading="lazy"
+                decoding="async"
+                className={`absolute left-1/2 top-1/2 h-[82%] w-auto max-w-[82%] -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_18px_34px_rgb(2_8_30/.35)] transition-all duration-500 ${
+                  i === active
+                    ? 'scale-100 opacity-100'
+                    : 'pointer-events-none scale-95 opacity-0'
+                }`}
+              />
+            ))}
+            {/* progress dots */}
+            <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
+              {STEPS.map((s, i) => (
+                <button
+                  key={s.title}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  aria-label={`Go to step ${i + 1}: ${s.title}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    i === active ? 'w-6 bg-[#1f5bff]' : 'w-2 bg-[#0a1633]/25 hover:bg-[#0a1633]/40'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+        <span className="sr-only" aria-live="polite">
+          Step {active + 1} of {STEPS.length}: {current.title}
+        </span>
+      </div>
+    </section>
+  );
+}
+
+const BETTER: { icon: LucideIcon; title: string; text: string; tone: string; ink: string }[] = [
+  {
+    icon: ShieldCheck,
+    title: 'Verified Providers',
+    text: 'Loans and insurance from banks and NBFCs, with details verified and dated.',
+    tone: '#e3ecfd',
+    ink: '#1f5bff',
+  },
+  {
+    icon: ListOrdered,
+    title: 'No Hidden Ranking',
+    text: 'Products appear in editorial order or the order you choose — nothing is labelled “best”.',
+    tone: '#dcf3e7',
+    ink: '#11865a',
+  },
+  {
+    icon: GitCompareArrows,
+    title: 'Compare in Seconds',
+    text: 'Put similar products side by side on interest rate, fees and tenure instantly.',
+    tone: '#e7defc',
+    ink: '#6a3fd8',
+  },
+  {
+    icon: ClipboardList,
+    title: 'Check Before You Apply',
+    text: 'See which lenders you may qualify with before you enquire anywhere.',
+    tone: '#fde6d2',
+    ink: '#c25a12',
+  },
+  {
+    icon: Wallet,
+    title: 'Free, No Obligation',
+    text: 'Always free to compare, with a single enquiry to the provider you choose.',
+    tone: '#fbdde4',
+    ink: '#c2335a',
+  },
+];
+
+/** "What makes Fincaploan better": a row of value propositions with two CTAs. */
+export function HomeBetter() {
+  return (
+    <section className="bg-[#f3f6fb] py-16 sm:py-20" aria-labelledby="ht-better">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2
+            id="ht-better"
+            className="text-3xl font-extrabold leading-tight !text-[#0a1633] sm:text-[2.6rem]"
+          >
+            What Makes Fincaploan Better
+          </h2>
+          <p className="mt-4 text-[17px] leading-relaxed text-[#4a5675]">
+            Not all comparison sites work the same way. With Fincaploan, you get:
+          </p>
+        </div>
+
+        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {BETTER.map((b) => (
+            <li
+              key={b.title}
+              className="flex flex-col items-center rounded-2xl border border-[#e3e9f4] bg-white px-6 py-8 text-center shadow-[0_1px_2px_rgb(10_22_51/.04)] transition hover:-translate-y-0.5 hover:border-[#c9d6f0] hover:shadow-[0_14px_30px_rgb(10_22_51/.1)]"
+            >
+              <span
+                className="grid size-16 place-items-center rounded-2xl"
+                style={{ background: b.tone, color: b.ink }}
+              >
+                <b.icon className="size-7" strokeWidth={1.7} aria-hidden />
+              </span>
+              <h3 className="mt-4 text-base font-extrabold leading-snug !text-[#0a1633]">
+                {b.title}
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-[#5a6788]">{b.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            to="/loans"
+            className="glow-btn inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#1f5bff] px-8 text-sm font-bold text-white shadow-[0_12px_28px_rgb(31_91_255/.4)] transition hover:brightness-110 active:scale-[.98]"
+          >
+            Browse Loans
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+          <Link
+            to="/compare"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full border-2 border-[#1f5bff] px-8 text-sm font-bold text-[#1f5bff] transition hover:bg-[#eef3ff] active:scale-[.98]"
+          >
+            Compare Products
+          </Link>
         </div>
       </div>
     </section>

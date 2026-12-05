@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { getLenders, getCategoryRates, dk, type LenderListItem } from '@/features/discovery/api';
 import { Reveal } from '@/components/public/Reveal';
 import { HomeMockTop } from './HomeMock';
-import { HomeCalculators, HomeFaq, HomeHowItWorks, HomeWhy } from './HomeTools';
+import { HomeBetter, HomeCalculators, HomeFaq, HomeHowItWorks, HomeWhy } from './HomeTools';
 import { getFaqs, listContent, pk } from '../api';
 import { ProviderLogo } from '../components/ProviderLogo';
 import { Seo } from '../components/Seo';
@@ -314,6 +314,7 @@ export default function Home() {
         <RatesStrip />
         <HomeCalculators />
         <HomeHowItWorks />
+        <HomeBetter />
 
         <HomeWhy />
 
