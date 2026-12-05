@@ -1,3 +1,5 @@
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference -- ts-node (setup scripts) does not load src/types on its own
+/// <reference path="../../types/nodemailer.d.ts" />
 import { Logger, ServiceUnavailableException } from '@nestjs/common';
 import { createTransport, type Transporter } from 'nodemailer';
 import type { Env } from '../../config/env';
