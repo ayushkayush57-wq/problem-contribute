@@ -4,10 +4,8 @@
 # written literally; deploy.sh substitutes __SITE_DOMAIN__.
 
 __SITE_DOMAIN__, www.__SITE_DOMAIN__ {
+	# both hostnames serve the site; no www redirect, which would break the site whenever the apex certificate is missing
 	encode zstd gzip
-
-	@www host www.__SITE_DOMAIN__
-	redir @www https://__SITE_DOMAIN__{uri} permanent
 
 	header {
 		Strict-Transport-Security "max-age=31536000"
