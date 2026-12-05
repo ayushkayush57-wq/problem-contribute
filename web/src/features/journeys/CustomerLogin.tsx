@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ApiError } from '@/lib/api/client';
+import { ApiError, get } from '@/lib/api/client';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { Button } from '@/components/ui/button';
 import { BadgeCheck, Lock, ShieldCheck, Smartphone } from 'lucide-react';
@@ -21,7 +22,7 @@ export function otpRequestMessage(e: unknown): { text: string; cooldown?: number
     if (m.includes('too many codes')) return { text: 'You have requested too many codes. Please try again in about an hour.' };
     return { text: 'Too many attempts from your network. Please wait a minute and try again.' };
   }
-  if (e.status === 400) return { text: 'Enter a valid 10-digit Indian mobile number.' };
+  if (e.status === 400) return { text: /email/i.test(e.message) ? e.message : 'Enter a valid 10-digit Indian mobile number.' };
   return { text: e.message };
 }
 
@@ -30,6 +31,11 @@ export default function CustomerLogin() {
   const nav = useNavigate(); const loc = useLocation();
   const from = (loc.state as { from?: string } | null)?.from;
   const [phase, setPhase] = useState<'phone' | 'code'>('phone');
+  // email channel only: 'main' = mobile + email (sign in / sign up), 'email' = email alone (forgot mobile / sign in with email)
+  const [mode, setMode] = useState<'main' | 'email'>('main');
+  const opts = useQuery({ queryKey: ['customer-auth-options'], queryFn: () => get<{ channel: 'sms' | 'email' }>('/customer/auth/options'), staleTime: 300_000, retry: 1 });
+  const emailChannel = opts.data?.channel === 'email';
+  const [email, setEmail] = useState(''); const [sentTo, setSentTo] = useState('');
   const [phone, setPhone] = useState(''); const [code, setCode] = useState(''); const [name, setName] = useState('');
   const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
   const [resendIn, setResendIn] = useState(0); const [expiresIn, setExpiresIn] = useState(0);
@@ -43,11 +49,16 @@ export default function CustomerLogin() {
   if (status === 'authenticated' && principal?.type === 'CUSTOMER') return <Navigate to={from ?? '/account'} replace />;
 
   const normalized = normalizeIndianMobile(phone.trim());
+  const emailOnly = emailChannel && mode === 'email';
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+  const identity = () => (emailOnly ? { email: email.trim() } : emailChannel ? { phone: phone.trim(), email: email.trim() } : { phone: phone.trim() });
   const request = async () => {
-    if (!normalized) { setErr('Enter a valid 10-digit Indian mobile number.'); return; }
+    if (!emailOnly && !normalized) { setErr('Enter a valid 10-digit Indian mobile number.'); return; }
+    if (emailChannel && !emailOk) { setErr('Enter a valid email address.'); return; }
     setBusy(true); setErr('');
     try {
-      const r = await customerOtpRequest(phone.trim());
+      const r = await customerOtpRequest(identity());
+      setSentTo(r.sentTo ?? phone.trim());
       setPhase('code'); setCode(''); setResendIn(RESEND_COOLDOWN); setExpiresIn(r.expiresInSeconds);
     } catch (e) { const m = otpRequestMessage(e); setErr(m.text); if (m.cooldown) { setResendIn(m.cooldown); } } finally { setBusy(false); }
   };
@@ -55,7 +66,7 @@ export default function CustomerLogin() {
     if (!/^\d{6}$/.test(code)) { setErr('Enter the 6-digit code.'); return; }
     if (name.trim() && (name.trim().length < 2 || name.trim().length > 100)) { setErr('Name must be 2 to 100 characters.'); return; }
     setBusy(true); setErr('');
-    try { await customerOtpVerify(phone.trim(), code, name.trim() || undefined); nav(from ?? '/account', { replace: true }); }
+    try { await customerOtpVerify(identity(), code, name.trim() || undefined); nav(from ?? '/account', { replace: true }); }
     catch (e) {
       setErr(!(e instanceof ApiError) ? 'Network error. Check your connection and try again.'
         : e.status === 401 ? (e.message.includes('unavailable') ? 'This account is unavailable. Contact support.' : 'Invalid or expired code. Check the code or request a new one.')
@@ -82,23 +93,36 @@ export default function CustomerLogin() {
         <img src="/explore-img/banner-man.png" alt="" className="mx-auto mt-auto h-[230px] w-auto object-contain pt-6 drop-shadow-[0_18px_30px_rgb(2_8_30/.35)]" />
       </aside>
       <section className="flex flex-col justify-center bg-white p-6 sm:p-10">
-        <h1 className="font-display text-3xl font-extrabold !text-[#0a1633] sm:text-4xl">Sign in</h1>
-        <p className="mt-2 text-[15px] leading-relaxed text-[#4a5675]">We will text a one-time code to your mobile number. No password needed. We never ask for your card number or PAN.</p>
+        <h1 className="font-display text-3xl font-extrabold !text-[#0a1633] sm:text-4xl">{emailOnly ? 'Sign in with email' : emailChannel ? 'Sign in or sign up' : 'Sign in'}</h1>
+        <p className="mt-2 text-[15px] leading-relaxed text-[#4a5675]">
+          {emailOnly
+            ? 'Enter the email on your account and we will email you a one-time code.'
+            : emailChannel
+              ? 'Enter your mobile number and email. We will email you a one-time code. New here? The same step creates your account.'
+              : 'We will text a one-time code to your mobile number. No password needed.'}{' '}
+          We never ask for your card number or PAN.
+        </p>
         {phase === 'phone' ? (
           <form className="mt-6 space-y-4" noValidate onSubmit={(e) => { e.preventDefault(); void request(); }}>
-            <TextField label="Mobile number" type="tel" inputMode="tel" autoComplete="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} hint="Indian mobile number, with or without +91" />
+            {!emailOnly && <TextField label="Mobile number" type="tel" inputMode="tel" autoComplete="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} hint="Indian mobile number, with or without +91" />}
+            {emailChannel && <TextField label="Email address" type="email" inputMode="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} hint={emailOnly ? undefined : 'Your code is sent here. Already registered? It goes to the email on your account.'} />}
             {err && <p role="alert" className="text-sm text-danger">{err}</p>}
             <Button type="submit" size="lg" className="w-full rounded-full !bg-[#1f5bff] hover:!bg-[#1a4fe0]" loading={busy} disabled={resendIn > 0 && !!err}>{resendIn > 0 && err ? `Wait ${resendIn}s` : 'Send code'}</Button>
+            {emailChannel && (
+              <button type="button" className="w-full text-center text-sm font-semibold text-[#1f5bff] hover:underline" onClick={() => { setMode(emailOnly ? 'main' : 'email'); setErr(''); }}>
+                {emailOnly ? 'Sign in or sign up with your mobile number' : 'Forgot your mobile number? Sign in with email'}
+              </button>
+            )}
           </form>
         ) : (
           <form className="mt-6 space-y-4" noValidate onSubmit={(e) => { e.preventDefault(); void verify(); }}>
-            <p className="text-sm" role="status">Code sent to <span className="font-semibold">{phone.trim()}</span>. {expiresIn > 0 ? `Expires in ${Math.floor(expiresIn / 60)}:${String(expiresIn % 60).padStart(2, '0')}.` : 'It has expired; request a new one.'}</p>
+            <p className="text-sm" role="status">{emailOnly ? 'If an account uses this email, a code was sent to' : 'Code sent to'} <span className="font-semibold">{sentTo}</span>. {expiresIn > 0 ? `Expires in ${Math.floor(expiresIn / 60)}:${String(expiresIn % 60).padStart(2, '0')}.` : 'It has expired; request a new one.'}</p>
             <TextField label="6-digit code" className="h-14 text-center font-display text-2xl font-bold tracking-[0.5em]" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
             <TextField label="Your name (optional, for new accounts)" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
             {err && <p role="alert" className="text-sm text-danger">{err}</p>}
             <Button type="submit" size="lg" className="w-full rounded-full !bg-[#1f5bff] hover:!bg-[#1a4fe0]" loading={busy}>Verify and sign in</Button>
             <div className="flex items-center justify-between text-sm">
-              <button type="button" className="font-semibold text-brand underline underline-offset-2" onClick={() => { setPhase('phone'); setErr(''); }}>Change number</button>
+              <button type="button" className="font-semibold text-brand underline underline-offset-2" onClick={() => { setPhase('phone'); setErr(''); }}>{emailChannel ? 'Change details' : 'Change number'}</button>
               <button type="button" className="text-brand hover:underline disabled:text-muted disabled:no-underline" disabled={resendIn > 0 || busy} onClick={() => void request()}>{resendIn > 0 ? `Resend in ${resendIn}s` : 'Resend code'}</button>
             </div>
           </form>)}

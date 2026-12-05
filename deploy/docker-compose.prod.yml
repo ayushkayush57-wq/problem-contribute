@@ -27,6 +27,11 @@ x-api-env: &apienv
   STORAGE_DIR: /app/.storage
   DEV_BOOTSTRAP: 'true'
 
+# Optional settings read straight from shared/.env (only the lines present there are passed, so an unset SMTP_* stays
+# unset): CUSTOMER_OTP_CHANNEL=email plus SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / SMTP_FROM turn on emailed
+# sign-in codes. Values under `environment` win over this file.
+x-env-file: &envfile [/opt/fincaploan/shared/.env]
+
 services:
   postgres:
     image: postgres:16-alpine
@@ -48,6 +53,7 @@ services:
   setup:
     build: { context: .., target: tools }
     image: fincaploan-tools:${RELEASE:-dev}
+    env_file: *envfile
     environment: *apienv
     user: root
     command:
@@ -67,6 +73,7 @@ services:
     build: { context: .., target: runtime }
     image: fincaploan-api:${RELEASE:-dev}
     restart: unless-stopped
+    env_file: *envfile
     environment: *apienv
     volumes: [storage:/app/.storage]
     depends_on: { setup: { condition: service_completed_successfully } }
@@ -77,6 +84,7 @@ services:
     restart: unless-stopped
     command: ['node', 'dist/worker.js']
     pull_policy: never
+    env_file: *envfile
     environment: *apienv
     volumes: [storage:/app/.storage]
     healthcheck: { disable: true }

@@ -51,8 +51,10 @@ const limit = (): number => Number(process.env.THROTTLE_LOGIN_PER_MINUTE ?? 10);
 const COOKIE = 'refresh_token';
 const PHONE = /^[+0-9][0-9 ()-]{7,17}$/;
 
+/** SMS channel: phone. Email channel: phone + email (sign-in / sign-up) or email alone (sign in with email). */
 class OtpRequestDto {
-  @Matches(PHONE) phone!: string;
+  @IsOptional() @Matches(PHONE) phone?: string;
+  @IsOptional() @IsEmail() @MaxLength(254) email?: string;
 }
 class OtpVerifyDto extends OtpRequestDto {
   @Matches(/^\d{6}$/) code!: string;
@@ -84,12 +86,24 @@ export class CustomerAuthController {
     private readonly prisma: PrismaService,
   ) {}
 
+  /** Tells the sign-in page whether codes are texted or emailed. */
+  @Public()
+  @Get('options')
+  options() {
+    return { data: { channel: this.svc.channel } };
+  }
+
   @Public()
   @Post('otp/request')
   @HttpCode(200)
   @Throttle({ default: { limit, ttl: 60_000 } })
   async request(@Body() dto: OtpRequestDto, @ClientInfo() ci: ClientCtx) {
-    return { data: { sent: true, ...(await this.svc.requestOtp(dto.phone, ci)) } };
+    return {
+      data: {
+        sent: true,
+        ...(await this.svc.requestOtp({ phone: dto.phone, email: dto.email }, ci)),
+      },
+    };
   }
 
   @Public()
@@ -102,7 +116,12 @@ export class CustomerAuthController {
     @Res({ passthrough: true }) res: Response,
   ) {
     this.svc.assertName(dto.name);
-    const { tokens, customer } = await this.svc.verifyOtp(dto.phone, dto.code, dto.name, ci);
+    const { tokens, customer } = await this.svc.verifyOtp(
+      { phone: dto.phone, email: dto.email },
+      dto.code,
+      dto.name,
+      ci,
+    );
     if (dto.referralCode && customer.isNew) {
       const row = await this.prisma.customer.findUnique({
         where: { publicId: customer.publicId },

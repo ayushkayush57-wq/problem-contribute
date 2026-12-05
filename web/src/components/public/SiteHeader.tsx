@@ -52,6 +52,16 @@ const NAV_TONES = [
   'linear-gradient(135deg,#fb923c,#ea580c)',
 ];
 
+/** Menus with few links get a narrower, single-column panel so the dropdown has no empty area. */
+const panelWidth = (n: number) =>
+  n <= 4
+    ? 'max-w-[760px] lg:grid-cols-[1fr_280px]'
+    : n <= 8
+      ? 'max-w-5xl lg:grid-cols-[1fr_280px]'
+      : 'max-w-6xl lg:grid-cols-[1fr_300px]';
+/** Few rows of links: the feature card shrinks (shorter image, clamped text) to match the list height. */
+const shortMenu = (n: number) => Math.ceil(n / (n > 4 ? 2 : 1)) <= 3;
+
 export function SiteHeader() {
   const loc = useLocation();
   const { categories, insuranceEnabled } = useCategories();
@@ -96,7 +106,7 @@ export function SiteHeader() {
   return (
     <header
       ref={bar}
-      className={`glass relative z-40 border-x-0 border-t-0 shadow-[0_1px_0_rgb(10_22_51/.03),0_8px_24px_rgb(10_22_51/.04)] hm-nav`}
+      className={`glass sticky top-0 z-40 border-x-0 border-t-0 shadow-[0_1px_0_rgb(10_22_51/.03),0_8px_24px_rgb(10_22_51/.04)] hm-nav`}
     >
       <a
         href="#main"
@@ -130,12 +140,16 @@ export function SiteHeader() {
               {open === m.id && (
                 <div
                   id={`mega-${m.id}`}
-                  className="absolute inset-x-0 top-[68px] px-4 pt-2 sm:px-6 lg:px-8"
+                  className="pointer-events-none absolute inset-x-0 top-[68px] px-4 pt-2 sm:px-6 lg:px-8"
                   onMouseEnter={() => enter(m.id)}
                   onMouseLeave={leave}
                 >
-                  <div className="pub-enter nv-panel mx-auto grid max-w-6xl grid-cols-1 gap-6 rounded-3xl border border-line bg-surface p-6 shadow-pop lg:grid-cols-[1fr_300px] lg:p-7">
-                    <ul className="grid grid-cols-1 content-start gap-1 sm:grid-cols-2">
+                  <div
+                    className={`pub-enter nv-panel pointer-events-auto mx-auto grid grid-cols-1 gap-6 rounded-3xl border border-line bg-surface p-6 shadow-pop lg:p-7 ${panelWidth(m.links.length)}`}
+                  >
+                    <ul
+                      className={`grid grid-cols-1 content-start gap-1 ${m.links.length > 4 ? 'sm:grid-cols-2' : ''}`}
+                    >
                       {m.links.map((l, li) => (
                         <li key={l.to + l.label}>
                           <Link
@@ -173,12 +187,14 @@ export function SiteHeader() {
                           width={600}
                           height={400}
                           loading="lazy"
-                          className="aspect-[1.55] w-full rounded-2xl object-cover"
+                          className={`w-full rounded-2xl object-cover ${shortMenu(m.links.length) ? 'aspect-[2.4]' : 'aspect-[1.7]'}`}
                         />
                         <p className="mt-4 font-display text-lg font-bold text-ink">
                           {m.feature.title}
                         </p>
-                        <p className="mt-1 text-[13px] leading-relaxed text-muted">
+                        <p
+                          className={`mt-1 text-[13px] leading-relaxed text-muted ${shortMenu(m.links.length) ? 'line-clamp-2' : ''}`}
+                        >
                           {m.feature.text}
                         </p>
                         <Link

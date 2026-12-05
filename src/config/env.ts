@@ -55,6 +55,21 @@ export const envSchema = z.object({
   SENTRY_ENVIRONMENT: z.string().min(1).max(40).optional(),
   /** Readiness details report DEGRADED when the oldest runnable job is older than this. */
   HEALTH_JOB_BACKLOG_WARN_SECONDS: z.coerce.number().int().min(10).max(86_400).default(300),
+  /**
+   * Where customer sign-in codes go. `sms` (default): the code is texted to the mobile number. `email`: sign-up takes
+   * mobile + email and the code is emailed (an existing customer's code always goes to their registered email), and
+   * customers can also sign in with their email alone. `email` needs SMTP_HOST, and its codes are always random.
+   */
+  CUSTOMER_OTP_CHANNEL: z.enum(['sms', 'email']).default('sms'),
+  /** SMTP relay for transactional email (Gmail with an app password, Zoho, Brevo, SES SMTP, ...). Unset: email is simulated. */
+  SMTP_HOST: z.string().min(1).optional(),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
+  /** true = TLS from the first byte (port 465). Unset: true only for port 465; other ports upgrade with STARTTLS. */
+  SMTP_SECURE: bool.optional(),
+  SMTP_USER: z.string().min(1).optional(),
+  SMTP_PASS: z.string().min(1).optional(),
+  /** Sender, e.g. `Fincaploan <no-reply@fincaploan.com>`. Defaults to SMTP_USER. */
+  SMTP_FROM: z.string().min(3).optional(),
   /** `simulator` is dev/test only (rejected in production). `msg91` needs the MSG91_* variables below. */
   SMS_PROVIDER: z.enum(['simulator', 'msg91']).default('simulator'),
   /** MSG91 API key. Secret: set from the secrets manager, or mount a file and use MSG91_AUTH_KEY_FILE instead. */
@@ -317,6 +332,12 @@ export function validateEnv(input: Record<string, unknown>): Env {
     prodVendorProblems.push(
       'KYC_WEBHOOK_SECRET is required in production (vendor completion webhooks are signed)',
     );
+  if (env.CUSTOMER_OTP_CHANNEL === 'email' && !env.SMTP_HOST && env.NODE_ENV !== 'test')
+    vendorProblems.push(
+      'CUSTOMER_OTP_CHANNEL=email needs SMTP_HOST (and usually SMTP_USER/SMTP_PASS)',
+    );
+  if (env.SMTP_HOST && !env.SMTP_FROM && !env.SMTP_USER)
+    vendorProblems.push('SMTP_HOST is set but neither SMTP_FROM nor SMTP_USER names a sender');
   if (vendorProblems.length) throw new Error(`Invalid environment: ${vendorProblems.join('; ')}`);
   if (env.NODE_ENV === 'production') {
     const problems: string[] = [];

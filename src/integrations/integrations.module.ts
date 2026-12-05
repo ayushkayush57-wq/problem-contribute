@@ -26,6 +26,7 @@ import { Msg91Sms } from './sms/msg91.sms';
 import { PUSH_PROVIDERS, PushPort, WhatsAppPort } from './ports';
 import { WhatsAppCloudAdapter } from './messaging/whatsapp.cloud';
 import { WebPushAdapter } from './messaging/webpush';
+import { SmtpEmail } from './messaging/smtp';
 import { NullPush, NullWhatsApp, SimulatorPush } from './messaging/simulators';
 import {
   QUOTE_ADAPTERS,
@@ -123,10 +124,14 @@ export const LEAD_ADAPTERS = Symbol('LEAD_ADAPTERS');
     {
       provide: EMAIL_PROVIDERS,
       inject: [APP_ENV],
-      useFactory: (env: Env) => [
-        new SimulatorEmail('sim-email-primary', env),
-        new SimulatorEmail('sim-email-backup', env),
-      ],
+      // a configured SMTP relay is the only provider: a simulator fallback would report codes as sent that never arrive
+      useFactory: (env: Env) =>
+        env.SMTP_HOST
+          ? [new SmtpEmail(env)]
+          : [
+              new SimulatorEmail('sim-email-primary', env),
+              new SimulatorEmail('sim-email-backup', env),
+            ],
     },
     {
       provide: WHATSAPP_PROVIDERS,

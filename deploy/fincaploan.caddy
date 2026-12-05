@@ -14,11 +14,11 @@ __SITE_DOMAIN__, www.__SITE_DOMAIN__ {
 		-Server
 	}
 
-	# preview deployment: customer OTP login uses a fixed development code, so it stays closed to the public
-	@otp path /api/v1/customer/auth/*
+	# OTP-BLOCK-START (deploy.sh removes this block when shared/.env sets CUSTOMER_OTP_CHANNEL=email)
+	# preview with texted codes: the SMS simulator uses a fixed development code, so customer sign-in stays closed
+	@otp path /api/v1/customer/auth/otp/*
 	respond @otp `{"title":"Customer sign-in is not available on this preview","status":403}` 403
+	# OTP-BLOCK-END
 
-	reverse_proxy fincaploan-web:8080 {
-		header_up X-Forwarded-Proto {scheme}
-	}
+	reverse_proxy fincaploan-web:8080
 }

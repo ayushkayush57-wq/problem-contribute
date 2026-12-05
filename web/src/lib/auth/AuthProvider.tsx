@@ -15,10 +15,12 @@ interface AuthCtx {
   portalLogin: (email: string, password: string) => Promise<void>;
   /** Lender / insurer portal step 1; continue with staffMfaEnroll / staffMfaVerify (same TOTP endpoints). */
   partnerLogin: (email: string, password: string) => Promise<{ mfaToken: string; mfa: 'ENROLL' | 'VERIFY' }>;
-  customerOtpRequest: (phone: string) => Promise<{ expiresInSeconds: number }>;
-  customerOtpVerify: (phone: string, code: string, name?: string) => Promise<{ isNew: boolean }>;
+  /** SMS channel: { phone }. Email channel: { phone, email } to sign in / sign up, or { email } alone. */
+  customerOtpRequest: (id: CustomerOtpIdentity) => Promise<{ expiresInSeconds: number; channel?: 'sms' | 'email'; sentTo?: string }>;
+  customerOtpVerify: (id: CustomerOtpIdentity, code: string, name?: string) => Promise<{ isNew: boolean }>;
   logout: () => Promise<void>;
 }
+export interface CustomerOtpIdentity { phone?: string; email?: string }
 const Ctx = createContext<AuthCtx | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -62,10 +64,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     staffMfaVerify: async (mfaToken, code) => { qc.clear(); adoptTokenResponse((await http.post('/auth/mfa/verify', { mfaToken, code }, { skipAuthRefresh: true } as never)).data); },
     portalLogin: async (email, password) => { qc.clear(); adoptTokenResponse((await http.post('/portal/auth/login', { email, password }, { skipAuthRefresh: true } as never)).data); },
     partnerLogin: async (email, password) => (await http.post('/partner/auth/login', { email, password }, { skipAuthRefresh: true } as never)).data,
-    customerOtpRequest: (phone) => post('/customer/auth/otp/request', { phone }),
-    customerOtpVerify: async (phone, code, name) => {
+    customerOtpRequest: (id) => post('/customer/auth/otp/request', id),
+    customerOtpVerify: async (id, code, name) => {
       qc.clear();
-      const r = (await http.post('/customer/auth/otp/verify', { phone, code, ...(name ? { name } : {}) }, { skipAuthRefresh: true } as never)).data;
+      const r = (await http.post('/customer/auth/otp/verify', { ...id, code, ...(name ? { name } : {}) }, { skipAuthRefresh: true } as never)).data;
       adoptTokenResponse(r);
       return { isNew: !!r.data?.customer?.isNew };
     },

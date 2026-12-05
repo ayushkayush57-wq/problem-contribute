@@ -29,6 +29,10 @@ healthy() {
 }
 install_route() {
   sed "s/__SITE_DOMAIN__/$DOMAIN/g" "$REL/deploy/fincaploan.caddy" > /tmp/fincaploan-site.caddy
+  # emailed sign-in codes are random, so customer sign-in can open; texted codes in preview are a fixed dev code
+  if grep -qE '^CUSTOMER_OTP_CHANNEL=email$' "$ENV" && grep -qE '^SMTP_HOST=.+' "$ENV"; then
+    sed -i '/OTP-BLOCK-START/,/OTP-BLOCK-END/d' /tmp/fincaploan-site.caddy
+  fi
   docker exec ops-caddy-1 mkdir -p /data/fincaploan
   docker cp /tmp/fincaploan-site.caddy ops-caddy-1:/data/fincaploan/site.caddy
   install -m 755 "$REL/deploy/caddy-guard.sh" $BASE/caddy-guard.sh
