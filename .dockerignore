@@ -11,3 +11,5 @@ coverage
 docs
 test
 *.md
+web/node_modules
+web/dist

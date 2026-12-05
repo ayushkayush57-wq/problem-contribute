@@ -1,31 +1,53 @@
-# TEMPLATE. Not exercised: it needs a registry, a cluster/host and environment secrets that do not exist yet.
-# Shape: build once -> staging (auto) -> smoke -> production (manual approval via the `production` environment's required reviewers) -> verify -> rollback on failure.
+# Deploys main to the Fincaploan VPS on every push (and on demand from the Actions tab).
+# The server builds the images itself (deploy/deploy.sh) and rolls back automatically if the new release is unhealthy.
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   DEPLOY_HOST     server IP or hostname
+#   DEPLOY_SSH_KEY  private key whose public half is in root's ~/.ssh/authorized_keys on the server
+#   DEPLOY_KNOWN_HOSTS  output of `ssh-keyscan -t ed25519 <host>` (pins the server's host key)
 name: deploy
 on:
-  workflow_run: { workflows: [ci], types: [completed], branches: [main] }
-permissions: { contents: read, id-token: write }
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: deploy-production, cancel-in-progress: false }
 
 jobs:
-  staging:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+  deploy:
     runs-on: ubuntu-latest
-    environment: staging
+    timeout-minutes: 40
+    environment: production
     steps:
       - uses: actions/checkout@v4
-      - name: Build and push image (tag = commit sha)
-        run: echo "docker build --target runtime -t $REGISTRY/fin-api:${{ github.sha }} . && docker push ..."
-      - name: Run migrations (expand-only; the previous app version must keep working)
-        run: echo "docker run --rm --target tools ... prisma migrate deploy"
-      - name: Roll out api + worker
-        run: echo "deploy api and worker with the new image; wait for readiness"
-      - name: Smoke tests
-        run: echo "curl -f $STAGING_URL/api/v1/health/ready; run a lead-capture + calculator + catalog journey"
-  production:
-    needs: staging
-    runs-on: ubuntu-latest
-    environment: production # configure required reviewers on this environment
-    steps:
-      - name: Same image digest as staging (never rebuild)
-        run: echo "promote $REGISTRY/fin-api:${{ github.sha }}"
-      - name: Migrate, roll out, verify, roll back automatically on failed verification
-        run: echo "see docs/operations/DEPLOYMENT.md"
+
+      - name: Release id
+        id: rel
+        run: echo "id=$(date -u +%Y%m%d%H%M)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Package source
+        run: git archive --format=tar.gz -o release.tgz HEAD
+
+      - name: SSH setup
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+
+      - name: Upload and deploy
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          ID: ${{ steps.rel.outputs.id }}
+        run: |
+          SSH="ssh -i ~/.ssh/deploy -o StrictHostKeyChecking=yes root@$HOST"
+          scp -i ~/.ssh/deploy -o StrictHostKeyChecking=yes release.tgz "root@$HOST:/opt/fincaploan/incoming/$ID.tgz"
+          $SSH "set -e; mkdir -p /opt/fincaploan/releases/$ID && tar -xzf /opt/fincaploan/incoming/$ID.tgz -C /opt/fincaploan/releases/$ID && rm /opt/fincaploan/incoming/$ID.tgz && bash /opt/fincaploan/releases/$ID/deploy/deploy.sh $ID"
+
+      - name: Smoke test
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy -o StrictHostKeyChecking=yes "root@$HOST" \
+            "docker exec fincaploan-web-1 wget -qO- http://api:3000/api/v1/health/live && docker exec fincaploan-web-1 wget -qO- 'http://api:3000/api/v1/products?pageSize=1' | grep -o '\"total\":[0-9]*'"

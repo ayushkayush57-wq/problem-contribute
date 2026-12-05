@@ -11,6 +11,7 @@ COPY . .
 ARG VITE_API_BASE_URL=""
 ARG VITE_SITE_URL=""
 ARG VITE_ENV_LABEL=""
+ARG VITE_DEMO_NOTICE=""
 RUN pnpm build
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime

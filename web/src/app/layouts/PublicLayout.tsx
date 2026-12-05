@@ -13,8 +13,12 @@ import { get } from '@/lib/api/client';
 import { track } from '@/lib/analytics';
 import '@/features/public/public.css';
 
+/** Build-time notice for preview deployments (VITE_DEMO_NOTICE); empty in a real launch, so nothing renders. */
+const DEMO_NOTICE = import.meta.env.VITE_DEMO_NOTICE?.trim();
+
 /** Pages designed light-only: they keep a white page background even in OS dark mode. */
-const LIGHT_PAGES = /^\/($|(explore|loans|insurance|products|category|contact|calculators|login)(\/|$))/;
+const LIGHT_PAGES =
+  /^\/($|(explore|loans|insurance|products|category|contact|calculators|login)(\/|$))/;
 
 export function PublicLayout() {
   const { pathname, search } = useLocation();
@@ -45,6 +49,14 @@ export function PublicLayout() {
   }, [feature?.event, feature?.key, off, pathname]);
   return (
     <div className={`flex min-h-screen flex-col ${lightOnly ? 'bg-[#fff]' : 'bg-surface'}`}>
+      {DEMO_NOTICE && (
+        <div
+          role="note"
+          className="bg-[#fff4d6] px-4 py-2 text-center text-xs font-medium text-[#5c3d00] sm:text-sm"
+        >
+          {DEMO_NOTICE}
+        </div>
+      )}
       <SiteHeader />
       <main id="main" className="min-h-[100svh] flex-1 pb-20" tabIndex={-1}>
         {off ? (

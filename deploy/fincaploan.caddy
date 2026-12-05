@@ -1,0 +1,26 @@
+# Imported by the server's shared Caddy (compose project "ops") via `import /data/fincaploan/*.caddy`.
+# deploy/deploy.sh copies this file into the caddy_data volume and deploy/caddy-guard.sh keeps the import line in
+# place after the ops project redeploys. {$SITE_DOMAIN} is not available inside the ops container, so the domain is
+# written literally; deploy.sh substitutes __SITE_DOMAIN__.
+
+__SITE_DOMAIN__, www.__SITE_DOMAIN__ {
+	encode zstd gzip
+
+	@www host www.__SITE_DOMAIN__
+	redir @www https://__SITE_DOMAIN__{uri} permanent
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		# preview deployment: sample catalogue, keep it out of search results
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+
+	# preview deployment: customer OTP login uses a fixed development code, so it stays closed to the public
+	@otp path /api/v1/customer/auth/*
+	respond @otp `{"title":"Customer sign-in is not available on this preview","status":403}` 403
+
+	reverse_proxy fincaploan-web:8080 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

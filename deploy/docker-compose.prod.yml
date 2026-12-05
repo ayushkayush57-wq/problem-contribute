@@ -1,0 +1,104 @@
+# Fincaploan on the shared VPS (compose project "fincaploan"). Started by deploy/deploy.sh; secrets come from
+# /opt/fincaploan/shared/.env (created by deploy/server-setup.sh, never committed).
+#
+# PREVIEW MODE: the API runs with NODE_ENV=development so the seeded showcase catalogue (fictional providers,
+# indicative figures) and the simulator integrations work without real vendor keys. Safeguards for running it on
+# a public domain live in deploy/fincaploan.caddy (customer OTP login blocked, noindex, HSTS) and the web build
+# (a "sample data" notice on every public page). A real launch needs NODE_ENV=production and the vendor keys
+# listed in docs/frontend-deployment.md.
+#
+# Public traffic: the server's existing Caddy (compose project "ops") terminates HTTPS and proxies fincaploan.com
+# to the `web` container over the external `ops_default` network (alias fincaploan-web).
+
+x-api-env: &apienv
+  NODE_ENV: development
+  PORT: '3000'
+  LOG_LEVEL: info
+  DATABASE_URL: postgresql://fin:${POSTGRES_PASSWORD}@postgres:5432/fin?schema=public
+  REDIS_URL: redis://redis:6379
+  JWT_SECRET: ${JWT_SECRET}
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+  PUBLIC_BASE_URL: https://${SITE_DOMAIN}
+  CORS_ORIGINS: https://${SITE_DOMAIN}
+  TRUST_PROXY: '2'
+  SWAGGER_ENABLED: 'false'
+  DEV_STAFF_PASSWORD_ONLY: 'false'
+  PUBLIC_INCLUDE_SAMPLES: 'true'
+  STORAGE_DIR: /app/.storage
+  DEV_BOOTSTRAP: 'true'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: fin, POSTGRES_PASSWORD: '${POSTGRES_PASSWORD}', POSTGRES_DB: fin }
+    volumes: [pgdata:/var/lib/postgresql/data, /opt/fincaploan/backups:/backups]
+    healthcheck: { test: ['CMD-SHELL', 'pg_isready -U fin'], interval: 5s, retries: 20 }
+    logging: &logs { driver: json-file, options: { max-size: 20m, max-file: '3' } }
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes: [redisdata:/data]
+    healthcheck: { test: ['CMD', 'redis-cli', 'ping'], interval: 5s, retries: 20 }
+    logging: *logs
+
+  # One-shot: migrations, RBAC, consent texts, then the showcase catalogue + logos (dev-bootstrap skips what exists).
+  setup:
+    build: { context: .., target: tools }
+    image: fincaploan-tools:${RELEASE:-dev}
+    environment: *apienv
+    user: root
+    command:
+      - sh
+      - -c
+      - >-
+        pnpm exec prisma migrate deploy &&
+        pnpm exec ts-node scripts/seed-rbac.ts &&
+        pnpm exec ts-node scripts/seed-dev.ts &&
+        pnpm exec ts-node scripts/dev-bootstrap.ts &&
+        chown -R 1000:1000 /app/.storage
+    volumes: [storage:/app/.storage]
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
+    logging: *logs
+
+  api:
+    build: { context: .., target: runtime }
+    image: fincaploan-api:${RELEASE:-dev}
+    restart: unless-stopped
+    environment: *apienv
+    volumes: [storage:/app/.storage]
+    depends_on: { setup: { condition: service_completed_successfully } }
+    logging: *logs
+
+  worker:
+    image: fincaploan-api:${RELEASE:-dev}
+    restart: unless-stopped
+    command: ['node', 'dist/worker.js']
+    pull_policy: never
+    environment: *apienv
+    volumes: [storage:/app/.storage]
+    healthcheck: { disable: true }
+    depends_on: { api: { condition: service_healthy } }
+    logging: *logs
+
+  web:
+    build:
+      context: ../web
+      args:
+        VITE_SITE_URL: https://${SITE_DOMAIN}
+        VITE_DEMO_NOTICE: ${DEMO_NOTICE:-}
+    image: fincaploan-web:${RELEASE:-dev}
+    restart: unless-stopped
+    environment: { API_UPSTREAM: 'http://api:3000' }
+    depends_on: { api: { condition: service_healthy } }
+    networks:
+      default: {}
+      edge: { aliases: [fincaploan-web] }
+    logging: *logs
+
+networks:
+  edge: { external: true, name: ops_default }
+
+volumes: { pgdata: {}, redisdata: {}, storage: {} }
