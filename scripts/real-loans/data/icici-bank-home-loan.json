@@ -1,0 +1,325 @@
+{
+  "slug": "icici-bank-home-loan",
+  "name": "ICICI Bank Home Loan",
+  "category": "home_loan",
+  "loanType": "HOME",
+  "officialUrl": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+  "lender": {
+    "key": "icici-bank",
+    "displayName": "ICICI Bank",
+    "legalName": "ICICI Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.icici.bank.in",
+    "customerCarePhone": "1800 1080",
+    "customerCareEmail": "customer.care@icicibank.com",
+    "customerCareUrl": "https://www.icici.bank.in/complaint",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "regulatoryId": "CIN: L65190GJ1994PLC021012",
+    "sources": [
+      "https://www.icici.bank.in/contact-us",
+      "https://www.icici.bank.in/complaint"
+    ]
+  },
+  "summary": "Repo-linked ICICI Bank home loan of up to ₹10 crore over up to 30 years; standard floating rates of 9.25%–10.55% p.a. (valid till 31 Dec 2026).",
+  "description": "ICICI Bank home loans fund the purchase of a ready, under-construction or resale home. The maximum is ₹10 crore and the tenure is up to 30 years. Floating rates are linked to the RBI repo rate, which the bank shows as 6.00% effective 5 December 2026. The standard rate card is 9.25% to 10.40% for salaried borrowers and 9.25% to 10.55% for self-employed borrowers, depending on the loan slab. These rates are valid until 31 December 2026. Fixed-rate options are also published, from 9.15% to 11.95% depending on the fixed period.\n\nThe service-charges page sets the processing fee at up to 2% of the loan amount, and administrative charges at 0.25% of the loan or ₹5,000, whichever is lower. The interest-rate page says a 0.5% processing fee applies to the rate cards shown there. Floating-rate home loans carry no prepayment charge. Fixed-rate home loans attract 2% on the amount prepaid.\n\nSalaried applicants can apply from age 18 to 65 and self-employed applicants from 18 to 70. Both residents and NRIs are eligible. Pre-approved customers can get an online sanction through the digital journey.",
+  "benefits": [
+    "Loan amount of up to ₹10 crore, subject to eligibility",
+    "Repayment tenure of up to 30 years",
+    "Floating rates linked to the RBI repo rate, with fixed-rate options also available",
+    "No prepayment or part-payment charge on floating-rate home loans",
+    "Online sanction, and a lower 8.50% rate advertised for pre-approved customers on the digital journey (depends on bureau score)",
+    "Top-up and balance transfer facilities available"
+  ],
+  "documentsRequired": [
+    "KYC: Aadhaar, Passport, Driving Licence, Voter ID or NREGA Card",
+    "PAN Card and application form",
+    "Date of birth proof",
+    "Salaried: latest Form 16, latest one-month salary slip, last 6 months' bank statements",
+    "Self-employed: last 6 months' bank statements of all operative accounts",
+    "Self-employed: last 2 years' CA-certified or audited ITR with computation of income",
+    "Self-employed: Profit & Loss account, Balance Sheet and GST returns of the last 1 year",
+    "Property documents such as sale deed, title deed and approved building plan"
+  ],
+  "faqs": [
+    {
+      "q": "What are the current ICICI Bank home loan rates?",
+      "a": "The standard floating rate card is 9.25%–10.40% for salaried borrowers and 9.25%–10.55% for self-employed borrowers, depending on the loan slab. It is repo-linked and valid until 31 December 2026. Fixed rates range from 9.15% to 11.95% depending on the fixed period."
+    },
+    {
+      "q": "How much can I borrow and for how long?",
+      "a": "Up to ₹10 crore, subject to eligibility, with a tenure of up to 30 years."
+    },
+    {
+      "q": "Is there a prepayment penalty?",
+      "a": "Not on floating-rate home loans. On fixed-rate home loans, the charge is 2% of the amount prepaid."
+    },
+    {
+      "q": "Who can apply?",
+      "a": "Salaried individuals aged 18–65 and self-employed individuals aged 18–70 at the time of applying, whether resident Indians or NRIs. ICICI says a credit score of 750 or above can improve eligibility."
+    },
+    {
+      "q": "Can I switch between fixed and floating rates?",
+      "a": "Yes. Moving a floating-rate term loan to fixed or to another floating rate costs ₹3,000. Moving from a fixed to a floating rate costs 2% of the principal outstanding."
+    },
+    {
+      "q": "Is property insurance mandatory?",
+      "a": "Yes, the property given as security must be insured, except land and under-construction property. It must be assigned to ICICI Bank."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": 100000000,
+  "rateMin": 9.25,
+  "rateMax": 10.55,
+  "rateType": "FLOATING",
+  "benchmark": "RBI Repo rate 6.00% (effective 05 Dec 2026)",
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 360,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 2,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Up to 2% of loan amount (service charges page); interest-rate page states 0.5% of loan amount + taxes for the listed rate cards",
+  "minAge": 18,
+  "maxAge": 70,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "Floating (adjustable) rate home loans: nil prepayment charges. Fixed rate home loans: 2% of the amount being prepaid (loans sanctioned from 1 Jan 2026).",
+  "foreclosureTerms": "Nil for floating-rate home loans; 2% of the amount prepaid for fixed-rate home loans.",
+  "partPaymentRules": "Part payment charges: nil. For loans sanctioned from 1 Jan 2026, minimum part payment is one EMI and maximum is total outstanding less one EMI; no minimum EMIs need to be paid first.",
+  "otherCharges": "Administrative charges: 0.25% of loan or ₹5,000, whichever is lower (at disbursement). Conversion: floating to fixed/floating ₹3,000, fixed to floating 2% of principal outstanding. Cheque/NACH dishonour: ₹500. Penal charges: 5% p.a. on overdue sum. CERSAI: ₹50 (loans up to ₹5 lakh) / ₹100 (above). Non-submission of post-disbursement documents: ₹5,000 per month. Duplicate NOC ₹250. All plus GST.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Salaried: 18 to 65 years. Self-employed: 18 to 70 years (at the time of applying). Residents and NRIs are eligible. ICICI says a credit score of 750 or above can improve eligibility. Credit-score-based special rates (9.25% for scores of 750 and above) are also published.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": true,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": true,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Home loan processing fee (non-refundable)",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 2% of loan amount, at application"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Administrative charges (valuation and legal verification)",
+      "percent": 0.25,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 5000,
+      "gstApplicable": true,
+      "appliesWhen": "0.25% of facility or ₹5,000, whichever is lower, at disbursement"
+    },
+    {
+      "kind": "PREPAYMENT",
+      "label": "Prepayment charge - fixed-rate home loan",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Fixed-rate loans only; nil for floating-rate home loans"
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Conversion: floating to fixed/floating",
+      "percent": null,
+      "flatRs": 3000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Conversion: fixed to floating",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Cheque / ECS / NACH dishonour",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per transaction"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Penal charges for delayed payment",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "5% p.a. on the overdue sum"
+    },
+    {
+      "kind": "CERSAI",
+      "label": "CERSAI charge",
+      "percent": null,
+      "flatRs": null,
+      "minRs": 50,
+      "maxRs": 100,
+      "gstApplicable": true,
+      "appliesWhen": "₹50 for loans up to ₹5 lakh; ₹100 above ₹5 lakh"
+    }
+  ],
+  "categoryDetails": {
+    "propertyTypes": [
+      "READY",
+      "UNDER_CONSTRUCTION"
+    ],
+    "variants": [
+      "STEP_UP"
+    ],
+    "legalTechnicalChargesNote": "Administrative charges of 0.25% of the facility or ₹5,000 (whichever is lower) cover valuation and legal verification of the property.",
+    "approvedProjectsNote": "ICICI Bank keeps a database of approved builder projects, and these are processed faster."
+  },
+  "sources": [
+    {
+      "field": "amountMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+      "fact": "Finance your dream home with an ICICI Bank Home Loan of up to ₹10 crore."
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+      "fact": "Repay over a flexible tenure of up to 30 years."
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
+      "fact": "Standard Home Loan interest rate: lowest slab rate 9.25% for salaried and self-employed; valid till 31 December 2026."
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
+      "fact": "Above ₹75 lakh, self-employed: 9.25% – 10.55%."
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
+      "fact": "All the interest rates mentioned above are linked to the repo rate."
+    },
+    {
+      "field": "benchmark",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
+      "fact": "Repo rate effective 05 December 2026 – 6.00%."
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/service-charges",
+      "fact": "Home Loan Processing Fee (Non-Refundable): Up to 2% of Loan Amount."
+    },
+    {
+      "field": "processingFeeText",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
+      "fact": "The processing fee is 0.5% of the loan amount + applicable taxes (under the rate tables)."
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+      "fact": "Age: 18 to 65 years for salaried and 18 to 70 years for self-employed (at the time of applying)."
+    },
+    {
+      "field": "maxAge",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+      "fact": "18 to 70 years for self-employed individuals."
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/service-charges",
+      "fact": "Adjustable interest rate: Home Loan, Home Improvement Loan, Land Loan, Money Saver - Nil prepayment charges; Fixed: 2% on amount being prepaid."
+    },
+    {
+      "field": "partPaymentRules",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/service-charges",
+      "fact": "Part payment charges Nil; minimum one EMI, maximum outstanding minus one EMI for loans sanctioned from 1 Jan 2026."
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/service-charges",
+      "fact": "Administrative charges 0.25% or ₹5000 lower; conversion ₹3,000 / 2%; dishonour ₹500; penal 5% p.a.; CERSAI ₹50/₹100."
+    },
+    {
+      "field": "preApprovedAvailable",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
+      "fact": "Customers with a pre-approved Home Loan can get online sanction at 8.50%* p.a. (subject to bureau score, digital journey)."
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+      "fact": "Online sanction; apply via website, Net Banking or iMobile app."
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+      "fact": "Types of Home Loans include Top-up Loan."
+    },
+    {
+      "field": "balanceTransferEligible",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+      "fact": "Home Loan Balance Transfer with online sanction."
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/documents-required",
+      "fact": "KYC, Form 16, salary slip, 6 months bank statements (salaried); ITR, P&L, Balance Sheet, GST returns (self-employed)."
+    },
+    {
+      "field": "categoryDetails.propertyTypes",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+      "fact": "For buying a ready-to-move-in, under-construction or resale home."
+    },
+    {
+      "field": "categoryDetails.variants",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+      "fact": "Step-Up Home Loan: higher loan amount with lower initial EMIs for young salaried individuals."
+    },
+    {
+      "field": "categoryDetails.approvedProjectsNote",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+      "fact": "Choose from a vast database of ICICI Bank-approved projects for fast processing."
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
+      "fact": "Credit score 750–800: 9.25% salaried / 9.35% self-employed; >800: 9.25%."
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "The processing fee is published inconsistently: up to 2% on the service-charges page and 0.5% on the interest-rate page. Both are recorded. The rate cards say they are valid until 31 Dec 2026 but show no start date, so rateAsOf is null. LTV slabs, minimum loan amount, minimum income and PMAY eligibility are not published on these pages. Women and first-time-buyer concessions were not found. Fixed rates (9.15%–11.95%) are described but not used in rateMin/rateMax, which cover the floating standard card. The 8.50% pre-approved digital rate is excluded from rateMin."
+}

@@ -1,0 +1,339 @@
+{
+  "slug": "icici-bank-personal-loan",
+  "name": "ICICI Bank Personal Loan",
+  "category": "personal_loan",
+  "loanType": "PERSONAL",
+  "officialUrl": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+  "lender": {
+    "key": "icici-bank",
+    "displayName": "ICICI Bank",
+    "legalName": "ICICI Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.icici.bank.in",
+    "customerCarePhone": "1800 1080",
+    "customerCareEmail": "customer.care@icicibank.com",
+    "customerCareUrl": "https://www.icici.bank.in/complaint",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "regulatoryId": "CIN: L65190GJ1994PLC021012",
+    "sources": [
+      "https://www.icici.bank.in/contact-us",
+      "https://www.icici.bank.in/complaint"
+    ]
+  },
+  "summary": "Unsecured fixed-rate personal loan from ICICI Bank of ₹50,000 to ₹50 lakh, at 10.25%–16.50% p.a., repayable over 12 to 84 months.",
+  "description": "ICICI Bank offers an unsecured personal loan of ₹50,000 to ₹50 lakh that can be repaid over 12 to 84 months. The rate is fixed for the whole tenure and, per the bank's rate page, ranges from 10.25% to 16.50% a year (1-year MCLR of 8.55% plus a spread of 1.70% to 7.95%). The processing fee is up to 2% of the loan amount plus taxes.\n\nSalaried applicants need a net monthly income of at least ₹30,000 and two years of total work experience. Self-employed customers can get this loan only if they hold a pre-approved offer from ICICI Bank; other self-employed borrowers are directed to the Business Instalment Loan.\n\nForeclosure and part-payment cost 3% until 24 EMIs have been paid and nothing after that. Existing customers can apply digitally on the website or the iMobile app, with Aadhaar-based eSign.",
+  "benefits": [
+    "Loan amount from ₹50,000 up to ₹50 lakh",
+    "Fixed interest rate for the full tenure, so EMIs stay the same",
+    "Repayment tenure from 12 to 84 months",
+    "No collateral or security required",
+    "No foreclosure or part-payment charge once 24 EMIs are paid",
+    "Online application through the website or iMobile app; pre-approved offers for eligible existing customers"
+  ],
+  "documentsRequired": [
+    "Salaried: PAN Card and Aadhaar Card",
+    "Salaried: proof of identity and residence",
+    "Salaried: latest 3 months' bank statement (salary account)",
+    "Salaried: salary slips for the last 3 months",
+    "Self-employed: proof of identity and residence",
+    "Self-employed: income proof (audited financials for the last 2 years)",
+    "Self-employed: latest 6 months' bank statement",
+    "Self-employed: office address proof and proof of residence or office ownership",
+    "Self-employed: proof of continuity of business"
+  ],
+  "faqs": [
+    {
+      "q": "What is the interest rate on an ICICI Bank Personal Loan?",
+      "a": "ICICI Bank lists a fixed rate of 10.25% to 16.50% a year. The rate you get depends on your loan amount, profile, employment type and relationship with the bank."
+    },
+    {
+      "q": "How much can I borrow and for how long?",
+      "a": "You can borrow ₹50,000 to ₹50 lakh and repay it over 12 to 84 months."
+    },
+    {
+      "q": "What is the processing fee?",
+      "a": "Up to 2% of the loan amount, plus GST. It is non-refundable."
+    },
+    {
+      "q": "Can I close the loan early?",
+      "a": "Yes. Foreclosure costs 3% of the outstanding principal until 24 EMIs are paid. After 24 EMIs there is no charge."
+    },
+    {
+      "q": "Who is eligible?",
+      "a": "Salaried applicants need a net monthly income of at least ₹30,000 and two years of total work experience. Self-employed applicants can get this loan only with a pre-approved offer from ICICI Bank."
+    },
+    {
+      "q": "What happens if I miss an EMI?",
+      "a": "A bounce charge of ₹500 applies per instance. Penal charges of 5% a year apply to the overdue EMI until it is paid. GST is extra on both."
+    }
+  ],
+  "amountMin": 50000,
+  "amountMax": 5000000,
+  "rateMin": 10.25,
+  "rateMax": 16.5,
+  "rateType": "FIXED",
+  "benchmark": "1-Year MCLR 8.55% + spread 1.70%–7.95%",
+  "rateAsOf": null,
+  "tenureMinMonths": 12,
+  "tenureMaxMonths": 84,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 2,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Up to 2% of the loan amount (non-refundable) + applicable taxes",
+  "minAge": 18,
+  "maxAge": null,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": 30000,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": 24,
+  "minBusinessVintageMonths": 24,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "CHARGEABLE",
+  "foreclosureChargePct": 3,
+  "prepaymentTerms": "Prepayment/foreclosure: 3% of principal outstanding; nil after 24 EMIs are paid.",
+  "foreclosureTerms": "3% of the outstanding principal until 24 EMIs are paid; nil after 24 EMIs.",
+  "partPaymentRules": "Part payment: 3% for loans seasoned up to 24 months, nil after 24 months. For loans from 1 January 2026: minimum part payment of one EMI, maximum of total outstanding less one EMI, no minimum EMIs to be paid first, and no limit on the number of part payments in a financial year.",
+  "otherCharges": "Loan cancellation: nil within the 15-day cooling-off period (processing fee not refunded), ₹2,500 after it. EMI bounce: ₹500 per instance. Late payment: 5% p.a. on the overdue EMI. NMMP: ₹800. Repayment mode swap: ₹500. Duplicate NOC/NDC: ₹250. Physical prepayment statement or amortisation schedule: ₹200 each. Cash transaction at branch: ₹100. All charges are plus GST.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Salaried: minimum net monthly income ₹30,000 and 2 years total work experience. ICICI says the income requirement varies with employer type and relationship with the bank. Self-employed: age 23 to 65 years, 2 years in the current business and at least 3 years total experience, and a pre-approved offer is required. ICICI pages differ on the maximum age for salaried applicants: the product page says 18 to 65 years and the eligibility page says 18 to 58 years. ICICI says a credit score of 700+ (eligibility page) or 750+ (rate page) is \"preferred\". It does not publish this as a hard cutoff.",
+  "segmentFlags": [],
+  "instant": true,
+  "preApprovedAvailable": true,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": true,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee (non-refundable)",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 2% of loan amount, at sanction"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Prepayment / foreclosure charge",
+      "percent": 3,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding, until 24 EMIs are paid; nil after"
+    },
+    {
+      "kind": "PART_PAYMENT",
+      "label": "Part payment charge",
+      "percent": 3,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Loans seasoned up to 24 months; nil after"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Cheque / auto-debit / ECS bounce charge",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per instance"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Late payment (penal) charge",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "5% per annum on the overdue EMI until repayment"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Loan cancellation charge",
+      "percent": null,
+      "flatRs": 2500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "After the 15-day cooling-off period"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Non-maintenance of mode of payment (NMMP)",
+      "percent": null,
+      "flatRs": 800,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "Repayment mode swap charge",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    }
+  ],
+  "categoryDetails": {
+    "useOfFunds": [
+      "WEDDING",
+      "MEDICAL",
+      "TRAVEL",
+      "HOME_RENOVATION"
+    ],
+    "partPrepaymentAllowed": true
+  },
+  "sources": [
+    {
+      "field": "amountMin",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+      "fact": "FAQ: ICICI Bank offers Personal Loans ranging from ₹50,000 to ₹50 lakh."
+    },
+    {
+      "field": "amountMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+      "fact": "Apply for Personal Loan online up to ₹50 lakh."
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
+      "fact": "Personal Loan interest rates: Between 10.25% and 16.50% per annum."
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
+      "fact": "Between 10.25% and 16.50% per annum; quarterly range table (Jul–Sep 2026) also shows max 16.50%, min 10.25%, mean 11.60%."
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
+      "fact": "FAQ: ICICI Bank offers a fixed Personal Loan interest rate."
+    },
+    {
+      "field": "benchmark",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
+      "fact": "ICICI Bank MCLR – 1 Year 8.55%; Spread 1.70% to 7.95%; Effective rate 10.25% to 16.50%."
+    },
+    {
+      "field": "tenureMinMonths",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+      "fact": "FAQ: repayment tenure ranges from 12 to 84 months."
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+      "fact": "Flexible repayment tenure of up to 84 months."
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/service-charges",
+      "fact": "Loan processing charges (non-refundable): Up to 2% of the loan amount."
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+      "fact": "Salaried applicants must be between 18 and 65 years; self-employed between 23 and 65 years (at the time of availing the loan)."
+    },
+    {
+      "field": "minMonthlyIncome",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+      "fact": "Salaried applicants must have a minimum monthly income of ₹30,000."
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+      "fact": "Self-employed applicants: available only if they have a pre-approved offer from ICICI Bank."
+    },
+    {
+      "field": "minWorkExperienceMonths",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/eligibility",
+      "fact": "Minimum monthly income of ₹30,000 and total of 2 years of work experience for salaried individuals."
+    },
+    {
+      "field": "minBusinessVintageMonths",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/eligibility",
+      "fact": "2 years in the current business and total experience >= 3 years for self-employed individuals."
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/service-charges",
+      "fact": "Prepayment or foreclosure charges: 3% on principal outstanding; Nil after 24 EMIs paid."
+    },
+    {
+      "field": "partPaymentRules",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/service-charges",
+      "fact": "Part payment: 3% for loans seasoning up to 24 months; nil above 24 months; from 1 Jan 2026 minimum part payment one EMI, max outstanding minus one EMI, any number of times in a FY."
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/service-charges",
+      "fact": "Cancellation nil within 15-day cooling-off, ₹2,500 after; bounce ₹500; late payment 5% p.a.; NMMP ₹800; swap ₹500; duplicate NOC ₹250; charges exclusive of GST."
+    },
+    {
+      "field": "instant",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+      "fact": "FAQ: Yes, ICICI Bank offers Instant Personal Loans to eligible customers."
+    },
+    {
+      "field": "preApprovedAvailable",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
+      "fact": "Existing ICICI Bank customers can view pre-approved loan offers on the iMobile app or Net Banking."
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+      "fact": "Apply online through website or iMobile; Aadhaar-based eSign step."
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
+      "fact": "Related links list Personal Loan Top Up."
+    },
+    {
+      "field": "balanceTransferEligible",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
+      "fact": "Related links list Personal Loan Balance transfer."
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+      "fact": "Documents listed for salaried and self-employed applicants."
+    },
+    {
+      "field": "categoryDetails.useOfFunds",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
+      "fact": "Personal loan helps with medical expenses, travel, education, wedding costs, home renovation."
+    },
+    {
+      "field": "repaymentFrequency",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
+      "fact": "Interest calculated monthly on reducing balance and paid through EMIs."
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "The rate page dates its range table to July–September 2026 but prints no effective date for the 10.25%–16.50% card, so rateAsOf is null. The pages disagree on the maximum age for salaried applicants (65 on the product page, 58 on the eligibility page), so maxAge is null. ICICI does not publish a hard minimum credit score; it calls 700+ or 750+ \"preferred\". No public KFS PDF was found. The processing fee has no published rupee floor or cap."
+}

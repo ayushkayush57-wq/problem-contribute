@@ -1,0 +1,354 @@
+{
+  "slug": "hdfc-bank-loan-against-securities",
+  "name": "HDFC Bank Loan Against Securities",
+  "category": "loan_against_securities",
+  "loanType": "SECURITIES",
+  "officialUrl": "https://www.hdfc.bank.in/loan-against-securities",
+  "lender": {
+    "key": "hdfc-bank",
+    "displayName": "HDFC Bank",
+    "legalName": "HDFC Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.hdfc.bank.in",
+    "customerCarePhone": "1800 1600 / 1800 2600",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://www.hdfc.bank.in/contact-us/customer-care",
+    "grievanceOfficerName": "Mehernosh Dhamodiwala (Grievance Redressal Officer - Banking Products and Depository Services)",
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": "1800 266 4060",
+    "regulatoryId": null,
+    "sources": [
+      "https://www.hdfc.bank.in/contact-us/customer-care",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal-officer"
+    ]
+  },
+  "summary": "Overdraft against shares, mutual funds, insurance policies, KVP and bonds: Rs 30,000 to Rs 1 crore, repo-linked rates from 10.75% p.a., no prepayment charges.",
+  "description": "HDFC Bank's Loan Against Securities (LAS) gives you an overdraft limit in a current account, secured by approved shares, mutual fund units, life insurance policies, Kisan Vikas Patra or select PSU bonds. Interest is charged only on the amount you actually use, calculated on the daily balance and debited on the 5th of each month. The rate is linked to the Repo Rate and starts at 10.75% a year.\n\nThe bank lends up to 50% of the value of approved shares and equity mutual funds, capped at Rs 1 crore. It lends up to 85% of the NAV of debt funds, 80% of the surrender value of life insurance policies, 70% of the present value of KVP after lock-in, and 75% to 85% on select bonds. The minimum loan is Rs 30,000. There are no prepayment or foreclosure charges. Digital journeys are available for loans against mutual funds and shares.\n\nResident Indians, NRIs and businesses (proprietorships, partnerships, private trusts and companies) aged 18 or over can apply. The loan is for personal purposes only and cannot be used for speculation or capital-market activities. Charges include a processing fee of Rs 1,499 for digital applications (Rs 3,500 for physical ones) and an annual maintenance charge of Rs 1,800, plus GST.",
+  "benefits": [
+    "Overdraft facility: interest charged only on the amount used",
+    "Loans from Rs 30,000 up to Rs 1 crore against shares and equity mutual funds",
+    "Up to 50% LTV on shares and equity funds, up to 85% on debt funds",
+    "Also accepts life insurance policies, KVP and select PSU bonds",
+    "No prepayment or foreclosure charges",
+    "Digital processing fee of Rs 1,499",
+    "Shares can be pledged from any depository (NSDL or CDSL) and any DP",
+    "Open to NRIs as well as resident individuals"
+  ],
+  "documentsRequired": [
+    "Identity proof: passport, voter ID, driving licence or Aadhaar",
+    "Address proof: passport, voter ID, driving licence or Aadhaar",
+    "Income proof: previous 3 months' bank statement or 6 months' passbook, 2 latest salary slips or salary certificates, latest Form 16",
+    "Companies / proprietorships / partnerships: ITR, audited balance sheet and P&L for the preceding 2 years"
+  ],
+  "faqs": [
+    {
+      "q": "How much can I borrow against my securities?",
+      "a": "Up to 50% of the value of approved shares or equity mutual funds (maximum Rs 1 crore), up to 85% of debt fund NAV, 80% of insurance surrender value, and 70% of KVP value after lock-in. The minimum loan is Rs 30,000."
+    },
+    {
+      "q": "What interest rate applies?",
+      "a": "Rates start at 10.75% a year and are linked to the Repo Rate, so a Repo Rate change moves your rate. Interest is charged only on the amount you use."
+    },
+    {
+      "q": "Are there prepayment charges?",
+      "a": "No. HDFC Bank says LAS has no prepayment or foreclosure charges."
+    },
+    {
+      "q": "What fees apply?",
+      "a": "Processing fee of Rs 1,499 (digital) or Rs 3,500 (physical), annual maintenance charge of Rs 1,800, Rs 500 for limit enhancement, and up to 18% a year on drawings above the limit. GST is extra."
+    },
+    {
+      "q": "What happens if my securities fall in value?",
+      "a": "Your available limit or security cover can fall. You may then need to add collateral or repay part of the loan."
+    },
+    {
+      "q": "Can I use the money for share trading?",
+      "a": "No. The loan is for personal purposes only and cannot be used for speculative or capital-market activities."
+    }
+  ],
+  "amountMin": 30000,
+  "amountMax": 10000000,
+  "rateMin": 10.75,
+  "rateMax": null,
+  "rateType": "FLOATING",
+  "benchmark": "Repo-linked",
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": null,
+  "processingFeePctMin": null,
+  "processingFeePctMax": null,
+  "processingFeeMinRs": 1499,
+  "processingFeeMaxRs": 3500,
+  "processingFeeText": "Digital: Rs 1,499 + taxes; Physical (equity / debt MF / bonds): Rs 3,500 + taxes; enhancement: Rs 500",
+  "minAge": 18,
+  "maxAge": null,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "No prepayment or foreclosure charges.",
+  "foreclosureTerms": null,
+  "partPaymentRules": null,
+  "otherCharges": "Annual maintenance charge Rs 1,800 + GST; enhancement processing Rs 500; TOD interest up to 18% p.a. on drawings above the limit; TRF Rs 50 (digital) / Rs 100 (non-digital); pledge / de-pledge up to Rs 5 per certificate; FMP proceeds up to Rs 1,000; insurance collection Rs 400; CIC report up to Rs 50; stamp duty, legal charges and sale brokerage at actuals.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Indian residents, NRIs, and owners of sole proprietorships, partnership firms, private trusts, and private / public limited companies; 18 years or older. Digital LAMF needs a single-holder HDFC Bank savings account, NetBanking, and CAMS-serviced single-name MF holdings. Digital loan against shares needs an HDFC Bank demat account in a single name with approved shares worth Rs 50,000 or more. At least 2 different scrips must be pledged, and no single scrip may exceed 65% of the portfolio.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - digital",
+      "percent": null,
+      "flatRs": 1499,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - physical (equity / debt MF / FMP / GDC bonds)",
+      "percent": null,
+      "flatRs": 3500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - enhancement cases",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "All physical and digital cases"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Annual maintenance charge",
+      "percent": null,
+      "flatRs": 1800,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Yearly"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Interest on drawings in excess of limit (TOD)",
+      "percent": 18,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 18% p.a. on excess amount, daily product, levied monthly"
+    },
+    {
+      "kind": "OTHER",
+      "label": "TRF processing charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": 50,
+      "maxRs": 100,
+      "gstApplicable": true,
+      "appliesWhen": "Rs 50 per digital transaction; Rs 100 per non-digital TRF"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Pledge creation / de-pledge fee",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 5,
+      "gstApplicable": true,
+      "appliesWhen": "Up to Rs 5 per NSC / KVP / bond / policy / MF unit certificate"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Credit Information Company charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 50,
+      "gstApplicable": true,
+      "appliesWhen": "Per instance"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Insurance maturity / surrender collection",
+      "percent": null,
+      "flatRs": 400,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per customer"
+    },
+    {
+      "kind": "OTHER",
+      "label": "FMP maturity / redemption proceeds realisation",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 1000,
+      "gstApplicable": true,
+      "appliesWhen": "Per instruction"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty and other statutory charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "As per applicable laws of the state"
+    },
+    {
+      "kind": "LEGAL",
+      "label": "Legal & incidental charges; sale of security on default",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "At actuals (brokerage and levies)"
+    }
+  ],
+  "categoryDetails": {
+    "eligibleInstruments": [
+      "SHARES",
+      "MUTUAL_FUNDS",
+      "INSURANCE_POLICIES",
+      "BONDS"
+    ],
+    "ltvEquityPct": 50,
+    "ltvDebtPct": 85,
+    "facilityTypes": [
+      "OVERDRAFT"
+    ],
+    "marginCallRules": "If pledged securities fall in value, the available limit or required security cover may be affected and additional collateral or repayment may be required. Drawings above the limit (including from revaluation) attract TOD interest up to 18% p.a. No single scrip may exceed 65% of the pledged portfolio."
+  },
+  "sources": [
+    {
+      "field": "amountMin",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "Minimum amount will be ₹ 30000 and Maximum will be ₹ 1 crore"
+    },
+    {
+      "field": "amountMax",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "Get instant funds upto ₹1Crore against Shares and Equity Mutual Funds"
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "Interest Rate for Loan Against Securities: Starting from 10.75%* p.a."
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "The interest rates in LAS a/cs are linked to Repo Rate"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "Any movement in Repo Rate would have a similar impact on the Rate of Interest in LAS a/c"
+    },
+    {
+      "field": "processingFeeMinRs",
+      "url": "https://www.hdfc.bank.in/loan-against-securities/interest-rates-and-charges",
+      "fact": "Processing fee: Digital ₹1,499"
+    },
+    {
+      "field": "processingFeeMaxRs",
+      "url": "https://www.hdfc.bank.in/loan-against-securities/interest-rates-and-charges",
+      "fact": "Physical: Equity/Debt MF/FMP/GDC Bonds ₹3,500"
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.hdfc.bank.in/loan-against-securities/eligibility",
+      "fact": "Above 18 years of age"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "HDFC Bank Loan Against Securities comes without any prepayment and foreclosure charges"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.hdfc.bank.in/loan-against-securities/interest-rates-and-charges",
+      "fact": "AMC ₹1,800 + GST; enhancement ₹500; TOD up to 18% p.a.; TRF ₹50/₹100; pledge/de-pledge up to ₹5; CIC up to ₹50; insurance collection ₹400"
+    },
+    {
+      "field": "repaymentFrequency",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "Interest calculated on daily outstanding balance and debited on the 5th of every month"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://www.hdfc.bank.in/loan-against-securities/eligibility",
+      "fact": "Eligibility: Indian citizen; NRI; business owners; digital LAMF and digital loan against shares conditions"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "Shares of minimum 2 different companies; single scrip not more than 65% of the portfolio"
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "Digital Loan Against Mutual Funds and Digital Loan Against Shares; apply via NetBanking"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "Documents: identity, address and income proof lists; ITR and audited financials for 2 years for businesses"
+    },
+    {
+      "field": "categoryDetails.eligibleInstruments",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "Approved list includes Equity Shares, Mutual Funds, Life Insurance Policies, Kisan Vikas Patra, Bonds"
+    },
+    {
+      "field": "categoryDetails.ltvEquityPct",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "Shares: up to 50% of present value; Equity MFs: up to 50% of NAV, capped at ₹1 Crore"
+    },
+    {
+      "field": "categoryDetails.ltvDebtPct",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "Debt Mutual Funds: Get loan up to 85% of the NAV"
+    },
+    {
+      "field": "categoryDetails.facilityTypes",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "We will create a Current Account with an overdraft limit for you"
+    },
+    {
+      "field": "categoryDetails.marginCallRules",
+      "url": "https://www.hdfc.bank.in/loan-against-securities",
+      "fact": "FAQ: a fall in the value of pledged securities can affect the available loan limit; additional collateral or repayment may be required"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "No maximum rate or rack range is published, only \"starting from 10.75%\". Past-quarter IRR (Jul-Sep 2026) was 6.25%-16% for LAS equity and 6.6%-11.75% for LAS debt. Facility tenure / renewal period is not published. KVP is an eligible collateral (up to 70% LTV) but has no matching enum value. The rates page has an old FAQ suggesting prepayment penalties may apply, but the product page and the charges table (\"Prepayment charges: -\") show none, so FREE is used. The amount maximum of Rs 1 crore applies to shares and equity MFs."
+}

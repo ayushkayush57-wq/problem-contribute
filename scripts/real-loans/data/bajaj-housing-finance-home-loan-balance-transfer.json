@@ -1,0 +1,324 @@
+{
+  "slug": "bajaj-housing-finance-home-loan-balance-transfer",
+  "name": "Home Loan Balance Transfer",
+  "category": "home_loan_balance_transfer",
+  "loanType": "BALANCE_TRANSFER",
+  "officialUrl": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+  "lender": {
+    "key": "bajaj-housing-finance",
+    "displayName": "Bajaj Housing Finance",
+    "legalName": "Bajaj Housing Finance Limited",
+    "kind": "HFC",
+    "websiteUrl": "https://www.bajajhousingfinance.in",
+    "customerCarePhone": "022 4529 7300",
+    "customerCareEmail": "bhflwecare@bajajhousing.co.in",
+    "customerCareUrl": "https://www.bajajhousingfinance.in/contact-information",
+    "grievanceOfficerName": "Hema Ratnam",
+    "grievanceOfficerEmail": "bhflgro@bajajhousing.co.in",
+    "grievanceOfficerPhone": "020 7187 8321",
+    "regulatoryId": "CIN L65910PN2008PLC132228",
+    "sources": [
+      "https://www.bajajhousingfinance.in/contact-information",
+      "https://www.bajajhousingfinance.in/contact-us"
+    ]
+  },
+  "summary": "Shift an existing home loan to Bajaj Housing Finance at floating rates from 8.30% p.a., with an optional top-up loan and nil foreclosure charges for individuals on floating rates.",
+  "description": "Bajaj Housing Finance lets borrowers move the outstanding balance of a home loan taken elsewhere, with the option of adding a top-up loan for housing-related needs. The product page quotes the top-up at up to Rs 1 crore, subject to eligibility, and says there is no fixed cap on the balance that can be transferred: the amount depends on the applicant's profile and the property.\n\nOn the product page, floating balance-transfer rates run from 8.30% to 10.35% p.a. for salaried applicants and from 9.00% to 11.05% p.a. for self-employed applicants. BHFL's full rate table (ROI PDF) gives a wider band of 8.30% to 15.00% p.a. for balance transfers and says the final rate can differ from the published rate by up to 1%. A dual-rate option, fixed at first and floating later, is listed at 10.00% to 15.00% p.a.\n\nIndividual borrowers on floating-rate home loans pay no part-prepayment or foreclosure charge. On fixed-rate term loans the charge is 4% plus GST, but it is nil when the loan is closed from the borrower's own funds. Salaried applicants must be 23 to 62 years old and self-employed applicants 23 to 70, where the upper limit is age at loan maturity. Salaried applicants need at least 3 years of work experience, and self-employed applicants need a business vintage of at least 3 years.",
+  "benefits": [
+    "Floating balance-transfer rates from 8.30% p.a. for salaried applicants (9.00% p.a. for self-employed)",
+    "Optional top-up loan of up to Rs 1 crore, subject to eligibility, for housing-related expenses",
+    "No part-prepayment or foreclosure charges for individual borrowers on floating-rate home loans",
+    "No fixed cap on the balance that can be transferred; the amount depends on your profile and property",
+    "NRIs can apply as salaried applicants",
+    "Dual-rate option with a fixed rate for the first three years, then a floating rate",
+    "Loan account can be managed through BHFL's customer portal and app"
+  ],
+  "documentsRequired": [
+    "KYC: PAN card, passport, driving licence, voter ID, NREGA job card, NPR letter or Aadhaar (voluntary)",
+    "Salaried: last 3 months' salary slips and last 12 months' bank statements showing salary credits",
+    "Salaried: appointment letter or employment contract if in the current job for under a year",
+    "Self-employed: consent to fetch financials from the Income Tax and GST portals, plus 12 months' statements of the main business and savings accounts",
+    "Existing loan: statement of account or repayment track record, and the sanction letter from the current lender",
+    "Property: sale deed, agreement to sell or allotment letter (Index II in Maharashtra); tripartite agreement for under-construction property outside Maharashtra",
+    "Bank statements for the last 6 months showing loan repayments",
+    "Passport-size photographs, proof of own contribution and a cheque for the processing fee"
+  ],
+  "faqs": [
+    {
+      "q": "What interest rate does Bajaj Housing Finance charge on a home loan balance transfer?",
+      "a": "On the product page, floating rates are 8.30%-10.35% p.a. for salaried applicants and 9.00%-11.05% p.a. for self-employed applicants. BHFL's full rate table lists 8.30%-15.00% p.a. for balance transfers, and the final rate can differ from the published rate by up to 1%."
+    },
+    {
+      "q": "Can I take a top-up loan with the transfer?",
+      "a": "Yes. BHFL offers a top-up loan of up to Rs 1 crore, or more based on eligibility, alongside the balance transfer. Top-up rates are 9.30%-11.35% p.a. for salaried applicants and 10.25%-12.30% p.a. for self-employed applicants."
+    },
+    {
+      "q": "Is there a foreclosure or prepayment charge?",
+      "a": "Not for individual borrowers on floating rates. Fixed-rate term loans carry a 4% charge plus GST, which is waived when the loan is closed from your own funds rather than borrowed money."
+    },
+    {
+      "q": "Who is eligible?",
+      "a": "Salaried Indian citizens, including NRIs, aged 23-62 with at least 3 years of work experience, and resident self-employed individuals aged 23-70 with a business vintage of at least 3 years. The upper age limits apply at loan maturity."
+    },
+    {
+      "q": "What is the processing fee?",
+      "a": "BHFL publishes no amount or percentage. It says only that a nominal fee is charged at the application stage, so ask for the exact figure before you apply."
+    },
+    {
+      "q": "What happens if an EMI bounces?",
+      "a": "The bounce charge is Rs 500 for loans up to Rs 50 lakh, Rs 750 above Rs 50 lakh up to Rs 1.5 crore, Rs 3,000 above Rs 1.5 crore up to Rs 10 crore, and Rs 10,000 above Rs 10 crore."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": null,
+  "rateMin": 8.3,
+  "rateMax": 15,
+  "rateType": "FLOATING",
+  "benchmark": "REBLR - Salaried 9.20% (BHFL repo external benchmark linked lending rate)",
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": null,
+  "processingFeePctMin": null,
+  "processingFeePctMax": null,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "A nominal fee is charged at the application stage to cover various loan processing costs.",
+  "minAge": 23,
+  "maxAge": null,
+  "maxAgeAtMaturity": 70,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED"
+  ],
+  "employerCategories": [
+    "Public sector company",
+    "Private sector company",
+    "MNC"
+  ],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": 36,
+  "minBusinessVintageMonths": 36,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "Nil part-prepayment charge for individual borrowers on floating-rate home loans. Fixed-rate term loans: 4% + GST on the part-payment amount (nil on Flexi Term and Flexi Hybrid loans).",
+  "foreclosureTerms": "Nil for individual borrowers on floating-rate home loans. Fixed-rate loans: 4% + GST on principal outstanding (term loan) or on the Flexi limit, and nil if the loan is closed from own sources. Dual-rate loans are charged according to their fixed or floating status on the payment date.",
+  "partPaymentRules": "Floating-rate individual loans: no charge. Fixed-rate term loans: 4% + GST on the part-payment amount.",
+  "otherCharges": "EMI bounce charge: Rs 500 (up to Rs 50 lakh), Rs 750 (above Rs 50 lakh to Rs 1.5 crore), Rs 3,000 (above Rs 1.5 crore to Rs 10 crore), Rs 10,000 (above Rs 10 crore). Late payment charges accrue daily from 31 days past due, by loan-size slab. Covenant perfection charges of up to Rs 3,000 a month apply for non-compliance, for example title documents not submitted. All exclusive of GST.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Salaried: Indian citizens including NRIs, aged 23-62 (at maturity), with at least 3 years of work experience at a public or private sector company or an MNC. Self-employed: resident Indians aged 23-70 (at maturity) with steady income from a business of at least 3 years' vintage. The upper age limit may vary with the property profile.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": null,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": true,
+  "kfsUrl": "https://www.bajajhousingfinance.in/documents/37350/53249/List+of+Penal+%26+Other+Charges+%286%29.pdf",
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee (nominal, amount not published)",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "At application stage"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Full prepayment, fixed-rate term loan",
+      "percent": 4,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Fixed-rate loans not closed from own sources; nil for individuals on floating rate"
+    },
+    {
+      "kind": "PART_PAYMENT",
+      "label": "Part prepayment, fixed-rate term loan",
+      "percent": 4,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Fixed-rate term loans not repaid from own sources; nil for individuals on floating rate"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "EMI bounce, loan up to Rs 50 lakh",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per dishonour of cheque/ECS/NACH"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "EMI bounce, loan above Rs 50 lakh to Rs 1.5 crore",
+      "percent": null,
+      "flatRs": 750,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per dishonour"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "EMI bounce, loan above Rs 1.5 crore to Rs 10 crore",
+      "percent": null,
+      "flatRs": 3000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per dishonour"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "EMI bounce, loan above Rs 10 crore",
+      "percent": null,
+      "flatRs": 10000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per dishonour"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Late payment charge (per day, by loan-size slab)",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "From 31 days past due, for loans sanctioned on or after 1 July 2026"
+    }
+  ],
+  "categoryDetails": {
+    "minSeasoningEmis": null,
+    "minOutstanding": null,
+    "maxOutstanding": null,
+    "sourceLoanTypes": [
+      "Home loan"
+    ],
+    "topUpOnTransfer": true,
+    "foreclosureImpactNote": "BHFL pays off the previous lender after you share that lender's NOC and foreclosure letter. Any foreclosure charge levied by your current lender is separate from BHFL's fees."
+  },
+  "sources": [
+    {
+      "field": "rateMin",
+      "url": "https://www.bajajhousingfinance.in/documents/37350/42578/ROI.pdf",
+      "fact": "Home Loan Balance Transfer: 8.30%* to 15.00%* (floating, effective ROI p.a.)"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.bajajhousingfinance.in/documents/37350/42578/ROI.pdf",
+      "fact": "Home Loan Balance Transfer 8.30%* to 15.00%*; final rate can vary by up to 1% from published rates"
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Home Loan (Balance Transfer) salaried 8.30%-10.35%; self-employed 9.00%-11.05% (floating)"
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Rate table headed Home Loan Interest Rate (Floating)"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://www.bajajhousingfinance.in/documents/37350/42578/ROI.pdf",
+      "fact": "Benchmark rates currently offered: REBLR - Salaried 9.20%; Repo Rate 6.00%"
+    },
+    {
+      "field": "categoryDetails.topUpOnTransfer",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Top-up loan of up to Rs.1 crore* basis eligibility along with balance transfer; top-up 9.30%-11.35% salaried, 10.25%-12.30% self-employed"
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Top-up Loan available with Home Loan Balance Transfer"
+    },
+    {
+      "field": "balanceTransferEligible",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Product is a home loan balance transfer facility"
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Salaried 23-62 years; self-employed 23-70 years; upper limit is age at loan maturity"
+    },
+    {
+      "field": "maxAgeAtMaturity",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Self-employed up to 70 years (salaried 62), age at time of loan maturity"
+    },
+    {
+      "field": "minWorkExperienceMonths",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Minimum 3 years work experience with public/private sector company or MNC"
+    },
+    {
+      "field": "minBusinessVintageMonths",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Enterprise with a minimum vintage of 3 years"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer-documents-eligibility-criteria",
+      "fact": "Eligibility listed for salaried and self-employed individuals"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Individual borrowers with home loans linked to floating rates: NIL prepayment/foreclosure charges"
+    },
+    {
+      "field": "foreclosureTerms",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Fixed rate term loan: 4%* on principal outstanding; nil if closed out of own sources; GST extra"
+    },
+    {
+      "field": "partPaymentRules",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Fixed rate term loan: 4%* on part payment amount; Flexi Term/Hybrid NIL"
+    },
+    {
+      "field": "processingFeeText",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Processing fee: a nominal fee is charged at the application stage"
+    },
+    {
+      "field": "fees.BOUNCE",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "EMI bounce Rs.500 up to 50L; Rs.750 50L-1.5Cr; Rs.3000 1.5Cr-10Cr; Rs.10,000 above 10Cr"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.bajajhousingfinance.in/documents/37350/53249/List+of+Penal+%26+Other+Charges+%286%29.pdf",
+      "fact": "List of Penal & Other Charges (July 2026): LPC per day from 31st DPD; covenant perfection charges up to Rs 3,000/month for HL; charges exclusive of GST"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "Documents list incl. salary slips, 12-month bank statements, SOA/RTR and sanction letter of BT loan, 6-month repayment statements, cheque for processing fee"
+    },
+    {
+      "field": "amountMax",
+      "url": "https://www.bajajhousingfinance.in/home-loan-balance-transfer",
+      "fact": "FAQ: There is no limit when transferring the home loan balance; amount depends on profile and property (so amountMax left null)"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "Rate band: the product page shows 8.30%-10.35% (salaried) and 9.00%-11.05% (self-employed) for BT, while the full ROI PDF shows 8.30%-15.00%. I used the PDF for rateMax. Not published: the processing fee amount or percentage (described only as \"nominal\"), the BT tenure range, minimum or maximum loan amount (FAQ says there is no limit on the transferable balance), minimum EMI seasoning, LTV, credit score cutoff and minimum income. The ROI PDF shows no effective date, so rateAsOf is null. kfsUrl points to the official List of Penal & Other Charges PDF (July 2026). The lender block was copied from the existing BHFL LAP file. The fallback (SBI BT) was not needed because the rate is published."
+}

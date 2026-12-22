@@ -34,6 +34,7 @@
     "chatbot:reindex": "ts-node scripts/chatbot-reindex.ts",
     "seed:showcase": "ts-node scripts/seed-showcase.ts",
     "seed:showcase-logos": "ts-node scripts/seed-showcase-logos.ts",
+    "seed:real-loans": "ts-node scripts/seed-real-loans.ts",
     "dev:bootstrap": "ts-node scripts/dev-bootstrap.ts"
   },
   "dependencies": {

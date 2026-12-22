@@ -1,0 +1,373 @@
+{
+  "slug": "hdfc-bank-home-loan-balance-transfer",
+  "name": "HDFC Bank Home Loan Balance Transfer",
+  "category": "home_loan_balance_transfer",
+  "loanType": "BALANCE_TRANSFER",
+  "officialUrl": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+  "lender": {
+    "key": "hdfc-bank",
+    "displayName": "HDFC Bank",
+    "legalName": "HDFC Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.hdfc.bank.in",
+    "customerCarePhone": "1800 1600 / 1800 2600",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://www.hdfc.bank.in/contact-us/customer-care",
+    "grievanceOfficerName": "Mehernosh Dhamodiwala (Grievance Redressal Officer - Banking Products and Depository Services)",
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": "1800 266 4060",
+    "regulatoryId": null,
+    "sources": [
+      "https://www.hdfc.bank.in/contact-us/customer-care",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal-officer"
+    ]
+  },
+  "summary": "Move an existing home loan from another bank or institution to HDFC Bank at repo-linked rates of 8.60%-14.05% p.a., tenure up to 30 years, with an optional top-up loan.",
+  "description": "With this product you move the outstanding balance of a home loan from another bank or financial institution to HDFC Bank. Pricing matches the bank's home loans: the Policy Repo Rate (currently 6.00%) plus 2.60% to 8.05%, or 8.60% to 14.05% a year.\n\nThe transferred loan can run for up to 30 years or until retirement, whichever is earlier. Borrowers can also take an additional top-up loan when they switch. Transfers are allowed for under-construction properties too. The processing fee and other charges follow the home loan schedule: up to 0.50% of the loan or Rs 4,000, whichever is higher, for salaried and professional borrowers.\n\nTo apply, you need the usual KYC and income documents. You also need a letter from your current lender listing the property documents it holds, and a latest outstanding-balance letter.",
+  "benefits": [
+    "Repo-linked rates of 8.60% to 14.05% p.a.",
+    "Tenure of up to 30 years or until retirement, whichever is lower",
+    "Additional top-up loan available on transfer",
+    "Under-construction property loans can also be transferred",
+    "Nil premature closure charges on adjustable-rate loans",
+    "Step-up (SURF), flexible (FLIP) and tranche-based EMI options"
+  ],
+  "documentsRequired": [
+    "PAN card or Form 60",
+    "One officially valid document for identity and address",
+    "Salaried: last 3 months' salary slips, last 6 months' salary bank statements, latest Form 16 and IT returns",
+    "Self-employed: last 2 years' ITR with computation, balance sheet and P&L (CA attested), last 12 months' bank statements",
+    "Letter from the existing lender listing the property documents it holds",
+    "Latest outstanding balance letter from the existing lender",
+    "Photocopy of property documents, including own contribution proof",
+    "Last 6 months' bank statements showing repayment of ongoing loans, photographs, cheque for processing fee"
+  ],
+  "faqs": [
+    {
+      "q": "What rate will I get after transferring?",
+      "a": "Balance transfer loans use the home loan grid: Policy Repo Rate (6.00%) plus 2.60% to 8.05%, which is 8.60% to 14.05% a year."
+    },
+    {
+      "q": "What is the maximum tenure?",
+      "a": "30 years or until the age of retirement, whichever is lower."
+    },
+    {
+      "q": "Can I get extra money when I transfer?",
+      "a": "Yes, a top-up loan is available along with the transfer. The bank's pages state different top-up limits (Rs 50 lakh in one FAQ, Rs 100 lakh elsewhere), so confirm the limit with the bank."
+    },
+    {
+      "q": "Can I transfer a loan on an under-construction property?",
+      "a": "Yes. HDFC Bank allows transfer of home loans taken for under-construction properties."
+    },
+    {
+      "q": "What documents does my current lender need to give?",
+      "a": "A letter on its letterhead listing the property documents it holds, and a latest outstanding-balance letter."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": null,
+  "rateMin": 8.6,
+  "rateMax": 14.05,
+  "rateType": "FLOATING",
+  "benchmark": "Policy Repo Rate 6.00% + 2.60% to 8.05%",
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 360,
+  "processingFeePctMin": 0.5,
+  "processingFeePctMax": 1.5,
+  "processingFeeMinRs": 4000,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Salaried / self-employed professional: up to 0.50% or Rs 4,000, whichever is higher; self-employed non-professional: up to 1.50% or Rs 5,000, whichever is higher; plus taxes",
+  "minAge": 18,
+  "maxAge": 70,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "SELF_EMPLOYED"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "No charges on adjustable-rate loans, or on combination loans during the variable period. During a fixed-rate period: 2% plus taxes unless prepaid from own sources.",
+  "foreclosureTerms": "Nil on adjustable / floating rate. 2% plus taxes during a fixed-rate period unless prepaid from own sources.",
+  "partPaymentRules": null,
+  "otherCharges": "Same schedule as HDFC Bank home loans: administrative charges up to Rs 5,000, conversion fee up to 0.50% (Rs 3,000 cap), payment return Rs 450, CERSAI up to Rs 100, stamp duty and incidental charges at actual. Senior citizens get a 10% discount on service charges.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "The balance transfer page lists Age 18-70 years, Salaried / Self Employed, Resident Indian, tenure up to 30 years. It does not say whether 70 is the age at application or at maturity. The main home loan page gives 21-60 (salaried) and 21-65 (self-employed).",
+  "segmentFlags": [
+    "SENIOR_CITIZEN"
+  ],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": null,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": true,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - salaried / self-employed professional",
+      "percent": 0.5,
+      "flatRs": null,
+      "minRs": 4000,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 0.50% of loan amount or Rs 4,000, whichever is higher; non-refundable"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - self-employed non-professional",
+      "percent": 1.5,
+      "flatRs": null,
+      "minRs": 5000,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 1.50% of loan amount or Rs 5,000, whichever is higher"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure - fixed-rate period",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Fixed-rate loans / combination loans during the fixed period, except when prepaid from own sources"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure - adjustable (floating) rate",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Nil"
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Conversion fee (switch of rate scheme)",
+      "percent": 0.5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 3000,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 0.50% of principal outstanding or Rs 3,000, whichever is lower (first conversion); Rs 2,000 cap for subsequent conversions"
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Switch from fixed / combination fixed term to variable rate",
+      "percent": 1.5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 1.50% of principal outstanding"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Payment return charges",
+      "percent": null,
+      "flatRs": 450,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "CERSAI",
+      "label": "CERSAI charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 100,
+      "gstApplicable": true,
+      "appliesWhen": "At actual, up to Rs 100"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty and statutory / regulatory charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "At actual"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Administrative charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 5000,
+      "gstApplicable": true,
+      "appliesWhen": "Up to Rs 5,000"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Re-appraisal of loan after 6 months from sanction",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 5000,
+      "gstApplicable": true,
+      "appliesWhen": "Up to Rs 3,300 for salaried / self-employed professionals; up to Rs 5,000 for others"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Repayment mode change charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 500,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "List of documents / photocopy of documents",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 500,
+      "gstApplicable": true,
+      "appliesWhen": "Up to Rs 500 each"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Property document retention charges",
+      "percent": null,
+      "flatRs": 1000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per calendar month, after 2 months from closure of all linked loans"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Interest on unpaid EMI",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Interest at the contracted loan rate for the days the EMI is late, added to the next EMI"
+    }
+  ],
+  "categoryDetails": {
+    "minSeasoningEmis": null,
+    "sourceLoanTypes": [
+      "Home loan from another bank or financial institution",
+      "Home loan on an under-construction property"
+    ],
+    "topUpOnTransfer": true,
+    "foreclosureImpactNote": "On the HDFC Bank side, adjustable-rate loans carry no premature closure charge. Any charge levied by your current lender for closing its loan is not covered by HDFC Bank's published terms."
+  },
+  "sources": [
+    {
+      "field": "rateMin",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Home Loan Transfer Interest Rates: Policy Repo Rate + 2.60% to 8.05% = 8.60% to 14.05%; Repo Rate = 6.00%"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "8.60% to 14.05%"
+    },
+    {
+      "field": "rateType",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "All rates are benchmarked to Policy Repo Rate"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Current applicable Repo Rate = 6.00%"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "The maximum term that a home loan transfer offers is 30 years or till the age of retirement, whichever is lower"
+    },
+    {
+      "field": "processingFeePctMin",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Home Loan Balance Transfer Processing Fees: Salaried / Self employed Professional Upto 0.50% or Rs. 4,000/- whichever is higher"
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Self-Employed Non-Professionals: Upto 1.50% or Rs. 5,000/- whichever is higher"
+    },
+    {
+      "field": "processingFeeMinRs",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Rs. 4,000/- whichever is higher"
+    },
+    {
+      "field": "minAge",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Eligibility: Age 18 - 70 years"
+    },
+    {
+      "field": "maxAge",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Eligibility: Age 18 - 70 years"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Salaried / Self Employed Professional / Self Employed Non Professional document columns"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Premature closure charges: ARHL - Nil; FRHL - 2% except own sources"
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Transfer your outstanding Home Loan ... and get an additional Top Up Loan of up to Rs. 100 lacs"
+    },
+    {
+      "field": "categoryDetails.topUpOnTransfer",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "FAQ: option to avail an extra top-up loan of up to ₹50 lakhs along with balance transfer"
+    },
+    {
+      "field": "categoryDetails.sourceLoanTypes",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "FAQ: balance transfer for customers who purchased an under-construction property; loans from another Bank / Financial Institution"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Documents for a Balance Transfer Loan: existing lender letter listing property documents, outstanding balance letter, property document copies"
+    },
+    {
+      "field": "segmentFlags",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "10% discount to senior citizens on all the service charges"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Home Loan Balance Transfer Housing Charges table"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "Minimum seasoning (number of EMIs already paid with the current lender) is not published on the HDFC Bank balance transfer page, so minSeasoningEmis is null. Minimum and maximum outstanding amounts are not published; the calculator range of Rs 1 lakh to Rs 10 crore is not used. Top-up limit conflict: the benefits section says up to Rs 100 lacs, an FAQ says up to Rs 50 lakhs. Age: the page shows only \"18 - 70 years\", without saying whether that is at application or at maturity."
+}

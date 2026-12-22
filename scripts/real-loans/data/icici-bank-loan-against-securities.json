@@ -1,0 +1,239 @@
+{
+  "slug": "icici-bank-loan-against-securities",
+  "name": "ICICI Bank Loan Against Securities",
+  "category": "loan_against_securities",
+  "loanType": "SECURITIES",
+  "officialUrl": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities",
+  "lender": {
+    "key": "icici-bank",
+    "displayName": "ICICI Bank",
+    "legalName": "ICICI Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.icici.bank.in",
+    "customerCarePhone": "1800 1080",
+    "customerCareEmail": "customer.care@icicibank.com",
+    "customerCareUrl": "https://www.icici.bank.in/complaint",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "regulatoryId": "CIN: L65190GJ1994PLC021012",
+    "sources": [
+      "https://www.icici.bank.in/contact-us",
+      "https://www.icici.bank.in/complaint"
+    ]
+  },
+  "summary": "ICICI Bank overdraft against shares, mutual funds, ETFs, bonds and insurance policies; digital LAS at 11%–12% p.a., charged only on the amount used.",
+  "description": "ICICI Bank's Loan Against Securities is an overdraft secured by approved securities you pledge. These can be demat shares, equity and debt mutual funds, ETFs, FMPs, Sovereign Gold Bonds, savings bonds and life insurance policies. Interest is charged only on the amount drawn and for the days it is used. It is calculated daily and debited to the linked current account on the 2nd of the following month.\n\nThe bank lists Digital LAS rates of 11.00% to 12.00% a year. How much you can draw depends on the security: up to 55% of the value of pledged shares and 70% of equity mutual funds (each capped at ₹1 crore), 80% of debt mutual funds, 50% of ETFs and 70% of SGBs. The processing charge is up to 2% of the sanctioned amount, and the facility is renewed each year for ₹2,500 plus GST. There is no prepayment charge.\n\nIndividuals aged 18 to 75 with a valid email ID and mobile number can apply. Loans against shares and equity funds are for individuals only. Debt funds, FMPs, ETFs and insurance policies can also be pledged by HUFs, companies, partnerships and sole proprietors.",
+  "benefits": [
+    "Get funds without selling your investments",
+    "Overdraft facility: interest only on the amount used and for the period used",
+    "Wide range of approved securities: shares, mutual funds, ETFs, FMPs, SGBs, bonds and life insurance policies",
+    "No prepayment charges",
+    "Digital application for loan against shares through Net Banking and the iMobile app"
+  ],
+  "documentsRequired": [
+    "Proof of identity",
+    "Proof of address",
+    "Proof of signature",
+    "Companies, proprietorships or partnership firms: IT returns, audited Balance Sheet and Profit & Loss Account for the previous two years"
+  ],
+  "faqs": [
+    {
+      "q": "What is the interest rate?",
+      "a": "ICICI Bank lists Digital LAS rates of 11.00% to 12.00% a year, charged only on the amount used and for the period used."
+    },
+    {
+      "q": "How much can I borrow?",
+      "a": "It depends on the security: up to 55% of pledged shares and 70% of equity mutual funds (each capped at ₹1 crore), 80% of debt mutual funds, 50% of ETFs and 70% of SGBs."
+    },
+    {
+      "q": "What are the charges?",
+      "a": "A processing charge of up to 2% of the sanctioned amount, a renewal charge of ₹2,500 a year plus GST, and ₹5,000 per instance if securities are sold at your request. GST is extra."
+    },
+    {
+      "q": "Is there a prepayment penalty?",
+      "a": "No. ICICI Bank lists no prepayment charges on LAS."
+    },
+    {
+      "q": "Who can apply?",
+      "a": "Individuals aged 18 to 75 with a valid email ID and mobile number. HUFs, companies, partnerships and proprietors can pledge debt funds, FMPs, ETFs and insurance policies, but not shares or equity funds."
+    },
+    {
+      "q": "What if the account becomes overdrawn?",
+      "a": "A penal charge of 5% a year applies on the overdrawn amount until the account is regularised."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": 10000000,
+  "rateMin": 11,
+  "rateMax": 12,
+  "rateType": null,
+  "benchmark": null,
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": null,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 2,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Up to 2% of sanctioned loan amount (non-refundable)",
+  "minAge": 18,
+  "maxAge": 75,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "No pre-payment charges (overdraft facility).",
+  "foreclosureTerms": null,
+  "partPaymentRules": null,
+  "otherCharges": "Renewal: ₹2,500 p.a. plus GST at the end of each year. Sale of securities at customer request: ₹5,000 per instance plus taxes and brokerage. Penal charge: 5% p.a. on the overdrawn sum until regularised. Pledge creation and closure charges are set by the Depository Participant and borne by the customer.",
+  "repaymentFrequency": null,
+  "eligibilityNotes": "Age 18 to 75 years, with a valid email ID and mobile number. Shares and equity-oriented funds: individuals only (HUFs, companies, partnerships and sole proprietors excluded). Debt funds, FMPs and ETFs: individuals, HUFs, companies, partnerships and sole proprietors. Life insurance policies: individuals, companies, partnerships, sole proprietorships and HUFs. Only ICICI-approved scrips, schemes and policies are accepted.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing charge (non-refundable)",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 2% of sanctioned amount"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Annual renewal charge",
+      "percent": null,
+      "flatRs": 2500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per annum, at renewal"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Sale of securities at customer request",
+      "percent": null,
+      "flatRs": 5000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per instance, plus taxes and brokerage"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Penal charge on overdrawn amount",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "5% p.a. from date overdrawn until regularised"
+    }
+  ],
+  "categoryDetails": {
+    "eligibleInstruments": [
+      "SHARES",
+      "MUTUAL_FUNDS",
+      "BONDS",
+      "INSURANCE_POLICIES"
+    ],
+    "ltvEquityPct": 55,
+    "ltvDebtPct": 80,
+    "facilityTypes": [
+      "OVERDRAFT"
+    ]
+  },
+  "sources": [
+    {
+      "field": "rateMin",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities/interest-rate-and-fee",
+      "fact": "Digital LAS Interest Rates: 11.00%- 12.00% per annum."
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities/interest-rate-and-fee",
+      "fact": "11.00%- 12.00% per annum, based on utilised amount and period only."
+    },
+    {
+      "field": "amountMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities",
+      "fact": "FAQ: The maximum limit is ₹1 Crore and the minimum limit is ₹25,000 as per the market value of the security."
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities/interest-rate-and-fee",
+      "fact": "Non-refundable Loan processing charge: Up to 2% of sanctioned Loan amount."
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities/interest-rate-and-fee",
+      "fact": "Renewal ₹2,500 p.a. plus GST; sale of securities ₹5,000 per instance; penal 5% p.a. on overdrawn sum."
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities",
+      "fact": "No pre-payment charges."
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities/eligibility",
+      "fact": "The applicant should be between 18 and 75 years of age."
+    },
+    {
+      "field": "maxAge",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities/eligibility",
+      "fact": "Between 18 and 75 years of age."
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities",
+      "fact": "Apply for loan against shares via Net Banking or the iMobile app."
+    },
+    {
+      "field": "categoryDetails.eligibleInstruments",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities",
+      "fact": "Pledge approved securities such as demat shares, mutual funds, ETFs, FMPs, life insurance policies and bonds."
+    },
+    {
+      "field": "categoryDetails.ltvEquityPct",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities",
+      "fact": "Shares: up to 55% of value of pledged shares, capped at ₹1 crore; equity mutual funds 70%."
+    },
+    {
+      "field": "categoryDetails.ltvDebtPct",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities",
+      "fact": "Debt Mutual Funds: 80% of the total value of pledged mutual funds."
+    },
+    {
+      "field": "categoryDetails.facilityTypes",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities",
+      "fact": "LAS is an overdraft facility."
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.icici.bank.in/personal-banking/loans/loan-against-securities",
+      "fact": "Proof of identity, address and signature; companies/firms: IT returns, audited Balance Sheet and P&L for two years."
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "The minimum amount is published inconsistently: ₹50,000 for shares in \"Things you should know\" and ₹25,000 in the FAQ. amountMin is therefore null. The ₹1 crore maximum is from the FAQ; debt funds, ETFs and FMPs are capped by the bank's credit approval authority. Tenure is not published; the facility is renewed annually. The bank's quarterly range for Q2 FY27 (8.25%–11.75%, mean 10.11%) covers all LAS accounts and differs from the 11%–12% Digital LAS card. Margin-call rules and the fixed/floating nature of the rate are not published."
+}

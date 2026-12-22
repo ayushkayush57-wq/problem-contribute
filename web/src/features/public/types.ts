@@ -224,6 +224,8 @@ export interface PublicProduct {
   freshness?: Freshness;
   /** Provider hand-off: present on the detail response only. */
   apply?: { available: boolean; buttonLabel?: string };
+  /** false when the provider cannot receive enquiries (listed from its published information, no partnership) */
+  enquiry?: { available: boolean };
   faqs: { q: string; a: string }[];
   disclaimers: string[];
   documentsRequired: string[];

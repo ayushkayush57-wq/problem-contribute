@@ -1,0 +1,314 @@
+{
+  "slug": "axis-bank-personal-loan",
+  "name": "Axis Bank Personal Loan",
+  "category": "personal_loan",
+  "loanType": "PERSONAL",
+  "officialUrl": "https://www.axis.bank.in/loans/personal-loan",
+  "lender": {
+    "key": "axis-bank",
+    "displayName": "Axis Bank",
+    "legalName": "Axis Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.axis.bank.in",
+    "customerCarePhone": "1800 4030 / 1800 4080 / 1800 8911 (toll free)",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://application.axis.bank.in/webforms/axis-support/index.aspx?complaintpopup=y",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "regulatoryId": null,
+    "sources": [
+      "https://www.axis.bank.in/contact-us",
+      "https://www.axis.bank.in/loans/car-loan"
+    ]
+  },
+  "summary": "Axis Bank fixed-rate personal loan for salaried borrowers, ₹50,000 to ₹50 lakh over up to 84 months; published effective rate 8.85%–21.55% p.a.",
+  "description": "Axis Bank's Personal Loan is an unsecured loan for salaried borrowers of ₹50,000 to ₹50 lakh, repayable over up to 84 months. It is aimed at employees of public and private limited companies, government and PSU staff, and salaried doctors. The rate is fixed and does not reset. Axis's rate table shows an effective rate of 8.85% to 21.55% a year: the 3-year MCLR of 8.85% plus a spread of 0% to 12.70%. Elsewhere on its site, Axis advertises rates starting at 9.99%.\n\nApplicants must be at least 21 and no older than 60 when the loan matures. The minimum net monthly income is ₹15,000 for Axis Bank customers and ₹25,000 for others. The processing fee is up to 2% of the loan amount plus GST.\n\nPart payment costs 3% of the amount prepaid until 36 EMIs are paid and 2% after that. After 12 paid EMIs, you can prepay up to 25% of the principal each year free of charge. Foreclosure charges depend on the loan size and whether you repay from your own funds. For loans of ₹10 lakh or more closed from own funds after 12 EMIs, there is no charge.",
+  "benefits": [
+    "Loan amount from ₹50,000 up to ₹50 lakh",
+    "Repayment tenure of up to 84 months",
+    "Fixed rate with no reset during the tenure",
+    "No collateral required",
+    "After 12 EMIs, prepay up to 25% of principal a year without charge",
+    "Online, paperless application with eKYC and video KYC; pre-approved offers for eligible customers"
+  ],
+  "documentsRequired": [
+    "KYC document (any one): Passport, Driving licence, PAN Card, Aadhaar Card with date of birth, Voter ID",
+    "Last 3 months' bank statements",
+    "3 latest salary slips with the latest Form 16",
+    "Completed and signed application form with a recent passport-size photograph",
+    "Signed loan agreement and SI/ECS forms"
+  ],
+  "faqs": [
+    {
+      "q": "What interest rate does Axis Bank charge on personal loans?",
+      "a": "The rate is fixed. Axis's MCLR table lists an effective range of 8.85% to 21.55% a year (3-year MCLR of 8.85% plus a spread of 0%–12.70%). Elsewhere on its pages, Axis advertises rates starting at 9.99%."
+    },
+    {
+      "q": "How much can I borrow and for how long?",
+      "a": "₹50,000 to ₹50 lakh, with a tenure of up to 84 months."
+    },
+    {
+      "q": "Who is eligible?",
+      "a": "Salaried employees of public and private limited companies, government and PSU employees, and salaried doctors. You must be at least 21 years old and no older than 60 at loan maturity. The minimum net monthly income is ₹15,000 for Axis customers and ₹25,000 for others."
+    },
+    {
+      "q": "What are the part-payment rules?",
+      "a": "The charge is 3% of the amount prepaid until 36 EMIs are paid and 2% after that. After 12 paid EMIs, you can prepay up to 25% of the principal each year free of charge, with at least 12 EMIs between such payments."
+    },
+    {
+      "q": "What does foreclosure cost?",
+      "a": "For loans under ₹10 lakh, 3% of the principal outstanding until 36 EMIs and 2% after. For loans of ₹10 lakh or more, closing from your own funds costs 3% before 12 EMIs and nothing after. Closing from other funds costs 3% or 2%."
+    },
+    {
+      "q": "What if I miss an EMI?",
+      "a": "Penal charges of 8% a year apply on the overdue amount, with a minimum of ₹300 and a cap of ₹1 lakh per instance. A ₹500 charge applies for each dishonoured instruction. Regular interest also continues on the overdue amount."
+    }
+  ],
+  "amountMin": 50000,
+  "amountMax": 5000000,
+  "rateMin": 8.85,
+  "rateMax": 21.55,
+  "rateType": "FIXED",
+  "benchmark": "3-Year MCLR 8.85% + spread 0.0%–12.70% (no reset)",
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 84,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 2,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Up to 2% of the loan amount + GST as applicable",
+  "minAge": 21,
+  "maxAge": null,
+  "maxAgeAtMaturity": 60,
+  "employmentTypes": [
+    "SALARIED"
+  ],
+  "employerCategories": [
+    "Public and private limited companies",
+    "Government sector incl. PSUs, central and local bodies",
+    "Salaried doctors"
+  ],
+  "minMonthlyIncome": 15000,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "CHARGEABLE",
+  "foreclosureChargePct": 3,
+  "prepaymentTerms": "Part payment: 3% of amount prepaid up to 36 paid EMIs, 2% after 36 EMIs. Up to 25% of principal outstanding can be prepaid free each year after 12 paid EMIs, with a gap of 12 paid EMIs between such part payments. No lock-in.",
+  "foreclosureTerms": "Loans below ₹10 lakh: 3% of principal outstanding up to 36 paid EMIs, 2% after. Loans of ₹10 lakh and above: from own funds, 3% before 12 paid EMIs and nil after; from other than own funds, 3% up to 36 EMIs and 2% after. No lock-in.",
+  "partPaymentRules": "Charged at 3% (≤36 EMIs) or 2% (>36 EMIs) if the part payment is made before 12 paid EMIs, exceeds 25% of principal outstanding in a year, or comes less than 12 paid EMIs after the previous one.",
+  "otherCharges": "Instrument/NACH return: ₹500 per instance. Cheque swap: ₹500. Penal charges: 8% p.a. on the overdue amount, minimum ₹300 and capped at ₹1 lakh per instance, not capitalised. Duplicate statement, amortisation schedule or NDC: ₹250 each. CIC report: ₹50. Stamp duty as per state. Cancellation: within 3 days, interest, processing fee, stamp duty and GST are not refunded; after 3 days it is treated as foreclosure. Plus GST.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Salaried only: employees of public and private limited companies, government/PSU/central and local body employees, and salaried doctors. Age at least 21 years, at most 60 at loan maturity. Minimum net monthly income ₹15,000 for Axis Bank customers and ₹25,000 for non-Axis customers (product page; the eligibility page mentions only ₹15,000). Axis describes a credit score of 750 and above as healthy but publishes no cutoff.",
+  "segmentFlags": [
+    "SALARIED_ONLY"
+  ],
+  "instant": true,
+  "preApprovedAvailable": true,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 2% of loan amount"
+    },
+    {
+      "kind": "PART_PAYMENT",
+      "label": "Part payment charge",
+      "percent": 3,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "3% up to 36 paid EMIs, 2% after; free up to 25% a year after 12 EMIs"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Foreclosure charge",
+      "percent": 3,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding; 2% after 36 EMIs; nil for ₹10 lakh+ loans closed from own funds after 12 EMIs"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Repayment instruction / instrument return",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per instance"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Penal charges (financial default)",
+      "percent": 8,
+      "flatRs": null,
+      "minRs": 300,
+      "maxRs": 100000,
+      "gstApplicable": true,
+      "appliesWhen": "8% p.a. on overdue amount per instance"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Cheque / instrument swap",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "As per State Stamp Act"
+    }
+  ],
+  "categoryDetails": {
+    "useOfFunds": [
+      "WEDDING",
+      "HOME_RENOVATION",
+      "TRAVEL"
+    ],
+    "partPrepaymentAllowed": true
+  },
+  "sources": [
+    {
+      "field": "amountMin",
+      "url": "https://www.axis.bank.in/loans/personal-loan/interest-rates-charges",
+      "fact": "Opt for a loan from ₹50,000 to ₹50 Lakh."
+    },
+    {
+      "field": "amountMax",
+      "url": "https://www.axis.bank.in/loans/personal-loan",
+      "fact": "Max ₹50,00,000/-*; Personal loans up to ₹50 lakhs."
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.axis.bank.in/loans/personal-loan",
+      "fact": "Up to 84 Months."
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.axis.bank.in/loans/personal-loan/interest-rates-charges",
+      "fact": "MCLR Rates table: Personal Loan, 3 Yr MCLR 8.85%, Spread 0.0% to 12.70%, Effective ROI 8.85% to 21.55%, No Reset."
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.axis.bank.in/loans/personal-loan/interest-rates-charges",
+      "fact": "Effective ROI 8.85% to 21.55%."
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.axis.bank.in/loans/personal-loan/interest-rates-charges",
+      "fact": "FAQ: Axis Bank extends Personal Loans with fixed interest rates."
+    },
+    {
+      "field": "benchmark",
+      "url": "https://www.axis.bank.in/loans/personal-loan/interest-rates-charges",
+      "fact": "Fixed Rate Loan: 3 Yr MCLR 8.85%; spread 0.0% to 12.70%; reset: No Reset."
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.axis.bank.in/loans/personal-loan/interest-rates-charges",
+      "fact": "Processing fee charges: Up to 2% of the loan amount + GST as applicable."
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.axis.bank.in/loans/personal-loan",
+      "fact": "Minimum age of 21 years."
+    },
+    {
+      "field": "maxAgeAtMaturity",
+      "url": "https://www.axis.bank.in/loans/personal-loan",
+      "fact": "Maximum age of 60 years at the time of maturity of the Personal Loan."
+    },
+    {
+      "field": "minMonthlyIncome",
+      "url": "https://www.axis.bank.in/loans/personal-loan",
+      "fact": "Minimum net monthly income - ₹15,000 for Axis Bank customers and ₹25,000 for non Axis Bank customers."
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.axis.bank.in/loans/personal-loan",
+      "fact": "Eligibility: Salaried employees, salaried doctors, employees of public and private limited companies, government sector employees."
+    },
+    {
+      "field": "segmentFlags",
+      "url": "https://www.axis.bank.in/loans/personal-loan/eligibility-documentations",
+      "fact": "Eligibility lists only employed/salaried individuals."
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://www.axis.bank.in/loans/personal-loan/interest-rates-charges",
+      "fact": "Foreclosure: <₹10 lacs 3% up to 36 EMIs, 2% after; ≥₹10 lacs own funds 3% before 12 EMIs, nil after."
+    },
+    {
+      "field": "prepaymentTerms",
+      "url": "https://www.axis.bank.in/loans/personal-loan/interest-rates-charges",
+      "fact": "Part payment 3% (≤36 EMIs) / 2% (>36); up to 25% of principal free per year after 12 paid EMIs."
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.axis.bank.in/loans/personal-loan/interest-rates-charges",
+      "fact": "Instrument return ₹500; swap ₹500; penal 8% p.a. (min ₹300, max ₹1 lakh); duplicate statement ₹250; CIC report ₹50; cancellation rules."
+    },
+    {
+      "field": "instant",
+      "url": "https://www.axis.bank.in/loans/personal-loan",
+      "fact": "Instant Personal Loan; quick approval in 30 seconds."
+    },
+    {
+      "field": "preApprovedAvailable",
+      "url": "https://www.axis.bank.in/loans/personal-loan",
+      "fact": "Enjoy Pre-approved Personal Loans with priority processing."
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.axis.bank.in/loans/personal-loan",
+      "fact": "Online, paperless process; eKYC and Video KYC."
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.axis.bank.in/loans/personal-loan",
+      "fact": "Last 3 months bank statements; 3 latest salary slips with latest Form 16; KYC documents."
+    },
+    {
+      "field": "categoryDetails.useOfFunds",
+      "url": "https://www.axis.bank.in/loans/personal-loan",
+      "fact": "Types: Personal Loan for wedding, home renovation, travel, higher education."
+    },
+    {
+      "field": "categoryDetails.partPrepaymentAllowed",
+      "url": "https://www.axis.bank.in/loans/personal-loan/interest-rates-charges",
+      "fact": "No Lock-in period for making part payment of the loan."
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "Axis publishes two rate ranges. The narrative and FAQ say 9.99%–22% p.a. (the product page dates the 9.99% figure to loans disbursed Jan–Mar 2025). The MCLR table says 8.85%–21.55%. The MCLR table is used as the formal rate card; check with the lender before quoting. Rates disbursed in Jul–Sep 2026 ranged from 8.75% to 21.55% (mean 12.79%). Minimum tenure is not stated in text (the calculator starts at 12 months). The eligibility page lists 2 months' payslips and statements; the product page lists 3 months. No KFS PDF was found; the linked pl-terms-conditions.pdf contains only general T&C."
+}

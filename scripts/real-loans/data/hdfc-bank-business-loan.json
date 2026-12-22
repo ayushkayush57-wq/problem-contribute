@@ -1,0 +1,385 @@
+{
+  "slug": "hdfc-bank-business-loan",
+  "name": "HDFC Bank XPRESS Business Loan",
+  "category": "business_loan",
+  "loanType": "BUSINESS",
+  "officialUrl": "https://www.hdfc.bank.in/business-loan",
+  "lender": {
+    "key": "hdfc-bank",
+    "displayName": "HDFC Bank",
+    "legalName": "HDFC Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.hdfc.bank.in",
+    "customerCarePhone": "1800 1600 / 1800 2600",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://www.hdfc.bank.in/contact-us/customer-care",
+    "grievanceOfficerName": "Mehernosh Dhamodiwala (Grievance Redressal Officer - Banking Products and Depository Services)",
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": "1800 266 4060",
+    "regulatoryId": null,
+    "sources": [
+      "https://www.hdfc.bank.in/contact-us/customer-care",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal-officer"
+    ]
+  },
+  "summary": "Collateral-free business loan up to Rs 75 lakh (Rs 1 crore in select locations) at 13.25%-22.50% p.a., tenure 12-48 months, processing fee up to 2%.",
+  "description": "HDFC Bank's XPRESS Business Loan is an unsecured term loan for self-employed individuals, proprietors, partnership firms, LLPs and private limited companies in manufacturing, trading or services. It needs no collateral, guarantor or security. Loans go up to Rs 75 lakh, or up to Rs 1 crore in select locations, and are repaid over 12 to 48 months.\n\nThe rack rate is 13.25% to 22.50% a year, and the processing fee is up to 2% of the loan amount. Micro and small enterprises pay no processing fee on loans up to Rs 5 lakh if they submit a Udyam Registration Certificate before disbursal. A dropline overdraft of Rs 1 lakh to Rs 25 lakh is also offered, with interest charged only on the amount used.\n\nApplicants should be 21 to 65 years old, with annual income of at least Rs 3 lakh and turnover of at least Rs 40 lakh. They need 3 years in the current business, 5 years of business experience, and 2 years of profits. Closing the loan early costs 2% to 4% of the principal outstanding, depending on the number of EMIs paid.",
+  "benefits": [
+    "Collateral-free loans up to Rs 75 lakh, and up to Rs 1 crore in select locations",
+    "No guarantor or security required",
+    "Rack rate of 13.25% to 22.50% p.a.",
+    "Repayment tenure of 12 to 48 months",
+    "Unsecured dropline overdraft of Rs 1 lakh to Rs 25 lakh, with interest only on the amount used",
+    "Nil processing fee for micro and small enterprises on loans up to Rs 5 lakh (with URC)",
+    "Balance transfer of an existing business loan, with tenure up to 48 months",
+    "Optional Credit Protect life cover from HDFC Life"
+  ],
+  "documentsRequired": [
+    "Identity proof: voter ID, permanent driving licence, valid passport or Aadhaar",
+    "Address proof: utility bill or property tax receipt in the customer's name, Aadhaar or passport",
+    "Bank statement for the last 6 months",
+    "Last 2 years' ITR and complete financials (computation of income, balance sheet and P&L, CA UDIN certified / audited)",
+    "Last 6 months' GST returns",
+    "Proof of business continuation (ITR / trade licence / establishment / sales tax certificate)"
+  ],
+  "faqs": [
+    {
+      "q": "How much can I borrow, and do I need collateral?",
+      "a": "Up to Rs 75 lakh, or up to Rs 1 crore in select locations, without collateral, guarantor or security."
+    },
+    {
+      "q": "What interest rate and fees apply?",
+      "a": "The rack rate is 13.25% to 22.50% a year. The processing fee is up to 2% of the loan amount plus GST. Micro and small enterprises pay no processing fee on loans up to Rs 5 lakh if they submit a URC before disbursal."
+    },
+    {
+      "q": "Who is eligible?",
+      "a": "Indian self-employed individuals, proprietors, partnership firms, LLPs and private limited companies in manufacturing, trading or services. Applicants need to be 21 to 65 years old, with annual income of at least Rs 3 lakh, turnover of at least Rs 40 lakh, 3 years in the current business, 5 years of business experience and 2 years of profitability."
+    },
+    {
+      "q": "What are the prepayment charges?",
+      "a": "4% of the principal outstanding up to 24 EMIs, 3% from 25 to 36 EMIs, and 2% after 36 EMIs. Part prepayment is allowed after the first EMI, up to 25% of the principal outstanding, once a financial year and twice over the tenure, at the same rates. Fixed-rate loans up to Rs 50 lakh to micro and small enterprises carry no closure charge."
+    },
+    {
+      "q": "How long does processing take?",
+      "a": "The bank says processing and disbursement take at least 7 working days after all documents are submitted."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": 10000000,
+  "rateMin": 13.25,
+  "rateMax": 22.5,
+  "rateType": null,
+  "benchmark": null,
+  "rateAsOf": null,
+  "tenureMinMonths": 12,
+  "tenureMaxMonths": 48,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 2,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Up to 2.00% of the loan amount + GST (nil up to Rs 5 lakh for micro & small enterprises with URC)",
+  "minAge": 21,
+  "maxAge": 65,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SELF_EMPLOYED",
+    "BUSINESS"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": 36,
+  "minAnnualTurnover": 4000000,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "CHARGEABLE",
+  "foreclosureChargePct": 4,
+  "prepaymentTerms": "Part prepayment is allowed after the first EMI, up to 25% of principal outstanding, once a financial year and twice over the tenure. Charged at the same rates as full closure, on the part-payment amount.",
+  "foreclosureTerms": "4% of principal outstanding up to 24 EMIs, 3% from 25 to 36 EMIs, 2% after 36 EMIs. Nil for fixed-rate loans up to Rs 50 lakh availed by micro & small enterprises. Taxes extra.",
+  "partPaymentRules": "After the first EMI; up to 25% of principal outstanding; once a financial year and twice over the tenure.",
+  "otherCharges": "Stamp duty as per state law; repayment mode change Rs 500; physical repayment schedule Rs 50 (free download); payment return Rs 450 per instance; rebooking Rs 1,000; legal, repossession and incidental charges at actuals; loan closure letter nil. Senior citizens get a 10% discount on service charges.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Nationality: Indian. Age 21-65 years. Income at least Rs 3 lakh a year. Turnover at least Rs 40 lakh. 3 years in the current business and 5 years of total business experience. 2 years of profitability. Entities: self-employed individuals, proprietors, private limited companies, partnership firms and LLPs in manufacturing, trading or services.",
+  "segmentFlags": [
+    "SENIOR_CITIZEN"
+  ],
+  "instant": null,
+  "preApprovedAvailable": true,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": true,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Loan processing charges",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 2% of loan amount; nil up to Rs 5 lakh for micro & small enterprises with URC"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure, up to 24 EMIs",
+      "percent": 4,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure, 25 to 36 EMIs",
+      "percent": 3,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure, after 36 EMIs",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding"
+    },
+    {
+      "kind": "PART_PAYMENT",
+      "label": "Part prepayment",
+      "percent": 4,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Same slabs as full closure (4% / 3% / 2%) on the part-payment amount"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty and other statutory charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "As per applicable laws of the state"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Interest on unpaid instalment",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Interest at the contracted loan rate for the days the EMI is late, added to the next EMI"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Payment return charges",
+      "percent": null,
+      "flatRs": 450,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per instance"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Repayment mode change charges",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "Repayment schedule (physical copy)",
+      "percent": null,
+      "flatRs": 50,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per schedule; free to download"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Rebooking charges",
+      "percent": null,
+      "flatRs": 1000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "LEGAL",
+      "label": "Legal, repossession and incidental charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "At actuals"
+    }
+  ],
+  "categoryDetails": {
+    "constitutions": [
+      "PROPRIETORSHIP",
+      "PARTNERSHIP",
+      "PRIVATE_LIMITED",
+      "LLP"
+    ],
+    "itrYearsRequired": 2,
+    "gstRequired": true,
+    "collateralFreeLimit": 7500000,
+    "repaymentMode": "MONTHLY"
+  },
+  "sources": [
+    {
+      "field": "amountMax",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Avail of a loan up to ₹75 lakh (up to ₹1 Crore in select locations) without any collateral, guarantor or security"
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.hdfc.bank.in/business-loan/interest-rates-and-charges",
+      "fact": "Rack Interest Rate Range: Minimum 13.25% and maximum 22.50%"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.hdfc.bank.in/business-loan/interest-rates-and-charges",
+      "fact": "Rack Interest Rate Range: Minimum 13.25% and maximum 22.50%"
+    },
+    {
+      "field": "tenureMinMonths",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "You can repay your loan over a period of 12 to 48 months"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "You can repay your loan over a period of 12 to 48 months"
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.hdfc.bank.in/business-loan/interest-rates-and-charges",
+      "fact": "Loan processing charges: Up to 2.00%* of the loan amount; NIL up to ₹5 lakh for micro and small Enterprises subject to URC"
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Eligibility: Age: 21-65 years"
+    },
+    {
+      "field": "maxAge",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Eligibility: Age: 21-65 years"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Entities: Self-employed individual; Proprietor, Private Ltd. Co.; Partnership Firm/LLP"
+    },
+    {
+      "field": "minBusinessVintageMonths",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Employment: 3 years in current business, 5 years business experience"
+    },
+    {
+      "field": "minAnnualTurnover",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Turnover: ≥ ₹40 lakh"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Nationality: Indian; Income: ₹3 lakh annually; Profitability: 2 years"
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://www.hdfc.bank.in/business-loan/interest-rates-and-charges",
+      "fact": "Premature Closure Charges: Upto 24 EMI 4%, 24-36 EMI 3%, >36 EMI 2% of principal outstanding"
+    },
+    {
+      "field": "partPaymentRules",
+      "url": "https://www.hdfc.bank.in/business-loan/interest-rates-and-charges",
+      "fact": "Part prepayment allowed post servicing of 1st EMI, up to 25% of Principal Outstanding, once in the financial year and twice during the tenure"
+    },
+    {
+      "field": "foreclosureTerms",
+      "url": "https://www.hdfc.bank.in/business-loan/interest-rates-and-charges",
+      "fact": "NIL Premature Closure Charges for Fixed rate loan facility up to ₹ 50 Lakh availed by Micro & Small Enterprises"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.hdfc.bank.in/business-loan/interest-rates-and-charges",
+      "fact": "Repayment mode change ₹500; schedule ₹50; payment return ₹450; rebooking ₹1000; loan closure letter NIL"
+    },
+    {
+      "field": "segmentFlags",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Senior Citizen Customers are eligible for discount of 10% on all service charges"
+    },
+    {
+      "field": "preApprovedAvailable",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "FAQ: stamp duty applicable for pre-approved Business Loan; higher amount than pre-approved offer"
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Apply via Digital Application, MobileBanking, NetBanking or branches"
+    },
+    {
+      "field": "balanceTransferEligible",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Transfer your existing Business Loan to HDFC Bank; flexible tenure up to 48 months"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Documents required: identity, address, income proof incl. 6 months bank statement, 2 years ITR, 6 months GST returns"
+    },
+    {
+      "field": "categoryDetails.constitutions",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Self-employed individual; Proprietor, Private Ltd. Co.; Partnership Firm/LLP"
+    },
+    {
+      "field": "categoryDetails.itrYearsRequired",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Last 2 years ITR and complete set of financials for Self-Employed"
+    },
+    {
+      "field": "categoryDetails.gstRequired",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Income Proof: Last 6 Months GST Returns"
+    },
+    {
+      "field": "categoryDetails.collateralFreeLimit",
+      "url": "https://www.hdfc.bank.in/business-loan",
+      "fact": "Loan up to ₹75 lakh (up to ₹1 Crore in select locations) without any collateral"
+    },
+    {
+      "field": "categoryDetails.repaymentMode",
+      "url": "https://www.hdfc.bank.in/business-loan/interest-rates-and-charges",
+      "fact": "Charges defined per EMI; interest on unpaid EMI"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "The product page shows both \"Interest Rate 13.25% p.a. onwards\" and an older \"Starting from 16.85%\" block. The official rates page rack range of 13.25%-22.50% is used. Minimum income is published as Rs 3 lakh a year; it is not converted to a monthly figure, so minMonthlyIncome is null. The minimum loan amount is not published; the calculator starts at Rs 30,000. Rate type (fixed/floating) is not stated for this product. CGTMSE coverage is not mentioned. Disbursal: \"at least 7 working days\" after documents, which is a minimum, not a TAT, so it is not set."
+}

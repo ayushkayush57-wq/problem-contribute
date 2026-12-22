@@ -1,0 +1,331 @@
+{
+  "slug": "axis-bank-home-loan",
+  "name": "Axis Bank Home Loan",
+  "category": "home_loan",
+  "loanType": "HOME",
+  "officialUrl": "https://www.axis.bank.in/loans/home-loan",
+  "lender": {
+    "key": "axis-bank",
+    "displayName": "Axis Bank",
+    "legalName": "Axis Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.axis.bank.in",
+    "customerCarePhone": "1800 4030 / 1800 4080 / 1800 8911 (toll free)",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://application.axis.bank.in/webforms/axis-support/index.aspx?complaintpopup=y",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "regulatoryId": null,
+    "sources": [
+      "https://www.axis.bank.in/contact-us",
+      "https://www.axis.bank.in/loans/car-loan"
+    ]
+  },
+  "summary": "Repo-linked Axis Bank home loan from ₹3 lakh to ₹10 crore, tenure up to 30 years, floating rates of 8.40%–9.80% p.a.; no prepayment charge on floating loans.",
+  "description": "Axis Bank home loans range from ₹3 lakh to ₹10 crore, with a tenure of up to 30 years, for resident and NRI salaried and self-employed borrowers. Floating rates are linked to the repo rate at repo plus 2.40% to 3.80%, which is an effective 8.40% to 9.80% a year. Axis says its listed rates are for a CIBIL score of 751 and above. A fixed-rate option is priced at 14.00%, and the affordable Asha Home Loan has its own range of 12.00% to 14.25%.\n\nThe processing fee is up to 1% of the loan amount or ₹10,000, whichever is higher, plus GST. ₹5,000 of it is collected when you apply. Floating-rate loans have no prepayment or foreclosure charge, while fixed-rate loans pay 2%. The margin you must contribute is 10% for loans up to ₹30 lakh, 20% for ₹30–75 lakh and 25% above ₹75 lakh.\n\nApplicants must be over 21 when the loan starts and no older than 65 (or retirement age) when it ends. Variants include Shubh Aarambh, Fast Forward, Super Saver, QuikPay, Asha and Saakaar (for government and defence employees), along with balance transfer and top-up.",
+  "benefits": [
+    "Loan amounts from ₹3 lakh to ₹10 crore",
+    "Tenure of up to 30 years",
+    "Repo-linked floating rates of 8.40%–9.80% p.a.",
+    "No prepayment or foreclosure charge on floating-rate loans, and no lock-in",
+    "Funding of up to 90% of property value for loans up to ₹30 lakh",
+    "Balance transfer, top-up and doorstep service available"
+  ],
+  "documentsRequired": [
+    "Application form and PAN Card",
+    "Proof of identity: Passport, Aadhaar, Driving Licence, Voter ID or Govt employee ID",
+    "Proof of address: Aadhaar, Voter ID, Driving Licence, Govt employee ID or utility bills",
+    "Date of birth proof and signature proof",
+    "Salaried: last 3 months' salary slips, 6 months' bank statements, 2 years' Form 16",
+    "Self-employed: 2 years' ITR with computation of income, CA-certified P&L and Balance Sheet, 6 months' bank statements",
+    "Property documents: sale agreement, title deed, approved building plan"
+  ],
+  "faqs": [
+    {
+      "q": "What are Axis Bank's home loan interest rates?",
+      "a": "Floating rates are repo plus 2.40% to repo plus 3.80%, an effective 8.40% to 9.80% a year. Axis says these are for CIBIL scores of 751 and above. The fixed rate is 14.00%."
+    },
+    {
+      "q": "How much can I borrow and for how long?",
+      "a": "From ₹3 lakh to ₹10 crore, with a tenure of up to 30 years."
+    },
+    {
+      "q": "What is the processing fee?",
+      "a": "Up to 1% of the loan amount or ₹10,000, whichever is higher, plus GST. ₹5,000 plus GST is collected upfront when you apply."
+    },
+    {
+      "q": "How much down payment do I need?",
+      "a": "The margin is 10% for loans up to ₹30 lakh, 20% for ₹30–75 lakh and 25% above ₹75 lakh."
+    },
+    {
+      "q": "Are there prepayment charges?",
+      "a": "There are none on floating-rate loans. Fixed-rate loans pay 2% of the outstanding principal or the amount prepaid. There is no lock-in either way."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "You must be over 21 when the loan starts and no older than 65 (or retirement age, for salaried borrowers) when it ends."
+    }
+  ],
+  "amountMin": 300000,
+  "amountMax": 100000000,
+  "rateMin": 8.4,
+  "rateMax": 9.8,
+  "rateType": "FLOATING",
+  "benchmark": "Repo-linked (Repo + 2.40% to Repo + 3.80%)",
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 360,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 1,
+  "processingFeeMinRs": 10000,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Up to 1% of the loan amount or ₹10,000 (whichever is higher) + GST; ₹5,000 + GST collected upfront at application",
+  "minAge": 21,
+  "maxAge": null,
+  "maxAgeAtMaturity": 65,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "SELF_EMPLOYED"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": 90,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "Floating rate (part payment/foreclosure): NIL, no lock-in. Fixed rate: 2% of outstanding principal / amount prepaid, no lock-in.",
+  "foreclosureTerms": "Nil for floating-rate loans; 2% for fixed-rate loans.",
+  "partPaymentRules": "Part payment is allowed with no lock-in. It is free on floating-rate loans and costs 2% on fixed-rate loans.",
+  "otherCharges": "Admin charges: ₹0. Instrument return: ₹500. Cheque swap: ₹500. Duplicate statement, amortisation schedule or NOC: ₹250. Photocopy of title documents: ₹500 per set. Penal charges: 8% p.a. on the overdue amount (minimum ₹300, maximum ₹1 lakh). Re-pricing: floating to fixed 1% (minimum ₹10,000), fixed to floating 2%, lower floating rate ₹1,000–₹5,000 depending on the outstanding amount. CERSAI: ₹50/₹100. Equitable mortgage creation, stamp duty and other statutory charges as per state.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Salaried, professional and self-employed borrowers, resident or NRI. Must be over 21 when the loan starts and no older than 65 (or retirement age) when it ends. Margin of 10% up to ₹30 lakh, 20% for ₹30–75 lakh, 25% above ₹75 lakh. Published rates assume a CIBIL score of 751+.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": true,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing charge",
+      "percent": 1,
+      "flatRs": null,
+      "minRs": 10000,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 1% or ₹10,000, whichever is higher; ₹5,000 upfront at application"
+    },
+    {
+      "kind": "PREPAYMENT",
+      "label": "Prepayment - fixed rate loan",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Fixed-rate loans only; nil for floating"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Repayment instruction / instrument return",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Penal charges (financial default)",
+      "percent": 8,
+      "flatRs": null,
+      "minRs": 300,
+      "maxRs": 100000,
+      "gstApplicable": true,
+      "appliesWhen": "8% p.a. on overdue amount"
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Floating to fixed re-pricing",
+      "percent": 1,
+      "flatRs": null,
+      "minRs": 10000,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Fixed to floating re-pricing",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On outstanding principal"
+    },
+    {
+      "kind": "CERSAI",
+      "label": "CERSAI charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": 50,
+      "maxRs": 100,
+      "gstApplicable": true,
+      "appliesWhen": "₹50 up to ₹5 lakh; ₹100 above"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty and equitable mortgage charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "As per state laws"
+    }
+  ],
+  "categoryDetails": {
+    "propertyTypes": [
+      "READY",
+      "UNDER_CONSTRUCTION",
+      "CONSTRUCTION",
+      "RENOVATION",
+      "EXTENSION"
+    ],
+    "ltvUpTo30LPct": 90,
+    "ltv30To75LPct": 80,
+    "ltvAbove75LPct": 75
+  },
+  "sources": [
+    {
+      "field": "amountMin",
+      "url": "https://www.axis.bank.in/loans/home-loan/eligibility-documentations",
+      "fact": "The minimum Home Loan amount starts at ₹3 lakhs."
+    },
+    {
+      "field": "amountMax",
+      "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges",
+      "fact": "Loan amount ranging from ₹3 lakhs to ₹10 cr."
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.axis.bank.in/loans/home-loan",
+      "fact": "Maximum tenure up to 30 Years."
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges",
+      "fact": "REPO + 2.40% to REPO + 3.80%; Effective Rate of Interest 8.40% to 9.80% p.a."
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges",
+      "fact": "Effective Rate of Interest 8.40% to 9.80% p.a."
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.axis.bank.in/loans/home-loan",
+      "fact": "Rates apply under the Adjustable-Rate / Floating scheme, linked to the bank's repo rate; based on CIBIL score of 751 and above."
+    },
+    {
+      "field": "benchmark",
+      "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges",
+      "fact": "REPO + 2.40% to REPO + 3.80%."
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges",
+      "fact": "Processing charge: Up to 1% of the loan amount or ₹10,000 (whichever is higher) + GST; ₹5,000 + GST upfront."
+    },
+    {
+      "field": "processingFeeMinRs",
+      "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges",
+      "fact": "Up to 1% of the loan amount or ₹10,000 (whichever is higher)."
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.axis.bank.in/loans/home-loan/eligibility-documentations",
+      "fact": "Applicants must be over 21 and not above 65 years or the age of retirement by the loan's end."
+    },
+    {
+      "field": "maxAgeAtMaturity",
+      "url": "https://www.axis.bank.in/loans/home-loan",
+      "fact": "Over 21 years at loan initiation and under 65 years at loan closure."
+    },
+    {
+      "field": "maxLtvPct",
+      "url": "https://www.axis.bank.in/loans/home-loan/eligibility-documentations",
+      "fact": "Loans up to ₹30 lakh require a 10% margin; ₹30–75 lakh 20%; above ₹75 lakh 25%."
+    },
+    {
+      "field": "categoryDetails.ltvUpTo30LPct",
+      "url": "https://www.axis.bank.in/loans/home-loan/eligibility-documentations",
+      "fact": "Loans up to ₹30 lakh require a 10% margin."
+    },
+    {
+      "field": "categoryDetails.ltv30To75LPct",
+      "url": "https://www.axis.bank.in/loans/home-loan/eligibility-documentations",
+      "fact": "For amounts from ₹30 lakh to ₹75 lakh, the margin is 20%."
+    },
+    {
+      "field": "categoryDetails.ltvAbove75LPct",
+      "url": "https://www.axis.bank.in/loans/home-loan/eligibility-documentations",
+      "fact": "For Home Loan above ₹75 lakh, borrowers must maintain a 25% margin."
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges",
+      "fact": "Prepayment charges for floating rate loan: NIL, no lock-in; fixed rate: 2% of outstanding principal / amount prepaid."
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges",
+      "fact": "Admin charges ₹0; instrument return ₹500; penal 8% p.a.; re-pricing fees; CERSAI ₹50/₹100."
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.axis.bank.in/loans/home-loan/eligibility-documentations",
+      "fact": "Salaried individuals, professionals (doctors, engineers) and self-employed individuals eligible."
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.axis.bank.in/loans/home-loan",
+      "fact": "Digital application: utilise the online platform to submit documents."
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://www.axis.bank.in/loans/home-loan",
+      "fact": "Top-Up Home Loan up to ₹50 lakhs for Axis Bank home loan customers."
+    },
+    {
+      "field": "balanceTransferEligible",
+      "url": "https://www.axis.bank.in/loans/home-loan",
+      "fact": "Home Loan Balance Transfer variant listed."
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.axis.bank.in/loans/home-loan/eligibility-documentations",
+      "fact": "Document checklist by applicant type."
+    },
+    {
+      "field": "categoryDetails.propertyTypes",
+      "url": "https://www.axis.bank.in/loans/home-loan",
+      "fact": "FAQ: home loan finances purchase or construction of property; home loans can be used for renovations or adding extensions. Disbursement checklist (eligibility page) mentions indemnity for under-construction projects."
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "The fees section says rates start \"as low as 8.00%\", but the rate table says 8.40%–9.80%; the table is used. No effective date is printed for the rate table, so rateAsOf is null. The 14.00% fixed rate and the Asha Home Loan range (12.00%–14.25%) are not part of rateMin/rateMax. PMAY eligibility and women or first-time-buyer concessions were not published on the pages read (a PMAY affidavit appears only in the disbursement checklist). propertyTypes are based on FAQ wording and the disbursement checklist, not a dedicated list. No KFS PDF was reviewed. The site also advertises an offer of 12 EMIs waived (T&C apply), which is not captured."
+}

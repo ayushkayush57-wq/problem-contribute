@@ -1,0 +1,339 @@
+{
+  "slug": "idfc-first-bank-two-wheeler-loan",
+  "name": "Two Wheeler Loan",
+  "category": "two_wheeler_loan",
+  "loanType": "TWO_WHEELER",
+  "officialUrl": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+  "lender": {
+    "key": "idfc-first-bank",
+    "displayName": "IDFC FIRST Bank",
+    "legalName": "IDFC FIRST Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.idfcfirst.bank.in",
+    "customerCarePhone": "1800 10 888",
+    "customerCareEmail": "banker@idfcfirstbank.com",
+    "customerCareUrl": "https://www.idfcfirstbank.com/contact-us",
+    "grievanceOfficerName": "Mr. Vipul Raj (Principal Nodal Officer)",
+    "grievanceOfficerEmail": "pno@idfcfirstbank.com",
+    "grievanceOfficerPhone": "1800 209 9771",
+    "regulatoryId": "CIN L65110TN2014PLC097792",
+    "sources": [
+      "https://www.idfcfirstbank.com/contact-us",
+      "https://www.idfcfirstbank.com/support/grievance-redressal",
+      "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/grievance-redressal/List-of-escalation-matrix-with-TAT-v2-2.pdf"
+    ]
+  },
+  "summary": "IDFC FIRST Bank two-wheeler loan of up to Rs 20 lakh, with up to 95% on-road funding, 6-60 month tenure and rates from 8.5% p.a. on a reducing balance.",
+  "description": "IDFC FIRST Bank finances new motorcycles, scooters and electric two-wheelers. Loans go up to Rs 20 lakh, cover up to 95% of the on-road price and run from 6 to 60 months, repaid in monthly EMIs. You can apply on the bank's website or app or at a partner dealership. The bank says a credit decision takes about 2 minutes, no guarantor is needed and you do not need an IDFC FIRST account.\n\nRates depend on the vehicle category and your credit profile and are calculated on a reducing balance. The bank's rate page lists premium bikes from 8.5% p.a., mid-premium and electric bikes from 15.99% p.a., and commuter bikes from 18.99% p.a. Its product page quotes different starting rates (9% and 10%), so check the final rate in your offer.\n\nThe bank's schedule of charges lists a processing fee of up to 5% of the loan, a 5% foreclosure charge on principal outstanding, and 5% plus GST on part payments. Applicants must be at least 21. Those aged 18-21 can apply with a co-applicant. Salaried applicants need at least 6 months in their current job, and self-employed applicants need at least 2 years in business.",
+  "benefits": [
+    "Loans of up to Rs 20 lakh for two-wheelers",
+    "Up to 95% of the on-road price can be financed",
+    "Repayment tenures from 6 to 60 months",
+    "Rates from 8.5% p.a. for premium bikes, on a reducing-balance basis",
+    "Apply online or at partner dealerships; the bank says it decides in about 2 minutes",
+    "No guarantor needed; a co-applicant is needed only for applicants aged 18-21",
+    "No IDFC FIRST Bank account required"
+  ],
+  "documentsRequired": [
+    "Recent passport-size photograph",
+    "Valid identity/address proof (Aadhaar, passport, driving licence or voter ID)",
+    "Duly filled loan application form"
+  ],
+  "faqs": [
+    {
+      "q": "What is the interest rate on an IDFC FIRST Bank two-wheeler loan?",
+      "a": "The bank's rate page lists starting rates of 8.5% p.a. for premium bikes, 15.99% p.a. for mid-premium and electric bikes, and 18.99% p.a. for commuter bikes, on a reducing balance. The final rate depends on credit assessment and appears in the loan offer."
+    },
+    {
+      "q": "How much can I borrow and for how long?",
+      "a": "Up to Rs 20 lakh, covering up to 95% of the on-road price, with tenures of 6 to 60 months."
+    },
+    {
+      "q": "What are the processing and foreclosure charges?",
+      "a": "The schedule of charges lists a processing fee of up to 5% of the loan amount. Foreclosure costs 5% of the principal outstanding, and part payments are charged 5% of the amount paid plus GST."
+    },
+    {
+      "q": "Who can apply?",
+      "a": "Indian residents aged 21 or over. Applicants aged 18-21 need a co-applicant. Salaried applicants need at least 6 months in their current job, and self-employed applicants or business owners need at least 2 years in business."
+    },
+    {
+      "q": "What happens if an EMI bounces or is paid late?",
+      "a": "A bounce costs 12% of the outstanding EMI, with a minimum of Rs 400 and a maximum of Rs 1,000, plus GST. Late payment is charged at 12% p.a. (1% a month) of the unpaid EMI or Rs 300, whichever is higher, and no GST applies to penal charges."
+    },
+    {
+      "q": "Do I need an IDFC FIRST Bank account?",
+      "a": "No. The bank says you do not need an account with it to get a two-wheeler loan."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": 2000000,
+  "rateMin": 8.5,
+  "rateMax": null,
+  "rateType": "REDUCING",
+  "benchmark": null,
+  "rateAsOf": null,
+  "tenureMinMonths": 6,
+  "tenureMaxMonths": 60,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 5,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Processing fees: Up to 5% of the total amount (schedule of charges)",
+  "minAge": 21,
+  "maxAge": null,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED",
+    "BUSINESS"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": 6,
+  "minBusinessVintageMonths": 24,
+  "minAnnualTurnover": null,
+  "maxLtvPct": 95,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "CHARGEABLE",
+  "foreclosureChargePct": 5,
+  "prepaymentTerms": "Prepayment or foreclosure is charged at 5% of the principal outstanding (exclusive of GST).",
+  "foreclosureTerms": "5% of principal outstanding, plus GST. A cancellation received within 30 days or before the first EMI presentation, whichever is earlier, costs Rs 1,000 + GST plus interest from disbursal; after that it is treated as foreclosure.",
+  "partPaymentRules": "The schedule of charges lists part payment at 5% of the part-payment amount + GST. The same page's FAQ says part-prepayment is not allowed, so confirm with the bank.",
+  "otherCharges": "Loan management fee up to Rs 2,000, platform facilitation fee up to Rs 4,000 and PDD charges up to Rs 2,000 (each if applicable); stamp duty at actuals; EMI bounce 12% of the EMI (min Rs 400, max Rs 1,000) + GST; late payment 12% p.a. of the unpaid EMI or Rs 300, whichever is higher; EMI pickup Rs 500; physical repayment schedule Rs 500; duplicate NOC up to Rs 500; switching Rs 1,000 incl. GST; valuation and legal collection charges at actuals.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Indian residents aged 21+ (18-21 with a co-applicant). Salaried applicants need at least 6 months in their current job; self-employed applicants or business owners need at least 2 years in business.",
+  "segmentFlags": [],
+  "instant": true,
+  "preApprovedAvailable": true,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 5% of loan amount, based on profile and vehicle category"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Foreclosure / prepayment",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding"
+    },
+    {
+      "kind": "PART_PAYMENT",
+      "label": "Part payment",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On part-payment amount"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "EMI bounce (12% of outstanding EMI)",
+      "percent": 12,
+      "flatRs": null,
+      "minRs": 400,
+      "maxRs": 1000,
+      "gstApplicable": true,
+      "appliesWhen": "Per presentation"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Late payment / penal charge",
+      "percent": 12,
+      "flatRs": null,
+      "minRs": 300,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "12% p.a. (1% p.m.) of unpaid EMI or Rs 300, whichever is higher"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "As per actuals"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Loan management fee (if applicable)",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 2000,
+      "gstApplicable": true,
+      "appliesWhen": "Pre-onboarding"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Platform facilitation fee (if applicable)",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 4000,
+      "gstApplicable": true,
+      "appliesWhen": "Pre-onboarding"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Cancellation & rebooking",
+      "percent": null,
+      "flatRs": 1000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Within 30 days or before first EMI presentation, plus interest from disbursal"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Switching charges",
+      "percent": null,
+      "flatRs": 1000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "Rs 1,000 including GST"
+    }
+  ],
+  "categoryDetails": {
+    "vehicleCondition": [
+      "NEW"
+    ],
+    "onRoadFundingPct": 95,
+    "minDownPaymentPct": 5
+  },
+  "sources": [
+    {
+      "field": "rateMin",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan/two-wheeler-loan-interest-rates",
+      "fact": "Premium Bikes starting from 8.5%*; Mid Premium/Electric from 15.99%*; Commuter from 18.99%*"
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Interest rates are based on the reducing balance method"
+    },
+    {
+      "field": "amountMax",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "FAQ: IDFC FIRST Bank offers up to Rs 20 lakhs financing on two-wheeler loans"
+    },
+    {
+      "field": "tenureMinMonths",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Flexible tenures ranging from 6 to 60 months"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Flexible tenures ranging from 6 to 60 months"
+    },
+    {
+      "field": "maxLtvPct",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Up to 95% of the bike on-road price financed"
+    },
+    {
+      "field": "categoryDetails.minDownPaymentPct",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Downpayment starting from 5%*"
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan/fees-and-charges",
+      "fact": "Processing fees: Up to 5% of the total amount"
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan/fees-and-charges",
+      "fact": "Foreclosure / Prepayment charges: 5% of principal outstanding amount (excl. GST)"
+    },
+    {
+      "field": "partPaymentRules",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan/fees-and-charges",
+      "fact": "Part Payment charges: 5% of the part payment amount + GST; FAQ on same page says part-prepayment not allowed"
+    },
+    {
+      "field": "fees.BOUNCE",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan/fees-and-charges",
+      "fact": "12% of outstanding EMI, min Rs 400, max Rs 1000, excl. GST"
+    },
+    {
+      "field": "fees.LATE_PAYMENT",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan/fees-and-charges",
+      "fact": "12% p.a. (1% p.m.) of unpaid EMI or Rs 300 whichever higher; no GST on penal charges"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan/fees-and-charges",
+      "fact": "Loan management up to Rs 2000, platform facilitation up to Rs 4000, PDD up to Rs 2000, EMI pickup Rs 500, switching Rs 1000 incl GST, cancellation Rs 1000 + GST"
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Indian residents aged 21 years or older; 18-21 must apply with co-applicant"
+    },
+    {
+      "field": "minWorkExperienceMonths",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Salaried: minimum 6 months in current job"
+    },
+    {
+      "field": "minBusinessVintageMonths",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Self-employed/business owners: minimum 2 years in business"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Loans for salaried and self-employed individuals and business owners"
+    },
+    {
+      "field": "instant",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Instant loan approval in 2 minutes; decision within 2 minutes"
+    },
+    {
+      "field": "preApprovedAvailable",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Check your Pre Qualified Offer with mobile number; get pre-approved step"
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Paperless journey; apply via website or mobile app"
+    },
+    {
+      "field": "categoryDetails.vehicleCondition",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Product for new bikes; used bikes covered by separate Pre-owned Two Wheeler Loan product"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.idfcfirst.bank.in/personal-banking/loans/two-wheeler-loan",
+      "fact": "Photograph, identity/address proof (Aadhaar, passport, DL, voter ID), application form"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "The official pages contradict each other. The interest-rate page and the product FAQ give starting rates of 8.5% (premium), 15.99% (mid-premium/EV) and 18.99% (commuter), but the product page rate table shows 9% (premium) and 10% (commuter, mid-premium/EV). I used 8.5% from the dedicated rate page. rateMax is not published; the EMI calculator slider (9%-26%) is not a rate disclosure, so rateMax is null. Processing fee: the product page advertises \"Zero Processing Fees\", the rate page says up to 2% (min Rs 500), and the official schedule of charges says up to 5%. I used the schedule of charges (5% max) and recorded no minimum. Part payment: the schedule lists a 5% + GST charge while the FAQ says part-prepayment is not allowed. Documentation charges: the rate page says Rs 500-1,000, but the fees page FAQ says none apply, so I left them out. The product FAQ gives customer care as 1800 0 888, which differs from the existing lender block (1800 10 888); I kept the block identical as instructed. Not published: minimum loan amount, minimum income, credit score cutoff, maximum age and rate effective date. The fallback (Bajaj Auto Credit) was not needed."
+}

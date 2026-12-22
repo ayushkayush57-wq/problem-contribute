@@ -1,0 +1,320 @@
+{
+  "slug": "sbi-regular-home-loan",
+  "name": "SBI Regular Home Loan",
+  "category": "home_loan",
+  "loanType": "HOME",
+  "officialUrl": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+  "lender": {
+    "key": "sbi",
+    "displayName": "SBI",
+    "legalName": "State Bank of India",
+    "kind": "BANK",
+    "websiteUrl": "https://sbi.bank.in",
+    "customerCarePhone": "1800 1234 / 1800 2100 / 1800 11 2211 (toll free)",
+    "customerCareEmail": "customercare@sbi.co.in",
+    "customerCareUrl": "https://sbi.bank.in/web/customer-care/contact-us",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "pno@sbi.co.in",
+    "grievanceOfficerPhone": "022 22741216",
+    "regulatoryId": null,
+    "sources": [
+      "https://sbi.bank.in/web/customer-care/contact-us"
+    ]
+  },
+  "summary": "SBI's general home loan for buying, building, extending or renovating a home: EBLR-linked 8.00%-9.30% p.a. (w.e.f. 15.12.2026), up to 30 years.",
+  "description": "The SBI Regular Home Loan, which SBI calls the \"General Home Loan for Purchase/Construction/Take Over\", covers buying a ready, under-construction or resale home. It also covers buying a plot, building a house, extending a house and repair or renovation. It is open to resident Indians aged 18 to 70, with repayment over up to 30 years.\n\nAll SBI home loans are linked to the External Benchmark Lending Rate (EBLR), which is 8.65% w.e.f. 15.12.2026. On SBI's card rate for that date, term-loan home loans are priced at 8.00% to 9.30% depending on CIBIL score. Non-salaried customers with a CIBIL score below 825 pay 10 bps more. Interest is charged on the daily reducing balance. The loan can also be taken as an overdraft (MaxGain), and women borrowers get an interest concession.\n\nThe card-rate processing fee is 0.35% of the loan amount. Salaried customers pay a minimum of Rs 5,000 and a maximum of Rs 15,000, and non-salaried customers a minimum of Rs 5,000 and a maximum of Rs 18,000, plus GST. A festive offer valid up to 31.12.2026 gives a 50% waiver, subject to a minimum of Rs 5,000 plus GST. SBI states there is no prepayment penalty.",
+  "benefits": [
+    "EBLR-linked rates from 8.00% p.a. (card rate w.e.f. 15.12.2026), based on CIBIL score",
+    "Repayment tenure up to 30 years",
+    "Interest charged on daily reducing balance",
+    "No prepayment penalty",
+    "Interest concession for women borrowers",
+    "Available as an overdraft (MaxGain) for parking surplus funds",
+    "Covers ready, under-construction and resale homes, plots, construction, extension and renovation, plus takeover of loans from other lenders"
+  ],
+  "documentsRequired": [
+    "Completed loan application form with passport-size photographs",
+    "Proof of identity (PAN/Passport/Driving Licence/Voter ID) and proof of address, if KYC is not already compliant with SBI",
+    "Property papers: construction permission, registered agreement for sale / allotment letter, occupancy certificate (ready property), approved plan and builder development agreement, payment receipts to builder/seller",
+    "Last 6 months' bank statements for all accounts; loan account statement for last 1 year if any existing loan",
+    "Salaried: salary slips/certificate for last 3 months and Form 16 or ITR for last 2 years",
+    "Non-salaried: business address proof, ITR for last 3 years, balance sheet and P&L for last 3 years, business licence, TDS certificate (Form 16A) if applicable, qualification certificate for professionals"
+  ],
+  "faqs": [
+    {
+      "q": "What is the SBI home loan interest rate?",
+      "a": "SBI's card rate w.e.f. 15.12.2026 shows 8.00% to 9.30% p.a. for home loans (term loan), depending on CIBIL score. Non-salaried customers with a CIBIL score below 825 pay 10 bps more. MaxGain (overdraft) home loans are priced at 8.50% to 9.80%."
+    },
+    {
+      "q": "Which benchmark is the rate linked to?",
+      "a": "All SBI home loans are linked to the External Benchmark Lending Rate (EBLR). SBI shows the prevailing EBLR as 8.65% w.e.f. 15.12.2026. If the repo rate changes, the home loan rate changes with it."
+    },
+    {
+      "q": "Who is eligible?",
+      "a": "Resident Indians aged between 18 and 70 years. The maximum loan tenure is 30 years."
+    },
+    {
+      "q": "What is the processing fee?",
+      "a": "Card rate: 0.35% of the loan amount. Salaried customers pay a minimum of Rs 5,000 and a maximum of Rs 15,000, and non-salaried customers a minimum of Rs 5,000 and a maximum of Rs 18,000, plus GST. SBI's festive offer, valid up to 31.12.2026, gives a 50% waiver (minimum Rs 5,000 plus GST)."
+    },
+    {
+      "q": "Is there a prepayment penalty?",
+      "a": "No. SBI lists \"No Pre Payment Penalty\" as a feature of its home loans."
+    },
+    {
+      "q": "What happens if the repo rate goes up?",
+      "a": "SBI says the borrower can pay a lump sum to keep the EMI and tenure, extend the tenure within age limits, raise the EMI, or use a mix of these."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": null,
+  "rateMin": 8,
+  "rateMax": 9.3,
+  "rateType": "FLOATING",
+  "benchmark": "EBLR 8.65%",
+  "rateAsOf": "2026-12-15",
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 360,
+  "processingFeePctMin": 0.35,
+  "processingFeePctMax": 0.35,
+  "processingFeeMinRs": 5000,
+  "processingFeeMaxRs": 18000,
+  "processingFeeText": "0.35% of loan amount; salaried min Rs 5,000 / max Rs 15,000; non-salaried min Rs 5,000 / max Rs 18,000; plus GST (50% festive waiver till 31.12.2026, min Rs 5,000 + GST)",
+  "minAge": 18,
+  "maxAge": 70,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "BUSINESS"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "SBI lists \"No Pre Payment Penalty\" for its home loans.",
+  "foreclosureTerms": null,
+  "partPaymentRules": null,
+  "otherCharges": "Conversion from term loan to MaxGain or back: Rs 5,000 + GST. Switch-over from MCLR/SBAR/Base Rate to EBLR: Rs 5,000 + GST. Revalidation of loans: Rs 5,000 + GST.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Resident Indian; age 18 to 70 years; tenure up to 30 years. The rate depends on CIBIL score, with an extra 10 bps for non-salaried customers with a CIBIL score below 825.",
+  "segmentFlags": [
+    "WOMEN"
+  ],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": null,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": true,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee (salaried)",
+      "percent": 0.35,
+      "flatRs": null,
+      "minRs": 5000,
+      "maxRs": 15000,
+      "gstApplicable": true,
+      "appliesWhen": "Card rate for salaried customers"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee (non-salaried)",
+      "percent": 0.35,
+      "flatRs": null,
+      "minRs": 5000,
+      "maxRs": 18000,
+      "gstApplicable": true,
+      "appliesWhen": "Card rate for non-salaried customers"
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Conversion term loan to MaxGain and vice versa",
+      "percent": null,
+      "flatRs": 5000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On conversion"
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Switch-over from MCLR/SBAR/Base Rate to EBLR",
+      "percent": null,
+      "flatRs": 5000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On switch-over"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Revalidation of loan",
+      "percent": null,
+      "flatRs": 5000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On revalidation"
+    }
+  ],
+  "categoryDetails": {
+    "propertyTypes": [
+      "READY",
+      "UNDER_CONSTRUCTION",
+      "PLOT",
+      "CONSTRUCTION",
+      "RENOVATION",
+      "EXTENSION"
+    ],
+    "womenBorrowerBenefit": true,
+    "variants": [
+      "OVERDRAFT"
+    ]
+  },
+  "sources": [
+    {
+      "field": "rateMin",
+      "url": "https://homeloans.sbi.bank.in/downloads/HL_ROI.jpg",
+      "fact": "Home & Home Related Loan Interest Rate card: Home Loan (TL) 8.00% to 9.30%, w.e.f. 15.12.2026, based on CIBIL score"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://homeloans.sbi.bank.in/downloads/HL_ROI.jpg",
+      "fact": "Home Loan (TL) 8.00% to 9.30%"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://homeloans.sbi.bank.in/downloads/HL_ROI.jpg",
+      "fact": "All Home Loans are linked to External Benchmark Rate (EBLR). Prevailing EBLR = 8.65%"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://sbi.bank.in/web/interest-rates/external-benchmark-based-lending-rate",
+      "fact": "EBLR/RLLR effective from 15th December 2026: EBLR revised from 8.15+CRP+BSP to 8.65+CRP+BSP"
+    },
+    {
+      "field": "rateAsOf",
+      "url": "https://homeloans.sbi.bank.in/downloads/HL_ROI.jpg",
+      "fact": "w.e.f. 15.12.2026"
+    },
+    {
+      "field": "rateType",
+      "url": "https://homeloans.sbi.bank.in/downloads/HL_ROI.jpg",
+      "fact": "linked to External Benchmark Rate (EBLR)"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "Loan Tenure: up to 30 years"
+    },
+    {
+      "field": "minAge",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "Minimum Age: 18 years"
+    },
+    {
+      "field": "maxAge",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "Maximum Age: 70 years"
+    },
+    {
+      "field": "processingFeePctMin",
+      "url": "https://homeloans.sbi.bank.in/downloads/Processing-Fee-Card-Rates.pdf",
+      "fact": "Home Loan & Top Up: 0.35% of the loan amount"
+    },
+    {
+      "field": "processingFeeMinRs",
+      "url": "https://homeloans.sbi.bank.in/downloads/Processing-Fee-Card-Rates.pdf",
+      "fact": "Salaried: min Rs 5,000, max Rs 15,000 plus GST"
+    },
+    {
+      "field": "processingFeeMaxRs",
+      "url": "https://homeloans.sbi.bank.in/downloads/Processing-Fee-Card-Rates.pdf",
+      "fact": "Non-salaried: min Rs 5,000, max Rs 18,000 plus GST"
+    },
+    {
+      "field": "processingFeeText",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "Festive offer: 50% waiver in processing fees (Minimum Rs 5000/- + GST), valid upto 31.12.2026"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "Income proof listed for salaried and non-salaried applicants, including professionals (CA/Doctor)"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "No Pre Payment Penalty"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://homeloans.sbi.bank.in/downloads/Processing-Fee-Card-Rates.pdf",
+      "fact": "Conversion TL to MaxGain Rs 5000 + GST; switchover to EBLR Rs 5000 + GST; revalidation Rs 5000 + GST"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "Resident Type: Resident Indian"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://homeloans.sbi.bank.in/downloads/HL_ROI.jpg",
+      "fact": "Additional premium of 10bps for non salaried customers with CIBIL score of less than 825"
+    },
+    {
+      "field": "segmentFlags",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "Interest Concession for Women Borrowers"
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://homeloans.sbi.bank.in/downloads/Processing-Fee-Card-Rates.pdf",
+      "fact": "Processing fee card lists Home Loan & Top Up"
+    },
+    {
+      "field": "balanceTransferEligible",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "General Home Loan for Purchase/Construction/Take Over"
+    },
+    {
+      "field": "categoryDetails.propertyTypes",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "Ready built, under construction, pre-owned homes, plot, plot + construction, construction, extension and repair/renovation"
+    },
+    {
+      "field": "categoryDetails.womenBorrowerBenefit",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "Interest Concession for Women Borrowers"
+    },
+    {
+      "field": "categoryDetails.variants",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "Home Loan Available as Overdraft"
+    },
+    {
+      "field": "categoryDetails.variants",
+      "url": "https://homeloans.sbi.bank.in/downloads/HL_ROI.jpg",
+      "fact": "Home Loan Maxgain (OD) 8.50% to 9.80%"
+    },
+    {
+      "field": "repaymentFrequency",
+      "url": "https://homeloans.sbi.bank.in/products/view/regular-home-loan",
+      "fact": "Repayment by EMI (EMI options described in the Important Notification on rate changes)"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "The rate card is the image HL_ROI.jpg linked from the product page. It was read directly: Home Loan (TL) 8.00%-9.30%, MaxGain 8.50%-9.80%, EBLR 8.65%, w.e.f. 15.12.2026. The exact CIBIL-wise rate grid and the size of the women's concession are not published on the pages read, so they are left out. Loan amount limits, LTV slabs and minimum income are not published on the product page; the \"Loan Amount\" link points to the online application. SBI's rates widget elsewhere still shows \"8.00% onwards w.e.f. 15.10.2026\". PMAY and first-time-buyer benefits are not stated on this page."
+}

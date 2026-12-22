@@ -1,0 +1,383 @@
+{
+  "slug": "hdfc-bank-gold-loan",
+  "name": "HDFC Bank Gold Loan",
+  "category": "gold_loan",
+  "loanType": "GOLD",
+  "officialUrl": "https://www.hdfc.bank.in/gold-loan",
+  "lender": {
+    "key": "hdfc-bank",
+    "displayName": "HDFC Bank",
+    "legalName": "HDFC Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.hdfc.bank.in",
+    "customerCarePhone": "1800 1600 / 1800 2600",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://www.hdfc.bank.in/contact-us/customer-care",
+    "grievanceOfficerName": "Mehernosh Dhamodiwala (Grievance Redressal Officer - Banking Products and Depository Services)",
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": "1800 266 4060",
+    "regulatoryId": null,
+    "sources": [
+      "https://www.hdfc.bank.in/contact-us/customer-care",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal-officer"
+    ]
+  },
+  "summary": "Loan against gold ornaments from Rs 25,000 at 9.10%-24% p.a., tenure 6-42 months, as term loan, overdraft or bullet repayment; processing fee up to 1%.",
+  "description": "HDFC Bank's Gold Loan lets you borrow against gold jewellery or ornaments for agricultural, business or personal purposes. It cannot be used to buy gold, land, or for speculation. Loans start at Rs 25,000, carry interest of 9.10% to 24% a year, and run for 6 to 42 months.\n\nYou can take it as a term loan with EMIs, as an overdraft, or with bullet repayment, where interest and principal are repaid after a year. You can also pay only the interest each month; the bank gives an indicative outflow of about Rs 1,000 per lakh at 12% a year. The bank weighs the jewellery in front of you, deducts stones and other non-gold parts, tests purity, and values it using the average IBJA gold rate of the last 30 working days.\n\nResident Indians aged 18 to 75 can apply, including salaried and self-employed people, traders, businessmen and farmers. Documents are limited to PAN (or Form 60), one KYC document and a photograph. The processing fee is up to 1% of the amount disbursed, with a nil-fee offer for loans below Rs 2.5 lakh. Closing the loan within 30 days costs 2%, from 30 to 180 days 1%, and after 180 days nothing.",
+  "benefits": [
+    "Loans starting at Rs 25,000",
+    "Interest rate range of 9.10% to 24% p.a.",
+    "Choice of term loan (EMI), overdraft or bullet repayment",
+    "Interest-only monthly servicing option",
+    "Tenure of 6 to 42 months",
+    "Nil foreclosure charge after 180 days",
+    "Gold valued on the 30-working-day average IBJA rate",
+    "Over-the-counter disbursal turnaround of about 45 minutes at branches"
+  ],
+  "documentsRequired": [
+    "One passport-size photograph",
+    "PAN card or Form 60",
+    "One of: passport, driving licence, voter ID, or Aadhaar (identity and address proof)",
+    "Agri-allied occupation documents (for bullet repayment by agriculture customers)"
+  ],
+  "faqs": [
+    {
+      "q": "Who can apply for an HDFC Bank Gold Loan?",
+      "a": "Resident Indians aged 18 to 75, including businessmen, traders, farmers, and salaried or self-employed individuals."
+    },
+    {
+      "q": "What interest rate applies?",
+      "a": "The bank publishes a range of 9.10% to 24% a year. The rate offered depends on the bank's assessment."
+    },
+    {
+      "q": "How can I repay?",
+      "a": "Through EMIs on a term loan, through an overdraft, or with a bullet repayment of interest and principal after one year. You can also pay only the interest every month."
+    },
+    {
+      "q": "What are the foreclosure charges?",
+      "a": "2% plus tax if closed within 30 days, 1% plus tax between 30 and 180 days, and nil after 180 days. MSE fixed-rate loans up to Rs 50 lakh closed from own funds carry no charge."
+    },
+    {
+      "q": "How is my gold valued?",
+      "a": "The ornament is weighed in your presence and non-gold parts such as stones are deducted. Purity is tested by standard assaying, and the value uses the average IBJA rate of the last 30 working days."
+    },
+    {
+      "q": "What is the tenure?",
+      "a": "Gold loans are available for 6 to 42 months."
+    }
+  ],
+  "amountMin": 25000,
+  "amountMax": null,
+  "rateMin": 9.1,
+  "rateMax": 24,
+  "rateType": null,
+  "benchmark": null,
+  "rateAsOf": null,
+  "tenureMinMonths": 6,
+  "tenureMaxMonths": 42,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 1,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Maximum 1% of disbursal amount + applicable taxes (nil-fee offer for loans below Rs 2,50,000)",
+  "minAge": 18,
+  "maxAge": 75,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED",
+    "BUSINESS"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "CHARGEABLE",
+  "foreclosureChargePct": 2,
+  "prepaymentTerms": "The same slabs apply to part payments: 2% within 30 days, 1% from 30 to 180 days, nil after 180 days.",
+  "foreclosureTerms": "Full or part payment: 2% + tax if pre-closed within 30 days; 1% + tax between 30 and 180 days; nil after 180 days. Nil for MSE fixed-rate gold loans up to Rs 50 lakh closed or part-paid from own sources.",
+  "partPaymentRules": null,
+  "otherCharges": "Asset verification & valuation Rs 350 (loans up to Rs 2 lakh), Rs 750 (Rs 2-10 lakh), Rs 1,500 (above Rs 10 lakh) per packet; renewal Rs 500 (up to Rs 5 lakh) / Rs 750 (above); payment return Rs 450; TOD on overdraft 18% p.a.; CIBIL Rs 50 per report; auction Rs 1,500 plus advertisement costs; overdue notice Rs 200; stamp duty and legal charges at actuals. GST extra.",
+  "repaymentFrequency": null,
+  "eligibilityNotes": "Indian residents aged 18-75: businessmen, traders, farmers, salaried or self-employed. Loans are for agricultural, business or personal purposes only, not for buying gold, land or speculation. Above-75% LTV and nil-foreclosure offers apply only to MSME, agri-ancillary and agri applications.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": null,
+  "expectedTatHours": null,
+  "disbursalHours": 0.75,
+  "topUpAvailable": true,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/loans/gold-loan/tnc-gold-loan.pdf",
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Loan processing charge",
+      "percent": 1,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Maximum 1% of disbursal amount; nil for MSE loans up to Rs 5 lakh with URC"
+    },
+    {
+      "kind": "VALUATION",
+      "label": "Asset verification & valuation - loan up to Rs 2 lakh",
+      "percent": null,
+      "flatRs": 350,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per packet per loan"
+    },
+    {
+      "kind": "VALUATION",
+      "label": "Asset verification & valuation - Rs 2 lakh to Rs 10 lakh",
+      "percent": null,
+      "flatRs": 750,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per packet per loan"
+    },
+    {
+      "kind": "VALUATION",
+      "label": "Asset verification & valuation - above Rs 10 lakh",
+      "percent": null,
+      "flatRs": 1500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per packet per loan"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure within 30 days",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Full or part payment"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure after 30 days and within 180 days",
+      "percent": 1,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Full or part payment; nil after 180 days"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Renewal charges (TL/OD/rear-end)",
+      "percent": null,
+      "flatRs": null,
+      "minRs": 500,
+      "maxRs": 750,
+      "gstApplicable": true,
+      "appliesWhen": "Rs 500 up to Rs 5 lakh; Rs 750 above Rs 5 lakh"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Payment return charges",
+      "percent": null,
+      "flatRs": 450,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "TOD charges on overdraft account",
+      "percent": 18,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "18% p.a."
+    },
+    {
+      "kind": "OTHER",
+      "label": "CIBIL charges",
+      "percent": null,
+      "flatRs": 50,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per report"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Auction charges",
+      "percent": null,
+      "flatRs": 1500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Plus newspaper advertisement charges as per incident"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Overdue notice charges",
+      "percent": null,
+      "flatRs": 200,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per loan recall / auction notice"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty and other statutory charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "As per actuals under state law"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Interest on delayed EMI",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Interest at the contracted loan rate for the days late, added to the next EMI"
+    },
+    {
+      "kind": "LEGAL",
+      "label": "Legal and incidental charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "As per actual"
+    }
+  ],
+  "categoryDetails": {
+    "repaymentModes": [
+      "BULLET",
+      "EMI",
+      "INTEREST_ONLY"
+    ],
+    "valuationNote": "Net weight after deducting stones, beads, lac, enamel and solder; purity by standard assaying; valued at the average IBJA rate of the last 30 working days.",
+    "safeKeepingNote": "Pledged gold is stored in the bank's vaults until the loan is repaid."
+  },
+  "sources": [
+    {
+      "field": "amountMin",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "Loan Amount: Get loans starting at ₹25,000"
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "Interest rates range from a minimum of 9.10% p.a. to a maximum of 24%* p.a."
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "maximum of 24%* p.a."
+    },
+    {
+      "field": "tenureMinMonths",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "Gold Loans available for tenure ranging from 6 to 42 months"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "tenure ranging from 6 to 42 months"
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.hdfc.bank.in/gold-loan/interest-rates-and-charges",
+      "fact": "Loan processing charge: Maximum 1% of Disbursal Amount + Applicable Taxes"
+    },
+    {
+      "field": "processingFeeText",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "Avail NIL Processing Fee for loans less than ₹2,50,000"
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "FAQ: An Indian Resident between the age of 18 and 75 years ... is eligible"
+    },
+    {
+      "field": "maxAge",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "between the age of 18 and 75 years"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "businessman, trader, farmer, a salaried or self-employed individual"
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://www.hdfc.bank.in/gold-loan/interest-rates-and-charges",
+      "fact": "Premature closure: 2% + tax within 30 days; 1% + tax >30 and within 180 days; Nil after 180 days"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.hdfc.bank.in/gold-loan/interest-rates-and-charges",
+      "fact": "Valuation Rs 350/750/1500 per packet; renewal Rs 500/750; payment return Rs 450; TOD 18% p.a.; CIBIL ₹50; auction Rs 1500; overdue notice ₹200"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "Loan to be granted for agricultural/business/personal purposes only; not for purchase of gold, land or speculation; above-75% LTV offers for MSME/Agri"
+    },
+    {
+      "field": "disbursalHours",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "FAQ: turnaround time to receive the funds over the counter at any HDFC Bank branch is 45 minutes"
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "Gold loan section links to Gold Loan Top-up Loan (/gold-loan/top-up-loan)"
+    },
+    {
+      "field": "sampleAgreementUrl",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "Gold loan terms and conditions PDF linked from the product page"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "FAQ: one passport size photograph, PAN or Form 60 with passport / driving licence / voter ID / Aadhaar; agri-allied documents for bullet repayment"
+    },
+    {
+      "field": "categoryDetails.repaymentModes",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "Term Loan, Overdraft or Bullet repayment; repay only the interest every month or regular EMI"
+    },
+    {
+      "field": "categoryDetails.valuationNote",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "Gold Loan Valuation Methodology: net weight, purity assessment, IBJA average of last 30 working days"
+    },
+    {
+      "field": "categoryDetails.safeKeepingNote",
+      "url": "https://www.hdfc.bank.in/gold-loan",
+      "fact": "The pledged gold is stored securely in the bank's vaults"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "Maximum LTV is not stated as a number. The page says \"Loan above 75% of Gold Value*\", but limits that to MSME, agri-ancillary and agri applications, so maxLtvPct is null. Minimum and maximum gold purity (karat) are not stated in text; the eligibility calculator offers 18k-24k options, but that is not treated as a policy. An older FAQ says foreclosure is 1% within 6 months; the current charges table (2% within 30 days, 1% for 30-180 days) is used. The maximum loan amount is not published. Per-gram rates are not published."
+}

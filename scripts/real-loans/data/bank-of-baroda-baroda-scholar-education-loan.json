@@ -1,0 +1,296 @@
+{
+  "slug": "bank-of-baroda-baroda-scholar-education-loan",
+  "name": "Baroda Scholar",
+  "category": "education_loan",
+  "loanType": "EDUCATION",
+  "officialUrl": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+  "lender": {
+    "key": "bank-of-baroda",
+    "displayName": "Bank of Baroda",
+    "legalName": "Bank of Baroda",
+    "kind": "BANK",
+    "websiteUrl": "https://bankofbaroda.bank.in",
+    "customerCarePhone": "1800 5700 / 1800 5000 (toll free)",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://bankofbaroda.bank.in/contact-us",
+    "grievanceOfficerName": "Shri Nikhil Mohan, General Manager (Operations & Services), Principal Nodal Officer",
+    "grievanceOfficerEmail": "cs.ho@bankofbaroda.bank.in",
+    "grievanceOfficerPhone": "(0265) 2316719",
+    "regulatoryId": null,
+    "sources": [
+      "https://bankofbaroda.bank.in/contact-us",
+      "https://bankofbaroda.bank.in/customer-support/grievance-redressal"
+    ]
+  },
+  "summary": "Bank of Baroda education loan for professional/technical studies abroad: up to Rs 150 lakh (premier institutes) or Rs 60 lakh, BRLLR-linked, up to 15 years.",
+  "description": "Baroda Scholar is Bank of Baroda's education loan for Indian students admitted to professional or technical courses abroad through an entrance test or merit-based selection. Eligible courses include job-oriented graduate programmes, post-graduate courses such as MBA, MCA and MS, CIMA (London) and CPA (USA) courses, and recognised aviation and shipping courses. The bank keeps lists of premier foreign institutions for management, STEM, medical and other fields.\n\nThe bank lends up to Rs 150 lakh for listed premier institutions and Rs 60 lakh for others. Loans up to Rs 4 lakh need only a parent as co-obligant. From Rs 4-7.5 lakh, a third-party guarantee is needed. Above Rs 7.5 lakh, tangible collateral worth 100% of the loan is required, rising to 1.25 times above Rs 80 lakh. The floating rate is linked to BRLLR, which is 8.65% w.e.f. 05.12.2026. The spread is BRLLR + 0.55% for premier institutions, and BRLLR + 1.05% to + 2.55% for non-premier institutions depending on amount and country. Girl students at non-premier institutes get a 0.20% concession.\n\nThere is no processing charge up to Rs 7.5 lakh. Above that, the charge is 1% of the loan, capped at Rs 10,000 plus GST, and is refunded on first disbursement for premier institutions. The moratorium is the course period plus 1 year, with simple interest during that time. Repayment then runs for up to 120 instalments for loans up to Rs 7.5 lakh, or 180 instalments above that.",
+  "benefits": [
+    "Loan up to Rs 150 lakh for listed premier foreign institutions (Rs 60 lakh for others)",
+    "No processing charge up to Rs 7.5 lakh; above that 1% (max Rs 10,000) refunded on first disbursement for premier institutions",
+    "No documentation charges and no mortgage creation charges",
+    "No margin on loans up to Rs 4 lakh",
+    "Repayment holiday of course period + 1 year, with simple interest",
+    "Repayment over up to 15 years (180 EMIs) for loans above Rs 7.5 lakh",
+    "0.20% rate concession for girl students at non-premier institutes",
+    "Free debit card"
+  ],
+  "documentsRequired": [
+    "KYC of applicant and co-applicants",
+    "Academic records",
+    "Proof of admission",
+    "Entrance exam result (if applicable)",
+    "Statement of cost of study / schedule of expenses",
+    "Income proof of salaried co-applicant / guarantor (if applicable)",
+    "Bank account statement for last 6 months",
+    "Property documents (if collateral is offered)"
+  ],
+  "faqs": [
+    {
+      "q": "Who can get a Baroda Scholar loan?",
+      "a": "Indian nationals who have secured admission to a professional or technical course abroad through an entrance test or merit-based selection. The bank sets no specific age limit for the student."
+    },
+    {
+      "q": "How much can I borrow?",
+      "a": "Up to Rs 150 lakh for institutions on the bank's premier list, and up to Rs 60 lakh for other foreign institutions."
+    },
+    {
+      "q": "Is collateral needed?",
+      "a": "Up to Rs 4 lakh, only the parent's co-obligation is needed. From Rs 4-7.5 lakh, a suitable third-party guarantee is needed. Above Rs 7.5 lakh, tangible collateral equal to 100% of the loan is required, and above Rs 80 lakh total security of 1.25 times the loan. Future income is assigned in each case."
+    },
+    {
+      "q": "What is the interest rate?",
+      "a": "Floating and linked to BRLLR, which is 8.65% w.e.f. 05.12.2026. The spread is BRLLR + 0.55% for premier institutions (about 9.20%). For non-premier institutions it is BRLLR + 1.05% above Rs 7.5 lakh and BRLLR + 2.00% up to Rs 7.5 lakh, with Canada above Rs 7.5 lakh at BRLLR + 2.55%. Girl students at non-premier institutes get 0.20% off. Fixed-rate options are also published."
+    },
+    {
+      "q": "What are the processing charges?",
+      "a": "Nil up to Rs 7.5 lakh. Above Rs 7.5 lakh, 1% of the loan, capped at Rs 10,000 plus GST, refunded on first disbursement for premier institutions. A PMVLP charge of Rs 200 applies, plus a non-refundable Rs 8,500 per property for advocate and valuer fees when property is mortgaged."
+    },
+    {
+      "q": "When does repayment start?",
+      "a": "After a repayment holiday of the course period plus 1 year. Loans up to Rs 7.5 lakh are then repaid in up to 120 instalments and larger loans in up to 180 instalments. Accrued interest is added to the principal and the EMI fixed."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": 15000000,
+  "rateMin": 9.2,
+  "rateMax": 11.2,
+  "rateType": "FLOATING",
+  "benchmark": "BRLLR 8.65% (Repo 6.00% + 2.65%); spread BRLLR + 0.55% (premier) to BRLLR + 2.55% (non-premier Canada, above Rs 7.5 lakh). Rates here are the bank's published spread applied to its current BRLLR; some bank pages still show figures based on the earlier BRLLR of 8.15%.",
+  "rateAsOf": "2026-12-05",
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 180,
+  "processingFeePctMin": 0,
+  "processingFeePctMax": 1,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": 10000,
+  "processingFeeText": "Up to Rs 7.50 lakh: NIL; above Rs 7.50 lakh: 1.00% of loan amount, maximum Rs 10,000 + GST (refunded on first disbursement for premier institutions)",
+  "minAge": null,
+  "maxAge": null,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": 12,
+  "prepaymentPolicy": null,
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "Fixed-rate loans: nil if prepaid from the borrower's own sources; 0.50% of the outstanding amount if taken over by another lender. Floating-rate prepayment terms are not stated on the page.",
+  "foreclosureTerms": null,
+  "partPaymentRules": null,
+  "otherCharges": "PMVLP charge Rs 200. Non-refundable Rs 8,500 per property for advocate and valuer charges where property is mortgaged. No mortgage creation or documentation charges. Penal interest of 2% p.a. on overdue amount for loans above Rs 4 lakh. Group credit life insurance is mandatory above Rs 7.5 lakh; the premium can be financed.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Indian national with admission to a professional/technical course abroad through an entrance test or merit-based selection. No specific age limit for the student. Margin: nil up to Rs 4 lakh, 15% from Rs 4-7.5 lakh, and above Rs 7.5 lakh nil for premier or 10% for non-premier institutions.",
+  "segmentFlags": [
+    "WOMEN"
+  ],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": null,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Unified processing charge (loan above Rs 7.5 lakh)",
+      "percent": 1,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 10000,
+      "gstApplicable": true,
+      "appliesWhen": "Loans above Rs 7.5 lakh; nil up to Rs 7.5 lakh; refunded for premier institutions on first disbursement"
+    },
+    {
+      "kind": "OTHER",
+      "label": "PMVLP charge",
+      "percent": null,
+      "flatRs": 200,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": null,
+      "appliesWhen": "All cases"
+    },
+    {
+      "kind": "LEGAL",
+      "label": "Advocate and valuer charges (lump sum, non-refundable)",
+      "percent": null,
+      "flatRs": 8500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": null,
+      "appliesWhen": "Per property, where property is mortgaged"
+    },
+    {
+      "kind": "PREPAYMENT",
+      "label": "Prepayment on takeover by other lender (fixed rate)",
+      "percent": 0.5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": null,
+      "appliesWhen": "Fixed-rate loan taken over by another lender; nil from own sources"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Penal interest",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": null,
+      "appliesWhen": "% p.a. on overdue amount, loans above Rs 4 lakh"
+    }
+  ],
+  "categoryDetails": {
+    "destination": "ABROAD",
+    "courseTypes": [
+      "Job-oriented professional/technical graduation",
+      "Post-graduation (MBA, MCA, MS etc.)",
+      "CIMA-London, CPA-USA courses",
+      "Aeronautical, pilot training, shipping courses",
+      "Certificate courses"
+    ],
+    "instituteCategories": [
+      "Premier institutions (management, STEM, medical, other education lists)",
+      "Non-premier foreign institutions"
+    ],
+    "collateralThreshold": 750000,
+    "coApplicantRequired": true
+  },
+  "sources": [
+    {
+      "field": "amountMax",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Quantum of finance: Rs 150.00 lakh for premier institutions; Rs 60.00 lakh for others"
+    },
+    {
+      "field": "rateMin",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Premier Institution Abroad: BRLLR + 0.55% (floating)"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Non-premier, Abroad (Canada), above Rs 7.50 lakh: BRLLR + 2.55%"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "fact": "For Retail Loans applicable BRLLR is 8.65% w.e.f. 05th December 2026 (RBI Repo Rate 6.00% + 2.65% = 8.65%)"
+    },
+    {
+      "field": "rateAsOf",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "fact": "BRLLR 8.65% w.e.f. 05.12.2026"
+    },
+    {
+      "field": "rateType",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Floating Rate: Repo Rate + Spread"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "For loans above Rs 7.5 Lakhs: Moratorium period + Maximum 180 instalments"
+    },
+    {
+      "field": "moratoriumMonths",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Repayment Holiday/Moratorium Period: Course period + 1 year"
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Above Rs 7.50 Lakh: 1.00% of loan amount maximum Rs 10,000 + GST; up to Rs 7.50 lakh NIL"
+    },
+    {
+      "field": "processingFeeMaxRs",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "maximum Rs 10,000/-"
+    },
+    {
+      "field": "prepaymentTerms",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Pre-payment charges under fixed rate: own source Nil; takeover by other lenders 0.50% of outstanding"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "PMVLP Rs 200; Rs 8,500 per property advocate/valuer; no mortgage creation charges; penal interest 2% p.a. above Rs 4 lakh; GCLI mandatory above Rs 7.50 lakh"
+    },
+    {
+      "field": "repaymentFrequency",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Repayment in Equated Monthly Installment (EMI)"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Indian national; admission through entrance test/merit; no specific age restriction; margin norms"
+    },
+    {
+      "field": "segmentFlags",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "0.20% concession in ROI for girl child for Non-Premier Institutes"
+    },
+    {
+      "field": "categoryDetails.destination",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Education loan for pursuing education abroad"
+    },
+    {
+      "field": "categoryDetails.courseTypes",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Courses eligible list"
+    },
+    {
+      "field": "categoryDetails.instituteCategories",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "List of premier institutes for management, STEM, medical and other education courses"
+    },
+    {
+      "field": "categoryDetails.collateralThreshold",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Above Rs 7.50 Lakh: tangible collateral security equal to 100% of loan amount"
+    },
+    {
+      "field": "categoryDetails.coApplicantRequired",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Up to Rs 4.00 Lakh: co-obligation of parent"
+    },
+    {
+      "field": "benefits",
+      "url": "https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar",
+      "fact": "Free debit card; no documentation charges; no margin up to Rs 4 lacs"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "RATE CAUTION: The product page and BoB rate page print effective rates such as \"BRLLR + 0.55% = 8.70%\" and \"BRLLR + 1.05% = 9.20%\", which match the old BRLLR of 8.15%. The rate page states BRLLR is 8.65% w.e.f. 05.12.2026. rateMin and rateMax therefore apply the published spreads to the current BRLLR: 8.65 + 0.55 = 9.20 and 8.65 + 2.55 = 11.20. Confirm with the bank. The FAQ answer \"starting from BRLLR + 1.75\" conflicts with the table and is not used. moratoriumMonths 12 is the \"+1 year\" after the course period. A minimum loan amount is not published. Floating-rate prepayment terms are not stated on the page. The Section 80E tax benefit is not mentioned on the page."
+}

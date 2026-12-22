@@ -1,0 +1,429 @@
+{
+  "slug": "hdfc-bank-new-car-loan",
+  "name": "HDFC Bank XPRESS Car Loan (New Car Loan)",
+  "category": "car_loan",
+  "loanType": "AUTO",
+  "officialUrl": "https://www.hdfc.bank.in/car-loan",
+  "lender": {
+    "key": "hdfc-bank",
+    "displayName": "HDFC Bank",
+    "legalName": "HDFC Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.hdfc.bank.in",
+    "customerCarePhone": "1800 1600 / 1800 2600",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://www.hdfc.bank.in/contact-us/customer-care",
+    "grievanceOfficerName": "Mehernosh Dhamodiwala (Grievance Redressal Officer - Banking Products and Depository Services)",
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": "1800 266 4060",
+    "regulatoryId": null,
+    "sources": [
+      "https://www.hdfc.bank.in/contact-us/customer-care",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal-officer"
+    ]
+  },
+  "summary": "New car loan up to Rs 25 lakh with up to 100% on-road funding on select models, rates from 8.40% p.a., tenure 12-84 months, processing fee 0.5% (Rs 3,500-8,000).",
+  "description": "HDFC Bank's XPRESS Car Loan finances new cars, with up to 100% of the on-road price for selected models and a maximum of Rs 25 lakh. Repayment tenure ranges from 12 to 84 months, or up to 8 years for electric vehicles. The published rate starts at 8.40% a year and depends on the loan amount, tenure and bureau score.\n\nThe loan can be applied for fully digitally. Pre-approved HDFC Bank customers can get an offer in about 10 seconds, and the bank says funds reach the dealer within 30 minutes via NetBanking. The bank has staff at more than 3,000 car dealers. Existing car loan customers can take a top-up without extra documents.\n\nSalaried applicants need to be at least 21, not older than 60 at loan maturity, with an annual income of Rs 3 lakh including a spouse or co-applicant. They also need 2 years of employment, at least 1 year with the current employer. Self-employed applicants can be up to 65 at maturity and need 2 years in business. The processing fee is 0.5% of the loan, between Rs 3,500 and Rs 8,000. For loans taken on or after 1 December 2025, early closure costs 5% of the principal outstanding.",
+  "benefits": [
+    "Loans up to Rs 25 lakh for a new car",
+    "Up to 100% on-road funding on selected models",
+    "Tenure of 12 to 84 months (up to 8 years for EVs)",
+    "Rates from 8.40% p.a., depending on amount, tenure and bureau score",
+    "Pre-approved offers for existing customers in about 10 seconds",
+    "Funds disbursed to the dealer within 30 minutes via NetBanking",
+    "Top-up loans for existing car loan customers without extra documents",
+    "Optional insurance cover for accidental death, permanent disability and hospitalisation"
+  ],
+  "documentsRequired": [
+    "Identity and address proof: valid passport, permanent driving licence, voter ID, NREGA job card or NPR letter (Aadhaar if submitted voluntarily, with first 8 digits redacted)",
+    "Salaried: latest salary slip, Form 16 and bank statements for the previous 6 months",
+    "Self-employed sole proprietor: latest ITR and bank statements for the previous 6 months",
+    "Partnership firms / companies: audited balance sheet and P&L for the previous 2 years, company ITR for 2 years, business address proof and 6 months' bank statements"
+  ],
+  "faqs": [
+    {
+      "q": "How much can I borrow for a new car?",
+      "a": "Up to Rs 25 lakh, with up to 100% of the on-road price funded for selected models, depending on your credit profile and repayment capacity."
+    },
+    {
+      "q": "What is the interest rate?",
+      "a": "The bank's charges page lists rates from 8.40% a year, depending on loan amount, tenure and bureau score."
+    },
+    {
+      "q": "What tenure can I choose?",
+      "a": "From 12 months up to 84 months, and up to 8 years for electric vehicles."
+    },
+    {
+      "q": "Who is eligible?",
+      "a": "Salaried applicants aged at least 21 and not over 60 at maturity, with Rs 3 lakh annual income and 2 years of employment (1 year with the current employer). Self-employed applicants aged at least 21 and not over 65 at maturity, with 2 years in business and Rs 3 lakh annual income."
+    },
+    {
+      "q": "What are the fees?",
+      "a": "Processing fee of 0.5% of the loan amount (minimum Rs 3,500, maximum Rs 8,000), documentation charges of Rs 700, RC collection fee of Rs 600 (refundable if the loan is cancelled), and stamp duty and RTO charges at actuals."
+    },
+    {
+      "q": "What does early closure cost?",
+      "a": "For loans taken on or after 1 December 2025, 5% of the principal outstanding for full closure, and 5% of the amount for part payment. Part payment is allowed once a year and twice over the tenure, up to 25% of the principal outstanding."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": 2500000,
+  "rateMin": 8.4,
+  "rateMax": null,
+  "rateType": null,
+  "benchmark": null,
+  "rateAsOf": null,
+  "tenureMinMonths": 12,
+  "tenureMaxMonths": 84,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 0.5,
+  "processingFeeMinRs": 3500,
+  "processingFeeMaxRs": 8000,
+  "processingFeeText": "Up to 0.5% of loan amount, minimum Rs 3,500 and maximum Rs 8,000 (non-refundable)",
+  "minAge": 21,
+  "maxAge": null,
+  "maxAgeAtMaturity": 65,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "BUSINESS"
+  ],
+  "employerCategories": [
+    "Private limited companies",
+    "Public sector undertakings (central, state and local bodies)"
+  ],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": 24,
+  "minBusinessVintageMonths": 24,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "CHARGEABLE",
+  "foreclosureChargePct": 5,
+  "prepaymentTerms": "Part payment is allowed twice over the tenure and only once a year, and cannot exceed 25% of principal outstanding. For loans availed on or after 1 Dec 2025, the charge is 5% of the part-payment amount. Micro/small enterprises with fixed-rate loans up to Rs 50 lakh paying from own sources: nil.",
+  "foreclosureTerms": "For loans availed on or after 1 Dec 2025: 5% of principal outstanding. Older grid: 6% within 1 year of the first EMI, 5% at 13-24 months, 3% after 24 months. Nil for micro/small enterprises with fixed-rate loans up to Rs 50 lakh closing from own sources.",
+  "partPaymentRules": "Twice over the tenure, once a year at most, up to 25% of principal outstanding.",
+  "otherCharges": "Documentation Rs 700; RC collection fee Rs 600 (refundable on cancellation); stamp duty and RTO charges at actuals; repayment mode change Rs 500; duplicate NOC Rs 250; rescheduling / rebooking Rs 400; special NOC Rs 200; bureau report Rs 50; payment return Rs 450 + GST; amortisation schedule Rs 50; inter-state NOC needs a refundable Rs 5,000 deposit.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Salaried: minimum age 21, not over 60 at maturity; Rs 3 lakh annual income including spouse / co-applicant; 2 years of employment (1 year with the current employer); telephone or post-paid mobile. Self-employed proprietors: age 21, not over 65 at maturity; 2 years in business; Rs 3 lakh annual income. Partnerships: Rs 3 lakh turnover. Private / public limited company owners and directors: Rs 3 lakh annual income.",
+  "segmentFlags": [],
+  "instant": true,
+  "preApprovedAvailable": true,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": 0.5,
+  "topUpAvailable": true,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fees",
+      "percent": 0.5,
+      "flatRs": null,
+      "minRs": 3500,
+      "maxRs": 8000,
+      "gstApplicable": true,
+      "appliesWhen": "Non-refundable; nil up to Rs 5 lakh for micro & small enterprises with URC"
+    },
+    {
+      "kind": "DOCUMENTATION",
+      "label": "Documentation charges",
+      "percent": null,
+      "flatRs": 700,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per case; not refunded on cancellation"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure (loans on/after 1 Dec 2025)",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding"
+    },
+    {
+      "kind": "PART_PAYMENT",
+      "label": "Part payment (loans on/after 1 Dec 2025)",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On the part-payment amount"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty and other statutory charges (incl. RTO)",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "At actuals as per state law; non-refundable"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Interest on delayed EMI",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Interest at the contracted loan rate for the days the EMI is late, added to the next EMI"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Payment return charges",
+      "percent": null,
+      "flatRs": 450,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per instance + GST"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Registration Certificate collection fee",
+      "percent": null,
+      "flatRs": 600,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per case; refunded on cancellation"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Repayment mode change",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per instance"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Duplicate no due certificate / NOC",
+      "percent": null,
+      "flatRs": 250,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "Loan rescheduling / rebooking",
+      "percent": null,
+      "flatRs": 400,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "LPG / CNG / inter-state / special NOC",
+      "percent": null,
+      "flatRs": 200,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per NOC"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Bureau report (on request)",
+      "percent": null,
+      "flatRs": 50,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "Amortisation schedule (physical)",
+      "percent": null,
+      "flatRs": 50,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "LEGAL",
+      "label": "Legal, repossession and incidental charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "At actuals"
+    }
+  ],
+  "categoryDetails": {
+    "vehicleCondition": [
+      "NEW"
+    ],
+    "onRoadFundingPct": 100,
+    "balloonEmiAvailable": true,
+    "dealerTieUps": [
+      "HDFC Bank executives at 3,000+ car dealers"
+    ],
+    "insuranceBundling": true
+  },
+  "sources": [
+    {
+      "field": "amountMax",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "FAQ: To purchase a new car, you can obtain a maximum funding of ₹25 lakh"
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.hdfc.bank.in/car-loan/interest-rates-and-charges",
+      "fact": "Interest rates: 8.40% onwards depending on loan amount, tenure & bureau score"
+    },
+    {
+      "field": "tenureMinMonths",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "FAQ: the minimum tenure is 12 months"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "Flexible repayment tenures ranging from 12-84 months; up to 8 years for EVs"
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.hdfc.bank.in/car-loan/interest-rates-and-charges",
+      "fact": "Processing fees: Up to 0.5% of the loan amount subject to a minimum of ₹3,500 and a maximum of ₹8,000"
+    },
+    {
+      "field": "processingFeeMinRs",
+      "url": "https://www.hdfc.bank.in/car-loan/interest-rates-and-charges",
+      "fact": "minimum of ₹3,500"
+    },
+    {
+      "field": "processingFeeMaxRs",
+      "url": "https://www.hdfc.bank.in/car-loan/interest-rates-and-charges",
+      "fact": "maximum of ₹8,000"
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.hdfc.bank.in/car-loan/eligibility",
+      "fact": "Minimum age of 21 years at the time of application"
+    },
+    {
+      "field": "maxAgeAtMaturity",
+      "url": "https://www.hdfc.bank.in/car-loan/eligibility",
+      "fact": "Salaried: not exceeding 60 years at loan maturity; Self-employed: not exceeding 65 years at loan maturity"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.hdfc.bank.in/car-loan/eligibility",
+      "fact": "Salaried individuals; self-employed sole proprietors; partnership firms; private and public limited companies"
+    },
+    {
+      "field": "employerCategories",
+      "url": "https://www.hdfc.bank.in/car-loan/eligibility",
+      "fact": "Employees of private limited companies, public sector undertakings, including central, state, and local bodies"
+    },
+    {
+      "field": "minWorkExperienceMonths",
+      "url": "https://www.hdfc.bank.in/car-loan/eligibility",
+      "fact": "Minimum 2 years of employment, with at least 1 year at the current employer"
+    },
+    {
+      "field": "minBusinessVintageMonths",
+      "url": "https://www.hdfc.bank.in/car-loan/eligibility",
+      "fact": "Self-employed: Minimum 2 years in business"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://www.hdfc.bank.in/car-loan/eligibility",
+      "fact": "Minimum annual income of ₹3 Lakh, including spouse/co-applicant's income; telephone/post-paid mobile"
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://www.hdfc.bank.in/car-loan/interest-rates-and-charges",
+      "fact": "For loan availed on or after 1st December 2025: Pre-closure charges will be 5% of the Principal Outstanding"
+    },
+    {
+      "field": "foreclosureTerms",
+      "url": "https://www.hdfc.bank.in/car-loan/interest-rates-and-charges",
+      "fact": "6% within 1 year from 1st EMI; 5% within 13-24 months; 3% post 24 months"
+    },
+    {
+      "field": "partPaymentRules",
+      "url": "https://www.hdfc.bank.in/car-loan/interest-rates-and-charges",
+      "fact": "Part payment allowed twice only during loan tenure, once a year, not beyond 25% of Principal Outstanding"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.hdfc.bank.in/car-loan/interest-rates-and-charges",
+      "fact": "Documentation ₹700, RC collection ₹600, duplicate NOC ₹250, rebooking ₹400, special NOC ₹200, bureau ₹50, payment return ₹450 + GST"
+    },
+    {
+      "field": "instant",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "Pre-approved Car Loan in just 10 seconds"
+    },
+    {
+      "field": "preApprovedAvailable",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "Existing HDFC Bank customers may be eligible for a pre-approved Car Loan in just 10 seconds"
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "HDFC Bank Xpress Car Loan is a 100% digital auto financing option"
+    },
+    {
+      "field": "disbursalHours",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "Funds disbursed to your car dealer within 30 minutes via NetBanking"
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "Existing Car Loan customers can avail of a top-up loan without any extra documentation"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.hdfc.bank.in/car-loan/documentation",
+      "fact": "Car Loan Documentation for salaried, sole proprietors, partnership firms and companies"
+    },
+    {
+      "field": "categoryDetails.onRoadFundingPct",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "Up to 100% on-road funding for selected models of cars"
+    },
+    {
+      "field": "categoryDetails.balloonEmiAvailable",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "FAQ: View tenures for Custom-Fit and Balloon EMI Car Loans"
+    },
+    {
+      "field": "categoryDetails.dealerTieUps",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "Executives deployed at over 3,000 car dealers"
+    },
+    {
+      "field": "categoryDetails.insuranceBundling",
+      "url": "https://www.hdfc.bank.in/car-loan",
+      "fact": "HDFC Bank's insurance covers accidental death, permanent total disability and accidental hospitalisation"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "Rate conflict: the product page cites a festive offer from 8.25% (valid till 31 Oct 2026, now expired). A rates-page FAQ says the rack rate starts at 9.40%. The charges table says 8.40% onwards. The table value, 8.40%, is used. No maximum rate is published; past-quarter IRR was 7.65%-14.01% (Jul-Sep 2026). The documentation charge is Rs 700 in the table but Rs 650 in an FAQ; the table is used. The foreclosure grid is confusing: the 6%/5%/3% grid is followed by \"For loan availed on or after 1st December 2025 ... 5%\", so 5% is used for current loans. Min annual income is Rs 3 lakh, not converted to a monthly figure. maxAgeAtMaturity is set to 65 (self-employed); for salaried applicants it is 60. Max vehicle age and minimum down payment are not published."
+}

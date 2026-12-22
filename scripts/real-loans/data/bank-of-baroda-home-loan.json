@@ -1,0 +1,346 @@
+{
+  "slug": "bank-of-baroda-home-loan",
+  "name": "Baroda Home Loan",
+  "category": "home_loan",
+  "loanType": "HOME",
+  "officialUrl": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+  "lender": {
+    "key": "bank-of-baroda",
+    "displayName": "Bank of Baroda",
+    "legalName": "Bank of Baroda",
+    "kind": "BANK",
+    "websiteUrl": "https://bankofbaroda.bank.in",
+    "customerCarePhone": "1800 5700 / 1800 5000 (toll free)",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://bankofbaroda.bank.in/contact-us",
+    "grievanceOfficerName": "Shri Nikhil Mohan, General Manager (Operations & Services), Principal Nodal Officer",
+    "grievanceOfficerEmail": "cs.ho@bankofbaroda.bank.in",
+    "grievanceOfficerPhone": "(0265) 2316719",
+    "regulatoryId": null,
+    "sources": [
+      "https://bankofbaroda.bank.in/contact-us",
+      "https://bankofbaroda.bank.in/customer-support/grievance-redressal"
+    ]
+  },
+  "summary": "Bank of Baroda's repo-linked (BRLLR) home loan for buying, building or extending a home: up to Rs 20 crore, up to 30 years, no pre-closure charge.",
+  "description": "Baroda Home Loan can be used to buy a plot, buy a flat, build a house or extend an existing home. Resident Indians, NRIs, PIOs and OCIs can apply, singly or jointly; HUFs are not eligible. The applicant must be at least 21 (co-applicant 18), and the bank considers ages up to 70. Salaried applicants need at least 1 year in employment and non-salaried applicants 2 years in business or profession. A gross annual income of at least Rs 5 lakh is required.\n\nThe floating rate is linked to the Baroda Repo Linked Lending Rate (BRLLR), which is 8.65% w.e.f. 05.12.2026 and is reset monthly. For salaried and non-salaried non-staff borrowers, the published spread is BRLLR - 0.75% to BRLLR + 1.00%, depending on loan size and CIBIL score. Borrowers who do not take credit insurance pay 0.05% more. The maximum loan depends on location, from Rs 1 crore in semi-urban and rural areas to Rs 20 crore in Mumbai. LTV is 90% up to Rs 30 lakh, 80% from Rs 30-75 lakh and 75% above Rs 75 lakh.\n\nRepayment runs up to 30 years in EMIs, including a moratorium of up to 36 months for under-construction homes. Pre-closure charges are nil. The processing charge (effective 01.04.2025, excluding GST) is Rs 8,500-15,000 for loans up to Rs 50 lakh, Rs 8,500-25,000 above that, and a flat Rs 8,500 for takeovers.",
+  "benefits": [
+    "Repo-linked floating rate (BRLLR 8.65% w.e.f. 05.12.2026), reset monthly",
+    "Loan up to Rs 20 crore in Mumbai (limits vary by location)",
+    "Up to 90% of property value for loans up to Rs 30 lakh",
+    "Repayment up to 30 years, with moratorium up to 36 months",
+    "No pre-closure / prepayment charges",
+    "Interest on daily reducing balance",
+    "Free credit card and easy top-up loans listed as benefits",
+    "Available to NRIs, PIOs and OCIs"
+  ],
+  "documentsRequired": [
+    "Completed application form with photographs of all applicants",
+    "Residence and age proof (PAN, Election ID, Passport, Driving Licence, Ration Card etc.)",
+    "Copy of approved plan and sanction letter from local civic authority; NA permission",
+    "Bank passbook/statements for the last two years",
+    "Salaried: latest salary slip showing all deductions",
+    "Self-employed: certified balance sheets and P&L, IT acknowledgements and advance tax challans for last three years; MOA/AOA or partnership deed and firm profile",
+    "Guarantor form(s) and salary certificate, or ITR for last three years if the guarantor is in business",
+    "Builder purchase: agreement for sale, registration receipt, sanctioned plan, NA/ULC order, payment receipts, builder NOC",
+    "Society allotment / resale: allotment letter, share certificate, society documents and NOC, chain of previous agreements"
+  ],
+  "faqs": [
+    {
+      "q": "What is the Baroda Home Loan interest rate?",
+      "a": "It is linked to BRLLR, which is 8.65% w.e.f. 05.12.2026. Non-staff borrowers pay BRLLR - 0.75% to BRLLR + 1.00% depending on loan amount and CIBIL score, which works out to 7.90%-9.65%. A further 0.05% applies if you do not take credit insurance. The rate is reset monthly."
+    },
+    {
+      "q": "How much can I borrow?",
+      "a": "Up to Rs 20 crore in Mumbai, Rs 7.5 crore in Hyderabad, Delhi NCR and Bengaluru, Rs 5 crore in other metros and Chandigarh/Panchkula/Mohali, Rs 3 crore in urban areas and Rs 1 crore in semi-urban and rural areas. The amount also depends on repayment capacity and LTV."
+    },
+    {
+      "q": "What is the LTV?",
+      "a": "90% for loans up to Rs 30 lakh, 80% for loans above Rs 30 lakh up to Rs 75 lakh, and 75% above Rs 75 lakh."
+    },
+    {
+      "q": "Who is eligible?",
+      "a": "Individuals, singly or jointly: resident Indians, NRIs, PIOs and OCIs. Applicants must be at least 21 (co-applicant 18), with a maximum considered age of 70. Salaried applicants need at least 1 year of employment and others 2 years of business or profession. A minimum gross annual income of Rs 5 lakh is required. HUFs are not eligible."
+    },
+    {
+      "q": "Are there prepayment or pre-closure charges?",
+      "a": "No. The MITC lists pre-closure charges as nil, and the bank says there are no prepayment charges on home loans."
+    },
+    {
+      "q": "What is the processing charge?",
+      "a": "Effective 01.04.2025, excluding GST: loans up to Rs 50 lakh pay a minimum of Rs 8,500 and a maximum of Rs 15,000. Loans above Rs 50 lakh pay a minimum of Rs 8,500 and a maximum of Rs 25,000. Takeover loans pay a flat Rs 8,500."
+    },
+    {
+      "q": "What CIBIL score is needed?",
+      "a": "The bank says it takes a holistic view and the CIBIL score alone is not the criterion, though a score above 701 is generally considered good."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": 200000000,
+  "rateMin": 7.9,
+  "rateMax": 9.65,
+  "rateType": "FLOATING",
+  "benchmark": "BRLLR 8.65% (Repo 6.00% + 2.65%); spread BRLLR - 0.75% to BRLLR + 1.00%. Rates here are the bank's published spread applied to its current BRLLR; some bank pages still show figures based on the earlier BRLLR of 8.15%.",
+  "rateAsOf": "2026-12-05",
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 360,
+  "processingFeePctMin": null,
+  "processingFeePctMax": null,
+  "processingFeeMinRs": 8500,
+  "processingFeeMaxRs": 25000,
+  "processingFeeText": "Up to Rs 50 lakh: \"50%\", min Rs 8,500, max Rs 15,000; above Rs 50 lakh: \"25%\", min Rs 8,500, max Rs 25,000; takeover flat Rs 8,500; excl. GST (effective 01.04.2025)",
+  "minAge": 21,
+  "maxAge": 70,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "BUSINESS"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": 12,
+  "minBusinessVintageMonths": 24,
+  "minAnnualTurnover": null,
+  "maxLtvPct": 90,
+  "moratoriumMonths": 36,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": 0,
+  "prepaymentTerms": "No pre-payment charges on home loans; borrowers may pay over and above the EMI.",
+  "foreclosureTerms": "Pre-closure charges: Nil.",
+  "partPaymentRules": null,
+  "otherCharges": "A 0.05% risk premium applies if the borrower does not take credit insurance. Group credit life insurance with IndiaFirst Life is optional and at the borrower's cost.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Individuals, singly or jointly; HUFs not eligible. Minimum 1 year employment (salaried) or 2 years business/profession (non-salaried), with up to 3 months break in service allowed. Minimum gross annual income Rs 5 lakh (applicant and co-applicants together). NRIs need 2 years abroad with a valid job contract or business. Maximum EMI/income ratio ranges from 40% to 75% for salaried borrowers depending on net income, and 70%-80% for others. The FAQ also states the term cannot extend beyond retirement or age 65, whichever is earlier.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": null,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": true,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing charge - loan up to Rs 50 lakh",
+      "percent": null,
+      "flatRs": null,
+      "minRs": 8500,
+      "maxRs": 15000,
+      "gstApplicable": true,
+      "appliesWhen": "Effective 01.04.2025, all channels"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing charge - loan above Rs 50 lakh",
+      "percent": null,
+      "flatRs": null,
+      "minRs": 8500,
+      "maxRs": 25000,
+      "gstApplicable": true,
+      "appliesWhen": "Effective 01.04.2025, all channels"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing charge - takeover",
+      "percent": null,
+      "flatRs": 8500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Takeover of loan from another lender"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Pre-closure charge",
+      "percent": 0,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "Nil"
+    }
+  ],
+  "categoryDetails": {
+    "propertyTypes": [
+      "READY",
+      "UNDER_CONSTRUCTION",
+      "PLOT",
+      "CONSTRUCTION",
+      "EXTENSION"
+    ],
+    "ltvUpTo30LPct": 90,
+    "ltv30To75LPct": 80,
+    "ltvAbove75LPct": 75,
+    "approvedProjectsNote": "The bank publishes a list of approved housing projects on its home loan pages."
+  },
+  "sources": [
+    {
+      "field": "amountMax",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Maximum Loan Amount: Mumbai Rs 20 Crores; Hyderabad/New Delhi/Bengaluru Rs 7.50 Crore; other metros Rs 5 Cr; urban Rs 3 Cr; semi-urban and rural Rs 1 Cr"
+    },
+    {
+      "field": "rateMin",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Baroda Home Loan to Non-Staff (salaried and non-salaried): Repo Rate + Spread = BRLLR - 0.75% to BRLLR + 1.00%"
+    },
+    {
+      "field": "rateMin",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "fact": "BRLLR 8.65% w.e.f. 05.12.2026; home loan spread BRLLR - 0.75% to BRLLR + 1.00% (8.65 - 0.75 = 7.90)"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "fact": "BRLLR + 1.00% (8.65 + 1.00 = 9.65)"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "fact": "For Retail Loans applicable BRLLR is 8.65% w.e.f. 05th December 2026 (RBI Repo Rate 6.00% + 2.65% = 8.65%)"
+    },
+    {
+      "field": "rateAsOf",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "fact": "Rate of Interest on Retail Loans linked with BRLLR w.e.f. 05.12.2026"
+    },
+    {
+      "field": "rateType",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Interest rate is linked to Baroda Repo Linked Lending Rate (BRLLR) and is reset monthly"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Loan Tenure: up to 30 years; maximum period 30 years including moratorium up to 36 months"
+    },
+    {
+      "field": "moratoriumMonths",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Maximum moratorium period shall be 36 months"
+    },
+    {
+      "field": "processingFeeMinRs",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Processing Charges effective from 01.04.2025: Loan up to Rs 50 lacs - Min Rs 8,500, Max Rs 15,000"
+    },
+    {
+      "field": "processingFeeMaxRs",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Loan greater than Rs 50 lacs - Min Rs 8,500, Max Rs 25,000; Takeover flat Rs 8,500; excl. GST"
+    },
+    {
+      "field": "minAge",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Minimum: Borrower 21 years, Co-applicant 18 years"
+    },
+    {
+      "field": "maxAge",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Maximum Age: 70 years"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Employed (salaried) or engaged in business/profession (non-salaried)"
+    },
+    {
+      "field": "minWorkExperienceMonths",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Minimum period of 1 year (for salaried)"
+    },
+    {
+      "field": "minBusinessVintageMonths",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "and/or 2 years (for non-salaried)"
+    },
+    {
+      "field": "maxLtvPct",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Loans up to Rs 30 lacs: LTV 90%"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://bankofbaroda.bank.in/personal-banking/loans/home-loan",
+      "fact": "There is no pre-payment charges in Home Loan"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "No Pre Payment Penalty"
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Pre-Closure Charges: Nil"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Risk Premium of 0.05% will be levied for customers not obtaining credit insurance cover"
+    },
+    {
+      "field": "repaymentFrequency",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Loan to be repaid in Equated Monthly Instalments (EMI)"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Minimum gross annual income Rs 5 lakhs; HUFs not eligible; repayment-capacity ratios"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://bankofbaroda.bank.in/personal-banking/loans/home-loan",
+      "fact": "Term will not exceed age of retirement or completion of 65 years of age, whichever is earlier"
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Easy top-up loans"
+    },
+    {
+      "field": "balanceTransferEligible",
+      "url": "https://bankofbaroda.bank.in/personal-banking/loans/home-loan",
+      "fact": "Baroda Home Loan Takeover Scheme listed under home loan products"
+    },
+    {
+      "field": "categoryDetails.propertyTypes",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Buy a plot, purchase a flat, build your own home or extend existing residence; moratorium for under construction houses"
+    },
+    {
+      "field": "categoryDetails.ltvUpTo30LPct",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Loans up to Rs 30 Lacs: margin 10%, LTV 90%"
+    },
+    {
+      "field": "categoryDetails.ltv30To75LPct",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Above Rs 30 lacs up to Rs 75 lacs: margin 20%, LTV 80%"
+    },
+    {
+      "field": "categoryDetails.ltvAbove75LPct",
+      "url": "https://bankofbaroda.bank.in/loans/home-loan/baroda-home-loan",
+      "fact": "Above Rs 75 lacs: margin 25%, LTV 75%"
+    },
+    {
+      "field": "categoryDetails.approvedProjectsNote",
+      "url": "https://bankofbaroda.bank.in/personal-banking/loans/home-loan",
+      "fact": "Approved Housing Projects section"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://bankofbaroda.bank.in/personal-banking/loans/home-loan",
+      "fact": "FAQ: supporting documents required while applying for the loan"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "RATE CAUTION: Bank of Baroda's rate tables still print \"Effective Rate of Interest: From 7.40% to 9.15%\" next to the spread BRLLR - 0.75% to BRLLR + 1.00%. That range matches the old BRLLR of 8.15%. The same page states BRLLR is now 8.65% w.e.f. 05.12.2026, and other lines on it, such as car and mortgage loans, are computed at 8.65%. rateMin and rateMax here therefore apply the published spread to the published current BRLLR, giving 7.90%-9.65%. Confirm with the bank. The processing charge is printed as \"50%\" / \"25%\" with rupee minimums and maximums. It is unclear whether that means 0.50%/0.25% of the loan or a concession on the card rate, so the percent is left null. The maximum age has two figures: MITC says 70, while the FAQ says the term must end by retirement or age 65. The FAQ also mentions a Rs 10 crore per-unit cap, which conflicts with the location table (up to Rs 20 crore). No minimum credit score is published as a cutoff. Renovation is a separate product (Home Improvement Loan), so it is not listed here. PMAY is a separate scheme page."
+}

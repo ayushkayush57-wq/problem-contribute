@@ -1,0 +1,337 @@
+{
+  "slug": "axis-bank-car-loan",
+  "name": "Axis Bank Car Loan",
+  "category": "car_loan",
+  "loanType": "AUTO",
+  "officialUrl": "https://www.axis.bank.in/loans/car-loan",
+  "lender": {
+    "key": "axis-bank",
+    "displayName": "Axis Bank",
+    "legalName": "Axis Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.axis.bank.in",
+    "customerCarePhone": "1800 4030 / 1800 4080 / 1800 8911 (toll free)",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://application.axis.bank.in/webforms/axis-support/index.aspx?complaintpopup=y",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "regulatoryId": null,
+    "sources": [
+      "https://www.axis.bank.in/contact-us",
+      "https://www.axis.bank.in/loans/car-loan"
+    ]
+  },
+  "summary": "Axis Bank new car loan from ₹1 lakh with up to 100% on-road funding, up to 7 years, at fixed rates of 8.85%–11.70% p.a.",
+  "description": "Axis Bank's New Car Loan starts at ₹1 lakh, can fund up to 100% of the on-road price, and is repaid over 1 to 7 years on selected schemes. Rates are fixed and do not reset. Axis's table shows an effective range of 8.85% to 11.70% a year: the 3-year MCLR of 8.85% plus a spread of 0% to 2.85%.\n\nThe processing fee is up to 2% of the loan amount, and documentation costs ₹700, both plus GST. Foreclosure costs 5% of the principal outstanding and part payment 5% of the amount prepaid. Micro and small enterprises with fixed-rate loans of up to ₹50 lakh pay neither, and there is no lock-in.\n\nSalaried applicants need to be 18 or older, no older than 60 at maturity, earn a net ₹4 lakh a year (₹6 lakh for non-approved models) and have 1 year of continuous employment. Self-employed applicants can be up to 75 at maturity, need business income of ₹3.5 lakh a year (₹6 lakh for other models) and 3 years in the same line of business. Axis says funds can be disbursed in as little as 30 minutes and that it works with 3,000+ dealers.",
+  "benefits": [
+    "Up to 100% on-road funding for new cars",
+    "Loans from ₹1 lakh, with tenure of up to 7 years",
+    "Fixed rate of 8.85%–11.70% p.a. with no reset",
+    "Disbursal in as little as 30 minutes, according to Axis",
+    "Network of 3,000+ dealers",
+    "Car insurance can be bundled with the loan"
+  ],
+  "documentsRequired": [
+    "Application form, proforma invoice and passport-size photograph of each applicant",
+    "KYC: Passport, Driving licence, Aadhaar card or Voter ID",
+    "Proof of age: PAN, Driving Licence, Passport or Birth Certificate",
+    "Signature proof: Passport, PAN or banker's verification",
+    "Salaried: latest 2 salary slips and latest Form 16, latest 3 months' bank statement, employment continuity proof",
+    "Self-employed: latest ITR, latest 3 months' bank statement, office/business proof and business continuity proof",
+    "Firms/companies: audited balance sheet, P&L and ITR for 2 years, plus partner/director documents"
+  ],
+  "faqs": [
+    {
+      "q": "What is the interest rate on an Axis Bank new car loan?",
+      "a": "A fixed rate of 8.85% to 11.70% a year (3-year MCLR of 8.85% plus a spread of 0%–2.85%), with no reset."
+    },
+    {
+      "q": "How much can I borrow?",
+      "a": "From ₹1 lakh, with up to 100% of the on-road price funded, subject to eligibility."
+    },
+    {
+      "q": "What tenure is available?",
+      "a": "1 to 7 years on selected schemes."
+    },
+    {
+      "q": "What are the processing and documentation charges?",
+      "a": "Up to 2% of the loan amount for processing and ₹700 for documentation, both plus GST."
+    },
+    {
+      "q": "Can I prepay or foreclose?",
+      "a": "Yes, with no lock-in. Foreclosure costs 5% of the principal outstanding and part payment 5% of the amount prepaid. Micro and small enterprises with fixed-rate loans of up to ₹50 lakh are exempt."
+    },
+    {
+      "q": "What income do I need?",
+      "a": "Salaried applicants need a net annual salary of ₹4 lakh for approved car models (₹6 lakh for others). Self-employed applicants need ₹3.5 lakh a year (₹6 lakh for others)."
+    }
+  ],
+  "amountMin": 100000,
+  "amountMax": null,
+  "rateMin": 8.85,
+  "rateMax": 11.7,
+  "rateType": "FIXED",
+  "benchmark": "3-Year MCLR 8.85% + spread 0.0%–2.85% (no reset)",
+  "rateAsOf": null,
+  "tenureMinMonths": 12,
+  "tenureMaxMonths": 84,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 2,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Up to 2% of the loan amount + GST as applicable",
+  "minAge": 18,
+  "maxAge": null,
+  "maxAgeAtMaturity": 75,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "BUSINESS"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": 12,
+  "minBusinessVintageMonths": 36,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "CHARGEABLE",
+  "foreclosureChargePct": 5,
+  "prepaymentTerms": "Part payment: 5% on the amount being prepaid + GST; not applicable for fixed-rate loans up to ₹50 lakh to Micro and Small Enterprises; no lock-in.",
+  "foreclosureTerms": "5% of principal outstanding + GST; not applicable for fixed-rate loans up to ₹50 lakh to Micro and Small Enterprises; no lock-in.",
+  "partPaymentRules": "Allowed at Axis Bank loan centres; 5% of the amount prepaid (MSE fixed-rate loans up to ₹50 lakh exempt). Excess funds above one EMI are adjusted as part payment if no service request is raised within 2 days.",
+  "otherCharges": "Documentation: ₹700. Instrument return: ₹500. Cheque swap: ₹500. Loan cancellation/booking: ₹550. RC collection: ₹600. ROC charge creation: ₹2,500. Duplicate statement, schedule or NOC: ₹250. Credit report: ₹50. Stamp duty at actuals. Penal charges: 8% p.a. on the overdue amount (minimum ₹300, capped at ₹1 lakh, no GST). GST extra where applicable.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Salaried: minimum 18 years, maximum 60 at maturity (conditions apply). Net annual salary of ₹4 lakh for approved models and ₹6 lakh for others, with 1 year of continuous employment. Self-employed: minimum 18 years, maximum 75 at maturity. Net annual business income of ₹3.5 lakh for approved models and ₹6 lakh for others, with 3 years in the same line of business. Non-individuals: same income thresholds, plus 2 years' ITR and audited financials. Priority/Wealth customers need 6 months' vintage and ₹1 lakh AQB, and the loan is capped at 3 times AQB. Axis calls a CIBIL score of 750 the minimum for a \"seamless\" approval but does not publish it as a hard cutoff.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": true,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 2% of loan amount"
+    },
+    {
+      "kind": "DOCUMENTATION",
+      "label": "Documentation charges",
+      "percent": null,
+      "flatRs": 700,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Foreclosure charges",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding; MSE fixed-rate loans up to ₹50 lakh exempt"
+    },
+    {
+      "kind": "PART_PAYMENT",
+      "label": "Part-payment charges",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On amount prepaid; MSE fixed-rate loans up to ₹50 lakh exempt"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Repayment instruction / instrument return",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Penal charges (financial default)",
+      "percent": 8,
+      "flatRs": null,
+      "minRs": 300,
+      "maxRs": 100000,
+      "gstApplicable": false,
+      "appliesWhen": "8% p.a. on overdue amount"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Loan cancellation / booking charges",
+      "percent": null,
+      "flatRs": 550,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "Registration Certificate collection",
+      "percent": null,
+      "flatRs": 600,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "At actuals"
+    }
+  ],
+  "categoryDetails": {
+    "vehicleCondition": [
+      "NEW"
+    ],
+    "onRoadFundingPct": 100,
+    "insuranceBundling": true
+  },
+  "sources": [
+    {
+      "field": "amountMin",
+      "url": "https://www.axis.bank.in/loans/car-loan",
+      "fact": "New Car Loan: Loan Amount ₹1 lakh onward."
+    },
+    {
+      "field": "categoryDetails.onRoadFundingPct",
+      "url": "https://www.axis.bank.in/loans/car-loan",
+      "fact": "Up to 100% on road funding."
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.axis.bank.in/loans/car-loan",
+      "fact": "Maximum tenure of up to 7 years."
+    },
+    {
+      "field": "tenureMinMonths",
+      "url": "https://www.axis.bank.in/loans/car-loan",
+      "fact": "FAQ: New Car Loan tenure ranging from 1 year to 7 years on selected schemes."
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.axis.bank.in/loans/car-loan/interest-rates-charges",
+      "fact": "Up to 36 months: 3 Yr MCLR 8.85%, Spread 0.0% - 2.85%, Effective ROI 8.85% - 11.70%, No reset; above 36 months 8.85% - 11.70%."
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.axis.bank.in/loans/car-loan/interest-rates-charges",
+      "fact": "Effective ROI Range 8.85% - 11.70%."
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.axis.bank.in/loans/car-loan/interest-rates-charges",
+      "fact": "We offer only fixed Car Loan rate which remains constant throughout the loan tenure."
+    },
+    {
+      "field": "benchmark",
+      "url": "https://www.axis.bank.in/loans/car-loan/interest-rates-charges",
+      "fact": "3 Yr MCLR 8.85%; Spread over MCLR 0.0% - 2.85%; No reset."
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.axis.bank.in/loans/car-loan/interest-rates-charges",
+      "fact": "Processing Fee: Upto 2% of the loan amount + GST as applicable; Documentation ₹700 + GST."
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.axis.bank.in/loans/car-loan/eligibility",
+      "fact": "Salaried: Minimum 18 years, maximum 60 years at maturity; self-employed: minimum 18, maximum 75 at loan maturity."
+    },
+    {
+      "field": "maxAgeAtMaturity",
+      "url": "https://www.axis.bank.in/loans/car-loan/eligibility",
+      "fact": "Self-employed: Maximum 75 years of age at loan maturity."
+    },
+    {
+      "field": "minWorkExperienceMonths",
+      "url": "https://www.axis.bank.in/loans/car-loan/eligibility",
+      "fact": "Salaried: minimum of 1 year continuous employment."
+    },
+    {
+      "field": "minBusinessVintageMonths",
+      "url": "https://www.axis.bank.in/loans/car-loan/eligibility",
+      "fact": "Self-employed: minimum 3 years of employment in the same line of business."
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.axis.bank.in/loans/car-loan/eligibility",
+      "fact": "Salaried individuals, self-employed individuals and self-employed non-individuals eligible."
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://www.axis.bank.in/loans/car-loan/interest-rates-charges",
+      "fact": "Foreclosure Charges: 5% of the Principal Outstanding + GST; not applicable for fixed rate loans up to ₹50 lakhs to MSE; no lock-in."
+    },
+    {
+      "field": "prepaymentTerms",
+      "url": "https://www.axis.bank.in/loans/car-loan/interest-rates-charges",
+      "fact": "Part-Payment Charges: 5% on the amount being prepaid + GST; MSE exemption; no lock-in."
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.axis.bank.in/loans/car-loan/interest-rates-charges",
+      "fact": "Instrument return ₹500; cancellation ₹550; RC collection ₹600; ROC charge ₹2,500; penal 8% p.a. min ₹300; documentation ₹700."
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.axis.bank.in/loans/car-loan/interest-rates-charges",
+      "fact": "From application to approval and disbursement, everything can now be done online."
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://www.axis.bank.in/loans/car-loan",
+      "fact": "Parallel Car Loan (24x7 Car Loan Top-up) and Balance Transfer & Top Up Car Loan variants."
+    },
+    {
+      "field": "balanceTransferEligible",
+      "url": "https://www.axis.bank.in/loans/car-loan",
+      "fact": "Balance Transfer & Top Up Car Loan: up to 150% of original loan amount, up to 5 years."
+    },
+    {
+      "field": "categoryDetails.insuranceBundling",
+      "url": "https://www.axis.bank.in/loans/car-loan",
+      "fact": "Bundling your car loan and Insurance saves you time."
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.axis.bank.in/loans/car-loan/documents",
+      "fact": "General documents: application form, proforma invoice, photograph, KYC; income proof by applicant type."
+    },
+    {
+      "field": "benefits",
+      "url": "https://www.axis.bank.in/loans/car-loan",
+      "fact": "Funds disbursed in as little as 30 minutes; 3000+ dealers."
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "The rate page also has a generic line saying banks offer \"up to 85%\" for new cars, which conflicts with the 100% on-road funding on the product page; the product page is used. Minimum income is published only as an annual figure, so minMonthlyIncome is null. A FAQ cites ₹2.4 lakh as the minimum salary, which conflicts with the ₹4 lakh on the eligibility page. The maximum loan amount is not published (the EMI calculator goes to ₹1 crore). No effective date is printed for the rate table. Customer-care email, CIN and grievance officer details for Axis were not extracted from the official pages."
+}

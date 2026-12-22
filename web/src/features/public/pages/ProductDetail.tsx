@@ -558,6 +558,8 @@ export default function ProductDetail() {
     );
   const p = q.data;
   const cat = { key: p.category.key, vertical: p.category.vertical };
+  // older API responses have no enquiry flag: keep the enquiry button for them
+  const canEnquire = p.enquiry?.available ?? true;
   const ratingLd = aggregateRatingLd(p.name, reviewsForLd.data?.summary);
   const fields: CategoryField[] | undefined = cats.data?.categories.find(
     (c) => c.key === p.category.key,
@@ -718,12 +720,14 @@ export default function ProductDetail() {
             <Card className="rounded-3xl p-6 shadow-pop">
               <p className="text-sm font-medium text-muted">Interested in this product?</p>
               <ApplyHandoff product={p} />
-              <Link
-                to={`/enquire/${p.slug}`}
-                className="mt-3 glow-btn flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-accent to-accent-deep px-5 font-semibold text-white shadow-card transition hover:brightness-105 active:scale-[.98]"
-              >
-                {p.loan ? 'Check eligibility' : 'Enquire'}
-              </Link>
+              {canEnquire && (
+                <Link
+                  to={`/enquire/${p.slug}`}
+                  className="mt-3 glow-btn flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-accent to-accent-deep px-5 font-semibold text-white shadow-card transition hover:brightness-105 active:scale-[.98]"
+                >
+                  {p.loan ? 'Check eligibility' : 'Enquire'}
+                </Link>
+              )}
               {p.insurance && quoteVerticalFor(p.insurance.policyType, p.category.key) && (
                 <Link
                   to={`/insurance/quote/${quoteVerticalFor(p.insurance.policyType, p.category.key)}`}
@@ -741,8 +745,9 @@ export default function ProductDetail() {
                 </Link>
               )}
               <p className="mt-3 text-xs text-muted">
-                Sending an enquiry shares your details with us and the provider. It does not
-                guarantee approval.
+                {canEnquire
+                  ? 'Sending an enquiry shares your details with us and the provider. It does not guarantee approval.'
+                  : `You apply on ${p.provider.name}'s official website. Details shown here are taken from its published information; the lender decides on approval and final terms.`}
               </p>
               {p.lastVerifiedAt && (
                 <p className="mt-3 flex items-center gap-1 text-xs text-muted">

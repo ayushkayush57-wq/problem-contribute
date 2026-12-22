@@ -1,0 +1,430 @@
+{
+  "slug": "hdfc-bank-home-loan",
+  "name": "HDFC Bank Home Loan",
+  "category": "home_loan",
+  "loanType": "HOME",
+  "officialUrl": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+  "lender": {
+    "key": "hdfc-bank",
+    "displayName": "HDFC Bank",
+    "legalName": "HDFC Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.hdfc.bank.in",
+    "customerCarePhone": "1800 1600 / 1800 2600",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://www.hdfc.bank.in/contact-us/customer-care",
+    "grievanceOfficerName": "Mehernosh Dhamodiwala (Grievance Redressal Officer - Banking Products and Depository Services)",
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": "1800 266 4060",
+    "regulatoryId": null,
+    "sources": [
+      "https://www.hdfc.bank.in/contact-us/customer-care",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal-officer"
+    ]
+  },
+  "summary": "Repo-linked home loan of up to Rs 10 crore at 8.60%-14.05% p.a., tenure up to 30 years, up to 90% funding, nil prepayment charges on floating rates.",
+  "description": "HDFC Bank's home loan funds the purchase of a new or resale home, an under-construction property, or building a house on a plot. All rates are linked to the RBI Policy Repo Rate, currently 6.00%, plus a spread of 2.60% to 8.05%. That gives a range of 8.60% to 14.05% a year for salaried and self-employed borrowers.\n\nThe bank funds up to 90% of the property cost for loans up to Rs 30 lakh, 80% for loans from Rs 30 lakh to Rs 75 lakh, and 75% above Rs 75 lakh. Repayment can run up to 30 years or until retirement, whichever is earlier. Repayment options include a step-up plan (SURF) and a plan that front-loads EMIs (FLIP).\n\nSalaried applicants need to be 21 to 60 years old and earn at least Rs 25,000 a month. Self-employed applicants need to be 21 to 65 and earn Rs 3 lakh a year. The processing fee is up to 0.50% of the loan, with a minimum of Rs 4,000, for salaried and professional borrowers. Floating-rate loans have no premature closure charge. The bank also processes PMAY-U 2.0 interest-subsidy applications.",
+  "benefits": [
+    "Loans of up to Rs 10 crore",
+    "Rates linked to the RBI Policy Repo Rate: 8.60% to 14.05% p.a.",
+    "Tenure of up to 30 years (or until retirement, if earlier)",
+    "Up to 90% of the property cost funded for loans up to Rs 30 lakh",
+    "No premature closure charges on adjustable (floating) rate loans",
+    "Step-up (SURF) and flexible (FLIP) repayment options",
+    "PMAY-U 2.0 Interest Subsidy Scheme of up to Rs 1.8 lakh, subject to scheme conditions",
+    "10% discount on service charges for senior citizens"
+  ],
+  "documentsRequired": [
+    "PAN card or Form 60",
+    "One officially valid document for identity and address (passport, driving licence, voter ID, NREGA job card, NPR letter, or proof of Aadhaar possession)",
+    "Salaried: last 3 months' salary slips, last 6 months' bank statements showing salary credits, latest Form 16 and IT returns",
+    "Self-employed: ITR with computation of income for the last 2 assessment years, last 2 years' balance sheet and P&L (CA attested), last 12 months' current account and savings account statements",
+    "New property: allotment letter / buyer agreement and receipts of payments made to the developer",
+    "Resale: title deeds with previous chain, receipts of initial payment, agreement to sell (if executed)",
+    "Construction on a plot: title deeds of the plot, proof of no encumbrance, approved plans, construction estimate by an architect / civil engineer",
+    "Own contribution proof, passport-size photographs, cheque for processing fee, last 6 months' bank statements showing repayment of ongoing loans"
+  ],
+  "faqs": [
+    {
+      "q": "What is the current HDFC Bank home loan interest rate?",
+      "a": "Rates are the Policy Repo Rate (6.00%) plus 2.60% to 8.05%, which works out to 8.60% to 14.05% a year. Your rate depends on your profile."
+    },
+    {
+      "q": "How much of the property cost will the bank fund?",
+      "a": "Up to 90% for loans up to Rs 30 lakh, 80% for loans from Rs 30.01 lakh to Rs 75 lakh, and 75% above Rs 75 lakh, subject to the property's market value and your repayment capacity."
+    },
+    {
+      "q": "What is the maximum tenure?",
+      "a": "Up to 30 years or until your retirement age, whichever is lower."
+    },
+    {
+      "q": "Who is eligible?",
+      "a": "Resident Indians. Salaried applicants must be 21 to 60 years old with at least Rs 25,000 a month in income. Self-employed applicants must be 21 to 65 with at least Rs 3 lakh a year."
+    },
+    {
+      "q": "Are there prepayment charges?",
+      "a": "No charges apply on adjustable (floating) rate loans. Fixed-rate loans, and combination loans during their fixed period, carry 2% plus taxes unless you prepay from your own sources."
+    },
+    {
+      "q": "What is the processing fee?",
+      "a": "For salaried and self-employed professionals, up to 0.50% of the loan or Rs 4,000, whichever is higher. For self-employed non-professionals, up to 1.50% or Rs 5,000, whichever is higher. Taxes are extra and the fee is non-refundable."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": 100000000,
+  "rateMin": 8.6,
+  "rateMax": 14.05,
+  "rateType": "FLOATING",
+  "benchmark": "Policy Repo Rate 6.00% + 2.60% to 8.05%",
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 360,
+  "processingFeePctMin": 0.5,
+  "processingFeePctMax": 1.5,
+  "processingFeeMinRs": 4000,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Salaried / self-employed professional: up to 0.50% or Rs 4,000, whichever is higher; self-employed non-professional: up to 1.50% or Rs 5,000, whichever is higher; plus taxes",
+  "minAge": 21,
+  "maxAge": 65,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "SELF_EMPLOYED"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": 25000,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": 90,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "No charges on adjustable-rate loans, or on combination loans during the variable-rate period. Fixed-rate loans, and combination loans during the fixed period: 2% plus taxes, except when prepaid from own sources (not borrowed from a bank, HFC, NBFC or financial institution).",
+  "foreclosureTerms": "Nil on adjustable / floating rate. 2% plus taxes during a fixed-rate period unless the prepayment is from own sources. The bank may ask for proof of the source of funds.",
+  "partPaymentRules": null,
+  "otherCharges": "Administrative charges up to Rs 5,000; re-appraisal after 6 months up to Rs 3,300 / Rs 5,000; conversion fee up to 0.50% (capped at Rs 3,000, then Rs 2,000); payment return Rs 450; CERSAI up to Rs 100; stamp duty, mortgage guarantee and incidental charges at actual; document retention Rs 1,000 a month after closure. Senior citizens get a 10% discount on service charges.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Salaried: 21-60 years, minimum income Rs 25,000 a month. Self-employed: 21-65 years, minimum income Rs 3 lakh a year. Resident Indians. The same page also lists an \"Age 18-70 years\" row in a summary table; the profession-wise table is used here. Earning co-applicants increase eligibility.",
+  "segmentFlags": [
+    "SENIOR_CITIZEN"
+  ],
+  "instant": null,
+  "preApprovedAvailable": true,
+  "digitalProcess": null,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": true,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - salaried / self-employed professional",
+      "percent": 0.5,
+      "flatRs": null,
+      "minRs": 4000,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 0.50% of loan amount or Rs 4,000, whichever is higher; non-refundable"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - self-employed non-professional",
+      "percent": 1.5,
+      "flatRs": null,
+      "minRs": 5000,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 1.50% of loan amount or Rs 5,000, whichever is higher"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure - fixed-rate period",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Fixed-rate loans / combination loans during the fixed period, except when prepaid from own sources"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure - adjustable (floating) rate",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Nil"
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Conversion fee (switch of rate scheme)",
+      "percent": 0.5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 3000,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 0.50% of principal outstanding or Rs 3,000, whichever is lower (first conversion); Rs 2,000 cap for subsequent conversions"
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Switch from fixed / combination fixed term to variable rate",
+      "percent": 1.5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 1.50% of principal outstanding"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Payment return charges",
+      "percent": null,
+      "flatRs": 450,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "CERSAI",
+      "label": "CERSAI charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 100,
+      "gstApplicable": true,
+      "appliesWhen": "At actual, up to Rs 100"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty and statutory / regulatory charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "At actual"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Administrative charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 5000,
+      "gstApplicable": true,
+      "appliesWhen": "Up to Rs 5,000"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Re-appraisal of loan after 6 months from sanction",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 5000,
+      "gstApplicable": true,
+      "appliesWhen": "Up to Rs 3,300 for salaried / self-employed professionals; up to Rs 5,000 for others"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Repayment mode change charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 500,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "List of documents / photocopy of documents",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 500,
+      "gstApplicable": true,
+      "appliesWhen": "Up to Rs 500 each"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Property document retention charges",
+      "percent": null,
+      "flatRs": 1000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per calendar month, after 2 months from closure of all linked loans"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Interest on unpaid EMI",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Interest at the contracted loan rate for the days the EMI is late, added to the next EMI"
+    }
+  ],
+  "categoryDetails": {
+    "propertyTypes": [
+      "READY",
+      "UNDER_CONSTRUCTION",
+      "CONSTRUCTION"
+    ],
+    "ltvUpTo30LPct": 90,
+    "ltv30To75LPct": 80,
+    "ltvAbove75LPct": 75,
+    "pmayEligible": true,
+    "variants": [
+      "STEP_UP",
+      "FLEXI"
+    ]
+  },
+  "sources": [
+    {
+      "field": "rateMin",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "All rates benchmarked to Policy Repo Rate; current Repo Rate = 6.00%; Policy Repo Rate + 2.60% to 8.05% = 8.60% to 14.05%"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Policy Repo Rate + 2.60% to 8.05% = 8.60% to 14.05%"
+    },
+    {
+      "field": "rateType",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "All rates are benchmarked to Policy Repo Rate (adjustable rate)"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Current applicable Repo Rate = 6.00%"
+    },
+    {
+      "field": "amountMax",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Page title: \"Home Loan - Apply Housing Loan Online upto ₹10 Crore*\""
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "For home loans and balance transfer loans, the maximum tenure is 30 years or till the age of retirement, whichever is lower"
+    },
+    {
+      "field": "processingFeePctMin",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Salaried / Self employed Professional: Upto 0.50% of the loan amount or Rs. 4,000/- whichever is higher"
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Self-Employed Non-Professionals: Upto 1.50% of the loan amount or Rs. 5,000/- whichever is higher (HDFC Reach scheme up to 2.00%)"
+    },
+    {
+      "field": "processingFeeMinRs",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "or Rs. 4,000/- whichever is higher"
+    },
+    {
+      "field": "minAge",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Eligibility FAQ table: Salaried 21 years to 60 years; Self-Employed 21 years to 65 years"
+    },
+    {
+      "field": "maxAge",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Self-Employed Individuals: 21 years to 65 years"
+    },
+    {
+      "field": "minMonthlyIncome",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Minimum Income: Salaried ₹25,000 p.m.; Self-employed Rs.3 lakh p.a."
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Profession: Salaried / Self Employed; Self-Employed Professional and Self Employed Non-Professional"
+    },
+    {
+      "field": "maxLtvPct",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Maximum Funding: loans up to ₹30 lacs 90%; ₹30.01-75 lacs 80%; above ₹75 lacs 75% of property cost"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Premature closure charges: Adjustable Rate Loans - Nil; Fixed Rate Loans - 2% except when prepaid from own sources"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Home Loan Charges table (administrative, re-appraisal, conversion, payment return Rs 450, CERSAI up to Rs 100, retention Rs 1000/month); 10% discount to senior citizens"
+    },
+    {
+      "field": "segmentFlags",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "10% discount to senior citizens on all the service charges"
+    },
+    {
+      "field": "preApprovedAvailable",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "FAQ: pre approved home loan (in-principle approval) valid for 6 months from sanction"
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Home loans site links to Top Up Loans (/housing-loans/top-up-loans)"
+    },
+    {
+      "field": "balanceTransferEligible",
+      "url": "https://homeloans.hdfc.bank.in/home-loan-balance-transfer",
+      "fact": "Home Loan Balance Transfer product page"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Documents for Home Loan: KYC, income, property and other requirements tables"
+    },
+    {
+      "field": "categoryDetails.propertyTypes",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Documents for purchase of a new home, resale home, constructing a home on N.A. plot; part disbursements for under-construction property"
+    },
+    {
+      "field": "categoryDetails.ltvUpTo30LPct",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Loans up to and including ₹30 lacs: 90% of the property cost"
+    },
+    {
+      "field": "categoryDetails.ltv30To75LPct",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Loans from ₹30.01 lacs to ₹75 lacs: 80%"
+    },
+    {
+      "field": "categoryDetails.ltvAbove75LPct",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Loans above ₹75 lacs: 75%"
+    },
+    {
+      "field": "categoryDetails.pmayEligible",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/pradhan-mantri-awas-yojana-urban-2-0",
+      "fact": "Own a home and save up to Rs. 1.8 Lakh under PMAY - U 2.0 Interest Subsidy Scheme (ISS)"
+    },
+    {
+      "field": "categoryDetails.variants",
+      "url": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+      "fact": "Step Up Repayment Facility (SURF) and Flexible Loan Installments Plan (FLIP)"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "www.hdfc.bank.in/home-loan redirects to homeloans.hdfc.bank.in. The minimum loan amount is not published; the calculator's Rs 1 lakh floor is not used. No women-borrower or first-time-buyer concession is published, so those keys are left out. Past-quarter IRR for housing (FY27 Q2) was 7.10%-12.00%, average 7.34%. That is historical and not the card rate, so it is not used. KFS/MITC PDF links were not found on the page. Disbursal timelines are not published."
+}

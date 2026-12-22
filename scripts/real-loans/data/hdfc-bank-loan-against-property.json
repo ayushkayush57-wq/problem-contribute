@@ -1,0 +1,415 @@
+{
+  "slug": "hdfc-bank-loan-against-property",
+  "name": "HDFC Bank Loan Against Property",
+  "category": "loan_against_property",
+  "loanType": "LAP",
+  "officialUrl": "https://www.hdfc.bank.in/loan-against-property",
+  "lender": {
+    "key": "hdfc-bank",
+    "displayName": "HDFC Bank",
+    "legalName": "HDFC Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.hdfc.bank.in",
+    "customerCarePhone": "1800 1600 / 1800 2600",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://www.hdfc.bank.in/contact-us/customer-care",
+    "grievanceOfficerName": "Mehernosh Dhamodiwala (Grievance Redressal Officer - Banking Products and Depository Services)",
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": "1800 266 4060",
+    "regulatoryId": null,
+    "sources": [
+      "https://www.hdfc.bank.in/contact-us/customer-care",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal-officer"
+    ]
+  },
+  "summary": "Loan against residential or commercial property of up to 65% of market value, repo-linked 9.15%-18.00% p.a., tenure up to 15 years, processing fee up to 1% (min Rs 7,500).",
+  "description": "HDFC Bank's Loan Against Property lets salaried, self-employed, professional and NRI borrowers raise money against a residential or commercial property they own. The money can be used for personal or business needs, including consolidating debt. The bank lends up to 65% of the property's market value, and the loan can run for up to 15 years. It is also available as a dropline overdraft.\n\nFloating rates are linked to the Policy Repo Rate, currently 6.00%, plus 3.15% to 12.00%, or 9.15% to 18.00% a year. Fixed rates range from 11.80% to 13.30%. The processing fee is up to 1% of the loan amount, with a minimum of Rs 7,500, plus taxes. A related Loan Against Rent Receivables funds up to 50% of the value of a leased commercial property.\n\nFor floating-rate term loans sanctioned to individuals from 1 January 2026, there are no prepayment, part-payment or closure charges. Fixed-rate loans attract 2.5% of the amount prepaid. The bank says it decides on an application within 7 days of receiving complete documents, or within 25 days where a field visit or valuation is needed.",
+  "benefits": [
+    "Funding of up to 65% of the property's market value",
+    "Residential and commercial properties accepted as collateral",
+    "Tenure of up to 15 years",
+    "Floating rates linked to the Policy Repo Rate: 9.15% to 18.00% p.a.",
+    "No prepayment or closure charges on floating-rate term loans to individuals sanctioned from 1 January 2026",
+    "Choice of term loan EMIs or a dropline overdraft",
+    "Application decision within 7 days of receiving complete documents (25 days if a field visit or valuation is needed)",
+    "10% discount on service charges for senior citizens (main borrower)"
+  ],
+  "documentsRequired": [
+    "Proof of residence: ration card, telephone bill, electricity bill or voter ID",
+    "Proof of identity: voter ID or employer card",
+    "Salaried: bank statement / passbook for the last 6 months showing salary credits, salary slips for the last 6 months, Form 16 for the last 2 years",
+    "Self-employed: certified financial statements for the preceding 3 years and the last 6 months' bank statement",
+    "Udyam Registration Certificate (URC) for MSME borrowers",
+    "Copies of all documents of the property to be pledged",
+    "Loan Against Rent Receivables: leave and licence agreement and 12 months' bank statement showing rent credits"
+  ],
+  "faqs": [
+    {
+      "q": "How much can I borrow against my property?",
+      "a": "Up to 65% of the property's market value, subject to your eligibility. Under Loan Against Rent Receivables, up to 50% of the value of a commercial property, depending on net rentals and the remaining lease term."
+    },
+    {
+      "q": "What is the interest rate?",
+      "a": "Floating rates are the Policy Repo Rate (6.00%) plus 3.15% to 12.00%, which is 9.15% to 18.00% a year. The fixed-rate range is 11.80% to 13.30%."
+    },
+    {
+      "q": "What is the processing fee?",
+      "a": "Up to 1% of the loan amount, with a minimum of Rs 7,500, plus applicable taxes."
+    },
+    {
+      "q": "Can I prepay the loan without charges?",
+      "a": "Floating-rate term loans sanctioned to individuals from 1 January 2026 carry no prepayment, part-payment or closure charges. Fixed-rate loans cost 2.5% of the principal prepaid, with a free part prepayment of up to 25% once a year, and no charge after 60 months."
+    },
+    {
+      "q": "Which properties are accepted?",
+      "a": "Residential, commercial and special properties can serve as collateral."
+    },
+    {
+      "q": "How long does approval take?",
+      "a": "The bank says it decides within 7 days of receiving all documents, or within 25 days if a field investigation or property valuation is needed."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": null,
+  "rateMin": 9.15,
+  "rateMax": 18,
+  "rateType": "FLOATING",
+  "benchmark": "Policy Repo Rate 6.00% + 3.15% to 12.00% (fixed-rate range 11.80%-13.30%)",
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 180,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 1,
+  "processingFeeMinRs": 7500,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Maximum of 1% of loan amount (minimum Rs 7,500) + taxes",
+  "minAge": null,
+  "maxAge": null,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED",
+    "SELF_EMPLOYED_PROFESSIONAL"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": 65,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "Floating-rate term loans sanctioned / disbursed from 1 Jan 2026 to individual borrowers (with or without co-obligants) and to MSE borrowers: NIL prepayment, part-payment and closure charges. Fixed-rate loans: one part prepayment a financial year of up to 25% of principal outstanding is free; 2.5% + GST applies on the excess. Fixed-rate priority-sector loans to micro/small borrowers up to Rs 50 lakh: nil.",
+  "foreclosureTerms": "Fixed-rate loans: 2.5% of principal outstanding, nil after 60 months from disbursement. Floating-rate loans to non-individual (non-MSE) borrowers: 2.5% of principal prepaid. Dropline overdraft: up to 4% of the operating limit within 12 months, up to 2% after that. Floating-rate loans to individuals from 1 Jan 2026: nil.",
+  "partPaymentRules": "Fixed-rate: one free part prepayment a financial year of up to 25% of principal outstanding; 2.5% + GST on the amount above 25%. Floating-rate individual loans: no part-payment charges.",
+  "otherCharges": "Payment return Rs 450; amortisation schedule Rs 50; repayment mode change Rs 500; CERSAI Rs 100 per property; property swap / partial release 0.1% (min Rs 10,000, max Rs 25,000 per property); document retrieval Rs 500 per set; custody charges Rs 1,000 a month after 60 days of closure; spread revision 0.1% or Rs 3,000, whichever is higher; non-compliance of sanction terms 2% p.a. (cap Rs 50,000); floating-to-fixed conversion up to Rs 3,000; overdraft AMC Rs 5,000 p.a. Taxes extra.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Salaried individuals, self-employed individuals, professionals and NRIs can apply. Age, income and minimum loan amount are not published on the product pages.",
+  "segmentFlags": [
+    "SENIOR_CITIZEN"
+  ],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": null,
+  "expectedTatHours": 168,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/loans/loan-against-property/pdf/lap-agreement.pdf",
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Loan processing charges",
+      "percent": 1,
+      "flatRs": null,
+      "minRs": 7500,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Maximum 1% of loan amount, minimum Rs 7,500"
+    },
+    {
+      "kind": "PART_PAYMENT",
+      "label": "Part prepayment above 25% (fixed rate)",
+      "percent": 2.5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On the amount prepaid in excess of 25% of principal outstanding in a financial year"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure - fixed rate",
+      "percent": 2.5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding; nil after 60 months from disbursement"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure - floating-rate term loan to individuals (from 1 Jan 2026)",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "NIL"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Dropline overdraft closure",
+      "percent": 4,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 4% of operating limit within 12 months; up to 2% after 12 months; nil after 60 months"
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Floating to fixed rate conversion",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 3000,
+      "gstApplicable": true,
+      "appliesWhen": "Up to Rs 3,000"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Payment return charges",
+      "percent": null,
+      "flatRs": 450,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "CERSAI",
+      "label": "CERSAI charges",
+      "percent": null,
+      "flatRs": 100,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per property"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty and other statutory charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "As per applicable laws of the state"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Property swapping / partial property release",
+      "percent": 0.1,
+      "flatRs": null,
+      "minRs": 10000,
+      "maxRs": 25000,
+      "gstApplicable": true,
+      "appliesWhen": "0.1% of loan amount, per property"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Document retrieval / List of Documents",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per document set, post disbursement"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Amortisation schedule",
+      "percent": null,
+      "flatRs": 50,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per instance; free to download"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Repayment mode change",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "Revision in spread",
+      "percent": 0.1,
+      "flatRs": null,
+      "minRs": 3000,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "0.1% of principal outstanding or Rs 3,000, whichever is higher, per proposal"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Custody charges",
+      "percent": null,
+      "flatRs": 1000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per month for non-collection of documents beyond 60 days after closure"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Non-compliance of sanction terms",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 50000,
+      "gstApplicable": true,
+      "appliesWhen": "2% p.a. on principal outstanding, monthly, until compliance (Rs 25,000 cap for other conditions)"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Interest on unpaid EMI",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Interest at the contracted loan rate for the days the EMI is late, added to the next EMI"
+    },
+    {
+      "kind": "LEGAL",
+      "label": "Legal / repossession / incidental charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "At actuals"
+    }
+  ],
+  "categoryDetails": {
+    "propertyTypes": [
+      "RESIDENTIAL",
+      "COMMERCIAL"
+    ],
+    "purposes": [
+      "Personal needs",
+      "Business needs",
+      "Debt consolidation"
+    ]
+  },
+  "sources": [
+    {
+      "field": "rateMin",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "LAP / LCP / LARR Rack Interest Rate Range: Policy Repo Rate + 3.15% to 12.00% = 9.15% to 18.00%; Policy Repo Rate 6.00%"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "9.15% to 18.00%"
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "Rates linked to Policy Repo Rate; separate Rack Fixed Interest Rate Range 11.80% to 13.30%"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "*Policy Repo Rate- 6.00%; Rack Fixed Interest Rate Range 11.80% to 13.30%"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.hdfc.bank.in/loan-against-property",
+      "fact": "Tenure up to 15 years"
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "Loan Processing Charges: Maximum of 1% of loan amount (* Minimum PF of Rs.7500/-)"
+    },
+    {
+      "field": "processingFeeMinRs",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "Minimum PF of Rs.7500/-"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.hdfc.bank.in/loan-against-property",
+      "fact": "Eligibility: Salaried Individual; Self Employed; Professionals & NRI"
+    },
+    {
+      "field": "maxLtvPct",
+      "url": "https://www.hdfc.bank.in/loan-against-property",
+      "fact": "You can get a loan worth up to *65% of the property's market value"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "NIL pre-payment/part-payment/premature closure charges on floating rate term loan sanctioned to individual borrowers (loans sanctioned/disbursed from 1st Jan 26)"
+    },
+    {
+      "field": "foreclosureTerms",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "Premature closure - fixed rate: 2.5% of principal outstanding, >60 months NIL; DOD: max 4% within 12 months, 2% after"
+    },
+    {
+      "field": "partPaymentRules",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "No prepayment charges for part prepayment once during a financial year up to 25% of principal outstanding; 2.5% + GST on excess"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "Charges table: payment return Rs 450, CERSAI Rs 100 per property, property swapping 0.1% (min 10,000, max 25,000), document retrieval Rs 500, custody Rs 1000/month"
+    },
+    {
+      "field": "segmentFlags",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "10% discount to Senior Citizen (main borrower) on all the above service charges"
+    },
+    {
+      "field": "expectedTatHours",
+      "url": "https://www.hdfc.bank.in/loan-against-property",
+      "fact": "The application will be Decisioned within 7 days from the date of its receipt, provided the customer submits all required documents ... 25 days where field investigation or valuation is involved"
+    },
+    {
+      "field": "sampleAgreementUrl",
+      "url": "https://www.hdfc.bank.in/loan-against-property/documentation",
+      "fact": "Loan Agreements (Modified Date - Jan 01, 2026): LAP Agreement PDF"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.hdfc.bank.in/loan-against-property/documentation",
+      "fact": "Documents Required for Loan Against Property for salaried and self-employed; URC for MSME borrowers; LARR documents"
+    },
+    {
+      "field": "categoryDetails.propertyTypes",
+      "url": "https://www.hdfc.bank.in/loan-against-property/interest-rates-and-charges",
+      "fact": "FAQ: HDFC Bank accepts both residential and commercial properties as collateral"
+    },
+    {
+      "field": "categoryDetails.purposes",
+      "url": "https://www.hdfc.bank.in/loan-against-property",
+      "fact": "Usable for various personal or business purposes; effective debt consolidation tool"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "The product page headline says \"Starting from 8.55%* p.a.\" but the official rates page shows a rack range of 9.15%-18.00% (Repo 6.00% + 3.15% to 12.00%), which is used here. An FAQ on the rates page still quotes an older 9.50%-11% range with Repo 6.50%, so it is outdated. Past-quarter IRR for mortgage was 7.60%-11.25% (Jul-Sep 2026). Minimum and maximum loan amounts are not published as eligibility terms; the calculator range of Rs 11 lakh to Rs 10 crore is not used. Age and income eligibility are not published. Occupancy rules and valuation process details are not published. An FAQ mentions 18% p.a. delayed-instalment interest, but the current charges table says interest at the contracted rate on unpaid EMIs; the table is used here."
+}

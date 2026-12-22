@@ -1,0 +1,263 @@
+{
+  "slug": "icici-bank-business-loan",
+  "name": "ICICI Bank Business Instalment Loan",
+  "category": "business_loan",
+  "loanType": "BUSINESS",
+  "officialUrl": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+  "lender": {
+    "key": "icici-bank",
+    "displayName": "ICICI Bank",
+    "legalName": "ICICI Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.icici.bank.in",
+    "customerCarePhone": "1800 1080",
+    "customerCareEmail": "customer.care@icicibank.com",
+    "customerCareUrl": "https://www.icici.bank.in/complaint",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "regulatoryId": "CIN: L65190GJ1994PLC021012",
+    "sources": [
+      "https://www.icici.bank.in/contact-us",
+      "https://www.icici.bank.in/complaint"
+    ]
+  },
+  "summary": "Collateral-free ICICI Bank Business Instalment Loan of up to ₹50 lakh at fixed rates of 13%–17.50% p.a., up to 60 months, for businesses with 3+ years vintage.",
+  "description": "The Business Instalment Loan is ICICI Bank's unsecured term loan for self-employed individuals and business entities. It offers up to ₹50 lakh without collateral, at fixed rates the bank lists as 13% to 17.50% a year, repaid in equal monthly instalments.\n\nThe maximum tenure depends on the borrower: 60 months for doctors, 48 months for professionals such as CAs and CSs, and 36 months for other businesses. The business must have been running for at least 3 years. Proprietors, partnership firms, LLPs, private and public limited companies, and self-employed professionals can apply.\n\nThe processing fee is up to 2% of the loan amount plus taxes. Prepayment costs 3% of the principal outstanding and is free after 24 EMIs. For loans of up to ₹50 lakh to Udyam-registered micro and small enterprises, foreclosure is free once the first EMI is paid.",
+  "benefits": [
+    "Collateral-free funding of up to ₹50 lakh",
+    "Fixed interest rate, so EMIs do not change",
+    "Tenure of up to 60 months for doctors, 48 months for professionals and 36 months for other businesses",
+    "Open to proprietorships, partnerships, LLPs, companies and self-employed professionals",
+    "No prepayment charge after 24 EMIs, and nil foreclosure after the first EMI for eligible Udyam-registered micro/small enterprises (loans up to ₹50 lakh)"
+  ],
+  "documentsRequired": [
+    "KYC documents",
+    "Bank statements",
+    "GST returns and ITR",
+    "Audited financial statements",
+    "Business entity or continuity proof"
+  ],
+  "faqs": [
+    {
+      "q": "How much can I borrow?",
+      "a": "Up to ₹50 lakh, without collateral, subject to eligibility."
+    },
+    {
+      "q": "What is the interest rate?",
+      "a": "ICICI Bank lists fixed rates of 13% to 17.50% a year for Business Instalment Loans."
+    },
+    {
+      "q": "What is the maximum tenure?",
+      "a": "60 months for doctors, 48 months for professionals such as CAs and CSs, and 36 months for other business types."
+    },
+    {
+      "q": "What business vintage is needed?",
+      "a": "The business must have been operating for at least 3 years."
+    },
+    {
+      "q": "Are there prepayment charges?",
+      "a": "Yes, 3% of the principal outstanding, falling to nil after 24 EMIs. For loans of up to ₹50 lakh to micro or small enterprises with a Udyam Registration Certificate, foreclosure is free once the first EMI is paid."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": 5000000,
+  "rateMin": 13,
+  "rateMax": 17.5,
+  "rateType": "FIXED",
+  "benchmark": null,
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 60,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 2,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Up to 2% of the loan amount, plus applicable taxes",
+  "minAge": null,
+  "maxAge": null,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SELF_EMPLOYED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "BUSINESS"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": 36,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "CHARGEABLE",
+  "foreclosureChargePct": 3,
+  "prepaymentTerms": "3% on principal outstanding; nil after 24 EMIs paid. For Business loans up to ₹50 lakh booked under code 'UP' to Micro and Small enterprises with Udyam Registration Certificate, foreclosure is nil if the first EMI is paid (not for Medium enterprises).",
+  "foreclosureTerms": "3% of principal outstanding until 24 EMIs are paid; nil after. Nil after first EMI for eligible Udyam-registered micro/small enterprises (loans up to ₹50 lakh).",
+  "partPaymentRules": "3% for loans seasoned up to 24 months; nil after 24 months. For loans from 1 Jan 2026, minimum one EMI, maximum outstanding less one EMI, any number of times in a financial year.",
+  "otherCharges": "Loan cancellation: nil within the 15-day cooling-off period (processing fee not refunded), ₹2,500 after it. Bounce: ₹500. Late payment: 5% p.a. on the overdue EMI. NMMP: ₹800. Repayment mode swap: ₹500. Duplicate NOC: ₹250. All plus GST. The charges schedule covers Personal Loans, Business Instalment Loans and Salary Overdraft.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Minimum business vintage of 3 years. Eligibility is assessed on business financials, GST filings, ITRs and business type. The product page lists proprietors, partnership firms, LLPs, private and public limited companies, and self-employed professionals (doctors, CA, CS, architects, CWA). A FAQ on the same page lists only proprietorships, partnerships and LLPs.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": null,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee (non-refundable)",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 2% of loan amount"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Prepayment / foreclosure charge",
+      "percent": 3,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding; nil after 24 EMIs"
+    },
+    {
+      "kind": "PART_PAYMENT",
+      "label": "Part payment charge",
+      "percent": 3,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Loans seasoned up to 24 months"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Cheque / auto-debit / ECS bounce",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Late payment charge",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "5% p.a. on overdue EMI"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Loan cancellation charge",
+      "percent": null,
+      "flatRs": 2500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "After the 15-day cooling-off period"
+    }
+  ],
+  "categoryDetails": {
+    "constitutions": [
+      "PROPRIETORSHIP",
+      "PARTNERSHIP",
+      "LLP",
+      "PRIVATE_LIMITED",
+      "PUBLIC_LIMITED"
+    ],
+    "collateralFreeLimit": 5000000,
+    "repaymentMode": "MONTHLY"
+  },
+  "sources": [
+    {
+      "field": "amountMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "Loan amount up to ₹50 lakhs*."
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "Starting from 13% to 17.50%* p.a. for Business Instalment Loans."
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "Starting from 13% to 17.50%* p.a."
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "Predictable EMIs with fixed rates."
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "60* months for doctors, 48* months for professionals, 36* months for other business types."
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "Up to 2% of the loan amount, plus applicable taxes."
+    },
+    {
+      "field": "minBusinessVintageMonths",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "Minimum business vintage of 3 years required to apply."
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "Sole proprietors, partnership firms & LLPs, private and public limited companies, self-employed professionals."
+    },
+    {
+      "field": "categoryDetails.constitutions",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "Eligible entities section lists proprietorship, partnership/LLP, private and public limited companies."
+    },
+    {
+      "field": "categoryDetails.collateralFreeLimit",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "Collateral-free loans; no security needed; up to ₹50 lakhs."
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/service-charges",
+      "fact": "Prepayment/foreclosure: 3% on principal outstanding; nil after 24 EMIs; BIL/BL <=50 lakh under code UP: nil if first EMI paid for Micro and Small enterprises with URC."
+    },
+    {
+      "field": "partPaymentRules",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/service-charges",
+      "fact": "Part payment: 3% up to 24 months seasoning; nil above."
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/service-charges",
+      "fact": "Schedule applies to Personal Loans, Business Instalment Loans and Salary Overdraft: cancellation ₹2,500, bounce ₹500, late payment 5% p.a., NMMP ₹800."
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "KYC, bank statements, GST returns and ITR, audited financial statements, business entity or continuity proof."
+    },
+    {
+      "field": "repaymentFrequency",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/business-instalment-loan",
+      "fact": "Repaid in equal instalments (EMIs)."
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "ICICI has no product page called \"Business Loan\". The Business Instalment Loan page (linked from the personal-loan section) is ICICI's unsecured business term loan and is used here. Minimum loan amount, minimum turnover/profit, age limits, ITR years and CGTMSE cover are not published for this product. The page links an instant-disbursal eligibility check but does not state a TAT."
+}

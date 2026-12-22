@@ -1,0 +1,405 @@
+{
+  "slug": "hdfc-bank-personal-loan",
+  "name": "HDFC Bank XPRESS Personal Loan",
+  "category": "personal_loan",
+  "loanType": "PERSONAL",
+  "officialUrl": "https://www.hdfc.bank.in/personal-loan",
+  "lender": {
+    "key": "hdfc-bank",
+    "displayName": "HDFC Bank",
+    "legalName": "HDFC Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.hdfc.bank.in",
+    "customerCarePhone": "1800 1600 / 1800 2600",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://www.hdfc.bank.in/contact-us/customer-care",
+    "grievanceOfficerName": "Mehernosh Dhamodiwala (Grievance Redressal Officer - Banking Products and Depository Services)",
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": "1800 266 4060",
+    "regulatoryId": null,
+    "sources": [
+      "https://www.hdfc.bank.in/contact-us/customer-care",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal",
+      "https://www.hdfc.bank.in/need-help/grievance-redressal-officer"
+    ]
+  },
+  "summary": "Unsecured fixed-rate personal loan for salaried employees: Rs 25,000 to Rs 1 crore at 10.50%-24.00% p.a., tenure up to 84 months, processing fee up to Rs 6,500 + GST.",
+  "description": "HDFC Bank's XPRESS Personal Loan is an unsecured loan for salaried people that can be used for any personal need, such as a wedding, travel, home renovation or a medical bill. The bank lends from Rs 25,000 up to Rs 1 crore at a fixed rack rate of 10.50% to 24.00% a year, repayable over up to 84 months.\n\nThe application is fully digital. Pre-approved, KYC-compliant HDFC Bank customers can get funds in about 10 seconds. Other applicants verify their income online, for example through an Account Aggregator, or by uploading salary statements. The bank says other customers can get the loan within 4 working days, subject to document verification.\n\nApplicants must be 21 to 60 years old, earn a net income of at least Rs 25,000 a month, and have 2 years of total work experience with at least 1 year at the current employer. Self-employed applicants are directed to the business loan instead. The processing fee is capped at Rs 6,500 plus GST. Closing the loan early costs 2% to 4% of the principal outstanding, depending on how many EMIs have been paid.",
+  "benefits": [
+    "Loan amount from Rs 25,000 to Rs 1 crore",
+    "Fixed rack interest rate of 10.50% to 24.00% p.a.",
+    "Repayment tenure of up to 84 months",
+    "Processing fee capped at Rs 6,500 plus GST",
+    "End-to-end digital application with no physical documents",
+    "Pre-approved HDFC Bank customers can get funds in about 10 seconds",
+    "Balance transfer of an existing personal loan is offered",
+    "Optional personal accident cover up to Rs 8 lakh and critical illness cover up to Rs 1 lakh"
+  ],
+  "documentsRequired": [
+    "PAN and Aadhaar details (Aadhaar-based e-KYC in the online journey)",
+    "Income verification through Account Aggregator bank statements, or uploaded income statements",
+    "Latest 3 salary slips with employer details, if income is verified manually",
+    "Pre-approved, KYC-compliant HDFC Bank customers: no documents required"
+  ],
+  "faqs": [
+    {
+      "q": "Who can apply for an HDFC Bank Personal Loan?",
+      "a": "Salaried employees of private limited companies, LLPs and public sector undertakings, aged 21 to 60, with a net monthly income of at least Rs 25,000 and 2 years of total work experience (at least 1 year with the current employer). Self-employed applicants are directed to the business loan."
+    },
+    {
+      "q": "What interest rate and fees apply?",
+      "a": "The rack rate is 10.50% to 24.00% a year, fixed. The processing fee is up to Rs 6,500 plus GST. Stamp duty is charged as per state law."
+    },
+    {
+      "q": "How much can I borrow, and for how long?",
+      "a": "From Rs 25,000 to Rs 1 crore, with a repayment tenure of up to 84 months."
+    },
+    {
+      "q": "What does it cost to close the loan early?",
+      "a": "Full closure after the cooling-off period costs 4% of the principal outstanding up to 24 EMIs, 3% from 25 to 36 EMIs, and 2% after 36 EMIs. Part payments are charged at the same rates on the amount paid."
+    },
+    {
+      "q": "Can I part-prepay the loan?",
+      "a": "Yes, after paying the first EMI. You can prepay up to 25% of the principal outstanding, only once in a financial year and twice over the whole tenure."
+    },
+    {
+      "q": "What happens if I pay an EMI late?",
+      "a": "Interest at the loan's contracted rate is charged on the unpaid EMI for the days it is late, and added to the next EMI. A returned payment costs Rs 450 per instance."
+    }
+  ],
+  "amountMin": 25000,
+  "amountMax": 10000000,
+  "rateMin": 10.5,
+  "rateMax": 24,
+  "rateType": "FIXED",
+  "benchmark": null,
+  "rateAsOf": null,
+  "tenureMinMonths": 12,
+  "tenureMaxMonths": 84,
+  "processingFeePctMin": null,
+  "processingFeePctMax": null,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": 6500,
+  "processingFeeText": "Up to Rs 6,500 + GST",
+  "minAge": 21,
+  "maxAge": 60,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED"
+  ],
+  "employerCategories": [
+    "Private limited companies and LLPs",
+    "Public sector undertakings (central, state and local bodies)"
+  ],
+  "minMonthlyIncome": 25000,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": 24,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "CHARGEABLE",
+  "foreclosureChargePct": 4,
+  "prepaymentTerms": "Part prepayment is allowed after the first EMI is paid, up to 25% of the principal outstanding, once a financial year and twice over the tenure. Charges: 4% of the part-payment amount up to 24 EMIs, 3% from 25 to 36 EMIs, 2% after 36 EMIs.",
+  "foreclosureTerms": "After the cooling-off period, full closure costs 4% of the principal outstanding up to 24 EMIs, 3% from 25 to 36 EMIs and 2% after 36 EMIs, plus GST. Under the Golden Edge programme the charge can be waived after 12 EMIs if the loan is over Rs 15 lakh, income is Rs 75,000 or more, and the prepayment is from own sources.",
+  "partPaymentRules": "After the first EMI; up to 25% of the principal outstanding; once a financial year and twice over the loan tenure.",
+  "otherCharges": "Stamp duty as per state law; Rs 450 per returned payment; repayment mode change Rs 500; physical amortisation schedule Rs 50 (free download); rebooking Rs 1,000; legal and incidental charges at actuals. Senior citizens get a 10% discount on service charges. GST extra.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Offered to salaried individuals only. The 12-month minimum tenure is taken from the eligibility page FAQ (\"12 to 60 months\"), while the product page states tenure up to 84 months.",
+  "segmentFlags": [
+    "SALARIED_ONLY",
+    "SENIOR_CITIZEN"
+  ],
+  "instant": true,
+  "preApprovedAvailable": true,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": true,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Loan processing charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 6500,
+      "gstApplicable": true,
+      "appliesWhen": "At disbursal; non-refundable"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty and other statutory charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "As per applicable state laws"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure (full), up to 24 EMIs paid",
+      "percent": 4,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding, after the cooling-off period"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure (full), 25 to 36 EMIs paid",
+      "percent": 3,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Premature closure (full), after 36 EMIs",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding"
+    },
+    {
+      "kind": "PART_PAYMENT",
+      "label": "Part prepayment charge",
+      "percent": 4,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "4% up to 24 EMIs, 3% from 25 to 36 EMIs, 2% after 36 EMIs, on the part-payment amount"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Interest on unpaid instalment",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Interest at the contracted loan rate on the unpaid EMI for the days delayed, added to the next EMI"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Payment return charges",
+      "percent": null,
+      "flatRs": 450,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per instance"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Repayment mode change charges",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "Physical amortisation / repayment schedule",
+      "percent": null,
+      "flatRs": 50,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per physical copy; free to download"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Loan rebooking charges",
+      "percent": null,
+      "flatRs": 1000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "LEGAL",
+      "label": "Legal / incidental charges",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "At actuals"
+    }
+  ],
+  "categoryDetails": {
+    "useOfFunds": [
+      "ANY"
+    ],
+    "loanInsuranceOption": true,
+    "partPrepaymentAllowed": true
+  },
+  "sources": [
+    {
+      "field": "amountMin",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "FAQ: \"The minimum Loan amount is ₹25,000 while the maximum amount is ₹1 crore.\""
+    },
+    {
+      "field": "amountMax",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Loan up to ₹1 crore"
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
+      "fact": "Rack Interest Rate - Salaried: 10.50% - 24.00%"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
+      "fact": "Rack Interest Rate - Salaried: 10.50% - 24.00%"
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Fees & Charges: \"Rate of Interest: 10.50% - 24.00% (Fixed Rate)\""
+    },
+    {
+      "field": "tenureMinMonths",
+      "url": "https://www.hdfc.bank.in/personal-loan/eligibility-criteria",
+      "fact": "FAQ: loans up to ₹1 crore with repayment terms ranging from 12 to 60 months"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Flexible tenure of up to 84 months; FAQ \"The maximum repayment tenure is 84 months.\""
+    },
+    {
+      "field": "processingFeeMaxRs",
+      "url": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
+      "fact": "Processing Fee/Loan Processing Charges: Up to ₹ 6,500/- + GST"
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Eligibility: Age: 21 to 60 years"
+    },
+    {
+      "field": "maxAge",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Eligibility: Age: 21 to 60 years"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "FAQ: Personal Loan is offered to salaried individuals; self-employed should apply for Business Loan"
+    },
+    {
+      "field": "employerCategories",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Employees of Private, Limited and LLP Companies; employees of public sector undertakings (central, state, and local bodies)"
+    },
+    {
+      "field": "minMonthlyIncome",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Income: Minimum monthly net income of ₹25,000"
+    },
+    {
+      "field": "minWorkExperienceMonths",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Minimum of 2 years of total work experience, with at least 1 year in the current organisation"
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
+      "fact": "Premature closure: up to 24 EMI 4%, 24-36 EMI 3%, post 36 EMI 2% of principal outstanding"
+    },
+    {
+      "field": "partPaymentRules",
+      "url": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
+      "fact": "Partial prepayment allowed post 1st EMI, up to 25% of principal outstanding, once in a financial year and twice during tenure"
+    },
+    {
+      "field": "foreclosureTerms",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Golden Edge: after minimum 12 EMIs, no prepayment charge if prepaid from own sources; income >= ₹75,000 and loan > ₹15 lakh"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
+      "fact": "Payment return ₹450; repayment mode change ₹500; amortisation schedule ₹50 physical; rebooking ₹1,000; senior citizens 10% discount on service charges"
+    },
+    {
+      "field": "segmentFlags",
+      "url": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
+      "fact": "Senior citizen customers are eligible for a 10% discount on all service charges"
+    },
+    {
+      "field": "instant",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Get funds in 10 seconds if you are a pre-approved HDFC Bank customer"
+    },
+    {
+      "field": "preApprovedAvailable",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Pre-approved Loan offers"
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "100% digital application, zero paperwork"
+    },
+    {
+      "field": "balanceTransferEligible",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Balance Transfer: transfer your existing loan balance to HDFC Bank"
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Page links to Personal Loan Top-Up (applyonline.hdfc.bank.in personal-loan top-up journey)"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.hdfc.bank.in/personal-loan/documentation",
+      "fact": "No documentation for pre-approved/KYC-compliant customers; FAQ: latest 3 salary slips as income proof"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Enter Aadhaar and PAN details; verify income through Account Aggregators or upload income statements"
+    },
+    {
+      "field": "categoryDetails.useOfFunds",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "FAQ: a Personal Loan does not come with restrictions on its end-use"
+    },
+    {
+      "field": "categoryDetails.loanInsuranceOption",
+      "url": "https://www.hdfc.bank.in/personal-loan",
+      "fact": "Personal Accident cover up to ₹8 lakhs and Critical Illness cover up to ₹1 lakh for a nominal premium deducted at disbursal"
+    },
+    {
+      "field": "categoryDetails.partPrepaymentAllowed",
+      "url": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
+      "fact": "Partial premature payment is allowed post payment of first EMI"
+    },
+    {
+      "field": "fees",
+      "url": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
+      "fact": "Fees & charges table incl. stamp duty as per state laws, legal/incidental at actuals, interest on unpaid instalment at contracted rate"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "All figures from hdfc.bank.in (the old hdfcbank.com URLs now redirect here). Minimum credit score is not set: the eligibility page FAQ says \"minimum credit score of 720\" but the main page says a score above 700 \"may help\", so the bank has no single published cutoff. An older FAQ on the rates page mentions 1.5% a month late-payment interest after a 7-day grace period; the current fees table says interest at the contracted rate on the unpaid EMI, and that is what is used here. Disbursal time is not set because the pages differ: \"within 4 working days\" (product page) and \"under 4 hours\" via the digital journey (documentation page). Past-quarter IRR was 9.97%-24.16% (Jul-Sep 2026); that is not the rack rate, so it is not used. The balance-transfer offer is marked \"Validity till 31st October 2026\", which has expired."
+}

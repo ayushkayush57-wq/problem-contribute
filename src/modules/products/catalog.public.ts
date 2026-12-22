@@ -46,7 +46,10 @@ const includeFor = (now: Date) =>
     },
     riders: { orderBy: [{ sortOrder: 'asc' }, { key: 'asc' }] },
     partner: {
-      include: { insurerStats: { orderBy: [{ year: 'desc' }, { source: 'asc' }], take: 6 } },
+      include: {
+        insurerStats: { orderBy: [{ year: 'desc' }, { source: 'asc' }], take: 6 },
+        integrations: { where: { kind: 'LEAD_SUBMISSION', enabled: true }, select: { id: true } },
+      },
     },
   }) satisfies Prisma.ProductInclude;
 type PublicProduct = Prisma.ProductGetPayload<{ include: ReturnType<typeof includeFor> }>;
@@ -162,6 +165,9 @@ function toPublic(p: PublicProduct) {
     apply: p.partnerApplyUrl
       ? { available: true, buttonLabel: buttonLabel(p.category.vertical as 'LOAN' | 'INSURANCE') }
       : { available: false },
+    // An enquiry is offered only when it can reach the provider (an enabled lead integration). Real providers listed
+    // from their published information, with no partnership yet, get the hand-off to their own site instead.
+    enquiry: { available: p.isSample || pa.integrations.length > 0 },
     dataSource: p.dataSource,
     lastVerifiedAt: p.lastVerifiedAt,
     freshness: freshness(p.lastVerifiedAt),

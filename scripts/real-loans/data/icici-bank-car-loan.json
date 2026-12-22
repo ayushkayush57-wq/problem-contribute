@@ -1,0 +1,311 @@
+{
+  "slug": "icici-bank-car-loan",
+  "name": "ICICI Bank Car Loan",
+  "category": "car_loan",
+  "loanType": "AUTO",
+  "officialUrl": "https://www.icici.bank.in/personal-banking/loans/car-loan",
+  "lender": {
+    "key": "icici-bank",
+    "displayName": "ICICI Bank",
+    "legalName": "ICICI Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.icici.bank.in",
+    "customerCarePhone": "1800 1080",
+    "customerCareEmail": "customer.care@icicibank.com",
+    "customerCareUrl": "https://www.icici.bank.in/complaint",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "regulatoryId": "CIN: L65190GJ1994PLC021012",
+    "sources": [
+      "https://www.icici.bank.in/contact-us",
+      "https://www.icici.bank.in/complaint"
+    ]
+  },
+  "summary": "ICICI Bank new car loan with up to 100% on-road funding, 12–84 months tenure and rates from 8.95% p.a. (effective 15 Dec 2026).",
+  "description": "ICICI Bank's new car loan can cover up to 100% of the car's on-road price, subject to credit assessment, and is repaid over 12 to 84 months. From 15 December 2026, rates start at 8.95% a year, depending on your CIBIL score and the car model. The bank does not publish a maximum rate.\n\nThe processing fee for a new car is up to ₹8,500 plus GST. Other charges include ₹500 for documentation and ₹600 for collecting the registration certificate, plus stamp duty at actuals. Foreclosure costs 3% in the first 12 months, 2% from month 13 to 24, and nothing after 24 months. Eligible micro and small enterprise customers pay no foreclosure charge.\n\nSalaried applicants must be 20 to 65 years old and earn at least ₹30,000 a month. Self-employed applicants must be 21 to 70. Existing customers may get pre-approved offers through Net Banking or the iMobile app.",
+  "benefits": [
+    "Funding of up to 100% of the on-road price, subject to eligibility",
+    "Repayment tenure from 12 to 84 months",
+    "Rates from 8.95% p.a., based on CIBIL score and car model",
+    "Processing fee capped at ₹8,500 plus GST for new cars",
+    "No foreclosure or part-payment charge after 24 months",
+    "Digital application with video KYC; pre-approved offers for eligible existing customers"
+  ],
+  "documentsRequired": [
+    "KYC documents and income proof (all applicants)",
+    "Self-employed professionals: Income Tax Returns of 2 previous financial years, business registration documents",
+    "Self-employed non-professionals: bank statements, ITRs of 2 previous financial years with complete financial/audit report, proof of business existence or ownership"
+  ],
+  "faqs": [
+    {
+      "q": "What is the interest rate on an ICICI Bank new car loan?",
+      "a": "From 15 December 2026, rates start at 8.95% a year, based on your CIBIL score and the car model."
+    },
+    {
+      "q": "How much of the car price can be financed?",
+      "a": "Up to 100% of the on-road price, subject to credit assessment, eligibility and the bank's policies."
+    },
+    {
+      "q": "What is the tenure?",
+      "a": "Between 12 and 84 months for a new car."
+    },
+    {
+      "q": "What is the processing fee?",
+      "a": "Up to ₹8,500 plus GST for a new car. A documentation charge of ₹500 plus GST also applies."
+    },
+    {
+      "q": "Can I foreclose the loan?",
+      "a": "Yes. The charge is 3% in the first 12 months, 2% from month 13 to 24, and nil after 24 months. Eligible micro and small enterprise customers pay nothing."
+    },
+    {
+      "q": "Who is eligible?",
+      "a": "Salaried applicants aged 20–65 with a monthly income of at least ₹30,000, and self-employed applicants aged 21–70. ICICI says a CIBIL score of 750 or above is preferred."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": null,
+  "rateMin": 8.95,
+  "rateMax": null,
+  "rateType": null,
+  "benchmark": null,
+  "rateAsOf": "2026-12-15",
+  "tenureMinMonths": 12,
+  "tenureMaxMonths": 84,
+  "processingFeePctMin": null,
+  "processingFeePctMax": null,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": 8500,
+  "processingFeeText": "New car: up to ₹8,500 + applicable GST (non-refundable)",
+  "minAge": 20,
+  "maxAge": 70,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "SELF_EMPLOYED"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": 30000,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "CHARGEABLE",
+  "foreclosureChargePct": 3,
+  "prepaymentTerms": "Part prepayment: 3% + GST for loans seasoned up to 24 months; nil above 24 months.",
+  "foreclosureTerms": "3% + GST for seasoning up to 12 months; 2% + GST for 13 to 24 months; nil above 24 months; nil for eligible Micro and Small segment customers.",
+  "partPaymentRules": "3% + GST if loan seasoning is up to 24 months; nil after 24 months.",
+  "otherCharges": "Documentation: ₹500. RC collection fee: ₹600. Stamp duty at actuals. Late payment: 5% p.a. on the overdue EMI. Bounce: ₹500 per instance. Cancellation: nil within the cooling-off period on digital loans, otherwise ₹2,500. CERSAI: ₹100. Repayment mode swap: ₹500. Duplicate NOC: ₹250. All plus GST.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Salaried: generally 20–65 years, minimum monthly income ₹30,000, permanent employment preferred. Self-employed professionals and non-professionals: 21–70 years, ITRs of 2 previous financial years, and stable income and business performance over the past year. ICICI pages describe the credit score differently: 750+ preferred (product and eligibility pages) and 700+ preferred (other FAQs). No hard cutoff is published.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": true,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Loan processing fee - new car",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 8500,
+      "gstApplicable": true,
+      "appliesWhen": "Up to ₹8,500, all bands"
+    },
+    {
+      "kind": "DOCUMENTATION",
+      "label": "Loan documentation charges",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "Registration Certificate (RC) collection fee",
+      "percent": null,
+      "flatRs": 600,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "At actuals as per state stamp act"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Foreclosure charge",
+      "percent": 3,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "3% up to 12 months, 2% for 13–24 months, nil after 24 months"
+    },
+    {
+      "kind": "PART_PAYMENT",
+      "label": "Part prepayment charge",
+      "percent": 3,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Seasoning up to 24 months; nil after"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Penal charges for late payment",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "5% p.a. on overdue EMI"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Cheque / AD / ECS / NACH dishonour",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "CERSAI",
+      "label": "CERSAI charges",
+      "percent": null,
+      "flatRs": 100,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "OTHER",
+      "label": "Loan cancellation (non-digital, or digital after cooling-off)",
+      "percent": null,
+      "flatRs": 2500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    }
+  ],
+  "categoryDetails": {
+    "vehicleCondition": [
+      "NEW"
+    ],
+    "onRoadFundingPct": 100
+  },
+  "sources": [
+    {
+      "field": "rateMin",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/interest-rate",
+      "fact": "Car Loan Interest Rates: Effective from December 15, 2026 - New Car Loans tenure up to 84 months: 8.95% onwards based on CIBIL score and car model."
+    },
+    {
+      "field": "rateAsOf",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/interest-rate",
+      "fact": "Effective from December 15, 2026."
+    },
+    {
+      "field": "tenureMinMonths",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan",
+      "fact": "Tenure of a new car loan can be between 12 months and 84 months."
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan",
+      "fact": "Tenure up to 84 months."
+    },
+    {
+      "field": "categoryDetails.onRoadFundingPct",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan",
+      "fact": "Financing of up to 100% of the on-road price."
+    },
+    {
+      "field": "processingFeeMaxRs",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/service-charges",
+      "fact": "Loan processing fee (non refundable), New Car, All Bands: Up to ₹8,500 + applicable GST."
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/eligibility-criteria",
+      "fact": "Salaried: generally between 20 and 65 years; self-employed: 21 to 70 years."
+    },
+    {
+      "field": "maxAge",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/eligibility-criteria",
+      "fact": "Self-employed: must be between 21 and 70 years."
+    },
+    {
+      "field": "minMonthlyIncome",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/eligibility-criteria",
+      "fact": "Salaried monthly income: Minimum ₹30,000."
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/eligibility-criteria",
+      "fact": "Salaried, self-employed professionals and self-employed non-professionals."
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/service-charges",
+      "fact": "Prepayment charges (on foreclosure): nil above 24 months; 2% for 13–24 months; 3% up to 12 months; nil for eligible Micro and Small customers."
+    },
+    {
+      "field": "partPaymentRules",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/service-charges",
+      "fact": "Part prepayment: nil for seasoning above 24 months; 3% plus GST up to 24 months."
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/service-charges",
+      "fact": "Documentation ₹500, RC collection ₹600, stamp duty at actuals, penal 5% p.a., bounce ₹500, cancellation ₹2,500, CERSAI ₹100."
+    },
+    {
+      "field": "preApprovedAvailable",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan",
+      "fact": "Pre-approved Car Loan offers for eligible existing ICICI Bank customers."
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan",
+      "fact": "Apply online via Net Banking or iMobile; steps include vKYC."
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan",
+      "fact": "Top-Up Car Loan: additional funds for personal needs."
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/eligibility-criteria",
+      "fact": "Self-employed: ITRs of 2 previous financial years, business registration/existence proof; non-professionals also bank statements and financial/audit report."
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "No maximum rate is published, only \"8.95% onwards\". ICICI does not say whether the car loan rate is fixed or floating, so rateType is null. Minimum and maximum loan amounts are not published beyond 100% on-road funding. There is no detailed document checklist for salaried applicants on the pages read; the general T&C page (/car-loan/al-tnc) was not reviewed. Credit-score guidance is inconsistent (700 vs 750 \"preferred\"), so minCreditScore is null."
+}

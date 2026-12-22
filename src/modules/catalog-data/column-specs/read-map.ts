@@ -17,6 +17,7 @@ export const READ_MAP: Record<string, Record<string, Reader[]>> = {
     benefits: ['page', 'engine', 'chatbot'],
     status: ['page', 'engine', 'chatbot'],
     enabled: ['page', 'engine', 'chatbot'],
+    isSample: ['page'],
     sortOrder: ['page', 'engine', 'chatbot'],
     dataSource: ['page', 'engine', 'chatbot'],
     lastVerifiedAt: ['page', 'engine', 'chatbot'],

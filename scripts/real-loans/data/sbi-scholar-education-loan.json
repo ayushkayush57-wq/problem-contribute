@@ -1,0 +1,238 @@
+{
+  "slug": "sbi-scholar-education-loan",
+  "name": "SBI Scholar Loan Scheme",
+  "category": "education_loan",
+  "loanType": "EDUCATION",
+  "officialUrl": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+  "lender": {
+    "key": "sbi",
+    "displayName": "SBI",
+    "legalName": "State Bank of India",
+    "kind": "BANK",
+    "websiteUrl": "https://sbi.bank.in",
+    "customerCarePhone": "1800 1234 / 1800 2100 / 1800 11 2211 (toll free)",
+    "customerCareEmail": "customercare@sbi.co.in",
+    "customerCareUrl": "https://sbi.bank.in/web/customer-care/contact-us",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "pno@sbi.co.in",
+    "grievanceOfficerPhone": "022 22741216",
+    "regulatoryId": null,
+    "sources": [
+      "https://sbi.bank.in/web/customer-care/contact-us"
+    ]
+  },
+  "summary": "SBI education loan for students admitted to select premier Indian institutes: up to Rs 50 lakh without collateral, 7.65%-8.40% p.a., no processing fee.",
+  "description": "The SBI Scholar Loan Scheme funds higher studies at a published list of premier institutions in India, grouped into List AA, A, B and C. It covers regular full-time degree and diploma courses taken through an entrance test or selection process. It also covers full-time executive management courses such as PGPX and part-time courses at select institutes.\n\nThe collateral-free limit, with a parent or guardian as co-borrower, is Rs 50 lakh for List AA, Rs 40 lakh for List A, Rs 30 lakh for List B and Rs 7.5 lakh for List C. With full-value tangible collateral, the loan is need-based, or up to Rs 1 crore for List C. SBI charges no processing fee. From 15.12.2026, rates are linked to the External Benchmark Rate and float for the whole loan period. They run from 7.65% (List AA) to 8.40% (List C), the same for girls and all other students.\n\nRepayment is in EMIs over up to 15 years. It starts 12 months after the course ends or 6 months after the student finds a job, whichever is earlier. Interest that accrues during the course and moratorium is added to the principal. If it is paid before repayment starts, the EMI is set on the principal alone.",
+  "benefits": [
+    "Collateral-free loans up to Rs 50 lakh (List AA), Rs 40 lakh (List A), Rs 30 lakh (List B), Rs 7.5 lakh (List C)",
+    "No processing fee",
+    "EBR-linked rates of 7.65% to 8.40% p.a. (w.e.f. 15.12.2026)",
+    "Up to 100% financing of eligible expenses",
+    "Repayment over up to 15 years (180 EMIs) after the course, with a repayment holiday",
+    "Quick sanction at designated campus branches or more than 5,000 selected branches"
+  ],
+  "documentsRequired": [
+    "Loan application form",
+    "Asset-liability statement of applicant/co-applicant/guarantor (for loans above Rs 7.50 lakh)",
+    "KYC documents (fresh KYC not needed for fully KYC-compliant existing SBI customers; PAN mandatory if not on record); passport mandatory for study abroad",
+    "Mark sheets of 10th, 12th, graduation (if applicable) and entrance exam result",
+    "Proof of admission (offer/admission letter or ID card)",
+    "Schedule of expenses for the course",
+    "Scholarship/free-ship letters, if any; gap certificate, if applicable",
+    "Co-applicant/guarantor income proof: salaried - latest salary slip and Form 16 or ITR; non-salaried - business address proof and latest ITR",
+    "Last 6 months' bank statements for all accounts",
+    "Collateral documents where security is offered (title deeds, property tax receipts, approved plan, or deposits/insurance/securities)"
+  ],
+  "faqs": [
+    {
+      "q": "Which institutes are covered under SBI Scholar Loan?",
+      "a": "Select premier institutions in India from SBI's published list, grouped into List AA, A, B and C. SBI also offers a concessional 7.50% rate, valid till 31 December 2026, for admissions to all IIMs and IITs, BITS Pilani, IIFT, ISB, XIM University and XLRI."
+    },
+    {
+      "q": "How much can I borrow without collateral?",
+      "a": "With only a parent or guardian as co-borrower: Rs 50 lakh (List AA), Rs 40 lakh (List A), Rs 30 lakh (List B) and Rs 7.5 lakh (List C). With full-value tangible collateral, the limit is need-based, or up to Rs 1 crore for List C."
+    },
+    {
+      "q": "What is the interest rate?",
+      "a": "Per SBI's rate table w.e.f. 15.12.2026: List AA 7.65%, List A 7.90%, List B 8.15% and List C 8.40% p.a. Rates are linked to the External Benchmark Rate (8.65%) and float for the whole loan period."
+    },
+    {
+      "q": "Is there a processing fee?",
+      "a": "No, SBI charges no processing fee on Scholar loans."
+    },
+    {
+      "q": "When does repayment start and how long can it run?",
+      "a": "Repayment starts 12 months after the course ends or 6 months after getting a job, whichever is earlier. It runs for up to 15 years (180 EMIs)."
+    },
+    {
+      "q": "Who must be the co-borrower?",
+      "a": "A parent or guardian. For a married student, the co-obligant can be the spouse or a parent/parent-in-law. Parental co-obligation can also be replaced by a suitable third-party guarantee."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": 10000000,
+  "rateMin": 7.65,
+  "rateMax": 8.4,
+  "rateType": "FLOATING",
+  "benchmark": "EBR 8.65% (Repo 6.00% + spread 2.65%)",
+  "rateAsOf": "2026-12-15",
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 180,
+  "processingFeePctMin": null,
+  "processingFeePctMax": null,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "NO Processing Fee",
+  "minAge": null,
+  "maxAge": null,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": 12,
+  "prepaymentPolicy": null,
+  "foreclosureChargePct": null,
+  "prepaymentTerms": null,
+  "foreclosureTerms": null,
+  "partPaymentRules": null,
+  "otherCharges": null,
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Indian national who has secured admission to a professional/technical course at a select premier institution through an entrance test or selection process. A parent or guardian must be co-borrower.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": null,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee",
+      "percent": null,
+      "flatRs": 0,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "No processing fee"
+    }
+  ],
+  "categoryDetails": {
+    "destination": "DOMESTIC",
+    "courseTypes": [
+      "Regular full-time degree/diploma via entrance test/selection",
+      "Full-time executive management courses (e.g. PGPX)",
+      "Part-time graduate/post-graduate courses at select institutes"
+    ],
+    "instituteCategories": [
+      "List AA",
+      "List A",
+      "List B",
+      "List C"
+    ],
+    "collateralThreshold": 5000000,
+    "coApplicantRequired": true
+  },
+  "sources": [
+    {
+      "field": "amountMax",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "List C: Rs 7.5 lacs without security; Rs 1.00 crore with tangible collateral (other lists need-based with collateral)"
+    },
+    {
+      "field": "rateMin",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+      "fact": "SBI Scholar Loan Scheme (w.e.f. 15.12.2026): List AA 7.65%"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+      "fact": "List C 8.40%"
+    },
+    {
+      "field": "rateType",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+      "fact": "Rates are linked to External Benchmark rate (EBR) and will be floating for entire period of loan"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+      "fact": "EBR = Repo Rate + Spread; currently Repo 6.00%, Spread 2.65%, EBR 8.65%"
+    },
+    {
+      "field": "rateAsOf",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+      "fact": "RATE OF INTEREST (w.e.f. 15.12.2026)"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "Maximum repayment term of 15 years (180 EMIs)"
+    },
+    {
+      "field": "moratoriumMonths",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "Repayment starts 12 months after completion of course or 6 months after getting employment, whichever is earlier"
+    },
+    {
+      "field": "processingFeeText",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "NO Processing Fee"
+    },
+    {
+      "field": "repaymentFrequency",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "Repaid in EMIs"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "Indian national; secured admission to professional/technical courses in select premier institutions through entrance test/selection process"
+    },
+    {
+      "field": "categoryDetails.destination",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "Loan for higher education in select premier institutions of the country"
+    },
+    {
+      "field": "categoryDetails.courseTypes",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "Regular full time degree/diploma; full time executive management courses like PGPX; part-time graduate/PG courses by select institutes"
+    },
+    {
+      "field": "categoryDetails.instituteCategories",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "List AA, List A, List B, List C"
+    },
+    {
+      "field": "categoryDetails.collateralThreshold",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "No security up to Rs 50 lacs (List AA), Rs 40 lacs (A), Rs 30 lacs (B), Rs 7.5 lacs (C)"
+    },
+    {
+      "field": "categoryDetails.coApplicantRequired",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "Parent/Guardian as co-borrower"
+    },
+    {
+      "field": "benefits",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/education-loans/scholar-loan-scheme",
+      "fact": "100% financing; quick sanction at designated campus branch or more than 5000 selected branches"
+    },
+    {
+      "field": "faqs",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+      "fact": "Concessional interest rate of 7.50% for IIMs, IITs, BITS Pilani, IIFT, ISB, XIM University, XLRI (valid till December 31, 2026)"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "The collateral threshold is the List AA collateral-free limit of Rs 50 lakh; lower lists have lower limits. rateMin uses the scheme table (7.65%), not the separate 7.50% promotional rate for named premier institutes valid till 31.12.2026. The education loan MITC page loads its content in tabs that did not appear in the fetched HTML, so prepayment terms, penal charges and the minimum loan amount could not be verified. The Section 80E tax benefit is not stated on the Scholar page and is left out. The institution list is linked separately and was not extracted."
+}

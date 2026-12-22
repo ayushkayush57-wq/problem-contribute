@@ -1,0 +1,376 @@
+{
+  "slug": "hdfc-credila-education-loan",
+  "name": "Credila Education Loan",
+  "category": "education_loan",
+  "loanType": "EDUCATION",
+  "officialUrl": "https://www.credila.com/education-loan-interest-rates-charges",
+  "lender": {
+    "key": "credila",
+    "displayName": "Credila",
+    "legalName": "Credila Financial Services Limited",
+    "kind": "NBFC",
+    "websiteUrl": "https://www.credila.com",
+    "customerCarePhone": "1800-209-3636",
+    "customerCareEmail": "support@credila.com",
+    "customerCareUrl": "https://www.credila.com/customer-service",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "grievance@credila.com",
+    "grievanceOfficerPhone": "+91 22 50164642",
+    "regulatoryId": null,
+    "sources": [
+      "https://www.credila.com/customer-service",
+      "https://www.credila.com/grievance-redressal",
+      "https://www.credila.com/pdfs/MITC.pdf"
+    ]
+  },
+  "summary": "Floating-rate education loan for study in India or abroad, from 9.95% p.a. (secured), up to 100% of education cost, processing fee 1.25%, no prepayment charges.",
+  "description": "Credila Financial Services Limited offers education loans for undergraduate and postgraduate study in India and abroad. Rates are floating and set against Credila's Benchmark Lending Rate (CBLR); secured loans start at 9.95% a year. The loan can cover up to 100% of the cost of education, including tuition, exam, lab and library fees, living expenses, and books and equipment.\n\nSecured loans, backed by property or fixed deposits, have no fixed upper limit; unsecured loans depend on the applicant's and co-applicant's profile. Repayment is in monthly instalments, over up to 15 years for postgraduate courses and up to 20 years for undergraduate courses. Partial EMIs are offered during the study period. The processing fee is 1.25% of the sanctioned amount plus taxes, and there are no prepayment or foreclosure charges.\n\nApplicants must be Indian citizens aged at least 16 who have completed 12th grade. A co-applicant is mandatory, and their income and credit profile are reviewed. Interest paid may be deductible under Section 129 of the Income Tax Act, 2025, for up to 8 years, under the old tax regime.",
+  "benefits": [
+    "Funding of up to 100% of the cost of education, including living expenses",
+    "For courses in India and abroad",
+    "Secured loans from 9.95% p.a.; no fixed upper limit on secured loans",
+    "Unsecured (no-collateral) loans for eligible profiles",
+    "No prepayment or foreclosure charges",
+    "Repayment up to 15 years (PG) or 20 years (UG), with partial EMIs during study",
+    "Interest deductible under Section 129 of the Income Tax Act, 2025 (old regime) for up to 8 years",
+    "You can apply before admission is confirmed"
+  ],
+  "documentsRequired": [
+    "Completed application form (physical or digital)",
+    "PAN or Form 60",
+    "One identity / address proof: passport, driving licence, voter ID, NREGA job card, Aadhaar possession proof, or NPR letter",
+    "Student: 12th marksheet, latest semester / degree marksheets, entrance exam scores (CAT / CET / GRE / GMAT / TOEFL / IELTS as applicable)",
+    "Admission letter / I-20 (if received; waived for Sampoorna applications)",
+    "Salaried co-applicant: last 6 months' salary account statement and a recent salary slip or certificate",
+    "Self-employed co-applicant: last 6 months' current and savings statements, last 2 years' ITRs, business proof; CA-attested financials if tax audit applies",
+    "Pensioner / no-income co-applicant: last 6 months' bank statement (with pension credit or pension order)",
+    "Collateral (if secured): registered sale deed, latest property tax receipt, approved plan or occupancy certificate"
+  ],
+  "faqs": [
+    {
+      "q": "What is the Credila education loan interest rate?",
+      "a": "Secured education loans start at 9.95% a year. Rates are floating, linked to Credila's Benchmark Lending Rate, and depend on the course, institution, country, co-borrower strength, collateral and credit history."
+    },
+    {
+      "q": "How much can I borrow?",
+      "a": "Up to 100% of the cost of education. Secured loans have no fixed upper limit; unsecured loans are based on eligibility."
+    },
+    {
+      "q": "Is a co-applicant required?",
+      "a": "Yes. A co-applicant is mandatory, and their income and credit profile are reviewed."
+    },
+    {
+      "q": "What are the charges?",
+      "a": "A processing fee of 1.25% of the sanctioned amount plus taxes. Other charges include 2% a month on overdue instalments and Rs 500 per dishonoured payment."
+    },
+    {
+      "q": "Can I prepay the loan?",
+      "a": "Yes. Credila does not levy any prepayment or foreclosure charge, whether you prepay in part or in full."
+    },
+    {
+      "q": "How long can I take to repay?",
+      "a": "Up to 15 years for postgraduate studies and up to 20 years for undergraduate studies, through monthly instalments."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": null,
+  "rateMin": 9.95,
+  "rateMax": null,
+  "rateType": "FLOATING",
+  "benchmark": "Credila Benchmark Lending Rate (CBLR)",
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 240,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 1.25,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "1.25% of the sanctioned amount + taxes",
+  "minAge": 16,
+  "maxAge": null,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "Borrowers may prepay in part or in full with written intimation. Credila levies no prepayment charges.",
+  "foreclosureTerms": "Foreclosure fees: NIL.",
+  "partPaymentRules": null,
+  "otherCharges": "Delayed penal charge 2% a month on the overdue instalment; ACH / cheque dishonour Rs 500; collection visit Rs 200; mandate swap up to Rs 500; account update on request Rs 1,500; spread conversion 0.5% of principal outstanding; collateral swap 0.50% of loan (min Rs 10,000); DPD / recall notices Rs 1,500 / Rs 2,000; CERSAI, stamp duty and legal charges at actuals; documentation / origination fee as per sanction letter. Taxes extra.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Indian citizen; minimum age 16; must have completed 12th grade and be eligible for UG or PG courses; all courses and institutions, subject to Credila's policies and course recognition; co-applicant mandatory.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": null,
+  "kfsUrl": "https://www.credila.com/pdfs/MITC.pdf",
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee",
+      "percent": 1.25,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On sanctioned amount, plus taxes"
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Delayed penal charge",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "2% per month of the overdue instalment (PMII / MI)"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Cheque / direct debit / ACH mandate dishonour",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per dishonour per presentation"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Prepayment / foreclosure",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "NIL"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Collection charges",
+      "percent": null,
+      "flatRs": 200,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per visit"
+    },
+    {
+      "kind": "OTHER",
+      "label": "ACH / mandate swap",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 500,
+      "gstApplicable": true,
+      "appliesWhen": "Per swap"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Updating / handling loan account on borrower request",
+      "percent": null,
+      "flatRs": 1500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per request"
+    },
+    {
+      "kind": "CONVERSION",
+      "label": "Spread conversion charge",
+      "percent": 0.5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On principal outstanding, per request"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Collateral swap",
+      "percent": 0.5,
+      "flatRs": null,
+      "minRs": 10000,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Of loan amount, per swap"
+    },
+    {
+      "kind": "LEGAL",
+      "label": "Legal charges - DPD notice / loan recall notice",
+      "percent": null,
+      "flatRs": null,
+      "minRs": 1500,
+      "maxRs": 2000,
+      "gstApplicable": true,
+      "appliesWhen": "Rs 1,500 per DPD notice; Rs 2,000 per loan recall notice; higher for court cases"
+    },
+    {
+      "kind": "CERSAI",
+      "label": "CERSAI fees",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "As levied by CERSAI"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "As applicable in the state"
+    },
+    {
+      "kind": "DOCUMENTATION",
+      "label": "Documentation / loan origination fee",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Case by case, as per sanction letter"
+    }
+  ],
+  "categoryDetails": {
+    "destination": "BOTH",
+    "courseTypes": [
+      "Undergraduate",
+      "Postgraduate",
+      "Executive programmes"
+    ],
+    "instituteCategories": [
+      "All institutions, subject to Credila policy and course recognition"
+    ],
+    "taxBenefit80E": true,
+    "coApplicantRequired": true,
+    "countries": [
+      "USA",
+      "UK",
+      "Canada",
+      "Germany",
+      "Australia",
+      "Other countries"
+    ]
+  },
+  "sources": [
+    {
+      "field": "rateMin",
+      "url": "https://www.credila.com/education-loan-interest-rates-charges",
+      "fact": "Interest Rate - Secured Education Loan: From 9.95%* p.a. onwards"
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.credila.com/education-loan-interest-rates-charges",
+      "fact": "Credila offers floating interest rates that are determined based on various factors"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://www.credila.com/pdfs/MITC.pdf",
+      "fact": "Rate of interest is based on Credila's Benchmark Lending Rate (CBLR)"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.credila.com/education-loan-interest-rates-charges",
+      "fact": "Up to 15 years for postgraduate*, and up to 20 years for undergraduate*"
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.credila.com/education-loan-interest-rates-charges",
+      "fact": "Processing Fee - All Education Loans: 1.25% of the sanctioned amount; *Taxes applicable"
+    },
+    {
+      "field": "minAge",
+      "url": "https://www.credila.com/education-loan-interest-rates-charges",
+      "fact": "Eligibility: Age Minimum 16 years*"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://www.credila.com/education-loan-interest-rates-charges",
+      "fact": "Foreclosure Fees: NIL"
+    },
+    {
+      "field": "prepaymentTerms",
+      "url": "https://www.credila.com/pdfs/MITC.pdf",
+      "fact": "In the event of any prepayment, Credila will not levy any prepayment charges"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.credila.com/pdfs/MITC.pdf",
+      "fact": "MITC fee table: penal 2% per month of overdue instalment; dishonour Rs 500; collection Rs 200; swap up to Rs 500; account update Rs 1,500; spread conversion 0.5%; collateral swap 0.50% min Rs 10,000; legal notices Rs 1,500 / Rs 2,000"
+    },
+    {
+      "field": "repaymentFrequency",
+      "url": "https://www.credila.com/education-loan-interest-rates-charges",
+      "fact": "Repayment Mode: Monthly instalments (EMI)"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://www.credila.com/education-loan-eligibility",
+      "fact": "Must have completed 12th grade and be eligible for UG, PG; all courses; all institutions*"
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.credila.com/education-loan-eligibility",
+      "fact": "The loan application and disbursement process can be completed through a streamlined online journey"
+    },
+    {
+      "field": "kfsUrl",
+      "url": "https://www.credila.com/pdfs/MITC.pdf",
+      "fact": "Most Important Terms and Conditions PDF on credila.com"
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.credila.com/documents-required-for-education-loan",
+      "fact": "List of Documents Required for an Education Loan (A-E)"
+    },
+    {
+      "field": "categoryDetails.destination",
+      "url": "https://www.credila.com/education-loan-interest-rates-charges",
+      "fact": "Education loans designed to support students heading to universities in India or abroad"
+    },
+    {
+      "field": "categoryDetails.courseTypes",
+      "url": "https://www.credila.com/education-loan-eligibility",
+      "fact": "Eligible for UG, PG; site lists Education Loans for Executive Programs"
+    },
+    {
+      "field": "categoryDetails.taxBenefit80E",
+      "url": "https://www.credila.com/education-loan-interest-rates-charges",
+      "fact": "Interest paid eligible for deduction under Section 129 of the Income Tax Act, 2025 (old tax regime), for up to 8 years"
+    },
+    {
+      "field": "categoryDetails.coApplicantRequired",
+      "url": "https://www.credila.com/education-loan-interest-rates-charges",
+      "fact": "Co-applicant Requirement: Mandatory; income and credit profile reviewed"
+    },
+    {
+      "field": "categoryDetails.countries",
+      "url": "https://www.credila.com/education-loan-interest-rates-charges",
+      "fact": "Products menu: Education Loan for USA, UK, Canada, Germany, Australia, Other Countries"
+    },
+    {
+      "field": "categoryDetails.instituteCategories",
+      "url": "https://www.credila.com/education-loan-eligibility",
+      "fact": "Eligible Institutions: All institutions*, subject to course recognition"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "No maximum interest rate is published, and no rate is published for unsecured loans. Loan amount limits are not numeric (\"No Upper Limit*\" with collateral; \"Based on Eligibility*\" without), so amounts are null. The collateral threshold is not published. Moratorium length is not published: the MITC mentions full or partial interest servicing during a moratorium but gives no number of months. tenureMaxMonths uses the 20-year undergraduate figure; the rate table says \"Up to 15 years\". taxBenefit80E is set to true because the site cites Section 129 of the Income Tax Act, 2025, which replaced Section 80E, under the old regime. The grievance officer name is not shown (only the Nodal Officer team email and phone). The RBI registration number / CIN was not found on the pages read. Lender kind NBFC is based on the RBI ombudsman / grievance framework the site follows; the registration certificate was not seen."
+}

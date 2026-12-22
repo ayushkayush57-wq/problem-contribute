@@ -1,0 +1,347 @@
+{
+  "slug": "sbi-new-car-loan",
+  "name": "SBI New Car Loan Scheme",
+  "category": "car_loan",
+  "loanType": "AUTO",
+  "officialUrl": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+  "lender": {
+    "key": "sbi",
+    "displayName": "SBI",
+    "legalName": "State Bank of India",
+    "kind": "BANK",
+    "websiteUrl": "https://sbi.bank.in",
+    "customerCarePhone": "1800 1234 / 1800 2100 / 1800 11 2211 (toll free)",
+    "customerCareEmail": "customercare@sbi.co.in",
+    "customerCareUrl": "https://sbi.bank.in/web/customer-care/contact-us",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "pno@sbi.co.in",
+    "grievanceOfficerPhone": "022 22741216",
+    "regulatoryId": null,
+    "sources": [
+      "https://sbi.bank.in/web/customer-care/contact-us"
+    ]
+  },
+  "summary": "SBI fixed-rate loan for new cars, MUVs and SUVs: 8.65%-9.60% p.a. by CIC score, up to 7 years, on-road price funding, no prepayment charge.",
+  "description": "The SBI New Car Loan finances the purchase of new passenger cars, multi-utility vehicles and SUVs, funding the on-road price including registration and insurance. Individuals aged 21 to 70 can apply in one of three income groups. The first covers regular employees of Maharatna/Navratna/Miniratna CPSEs and defence or paramilitary salary package customers. The second covers professionals, self-employed people and businesses who file income tax. The third covers people engaged in agriculture and allied activities.\n\nThe rate is fixed when the loan is disbursed and does not change for the whole loan period. On SBI's current auto loan rate page, the range is 8.65% to 9.60% p.a. (3-month MCLR 8.50%), set by the borrower's CIC score and tenure. For example, 8.65% applies for a score of 800+ on a 3-5 year loan. Tenure runs up to 7 years, and interest is calculated on the daily reducing balance. A Flexi Pay option lowers the EMI for the first 6 or 12 months.\n\nThe processing fee is a flat amount by loan size. Salaried customers and pensioners pay Rs 500, Rs 1,000 or Rs 1,500, and non-salaried customers pay Rs 750, Rs 1,250 or Rs 2,000, plus GST. SBI states there are no prepayment charges and no foreclosure charges after 2 years. Its MITC sets a 2% foreclosure charge on the closure amount if the loan is closed within 24 months.",
+  "benefits": [
+    "Fixed interest rate for the full tenure, from 8.65% p.a. based on CIC score",
+    "Repayment tenure up to 7 years (84 months)",
+    "Financing of on-road price, including registration and insurance",
+    "Interest on daily reducing balance; no advance EMI",
+    "No prepayment charges; no foreclosure charges after 2 years",
+    "Flexi Pay option: 50% EMI for the first 6 months (tenure at least 36 months), or 50% then 75% EMI for the first 12 months (tenure at least 60 months)",
+    "Optional SBI Life insurance cover"
+  ],
+  "documentsRequired": [
+    "KYC: proof of identity (Passport/PAN/Aadhaar/Voter ID/Driving Licence) and proof of address; PAN copy mandatory if not in bank records",
+    "Bank statement for last 6 months (waived for SBI salary package customers)",
+    "2 passport-size photographs",
+    "Salaried: latest salary slip, Form 16, ITR or Form 16 for last 2 years (waived for salary package customers with 12+ months)",
+    "Non-salaried/professionals/business: ITR for 2 years, audited balance sheet and P&L for 2 years, shop & establishment / sales tax / SSI certificate or partnership deed",
+    "Agriculturists: land records (Khasra/Patta/Khatoni) or proof of allied agricultural activity"
+  ],
+  "faqs": [
+    {
+      "q": "What is the SBI new car loan interest rate?",
+      "a": "SBI's auto loan rate page (last updated 22-12-2026) shows 8.65% to 9.60% p.a. for SBI Car Loan, linked to the 3-month MCLR of 8.50%. The exact rate depends on CIC score and tenure, for example 8.65% for 800+ on 3-5 years and 9.60% for 650-699 above 5 years. The rate is fixed for the full loan period."
+    },
+    {
+      "q": "Who is eligible?",
+      "a": "Individuals aged 21 to 70 years. CPSE employees and defence/paramilitary salary package customers need a net annual income of at least Rs 3 lakh. Taxpaying professionals and businesses need a net profit or gross taxable income of at least Rs 3 lakh. Agriculturists need a net annual income of at least Rs 4 lakh."
+    },
+    {
+      "q": "How much loan can I get?",
+      "a": "Up to 48 times net monthly income (salaried category), 4 times net profit or gross taxable income (professionals/business), or 3 times net annual income (agriculturists). SBI finances up to the on-road price."
+    },
+    {
+      "q": "What is the processing fee?",
+      "a": "Salaried customers and pensioners pay Rs 500 (up to Rs 5 lakh), Rs 1,000 (Rs 5-10 lakh) or Rs 1,500 (above Rs 10 lakh), plus GST. Non-salaried customers pay Rs 750, Rs 1,250 or Rs 2,000, plus GST."
+    },
+    {
+      "q": "Are there prepayment or foreclosure charges?",
+      "a": "SBI states there are no prepayment charges and no foreclosure charges after 2 years. Its auto loan MITC sets a 2% foreclosure charge (plus GST) on the closure amount if a fixed-rate new car loan is closed within 24 months of disbursement."
+    },
+    {
+      "q": "What is the Flexi Pay option?",
+      "a": "You can pay 50% of the regular EMI for the first 6 months if the tenure is at least 36 months. Or you can pay 50% for the first 6 months and 75% for the next 6 months if the tenure is at least 60 months."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": null,
+  "rateMin": 8.65,
+  "rateMax": 9.6,
+  "rateType": "FIXED",
+  "benchmark": "3-month MCLR 8.50%",
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 84,
+  "processingFeePctMin": null,
+  "processingFeePctMax": null,
+  "processingFeeMinRs": 500,
+  "processingFeeMaxRs": 2000,
+  "processingFeeText": "Salaried/pensioners: Rs 500 (up to Rs 5 lakh), Rs 1,000 (Rs 5-10 lakh), Rs 1,500 (above Rs 10 lakh); non-salaried: Rs 750 / Rs 1,250 / Rs 2,000; plus GST",
+  "minAge": 21,
+  "maxAge": 70,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "BUSINESS",
+    "PENSIONER"
+  ],
+  "employerCategories": [
+    "Maharatna/Navratna/Miniratna CPSE employees",
+    "Defence, Para Military and Indian Coast Guard salary package customers",
+    "Short Commissioned Officers"
+  ],
+  "minMonthlyIncome": 25000,
+  "minCreditScore": null,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": null,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": 2,
+  "prepaymentTerms": "No prepayment charges on new car loans.",
+  "foreclosureTerms": "2% of the closure amount (plus GST) if a fixed-rate new car loan is foreclosed within 24 months of disbursement; no foreclosure charge after 2 years.",
+  "partPaymentRules": null,
+  "otherCharges": "Bounced cheque/NACH/SI: Rs 250 + GST. Vahan search: Rs 50 per search. Duplicate NOC: Rs 300 + GST. Loan rescheduling: Rs 500 + GST. Cheque/ECS swap: Rs 400 + GST. Inspection: Rs 350 + GST. All per the 2024 MITC. Borrower also bears stamp duty, registration, CERSAI and insurance costs.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Age 21-70 years. Income: Rs 3 lakh p.a. net (CPSE/defence/paramilitary salaried, co-applicant income can be added), Rs 3 lakh net profit or gross taxable income (ITR filers), or Rs 4 lakh net annual income (agriculturists). Loan cap: 48 times NMI, 4 times net profit, or 3 times net annual income respectively. The rate depends on CIC score; new-to-credit applicants are priced on RSM score.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": null,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - salaried, loan up to Rs 5 lakh",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Salaried incl. pensioners"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - salaried, Rs 5-10 lakh",
+      "percent": null,
+      "flatRs": 1000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Salaried incl. pensioners"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - salaried, above Rs 10 lakh",
+      "percent": null,
+      "flatRs": 1500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Salaried incl. pensioners"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - non-salaried, up to Rs 5 lakh",
+      "percent": null,
+      "flatRs": 750,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Non-salaried"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - non-salaried, Rs 5-10 lakh",
+      "percent": null,
+      "flatRs": 1250,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Non-salaried"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee - non-salaried, above Rs 10 lakh",
+      "percent": null,
+      "flatRs": 2000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Non-salaried"
+    },
+    {
+      "kind": "FORECLOSURE",
+      "label": "Foreclosure charge",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "If foreclosed within 24 months of disbursement"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Cheque/NACH/SI dishonour",
+      "percent": null,
+      "flatRs": 250,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Per bounce (2024 MITC)"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Vahan search charge",
+      "percent": null,
+      "flatRs": 50,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": null,
+      "appliesWhen": "Per search on vahan.nic.in"
+    }
+  ],
+  "categoryDetails": {
+    "vehicleCondition": [
+      "NEW"
+    ],
+    "onRoadFundingPct": 100,
+    "stepUpEmiAvailable": null,
+    "insuranceBundling": null
+  },
+  "sources": [
+    {
+      "field": "rateMin",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
+      "fact": "SBI Car Loan, NRI Car Loan, Assured Car Loan: From 8.65% to 9.60% (3-month MCLR 8.50%), fixed rate"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
+      "fact": "From 8.65% to 9.60%; CIC 650-699 above 5 years 9.60"
+    },
+    {
+      "field": "rateType",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
+      "fact": "Fixed Rate - interest rate applied at the time of disbursement will remain same for the entire loan period"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
+      "fact": "3-month MCLR: 8.50%"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "Longest Repayment Tenure (7 years)"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://sbi.bank.in/documents/16012/75685/210224-MITC_17.02.2024.pdf/83069b89-7e74-a690-9031-db33c522cdd1?t=1708509128424",
+      "fact": "Maximum 84 months (Fixed Interest Rate)"
+    },
+    {
+      "field": "processingFeeMinRs",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/processing-fees",
+      "fact": "SBI Car Loan: up to Rs 5 lakh Rs 500 + GST (salaried incl. pensioners)"
+    },
+    {
+      "field": "processingFeeMaxRs",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/processing-fees",
+      "fact": "Above Rs 10 lacs Rs 2000 + GST (non-salaried)"
+    },
+    {
+      "field": "processingFeeText",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/processing-fees",
+      "fact": "Salaried 500/1000/1500, non-salaried 750/1250/2000, plus GST"
+    },
+    {
+      "field": "minAge",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "Individual aged 21 to 70 years"
+    },
+    {
+      "field": "maxAge",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "Individual aged 21 to 70 years"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "CPSE regular employees and defence salary package; professionals, self-employed, businessmen; agriculturists"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/processing-fees",
+      "fact": "Processing fee for salaried customers incl. pensioners and non-salaried customers"
+    },
+    {
+      "field": "employerCategories",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "Regular employees of Central Public Sector Enterprises (Maharatnas/Navratnas/Miniratnas), DSP, PMSP, IGSP customers, Short Commissioned Officers"
+    },
+    {
+      "field": "minMonthlyIncome",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "Net annual income minimum Rs 3,00,000 for salaried category (= Rs 25,000 per month)"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "No prepayment charges"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://sbi.bank.in/documents/16012/75685/210224-MITC_17.02.2024.pdf/83069b89-7e74-a690-9031-db33c522cdd1?t=1708509128424",
+      "fact": "Pre-Payment penalty: NIL in new car loan"
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://sbi.bank.in/documents/16012/75685/210224-MITC_17.02.2024.pdf/83069b89-7e74-a690-9031-db33c522cdd1?t=1708509128424",
+      "fact": "Foreclosure charges for new car loan under fixed rate recovered @2% on closure amount (plus GST) if foreclosed within 24 months from disbursement"
+    },
+    {
+      "field": "foreclosureTerms",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "No foreclosure charges after 2 year"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://sbi.bank.in/documents/16012/75685/210224-MITC_17.02.2024.pdf/83069b89-7e74-a690-9031-db33c522cdd1?t=1708509128424",
+      "fact": "Bounce Rs 250 + GST; Vahan search Rs 50; duplicate NOC Rs 300; rescheduling Rs 500; cheque/ECS swap Rs 400; inspection Rs 350"
+    },
+    {
+      "field": "repaymentFrequency",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "EMI-based repayment; no advance EMI"
+    },
+    {
+      "field": "categoryDetails.vehicleCondition",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "For purchase of new passenger cars, MUVs and SUVs"
+    },
+    {
+      "field": "categoryDetails.onRoadFundingPct",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "Financing upto 100% of On-road Price"
+    },
+    {
+      "field": "benefits",
+      "url": "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme",
+      "fact": "Flexi pay option; optional SBI Life insurance cover; daily reducing balance; no advance EMI"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "The auto loan rate page carries no \"w.e.f.\" date, only \"Last Updated On 22-12-2026\", so rateAsOf is null. minMonthlyIncome is derived from the published Rs 3,00,000 net annual income (salaried category) divided by 12. Loan amounts are given as income multiples and on-road price, with no rupee minimum or maximum. The auto MITC PDF is dated 17.02.2024. It caps LTV at 85% of on-road price, while the current product page says up to 100% of on-road price, so maxLtvPct is left null. Its charges (bounce Rs 250, penal 2% p.m.) may be outdated. Penal interest is not set as a fee because RBI's penal-charge rules may have changed it. Minimum credit score is not published; rates are quoted for CIC 650 and above."
+}

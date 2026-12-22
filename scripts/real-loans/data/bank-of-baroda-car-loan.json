@@ -1,0 +1,298 @@
+{
+  "slug": "bank-of-baroda-car-loan",
+  "name": "Baroda Car Loan",
+  "category": "car_loan",
+  "loanType": "AUTO",
+  "officialUrl": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+  "lender": {
+    "key": "bank-of-baroda",
+    "displayName": "Bank of Baroda",
+    "legalName": "Bank of Baroda",
+    "kind": "BANK",
+    "websiteUrl": "https://bankofbaroda.bank.in",
+    "customerCarePhone": "1800 5700 / 1800 5000 (toll free)",
+    "customerCareEmail": null,
+    "customerCareUrl": "https://bankofbaroda.bank.in/contact-us",
+    "grievanceOfficerName": "Shri Nikhil Mohan, General Manager (Operations & Services), Principal Nodal Officer",
+    "grievanceOfficerEmail": "cs.ho@bankofbaroda.bank.in",
+    "grievanceOfficerPhone": "(0265) 2316719",
+    "regulatoryId": null,
+    "sources": [
+      "https://bankofbaroda.bank.in/contact-us",
+      "https://bankofbaroda.bank.in/customer-support/grievance-redressal"
+    ]
+  },
+  "summary": "Bank of Baroda loan for new cars, MUVs and SUVs: floating 8.35%-12.05% or fixed 8.70%-11.40%, up to 84 months, 90% of on-road price.",
+  "description": "Baroda Car Loan finances new passenger cars, MUVs and SUVs for private use. It is open to salaried employees, businessmen, professionals and farmers, company directors and firm proprietors or partners, corporates and firms, and NRIs/PIOs. Borrowers must be at least 21 (co-applicant 18), and age plus loan term must not exceed 70 years. The bank funds up to 90% of the on-road price (10% margin) against hypothecation of the car.\n\nBorrowers can choose a floating or a fixed rate. The floating rate runs from BRLLR - 0.30% to BRLLR + SP + 3.15%, which is 8.35% to 12.05% with BRLLR at 8.65%. The fixed rate is 8.70% to 11.40%. The rate depends on CIBIL score, and the published minimum cut-off is 701; CIBIL score -1 is also considered. Not taking group credit life insurance adds 0.05%. Existing Baroda home loan borrowers with a clean record get 0.25% off, and borrowers who pledge liquid security of at least 50% of the loan get 0.50% off.\n\nIndividuals can borrow up to Rs 300 lakh, over up to 84 months (fixed-rate loans at least 37 months). The processing charge is Rs 1,500 up to Rs 10 lakh and Rs 2,000 above, plus GST, with lower charges for some channels and employees. Individuals on a floating rate pay nothing to pre-close. On a fixed rate, prepayment is free after 2 years. Within 2 years, part payments up to Rs 40,000 in total are free, and anything above or a full closure costs 2% plus GST.",
+  "benefits": [
+    "Floating rates from 8.35% p.a. or fixed from 8.70% p.a.",
+    "Up to 90% of on-road price financed",
+    "Repayment up to 84 months",
+    "Nil pre-closure charges for individuals on floating rate",
+    "0.25% rate concession for existing Baroda home loan borrowers with good track record",
+    "0.50% concession when at least 50% of the loan is backed by liquid security (FD, NSC, KVP, LIC policy)",
+    "Low flat processing charge from Rs 500 for State/Central/PSU employees"
+  ],
+  "documentsRequired": [
+    "Photo ID with age proof (PAN card, passport, driving licence)",
+    "Signed application form with 3 passport-size photographs",
+    "Residence proof (passport, voter ID, driving licence, utility bill, bank passbook/statement or registered rent agreement)",
+    "Bank statement for the last six months",
+    "Salaried: last 3 months' salary slips and Form 16 or ITR",
+    "Self-employed: balance sheet, P&L and computation of income for 2 years; ITR for 2 years, 26AS/TRACES; business proof; IT assessment/TDS certificates"
+  ],
+  "faqs": [
+    {
+      "q": "What is the Baroda Car Loan interest rate?",
+      "a": "Floating: BRLLR - 0.30% to BRLLR + SP + 3.15%, i.e. 8.35% to 12.05%. Fixed: 8.70% to 11.40%. The rate depends on your CIBIL score. Not opting for group credit life insurance adds 0.05% on the floating rate, and opting for it gives 0.05% off the fixed rate (minimum 8.70%)."
+    },
+    {
+      "q": "What CIBIL score is needed?",
+      "a": "The bank states a minimum CIBIL cut-off of 701. Applicants with a CIBIL score of -1 (no history) are also considered."
+    },
+    {
+      "q": "How much can I borrow and for how long?",
+      "a": "Individuals can borrow up to Rs 300 lakh and non-individuals up to Rs 500 lakh, with a 10% margin on the on-road price. The maximum tenure is 84 months; fixed-rate loans have a minimum of 37 months."
+    },
+    {
+      "q": "What is the processing charge?",
+      "a": "Rs 1,500 plus GST for loans up to Rs 10 lakh and Rs 2,000 plus GST above Rs 10 lakh. The Baroda Direct Car Loan Scheme charges Rs 1,000 plus GST, State/Central/PSU employees pay Rs 500 plus GST, and Baroda Yoddha customers and those approaching the bank directly pay nothing."
+    },
+    {
+      "q": "Can I prepay or close early?",
+      "a": "On a floating rate, individuals pay no pre-closure charge. On a fixed rate, prepayment is free after 2 years from first disbursement. Within 2 years, part payments up to Rs 40,000 in total are free; above that, or on full closure, 2% plus GST applies to the prepaid amount."
+    },
+    {
+      "q": "What age limits apply?",
+      "a": "The borrower must be at least 21 and the co-applicant at least 18. Age plus the repayment period must not exceed 70 years."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": 30000000,
+  "rateMin": 8.35,
+  "rateMax": 12.05,
+  "rateType": "FLOATING",
+  "benchmark": "BRLLR 8.65% (floating: BRLLR - 0.30% to BRLLR + SP + 3.15%); fixed option 8.70%-11.40%",
+  "rateAsOf": "2026-12-05",
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 84,
+  "processingFeePctMin": null,
+  "processingFeePctMax": null,
+  "processingFeeMinRs": 500,
+  "processingFeeMaxRs": 2000,
+  "processingFeeText": "Up to Rs 10 lakh: Rs 1,500 + GST; above Rs 10 lakh: Rs 2,000 + GST; Baroda Direct Car Loan Rs 1,000 + GST; State/Central/PSU employees Rs 500 + GST; nil for Baroda Yoddha customers and customers directly approaching the bank",
+  "minAge": 21,
+  "maxAge": null,
+  "maxAgeAtMaturity": 70,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "BUSINESS"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": 701,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": 90,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": 0,
+  "prepaymentTerms": "Floating rate, individuals: Nil. Fixed rate: nil after 2 years from first disbursement. Within 2 years, part payments up to Rs 40,000 cumulative are free; above that, 2% + GST on the entire prepaid amount.",
+  "foreclosureTerms": "Floating rate, individuals: nil. Fixed rate: 2% + GST on the prepaid amount if closed within 2 years of first disbursement. Non-individuals on floating rate: 4% of outstanding if pre-closed within 6 months, nil after.",
+  "partPaymentRules": "Fixed rate: nil part-payment charge up to a cumulative Rs 40,000 within 2 years of first disbursement.",
+  "otherCharges": "Not opting for group credit life insurance adds 0.05% on the floating rate. Comprehensive vehicle insurance with the bank clause is required.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Salaried employees, businessmen, professionals, farmers, company directors, proprietors and partners, corporates/firms and NRIs/PIOs. Total deductions including the new EMI are capped at 60%-80% of income depending on income level. Minimum CIBIL cut-off is 701; a CIBIL score of -1 is also considered.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": null,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": null,
+  "balanceTransferEligible": null,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing charge - loan up to Rs 10 lakh",
+      "percent": null,
+      "flatRs": 1500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Fixed and floating"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing charge - loan above Rs 10 lakh",
+      "percent": null,
+      "flatRs": 2000,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Fixed and floating"
+    },
+    {
+      "kind": "PROCESSING",
+      "label": "Processing charge - State/Central/PSU employees",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Government/PSU employees"
+    },
+    {
+      "kind": "PREPAYMENT",
+      "label": "Pre/part-payment charge (fixed rate, within 2 years)",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Prepayment above Rs 40,000 cumulative or closure within 2 years of first disbursement"
+    }
+  ],
+  "categoryDetails": {
+    "vehicleCondition": [
+      "NEW"
+    ],
+    "onRoadFundingPct": 90,
+    "minDownPaymentPct": 10,
+    "insuranceBundling": null
+  },
+  "sources": [
+    {
+      "field": "amountMax",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "MITC Maximum Limit: Rs 500 Lakh (Individual Rs 300.00 Lakh & Non-Individuals Rs 500.00 Lakh)"
+    },
+    {
+      "field": "rateMin",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Floating: New Car BRLLR - 0.30% to BRLLR + SP + 3.15%, effective From 8.35% to 12.05%"
+    },
+    {
+      "field": "rateMax",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Effective rate From 8.35% to 12.05%"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Fixed Rate: New Car From 8.70% to 11.40%"
+    },
+    {
+      "field": "benchmark",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "fact": "For Retail Loans applicable BRLLR is 8.65% w.e.f. 05th December 2026 (RBI Repo Rate 6.00% + 2.65% = 8.65%)"
+    },
+    {
+      "field": "rateAsOf",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "fact": "Rates linked with BRLLR w.e.f. 05.12.2026"
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Repayment Period: Maximum 84 Months, Minimum 37 months (fixed ROI)"
+    },
+    {
+      "field": "processingFeeMinRs",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Rs 500 + GST for State/Central/PSU employees"
+    },
+    {
+      "field": "processingFeeMaxRs",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Loan amount above Rs 10 lacs - Rs 2000 + GST"
+    },
+    {
+      "field": "minAge",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Minimum: Borrower 21 years, Co-applicant 18 years"
+    },
+    {
+      "field": "maxAgeAtMaturity",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Age of applicant/co-applicant/guarantor + repayment period should not exceed 70 years"
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Salaried employees; businessmen, professionals and farmers; directors, proprietors, partners"
+    },
+    {
+      "field": "minCreditScore",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Minimum cut off score is 701. CIBIL Score (-1) will also be considered"
+    },
+    {
+      "field": "maxLtvPct",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "10% margin on on road price of the vehicle"
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Pre-closure charges, floating rate, Individual: Nil"
+    },
+    {
+      "field": "foreclosureChargePct",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Floating rate individual pre-closure Nil"
+    },
+    {
+      "field": "prepaymentTerms",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Fixed rate: nil part payment up to Rs 40,000 within 2 years; nil after 2 years; 2% + GST otherwise"
+    },
+    {
+      "field": "foreclosureTerms",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Non-individual: pre closure within 6 months 4% of outstanding; after 6 months nil"
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "0.05% additional ROI where customer does not opt GCLI; comprehensive insurance with bank clause"
+    },
+    {
+      "field": "eligibilityNotes",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Eligibility categories and repayment capacity ratios 60%/70%/80%"
+    },
+    {
+      "field": "repaymentFrequency",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Pre-closure computed per original Repayment/EMI schedule"
+    },
+    {
+      "field": "categoryDetails.vehicleCondition",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "For purchase of new passenger cars, MUVs, SUVs etc. for private use"
+    },
+    {
+      "field": "categoryDetails.onRoadFundingPct",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "10% margin on on road price (i.e. up to 90% funding)"
+    },
+    {
+      "field": "categoryDetails.minDownPaymentPct",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "10% margin on on road price of the vehicle"
+    },
+    {
+      "field": "benefits",
+      "url": "https://bankofbaroda.bank.in/loans/vehicle-loan/baroda-car-loan",
+      "fact": "Concession 0.25% for existing home loan borrowers; 0.50% with min 50% liquid collateral"
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "Loan limits conflict: MITC gives Rs 300 lakh for individuals, while the FAQ says Rs 200 lakh. The MITC figure is used. rateMin and rateMax are the floating range; the fixed range (8.70%-11.40%) is in benchmark and FAQs. The floating effective rates match BRLLR 8.65% (8.65 - 0.30 = 8.35), so they appear current. The CIBIL-wise rate grid is not published on the page. Bounce, late-payment and other charges are not on the product page and are not included."
+}

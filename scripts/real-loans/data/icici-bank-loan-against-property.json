@@ -1,0 +1,298 @@
+{
+  "slug": "icici-bank-loan-against-property",
+  "name": "ICICI Bank Loan Against Property",
+  "category": "loan_against_property",
+  "loanType": "LAP",
+  "officialUrl": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property",
+  "lender": {
+    "key": "icici-bank",
+    "displayName": "ICICI Bank",
+    "legalName": "ICICI Bank Limited",
+    "kind": "BANK",
+    "websiteUrl": "https://www.icici.bank.in",
+    "customerCarePhone": "1800 1080",
+    "customerCareEmail": "customer.care@icicibank.com",
+    "customerCareUrl": "https://www.icici.bank.in/complaint",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "regulatoryId": "CIN: L65190GJ1994PLC021012",
+    "sources": [
+      "https://www.icici.bank.in/contact-us",
+      "https://www.icici.bank.in/complaint"
+    ]
+  },
+  "summary": "Repo-linked ICICI Bank loan against residential, commercial or industrial property: up to 75% of market value, up to 15 years, 11.35%–13% p.a.",
+  "description": "ICICI Bank's Loan Against Property is a secured loan against a residential, commercial or industrial property that you own. You can borrow up to 75% of the property's market value, depending on the property type and your eligibility, and repay it over up to 15 years. The loan is also available as an overdraft, so interest is charged only on the amount you use.\n\nRates are linked to the repo rate and depend on the loan size and borrower segment. They range from 11.35% to 12.50% for salaried and priority-sector self-employed borrowers, and from 11.85% to 13% for non-priority-sector self-employed borrowers. These rates are valid until 31 December 2026. The bank requires a credit score of 700 or above.\n\nThe processing fee is up to 2% of the loan amount. Administrative charges are 0.25% of the facility or ₹5,000, whichever is lower. For floating-rate loans sanctioned or renewed from 1 January 2026, individuals and micro or small enterprises pay no prepayment charge.",
+  "benefits": [
+    "Borrow up to 75% of the property's market value, depending on property type",
+    "Repayment tenure of up to 15 years",
+    "Residential, commercial or industrial property accepted as security",
+    "Overdraft option, with interest charged only on the amount used",
+    "No prepayment charge on floating-rate loans to individuals and micro/small enterprises (sanctioned from 1 Jan 2026)",
+    "Online application with instant provisional sanction; top-up and balance transfer available"
+  ],
+  "documentsRequired": [
+    "Proof of identity and address: Aadhaar, Passport, Voter ID or Driving Licence",
+    "Salaried: latest Form 16, latest one-month salary slip, bank statements of the last 6 months",
+    "Self-employed: last 2 years' CA-certified or audited ITR with computation of income",
+    "Self-employed: Profit & Loss account and Balance Sheet",
+    "Self-employed: GST returns of the last 1 year",
+    "Self-employed: bank statements of all operative accounts for the last 6 months",
+    "Documents of the property to be mortgaged"
+  ],
+  "faqs": [
+    {
+      "q": "How much can I borrow against my property?",
+      "a": "Up to 75% of the property's market value. The final amount depends on the property type, its valuation, your income and your repayment capacity."
+    },
+    {
+      "q": "What is the interest rate?",
+      "a": "The rate is repo-linked: 11.35%–12.50% for salaried and priority-sector self-employed borrowers, and 11.85%–13% for non-priority-sector self-employed borrowers, depending on loan size. It is valid until 31 December 2026."
+    },
+    {
+      "q": "What credit score is needed?",
+      "a": "ICICI Bank requires a CIBIL score of 700 or above for a Loan Against Property."
+    },
+    {
+      "q": "What is the maximum tenure?",
+      "a": "Up to 15 years, depending on your age, income and repayment capacity."
+    },
+    {
+      "q": "Which properties are accepted?",
+      "a": "Residential, commercial or industrial property that you own, with a clear title. Built-up properties are generally preferred."
+    },
+    {
+      "q": "Are there prepayment charges?",
+      "a": "For floating-rate loans sanctioned or renewed from 1 January 2026, individuals and micro or small enterprises pay nothing. Fixed-rate loans and non-individual, non-MSE borrowers pay 4% of the amount prepaid."
+    }
+  ],
+  "amountMin": null,
+  "amountMax": null,
+  "rateMin": 11.35,
+  "rateMax": 13,
+  "rateType": "FLOATING",
+  "benchmark": "Repo-linked",
+  "rateAsOf": null,
+  "tenureMinMonths": null,
+  "tenureMaxMonths": 180,
+  "processingFeePctMin": null,
+  "processingFeePctMax": 2,
+  "processingFeeMinRs": null,
+  "processingFeeMaxRs": null,
+  "processingFeeText": "Up to 2% of the loan amount, payable at application (non-refundable)",
+  "minAge": null,
+  "maxAge": 70,
+  "maxAgeAtMaturity": null,
+  "employmentTypes": [
+    "SALARIED",
+    "SELF_EMPLOYED_PROFESSIONAL",
+    "SELF_EMPLOYED"
+  ],
+  "employerCategories": [],
+  "minMonthlyIncome": null,
+  "minCreditScore": 700,
+  "minWorkExperienceMonths": null,
+  "minBusinessVintageMonths": null,
+  "minAnnualTurnover": null,
+  "maxLtvPct": 75,
+  "moratoriumMonths": null,
+  "prepaymentPolicy": "FREE",
+  "foreclosureChargePct": null,
+  "prepaymentTerms": "Loans sanctioned/renewed on or after 1 Jan 2026: floating rate - nil for individuals and Micro/Small Enterprises; 4% of amount prepaid where all borrowers are non-individual and non-MSE. Fixed rate - 4% of amount prepaid (nil for PSL Micro/Small borrowers with loans up to ₹50 lakh).",
+  "foreclosureTerms": "Same as prepayment: nil for floating-rate loans to individuals/MSEs; 4% for fixed-rate loans or non-individual non-MSE borrowers.",
+  "partPaymentRules": "Part payment charges nil under the mortgage loan schedule; minimum one EMI and maximum outstanding less one EMI for loans from 1 Jan 2026.",
+  "otherCharges": "Administrative charges 0.25% of facility or ₹5,000 (lower), at disbursement. Cheque/ECS/NACH dishonour ₹500. Penal charges 5% p.a. on overdue amount. Stamp duty and registration as per state. Overdraft: commitment fee 0.5% on deficit below 30% average utilisation (not for salaried), renewal fee ₹5,000. CERSAI ₹50/₹100. Plus GST.",
+  "repaymentFrequency": "MONTHLY",
+  "eligibilityNotes": "Credit score of 700 and above required. Salaried individuals, self-employed professionals and non-professionals. Indian residents and NRIs. Must own a residential, commercial or industrial property. ICICI pages give different age bands: product page says salaried 20–65 and self-employed 21–70; eligibility page says salaried 18–65 and self-employed 18–70; one FAQ says self-employed 18–75.",
+  "segmentFlags": [],
+  "instant": null,
+  "preApprovedAvailable": null,
+  "digitalProcess": true,
+  "expectedTatHours": null,
+  "disbursalHours": null,
+  "topUpAvailable": true,
+  "balanceTransferEligible": true,
+  "kfsUrl": null,
+  "sampleAgreementUrl": null,
+  "fees": [
+    {
+      "kind": "PROCESSING",
+      "label": "Processing fee (non-refundable)",
+      "percent": 2,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "Up to 2% of loan amount, at application"
+    },
+    {
+      "kind": "OTHER",
+      "label": "Administrative charges",
+      "percent": 0.25,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": 5000,
+      "gstApplicable": true,
+      "appliesWhen": "0.25% or ₹5,000, whichever is lower, at disbursement"
+    },
+    {
+      "kind": "PREPAYMENT",
+      "label": "Prepayment - fixed rate or non-individual non-MSE",
+      "percent": 4,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "On amount prepaid; nil for floating-rate loans to individuals/MSEs"
+    },
+    {
+      "kind": "BOUNCE",
+      "label": "Cheque / ECS / NACH dishonour",
+      "percent": null,
+      "flatRs": 500,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": null
+    },
+    {
+      "kind": "LATE_PAYMENT",
+      "label": "Penal charges",
+      "percent": 5,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": true,
+      "appliesWhen": "5% p.a. on overdue amount"
+    },
+    {
+      "kind": "STAMP_DUTY",
+      "label": "Stamp duty and registration",
+      "percent": null,
+      "flatRs": null,
+      "minRs": null,
+      "maxRs": null,
+      "gstApplicable": false,
+      "appliesWhen": "As per state government rules"
+    },
+    {
+      "kind": "CERSAI",
+      "label": "CERSAI charge",
+      "percent": null,
+      "flatRs": null,
+      "minRs": 50,
+      "maxRs": 100,
+      "gstApplicable": true,
+      "appliesWhen": "₹50 up to ₹5 lakh; ₹100 above"
+    }
+  ],
+  "categoryDetails": {
+    "propertyTypes": [
+      "RESIDENTIAL",
+      "COMMERCIAL",
+      "INDUSTRIAL"
+    ],
+    "purposes": [
+      "Business expansion",
+      "Education",
+      "Medical expenses",
+      "Debt consolidation"
+    ],
+    "valuationProcess": "ICICI Bank assesses the property's market value and type. Administrative charges cover valuation and legal verification of the property."
+  },
+  "sources": [
+    {
+      "field": "maxLtvPct",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property",
+      "fact": "Get financing of up to 75% of your property's value."
+    },
+    {
+      "field": "tenureMaxMonths",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property",
+      "fact": "A repayment tenure of up to 15 years."
+    },
+    {
+      "field": "rateMin",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property/interest-rates",
+      "fact": "Above ₹100 lakh, Salaried/SE PSL: 11.35% - 12%."
+    },
+    {
+      "field": "rateMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property/interest-rates",
+      "fact": "Up to ₹50 lakh, Self-Employed Non-PSL: 12.35% - 13%."
+    },
+    {
+      "field": "rateType",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property/interest-rates",
+      "fact": "The above rates are linked to the Repo rate; valid till 31st December 2026."
+    },
+    {
+      "field": "minCreditScore",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property/interest-rates",
+      "fact": "A credit score of 700 and above is required."
+    },
+    {
+      "field": "processingFeePctMax",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property/interest-rates",
+      "fact": "Processing fee: Up to 2% of the Loan amount, payable at the time of application. Non-refundable."
+    },
+    {
+      "field": "maxAge",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property/eligibility",
+      "fact": "Salaried: 18 to 65 years. Self-employed: 18 to 70 years."
+    },
+    {
+      "field": "employmentTypes",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property",
+      "fact": "Employment Type: Salaried individuals, self employed professionals and non-professionals."
+    },
+    {
+      "field": "prepaymentPolicy",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/service-charges",
+      "fact": "Adjustable rate: Non Home Loan where borrower is individual - Nil; MSE - Nil; non-individual non-MSE - 4%. Fixed: Non-Home Loan 4%."
+    },
+    {
+      "field": "prepaymentTerms",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property/interest-rates",
+      "fact": "No prepayment charges for individuals and MSEs with a floating rate loan (loans sanctioned or renewed on or after Jan 1, 2026)."
+    },
+    {
+      "field": "otherCharges",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property/interest-rates",
+      "fact": "Administrative charges 0.25% or ₹5,000 lower; dishonour ₹500; penal 5% p.a.; stamp duty as per state."
+    },
+    {
+      "field": "digitalProcess",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property",
+      "fact": "Apply online with minimal documentation and get an instant provisional sanction."
+    },
+    {
+      "field": "topUpAvailable",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property",
+      "fact": "Top-Up facility on your existing property loan."
+    },
+    {
+      "field": "balanceTransferEligible",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property",
+      "fact": "You can transfer your existing property loan from another lender to ICICI Bank."
+    },
+    {
+      "field": "documentsRequired",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property/eligibility",
+      "fact": "Documents listed for salaried and self-employed applicants."
+    },
+    {
+      "field": "categoryDetails.propertyTypes",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property",
+      "fact": "Pledge your residential, commercial or industrial property as collateral."
+    },
+    {
+      "field": "categoryDetails.purposes",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/loan-against-property",
+      "fact": "Funds for business expansion, education, medical expenses or debt consolidation."
+    }
+  ],
+  "verifiedOn": "2026-12-22",
+  "researchNotes": "Published minimum ages conflict across ICICI pages (18, 20 or 21), so minAge is null. maxAge is 70 because two pages agree on it, although one FAQ says 75. Minimum and maximum loan amounts and minimum income are not published (the EMI calculator going up to ₹25 crore is not a stated limit). The rate card says it is valid until 31 Dec 2026 but shows no effective date. Occupancy rules are not published."
+}
