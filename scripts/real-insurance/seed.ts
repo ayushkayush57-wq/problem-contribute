@@ -409,7 +409,7 @@ function disclaimers(d: RealInsuranceJson): string[] {
   return out;
 }
 
-function insuranceColumns(d: RealInsuranceJson) {
+export function insuranceColumns(d: RealInsuranceJson) {
   const i = d.insurer;
   const csr = i.csrPct != null && i.csrFyStart && str(i.csrSource);
   return {
@@ -480,7 +480,7 @@ function insuranceColumns(d: RealInsuranceJson) {
   };
 }
 
-function riderRows(d: RealInsuranceJson) {
+export function riderRows(d: RealInsuranceJson) {
   return (d.riders ?? [])
     .filter((r) => r?.key && r.label)
     .map((r, k) => ({

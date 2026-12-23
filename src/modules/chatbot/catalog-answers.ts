@@ -77,6 +77,11 @@ export interface CatInsurance {
   maternityCovered: boolean | null;
   opdCovered: boolean | null;
   zeroDepAvailable: boolean | null;
+  /** Optional covers listed on the plan (motor add-ons, health optional covers); riders are separate. */
+  addOns: { label: string; description: string | null }[];
+  pedWaitingMonths: number | null;
+  specificDiseaseWaitingMonths: number | null;
+  maternityWaitingMonths: number | null;
 }
 
 export interface CatProduct {
@@ -131,6 +136,11 @@ const n = (v: unknown): number | null =>
         : null;
 const s = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v.trim() : null);
 const b = (v: unknown): boolean | null => (typeof v === 'boolean' ? v : null);
+/** Per-category structured details of an insurance row (waiting periods and the like). */
+const det = (i: Record<string, unknown>): Record<string, unknown> =>
+  i.categoryDetails && typeof i.categoryDetails === 'object'
+    ? (i.categoryDetails as Record<string, unknown>)
+    : {};
 const arr = (v: unknown): string[] =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x.trim()) : [];
 const iso = (v: unknown): string | null =>
@@ -165,8 +175,10 @@ export function toCatProduct(
   const faqs = Array.isArray(r.faqs)
     ? (r.faqs as unknown[])
         .map((f) => f as Record<string, unknown>)
-        .filter((f) => f && typeof f.question === 'string' && typeof f.answer === 'string')
-        .map((f) => ({ q: String(f.question), a: String(f.answer) }))
+        // the catalogue stores { q, a }; older rows used { question, answer }
+        .map((f) => ({ q: f?.q ?? f?.question, a: f?.a ?? f?.answer }))
+        .filter((f) => typeof f.q === 'string' && typeof f.a === 'string')
+        .map((f) => ({ q: String(f.q), a: String(f.a) }))
     : [];
   return {
     slug: String(r.slug),
@@ -260,6 +272,12 @@ export function toCatProduct(
           maternityCovered: b(i.maternityCovered),
           opdCovered: b(i.opdCovered),
           zeroDepAvailable: b(i.zeroDepAvailable),
+          addOns: (Array.isArray(i.addOns) ? (i.addOns as Record<string, unknown>[]) : [])
+            .filter((x) => x && s(x.label))
+            .map((x) => ({ label: s(x.label)!, description: s(x.description) })),
+          pedWaitingMonths: n(det(i).pedWaitingMonths),
+          specificDiseaseWaitingMonths: n(det(i).specificDiseaseWaitingMonths),
+          maternityWaitingMonths: n(det(i).maternityWaitingMonths),
         }
       : null,
     riders: (Array.isArray(r.riders) ? (r.riders as Record<string, unknown>[]) : [])
@@ -691,7 +709,23 @@ const ASPECTS: Aspect[] = [
     label: 'Waiting period',
     v: 'INSURANCE',
     rx: /waiting period|wait(?:ing)? time|pre-?existing|\bped\b/,
-    value: (p) => (I(p)?.waitingPeriodDays != null ? `${I(p)!.waitingPeriodDays} days` : null),
+    value: (p) => {
+      const i = I(p);
+      if (!i) return null;
+      const parts = [
+        i.waitingPeriodDays != null ? `${i.waitingPeriodDays} days initial waiting period` : null,
+        i.pedWaitingMonths != null
+          ? `${i.pedWaitingMonths} months for pre-existing diseases`
+          : null,
+        i.specificDiseaseWaitingMonths != null
+          ? `${i.specificDiseaseWaitingMonths} months for specific diseases`
+          : null,
+        i.maternityWaitingMonths != null
+          ? `${i.maternityWaitingMonths} months for maternity`
+          : null,
+      ].filter(Boolean);
+      return parts.length ? parts.join('; ') : null;
+    },
     metric: (p) => I(p)?.waitingPeriodDays ?? null,
     better: 'low',
   },
@@ -721,14 +755,35 @@ const ASPECTS: Aspect[] = [
     label: 'Riders and add-ons',
     v: 'INSURANCE',
     rx: /riders?|add-?ons?|optional covers?|extra covers?/,
-    value: (p) => (p.riders.length ? p.riders.map((r) => r.label).join(', ') : null),
-    detail: (p) =>
-      p.riders.length
-        ? p.riders.map(
-            (r) =>
-              `${r.label}${r.optional ? ' (optional)' : ' (built in)'}${r.description ? `: ${sentence(r.description)}` : ''}`,
-          )
-        : null,
+    value: (p) => {
+      const all = [...p.riders.map((r) => r.label), ...(I(p)?.addOns ?? []).map((a) => a.label)];
+      return all.length ? all.join(', ') : null;
+    },
+    detail: (p) => {
+      const lines = [
+        ...p.riders.map(
+          (r) =>
+            `${r.label}${r.optional ? ' (optional rider)' : ' (built in)'}${r.description ? `: ${sentence(r.description)}` : ''}`,
+        ),
+        ...(I(p)?.addOns ?? []).map(
+          (a) =>
+            `${a.label} (optional add-on)${a.description ? `: ${sentence(a.description)}` : ''}`,
+        ),
+      ];
+      return lines.length ? lines : null;
+    },
+  },
+  {
+    key: 'maternity',
+    label: 'Maternity cover',
+    v: 'INSURANCE',
+    rx: /maternity|pregnan|child ?birth|delivery|new ?born/,
+    value: (p) => {
+      const i = I(p);
+      if (!i || i.maternityCovered === null) return null;
+      if (!i.maternityCovered) return 'not covered';
+      return `covered${i.maternityWaitingMonths != null ? ` after a ${i.maternityWaitingMonths}-month waiting period` : ''}`;
+    },
   },
   {
     key: 'exclusions',
@@ -874,6 +929,8 @@ function detectAspects(text: string, vertical: Vertical | null): Aspect[] {
     if (a.key === 'fees' && out.some((x) => x.key === 'processing' || x.key === 'prepayment'))
       continue;
     if (a.key === 'claim' && out.some((x) => x.key === 'csr')) continue;
+    // "does it cover maternity?": the specific benefit, not the sum insured
+    if (a.key === 'cover' && out.some((x) => x.key === 'maternity')) continue;
     if (a.key === 'tenure' && out.some((x) => x.key === 'disbursal')) continue;
     if (
       a.key === 'eligibility' &&
@@ -905,6 +962,20 @@ interface Resolved {
   vertical: Vertical | null;
 }
 
+/** Ordinary English words that are also brand names: they name the brand only when written capitalised. */
+const COMMON_BRAND_WORDS = new Set(['care', 'star', 'digit', 'max', 'first', 'aditya']);
+function brandNamed(provider: string, text: string, have: Set<string>): boolean {
+  const d = distinctive(provider, PROVIDER_GENERIC);
+  if (!d.length) return false;
+  return d.every(
+    (w) =>
+      have.has(w) &&
+      (!COMMON_BRAND_WORDS.has(w) ||
+        new RegExp(`\\b${w.charAt(0).toUpperCase()}${w.slice(1)}`, '').test(text) ||
+        new RegExp(`\\b${w.toUpperCase()}\\b`).test(text)),
+  );
+}
+
 function resolve(text: string, snap: CatalogSnapshot, strict: boolean): Resolved {
   const have = wordSet(text);
   const lower = ` ${words(text).join(' ')} `;
@@ -927,6 +998,20 @@ function resolve(text: string, snap: CatalogSnapshot, strict: boolean): Resolved
   let products: CatProduct[] = [];
   if (cands.length) {
     let pool = cands;
+    // a brand named in the question ("HDFC ERGO Optima Secure", "Tata AIG travel guard") rules out look-alike plan
+    // names of other brands (Star "Family Health Optima", Bajaj "Health Guard")
+    const named = new Set(
+      snap.products.map((p) => p.provider).filter((prov) => brandNamed(prov, text, have)),
+    );
+    // ...unless the question carries that other plan's whole name ("compare Care Supreme with Optima Secure")
+    const wholeName = (p: CatProduct) => {
+      const brand = new Set(distinctive(p.provider, PROVIDER_GENERIC));
+      const ws = words(p.name)
+        .map(sing)
+        .filter((w) => w.length >= 3 && !brand.has(w));
+      return ws.length > 0 && ws.every((w) => have.has(w));
+    };
+    if (named.size) pool = pool.filter((c) => named.has(c.p.provider) || wholeName(c.p));
     if (category) {
       const inCat = pool.filter((c) => c.p.category.key === category.key);
       pool = inCat; // "credit score for a car loan" must never resolve to a product in another category

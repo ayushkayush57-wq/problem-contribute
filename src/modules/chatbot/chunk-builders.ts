@@ -312,8 +312,10 @@ export function productChunks(p: ProductSource): ChunkDraft[] {
   if (Array.isArray(p.faqs)) {
     p.faqs.slice(0, 12).forEach((f, idx) => {
       if (typeof f !== 'object' || f === null) return;
-      const q = (f as Record<string, unknown>).question;
-      const a = (f as Record<string, unknown>).answer;
+      // the catalogue stores { q, a }; older rows used { question, answer }
+      const r = f as Record<string, unknown>;
+      const q = r.q ?? r.question;
+      const a = r.a ?? r.answer;
       if (typeof q === 'string' && typeof a === 'string')
         add(`faq-${idx}`, `${p.name} FAQ: ${q}`, [`Q: ${q}`, `A: ${a}`]);
     });

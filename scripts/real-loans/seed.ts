@@ -364,7 +364,7 @@ function disclaimers(d: RealLoanJson): string[] {
   ];
 }
 
-function feeRows(d: RealLoanJson): Prisma.LoanProductFeeCreateWithoutProductInput[] {
+export function feeRows(d: RealLoanJson): Prisma.LoanProductFeeCreateWithoutProductInput[] {
   const rows: Prisma.LoanProductFeeCreateWithoutProductInput[] = [];
   const explicit = (d.fees ?? []).filter((f) => FEE_KINDS.has(f.kind) && f.label);
   const hasProcessing = explicit.some((f) => f.kind === 'PROCESSING');
@@ -451,7 +451,7 @@ function ruleFor(d: RealLoanJson): Record<string, unknown> | null {
   return rule;
 }
 
-function loanColumns(d: RealLoanJson) {
+export function loanColumns(d: RealLoanJson) {
   return {
     loanType: d.loanType,
     minAmountMinor: paise(d.amountMin),
