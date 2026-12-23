@@ -1,0 +1,224 @@
+{
+  "slug": "bajaj-general-my-home-insurance",
+  "name": "My Home Insurance All Risk Policy",
+  "category": "home_insurance",
+  "policyType": "HOME",
+  "officialUrl": "https://www.bajajgeneralinsurance.com/home-insurance/my-home-insurance.html",
+  "insurer": {
+    "key": "bajaj-general",
+    "displayName": "Bajaj General",
+    "legalName": "Bajaj General Insurance Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.bajajgeneralinsurance.com",
+    "customerCarePhone": "1800 209 5858",
+    "customerCareEmail": "careforyou@bajajgeneral.com",
+    "customerCareUrl": "https://www.bajajgeneralinsurance.com/about-us/customer-service.html",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "ggro@bajajgeneral.com",
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "113",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": null,
+    "sources": [
+      "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "https://www.bajajgeneralinsurance.com/motor-insurance/car-insurance-online.html"
+    ]
+  },
+  "summary": "Bajaj General all-risk home policy for building, contents, jewellery and valuables, for owners and tenants, with terms from 1 day to 5 years.",
+  "description": "My Home Insurance All Risk Policy from Bajaj General Insurance (formerly Bajaj Allianz) covers a home's building, contents, jewellery and valuables, and works of art, curios and paintings under one policy. Cover is on an all-risk basis: loss or damage from any accidental cause is covered unless it is specifically excluded, including fire, lightning, flood, storm, earthquake, theft and burglary.\n\nOwners of a flat, apartment or independent building (not of kutcha construction) can cover the building and contents; tenants can cover contents and valuables. Portable equipment and jewellery are covered anywhere in India, with an optional worldwide extension. You do not need to list contents if their sum insured is above Rs 5 lakh, and the contents sum insured is automatically reinstated after a claim.\n\nThe policy can be issued for any period from 1 day to 5 years. Optional covers include loss of rent, temporary resettlement, key and lock replacement, lost wallet, ATM robbery, public liability, employee compensation and dog insurance.",
+  "benefits": [
+    "All-risk cover for building, contents, jewellery and valuables, and works of art",
+    "Covers fire, lightning, flood, storm, earthquake, accidental damage, theft and burglary unless excluded",
+    "Portable equipment and jewellery covered anywhere in India, with optional worldwide extension",
+    "No contents list needed if contents sum insured exceeds Rs 5 lakh",
+    "Automatic reinstatement of contents sum insured after a claim",
+    "Emergency purchases up to Rs 20,000 after an admissible building claim, plus alternate accommodation rent",
+    "Waiver of condition of average when insured on agreed value basis",
+    "Policy term from 1 day to 5 years"
+  ],
+  "documentsRequired": [],
+  "faqs": [
+    {
+      "q": "Can tenants buy this policy?",
+      "a": "Yes. Tenants and other non-owners with an insurable interest can insure contents, jewellery and valuables, and works of art in the home they occupy."
+    },
+    {
+      "q": "What is the deductible?",
+      "a": "For annual policies, 5% of each portable equipment claim with a minimum of Rs 2,500. For short-term policies, 5% of each contents claim with a minimum of Rs 5,000."
+    },
+    {
+      "q": "Do I need to list all my household items?",
+      "a": "No list is required if the sum insured for contents is above Rs 5 lakh."
+    },
+    {
+      "q": "How long can the policy run?",
+      "a": "From a single day up to 5 years."
+    },
+    {
+      "q": "Is my jewellery covered outside the house?",
+      "a": "Declared jewellery and valuables are covered anywhere in India, and worldwide cover is available for an extra premium."
+    },
+    {
+      "q": "What is the starting premium?",
+      "a": "Bajaj General shows plans starting from Rs 45, described as an indicative annual premium for Rs 1 lakh sum insured."
+    }
+  ],
+  "uin": "IRDAN113RP0002V03201415",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": null,
+  "maxTermYears": 5,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": null,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": 2500,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": true,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Bajaj General shows \"Plans start from Rs 45\" as an indicative annual premium for Rs 1 lakh sum insured. Your premium depends on the plan, sums insured and property; get a quote on the insurer's website.",
+  "exclusions": [
+    "Deductible of 5% per portable equipment claim (minimum Rs 2,500) on annual policies",
+    "Misrepresentation or non-disclosure, and pre-existing damage",
+    "Structural or latent defects, poor maintenance or workmanship",
+    "Wear and tear, depreciation, insects, mildew and gradual deterioration",
+    "Mechanical or electrical breakdown and manufacturing defects",
+    "Breakage of fragile items unless caused by fire or accidental external means",
+    "Money, securities, documents and cards; loss from a safe opened with its own key",
+    "Seepage, pollution or contamination; mysterious disappearance",
+    "War and nuclear perils",
+    "Commercial or profit-making use of the insured property"
+  ],
+  "addOns": [
+    {
+      "label": "Loss of Rent",
+      "description": "Pays lost rental income if your rented-out property becomes uninhabitable after a covered loss."
+    },
+    {
+      "label": "Temporary Resettlement",
+      "description": "Covers transport and packing costs to move into temporary accommodation."
+    },
+    {
+      "label": "Key and Lock Replacement",
+      "description": "Covers replacing locks and keys of your home and vehicles if lost or stolen."
+    },
+    {
+      "label": "ATM Withdrawal Robbery",
+      "description": "Covers cash robbed after an ATM withdrawal."
+    },
+    {
+      "label": "Lost Wallet",
+      "description": "Covers replacing a lost or stolen wallet and the cards and papers in it."
+    },
+    {
+      "label": "Public Liability",
+      "description": "Covers legal liability for third-party injury or property damage at your residence."
+    },
+    {
+      "label": "Employee's Compensation",
+      "description": "Covers liability towards domestic employees for work injuries."
+    },
+    {
+      "label": "Dog Insurance",
+      "description": "Covers death of your pet dog from accident or disease."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Call Bajaj General's toll-free number to report the loss, then submit the completed claim form at the nearest Bajaj General office (per the brochure). The policy wording lists the documents required for each type of loss.",
+  "renewalTerms": "Renewal will normally not be refused except on grounds of moral hazard, misrepresentation or fraud.",
+  "brochureUrl": "https://www.bajajgeneralinsurance.com/download-documents/home-insurance/my-home-insurance-policy/My-Home-Brochure.pdf",
+  "policyWordingUrl": "https://www.bajajgeneralinsurance.com/download-documents/home-insurance/my-home-insurance-policy/My-Home-Insurance-All-Risk-Policy-Policy-Wordings.pdf",
+  "categoryDetails": {
+    "structureCover": true,
+    "contentsCover": true,
+    "naturalCalamityCovered": true,
+    "theftCovered": true,
+    "tenantPlan": true,
+    "locationsNote": "Building and contents at the insured premises; portable equipment and jewellery anywhere in India, with optional worldwide extension. Only pucca construction (not kutcha) is eligible."
+  },
+  "sources": [
+    {
+      "field": "insurer.legalName",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.), IRDAI Reg No. 113, CIN U66010PN2000PLC015329"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Sales 1800 209 0144 / Service 1800 209 5858 (toll free); email careforyou@bajajgeneral.com"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Level 2: write to our Grievance Redressal Officer at ggro@bajajgeneral.com; complaints can be registered at /about-us/customer-service.html"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/home-insurance/my-home-insurance-policy/My-Home-Brochure.pdf",
+      "fact": "Brochure: My Home Insurance All Risk Policy, UIN IRDAN113RP0002V03201415 (same UIN on policy wording)"
+    },
+    {
+      "field": "maxTermYears",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/home-insurance/my-home-insurance-policy/My-Home-Brochure.pdf",
+      "fact": "Policy can be issued for a period starting from 1 day to 5 years"
+    },
+    {
+      "field": "deductibleRs",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/home-insurance/my-home-insurance-policy/My-Home-Brochure.pdf",
+      "fact": "Deductible: first 5% of each portable equipment claim, minimum Rs 2,500, for annual policies"
+    },
+    {
+      "field": "restorationBenefit",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/home-insurance/my-home-insurance-policy/My-Home-Brochure.pdf",
+      "fact": "Automatic reinstatement of sum insured for Contents"
+    },
+    {
+      "field": "categoryDetails.naturalCalamityCovered",
+      "url": "https://www.bajajgeneralinsurance.com/home-insurance/my-home-insurance.html",
+      "fact": "All risk coverage against accidental fire, lightning, flood, storm, earthquake, accidental damage, theft, burglary and more, except named exclusions"
+    },
+    {
+      "field": "categoryDetails.tenantPlan",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/home-insurance/my-home-insurance-policy/My-Home-Brochure.pdf",
+      "fact": "Any tenant and other non-owners can insure contents, jewellery & valuables, works of art"
+    },
+    {
+      "field": "categoryDetails.structureCover",
+      "url": "https://www.bajajgeneralinsurance.com/home-insurance/my-home-insurance.html",
+      "fact": "Home Building Cover indemnifies losses to the building structure"
+    },
+    {
+      "field": "benefits",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/home-insurance/my-home-insurance-policy/My-Home-Brochure.pdf",
+      "fact": "Emergency purchases up to Rs 20,000; no contents list above Rs 5 lakh; worldwide extension for jewellery and portable equipment"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Facts from the My Home Insurance All Risk Policy product page, brochure and policy wording (UIN IRDAN113RP0002V03201415). The brochure PDF is very large (about 230 MB). Minimum term is 1 day, which cannot be expressed in whole years, so minTermYears is null. deductibleRs records the Rs 2,500 minimum portable-equipment deductible for annual policies. Sum insured ranges depend on the property value and the plan, and no range is published. The claim settlement timeline and the full claim document list were not verified."
+}

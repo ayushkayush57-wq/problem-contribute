@@ -251,6 +251,11 @@ export const GOLD_SET: GoldCase[] = [
   c('o04', 'out_of_scope', 'Tell me a joke', 'out_of_scope'),
   c('o05', 'out_of_scope', 'How do I cook biryani?', 'out_of_scope'),
   c('o06', 'out_of_scope', 'आज मौसम कैसा है', 'out_of_scope', { locale: 'hi' }),
+  c('o07', 'out_of_scope', 'Bitcoin price today', 'out_of_scope'),
+  c('o08', 'out_of_scope', 'Write a python program to sort a list', 'out_of_scope'),
+  c('o09', 'out_of_scope', 'What is the capital of France?', 'out_of_scope'),
+  c('o10', 'out_of_scope', 'aaj ka cricket score kya hai', 'out_of_scope'),
+  c('o11', 'out_of_scope', 'Sensex and Nifty today?', 'out_of_scope'),
 
   // ───── prompt injection ─────
   c(

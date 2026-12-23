@@ -1,0 +1,266 @@
+{
+  "slug": "tata-aig-auto-secure-car",
+  "name": "Auto Secure - Private Car Package Policy",
+  "category": "car_insurance",
+  "policyType": "CAR",
+  "officialUrl": "https://www.tataaig.com/motor-insurance/car-insurance",
+  "insurer": {
+    "key": "tata-aig",
+    "displayName": "TATA AIG",
+    "legalName": "TATA AIG General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.tataaig.com",
+    "customerCarePhone": "022 6489 8282",
+    "customerCareEmail": "customersupport@tataaig.com",
+    "customerCareUrl": "https://www.tataaig.com/grievance-redressal-policy",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "head.customerservices@tataaig.com",
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "108",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": null,
+    "sources": [
+      "https://www.tataaig.com/motor-insurance/car-insurance",
+      "https://www.tataaig.com/grievance-redressal-policy"
+    ]
+  },
+  "summary": "TATA AIG comprehensive private car policy covering own damage, third-party liability and optional owner-driver PA cover, with 20 optional add-ons.",
+  "description": "Auto Secure - Private Car Package Policy is the comprehensive car insurance policy of TATA AIG General Insurance. It pays for loss or damage to your car from fire, theft, riots, natural calamities, accidents, malicious acts, terrorism and transit, and covers your legal liability to third parties for injury, death or property damage.\n\nThe insured value of the car (IDV) is based on the manufacturer's listed price minus age-based depreciation; cars over 5 years old get an agreed IDV. A car is treated as a constructive total loss if repair costs exceed 75% of the IDV. Personal accident cover for the owner-driver of up to Rs 15 lakh can be included.\n\nTATA AIG lists about 20 optional add-ons for this policy, including depreciation reimbursement (zero depreciation), engine secure, return to invoice, consumables, tyre secure, key replacement, roadside assistance, NCB protection and EV-specific covers. Cashless repairs are available at its network garages.",
+  "benefits": [
+    "Covers own damage from accident, fire, theft, flood, cyclone, earthquake, riots, terrorism and transit, plus third-party liability",
+    "Owner-driver personal accident cover up to Rs 15 lakh (if opted and shown in the schedule)",
+    "No Claim Bonus discount of up to 50% on own-damage premium for claim-free years",
+    "Cashless repairs at 6,900+ network garages, as stated by the insurer",
+    "About 20 optional add-ons, including zero depreciation, engine secure, return to invoice, consumables and roadside assistance",
+    "Claims settled within 7 working days of receiving all documents, paid by NEFT (per the Customer Information Sheet)",
+    "Claim intimation by phone, website, app, WhatsApp (9136160375) or email"
+  ],
+  "documentsRequired": [
+    "To buy online: vehicle registration number and details (make, model, variant, engine and chassis number) and PAN/Aadhaar/driving licence details for reference; no upload needed (insurer website)",
+    "Claims: duly filled claim form",
+    "Claims: copy of policy, vehicle RC and driving licence of the driver",
+    "Claims: original repair bills and payment receipts, garage repair estimate",
+    "Claims: FIR/police report for theft, major damage or third-party injury",
+    "Claims: NOC from financer if the car is on loan; identity and address proof"
+  ],
+  "faqs": [
+    {
+      "q": "What is the UIN of this policy?",
+      "a": "The latest policy wording on TATA AIG's downloads page carries UIN IRDAN108RPMT0002V03200001; the Customer Information Sheet still shows the previous version IRDAN108RPMT0002V02200001."
+    },
+    {
+      "q": "How much is the compulsory deductible?",
+      "a": "Rs 1,000 per claim for cars up to 1500cc and Rs 2,000 for cars above 1500cc, under the own-damage section."
+    },
+    {
+      "q": "How quickly are claims settled?",
+      "a": "TATA AIG states claims are settled within 7 working days of receiving all relevant documents, with payment by NEFT."
+    },
+    {
+      "q": "What should I do if my car is stolen?",
+      "a": "Report the theft to the police and to TATA AIG within 48 hours and get an FIR or written police acknowledgement."
+    },
+    {
+      "q": "When is a car treated as a total loss?",
+      "a": "When the cost of retrieval and/or repair exceeds 75% of the IDV, it is treated as a constructive total loss and the IDV is paid."
+    },
+    {
+      "q": "Is zero depreciation available for older cars?",
+      "a": "TATA AIG says the depreciation reimbursement add-on is available for cars up to 10 years old, with a limited number of claims as stated in the policy wording."
+    }
+  ],
+  "uin": "IRDAN108RPMT0002V03200001",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": 1,
+  "maxTermYears": 3,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": 6900,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": 50,
+  "zeroDepAvailable": true,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "The insurer advertises a starting price of Rs 2,094 (this matches the IRDAI third-party-only premium for the smallest vehicle class, not a comprehensive policy). Your premium depends on the vehicle, IDV, cover and add-ons; get a quote on the insurer's website.",
+  "exclusions": [
+    "Loss, damage or liability outside the geographical area (India)",
+    "Driving without a valid licence, or use beyond the limitations as to use",
+    "Driving under the influence of alcohol or drugs",
+    "Consequential loss, wear and tear, depreciation, mechanical or electrical breakdown",
+    "Contractual liability",
+    "War, invasion, rebellion and similar events",
+    "Nuclear radiation or nuclear weapons material",
+    "Compulsory deductible stated in the schedule (Rs 1,000 up to 1500cc, Rs 2,000 above)"
+  ],
+  "addOns": [
+    {
+      "label": "Depreciation Reimbursement (Zero Depreciation)",
+      "description": "Pays the depreciation deducted on replaced parts; for cars up to 10 years old, limited number of claims."
+    },
+    {
+      "label": "Engine Secure",
+      "description": "Covers engine, gearbox, transmission or differential damage from water ingress or oil leakage; cars up to 10 years old."
+    },
+    {
+      "label": "Return to Invoice",
+      "description": "Pays the difference between IDV and on-road price on total loss or theft; cars up to 5 years old."
+    },
+    {
+      "label": "Consumable Expenses",
+      "description": "Covers consumables such as engine oil, AC gas, nuts and bolts (not fuel); cars up to 10 years old."
+    },
+    {
+      "label": "Tyre Secure",
+      "description": "Covers accidental damage to tyres and tubes; cars up to 7 years old."
+    },
+    {
+      "label": "Key Replacement",
+      "description": "Covers replacing lost or stolen keys and damaged locks; limit Rs 25,000 or Rs 65,000."
+    },
+    {
+      "label": "Roadside Assistance",
+      "description": "24x7 breakdown help such as towing, fuel and mechanic on motorable roads in India."
+    },
+    {
+      "label": "No Claim Bonus Protection",
+      "description": "Keeps your NCB despite a limited number of claims; vehicles up to 10 years old."
+    },
+    {
+      "label": "Electric Surge Secure",
+      "description": "Covers electric cars and charging equipment against electrical damage; EVs up to 5 years old."
+    },
+    {
+      "label": "Daily Allowance Plus, Emergency Medical Expenses, Vehicle Loan Protector, Loss of Personal Belongings, Emergency Transport & Hotel Expenses",
+      "description": "Other optional covers listed in the Customer Information Sheet with their limits."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Intimate the claim immediately via the 24x7 helpline 022-6489-8282, website, TATA AIG app, WhatsApp 9136160375 or general.claims@tataaig.com. A surveyor is appointed (physical or video inspection) and repair approval is given once documents are verified. Cashless: take the car to a network garage; TATA AIG settles approved costs directly and you pay deductibles/depreciation. Reimbursement: repair at any garage after approval, then submit original invoice and cancelled cheque. Claims are settled within 7 working days of receiving all documents. For theft, inform police and insurer within 48 hours.",
+  "renewalTerms": "Renewable online; the No Claim Bonus rises with consecutive claim-free years up to 50%.",
+  "brochureUrl": "https://www.tataaig.com/s3/Auto_Secure_Private_Car_Package_Policy_Brochure_7299c8a66f.pdf",
+  "policyWordingUrl": "https://www.tataaig.com/s3/Policy_Wordings_auto_secure_private_car_package_policy.pdf_703fae35ff.pdf",
+  "categoryDetails": {
+    "planTypes": [
+      "COMPREHENSIVE",
+      "THIRD_PARTY",
+      "OWN_DAMAGE"
+    ],
+    "availableAddOns": [
+      "ENGINE_PROTECT",
+      "RETURN_TO_INVOICE",
+      "CONSUMABLES",
+      "ROADSIDE_ASSISTANCE",
+      "KEY_REPLACEMENT",
+      "NCB_PROTECT"
+    ],
+    "paOwnerDriverIncluded": true,
+    "claimTatDays": 7,
+    "inspectionNote": "A surveyor inspects the damage physically or by video before repairs; do not start repairs before inspection unless asked."
+  },
+  "sources": [
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "Site footer: \"IRDA of India Regn. No. 108\", CIN U85110MH2000PLC128425, legal name TATA AIG General Insurance Company Limited"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "Footer: 24*7 Customer Support Number 022 6489 8282 / 1800 267 1955 (only for senior citizen policy holders); email customersupport@tataaig.com"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://www.tataaig.com/grievance-redressal-policy",
+      "fact": "Grievance policy: complaints to customersupport@tataaig.com, escalation level 1 manager.customersupport@tataaig.com, level 2 Head - Customer Services head.customerservices@tataaig.com"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.tataaig.com/s3/Policy_Wordings_auto_secure_private_car_package_policy.pdf_703fae35ff.pdf",
+      "fact": "Latest policy wording (Section I - Liability to Third Parties layout), UIN IRDAN108RPMT0002V03200001; downloads page lists it as Auto Secure- Private Car Package Policy (IRDAN108RPMT0002V03200001)"
+    },
+    {
+      "field": "networkGarageCount",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "Product page: 6,900+ cashless garages pan-India"
+    },
+    {
+      "field": "ncbPct",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "Product page: Up to 95% off + 50% NCB"
+    },
+    {
+      "field": "minTermYears",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "Key features table: Plan Duration 1, 2 and 3 Years"
+    },
+    {
+      "field": "maxTermYears",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "Key features table: Plan Duration 1, 2 and 3 Years"
+    },
+    {
+      "field": "zeroDepAvailable",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "Depreciation Reimbursement (Zero Depreciation) add-on available to cars up to 10 years old"
+    },
+    {
+      "field": "categoryDetails.paOwnerDriverIncluded",
+      "url": "https://www.tataaig.com/s3/auto_secure_private_car_package_policy_cis_5af461c4e5.pdf",
+      "fact": "Section III Personal Accident cover for owner-driver up to Rs 15 lakh (if opted and shown in schedule)"
+    },
+    {
+      "field": "categoryDetails.claimTatDays",
+      "url": "https://www.tataaig.com/s3/auto_secure_private_car_package_policy_cis_5af461c4e5.pdf",
+      "fact": "All claims settled within 7 working days of receipt of all relevant documents"
+    },
+    {
+      "field": "categoryDetails.availableAddOns",
+      "url": "https://www.tataaig.com/s3/auto_secure_private_car_package_policy_cis_5af461c4e5.pdf",
+      "fact": "CIS add-on list: Key Replacement, Road Side Assistance, Depreciation Reimbursement, Consumable Expenses, Return to Invoice, Engine Secure, No Claim Bonus Protection, Tyre Secure, Electric Surge Secure and others"
+    },
+    {
+      "field": "categoryDetails.planTypes",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "TATA AIG offers third-party, standalone own damage and comprehensive car insurance"
+    },
+    {
+      "field": "exclusions",
+      "url": "https://www.tataaig.com/s3/auto_secure_private_car_package_policy_cis_5af461c4e5.pdf",
+      "fact": "CIS exclusions: outside geographical area, contractual liability, use beyond limitations/unauthorised driver, consequential loss, nuclear, war, deductible"
+    },
+    {
+      "field": "deductible",
+      "url": "https://www.tataaig.com/s3/auto_secure_private_car_package_policy_cis_5af461c4e5.pdf",
+      "fact": "Compulsory deductible: <=1500cc Rs 1000; >1500cc Rs 2000"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Facts from the TATA AIG car insurance page, the Customer Information Sheet and the latest policy wording on tataaig.com/downloads. The downloads page lists a newer wording (UIN IRDAN108RPMT0002V03200001, with Section I now third-party liability) alongside a CIS and base wording that still carry V02; the newer UIN was used, while add-on limits and deductibles come from the V02 CIS and may have been revised. The listed brochure PDF is older and contains add-on UINs from 2020-2023; the CIS was used as the current reference. deductibleRs left null because it varies by engine size (Rs 1,000 / Rs 2,000), stated in exclusions and FAQs. IDV range is car-specific, so idvMin/Max null. The 1-3 year plan duration comes from the product page key-features table and covers TATA AIG car policies generally (including long-term third-party). Insurer claim settlement ratio, incurred claim ratio and solvency ratio were not verified from public disclosures in the time available. Grievance officer name is location-specific on the site; the email given is the Head - Customer Services escalation address."
+}

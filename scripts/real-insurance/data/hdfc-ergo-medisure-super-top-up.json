@@ -1,0 +1,260 @@
+{
+  "slug": "hdfc-ergo-medisure-super-top-up",
+  "name": "HDFC ERGO my:health Medisure Super Top Up Insurance",
+  "category": "health_insurance",
+  "policyType": "HEALTH",
+  "officialUrl": "https://www.hdfcergo.com/health-insurance/my-health-medisure-super-top-up-insurance",
+  "insurer": {
+    "key": "hdfc-ergo",
+    "displayName": "HDFC ERGO",
+    "legalName": "HDFC ERGO General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.hdfcergo.com",
+    "customerCarePhone": "022 6158 2020 / 022 6234 6234",
+    "customerCareEmail": "care@hdfcergo.com",
+    "customerCareUrl": "https://www.hdfcergo.com/contact-us",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "cgo@hdfcergo.com",
+    "grievanceOfficerPhone": "1800 2677 444",
+    "irdaiRegNo": "146",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": 89.47,
+    "solvencyRatio": 2.07,
+    "sources": [
+      "https://www.hdfcergo.com/contact-us",
+      "https://www.hdfcergo.com/customer-voice/grievances",
+      "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf"
+    ]
+  },
+  "summary": "Super top-up health cover of Rs 3 lakh to Rs 20 lakh that pays hospital bills once your yearly aggregate deductible of Rs 2-5 lakh is used up; no sub-limits.",
+  "description": "my:health Medisure Super Top Up adds a higher layer of health cover on top of an existing health policy (your own or an employer's), or works on its own if you pay the deductible yourself. It uses an aggregate deductible: the deductible is counted across all claims in a policy year, and once it has been crossed the policy pays the remaining eligible expenses up to its sum insured.\n\nDeductible options are Rs 2, 3, 4 and 5 lakh and sum insured options range from Rs 3 lakh to Rs 20 lakh. Covered expenses include in-patient hospitalisation without sub-limits on room, ICU and doctor fees, 30 days pre- and 60 days post-hospitalisation, day care procedures and in-patient AYUSH treatment.\n\nAdults can enter from 18 to 65 years and children from 91 days to 23 years, on an individual or floater basis. No medical tests are needed up to age 55 unless a medical history is declared. Insured persons above 80 years bear a 10% co-payment on each claim.",
+  "benefits": [
+    "Aggregate deductible counted across all claims in a policy year, not per claim",
+    "Sum insured from Rs 3 lakh to Rs 20 lakh with deductible options of Rs 2, 3, 4 or 5 lakh",
+    "In-patient hospitalisation with no sub-limits on room rent, ICU or doctor fees",
+    "Pre-hospitalisation 30 days and post-hospitalisation 60 days",
+    "Day care procedures and in-patient AYUSH treatment covered",
+    "No medical tests up to age 55 unless medical history is declared",
+    "5% / 10% discount for 2 / 3 year single-premium policies"
+  ],
+  "documentsRequired": [],
+  "faqs": [
+    {
+      "q": "How does the aggregate deductible work?",
+      "a": "All eligible claims in a policy year are added up. Until their total crosses the chosen deductible (Rs 2-5 lakh), you or your base policy pay. After that, Medisure pays the balance up to its sum insured."
+    },
+    {
+      "q": "Do I need another health policy to buy it?",
+      "a": "No. It can sit on top of an employer or individual health policy, but you can also buy it alone and pay the deductible amount yourself."
+    },
+    {
+      "q": "What are the entry ages?",
+      "a": "Adults 18 to 65 years and children 91 days to 23 years (age last birthday)."
+    },
+    {
+      "q": "Is there a co-payment?",
+      "a": "Only for insured persons above 80 years, who bear 10% of every claim."
+    },
+    {
+      "q": "What are the waiting periods?",
+      "a": "30 days for illnesses (not accidents), 24 months for listed illnesses and procedures, and 36 months for pre-existing diseases."
+    }
+  ],
+  "uin": "HDFHLIP22021V042122",
+  "coverMinRs": 300000,
+  "coverMaxRs": 2000000,
+  "minEntryAge": 0,
+  "maxEntryAge": 65,
+  "minTermYears": 1,
+  "maxTermYears": 3,
+  "premiumFrequencies": [
+    "QUARTERLY",
+    "HALF_YEARLY",
+    "YEARLY"
+  ],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": true,
+  "freeLookDays": 30,
+  "networkHospitalCount": 15000,
+  "networkGarageCount": null,
+  "roomRentLimit": "No limit",
+  "roomRentLimitText": "In-patient room rent / ICU, doctor and nursing fees are covered without sub-limits, beyond the aggregate deductible.",
+  "copayPercent": 0,
+  "deductibleRs": 200000,
+  "waitingPeriodDays": 30,
+  "preHospDays": 30,
+  "postHospDays": 60,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": true,
+  "opdCovered": false,
+  "maternityCovered": false,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on age, deductible, sum insured and family size. Get a quote from HDFC ERGO.",
+  "exclusions": [
+    "Pre-existing diseases until 36 months of continuous cover (Excl01)",
+    "Any illness in the first 30 days except accidents (Excl03)",
+    "Listed illnesses and procedures (e.g. cataract, hernia, joint replacement) until 24 months (Excl02)",
+    "Expenses within the aggregate deductible",
+    "Admission for investigation and evaluation only (Excl04)",
+    "Rest cure, rehabilitation and respite care (Excl05)",
+    "Obesity / weight control surgery not meeting the policy conditions (Excl06)",
+    "Maternity expenses (Excl18)",
+    "Out-patient treatment"
+  ],
+  "addOns": [
+    {
+      "label": "my:health Critical Illness",
+      "description": "Lump sum on diagnosis of any of 51 listed critical illnesses; sum insured Rs 1 lakh to Rs 5 crore."
+    },
+    {
+      "label": "my:health Hospital Cash Benefit",
+      "description": "Daily cash of Rs 500 to Rs 10,000 per day of hospitalisation."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Cashless: contact HDFC ERGO and submit the cashless request form with documents; the brochure states cashless decisions within 6 hours. Reimbursement: submit original bills and documents to HDFC ERGO; the policy wording commits to settling or rejecting within 15 days of intimation with penal interest at 2% above bank rate for delays. Claims are processed by the in-house claims team. Helpline +91 22 6234 6234 / +91 120 6234 6234.",
+  "renewalTerms": "Renewable lifelong except for established fraud or non-disclosure; no loading for individual claims experience; 30-day grace period. Fresh underwriting only if sum insured is increased.",
+  "brochureUrl": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/myhealth_medisure_super_top_up_insurance_brochure-202413178658.pdf",
+  "policyWordingUrl": "https://customer-portal-assets.hdfcergo.com/documents/myhealth-medisure-super-top-up-insurance-569138917326.pdf",
+  "categoryDetails": {
+    "planVariant": "SUPER_TOP_UP",
+    "initialWaitingDays": 30,
+    "pedWaitingMonths": 36,
+    "specificDiseaseWaitingMonths": 24,
+    "subLimits": "No sub-limits on in-patient hospitalisation; 10% co-payment for insured persons above 80 years.",
+    "claimsTatHours": 6
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/myhealth-medisure-super-top-up-insurance-569138917326.pdf",
+      "fact": "Policy wording and sales literature: my:health Medisure Super Top Up Insurance UIN HDFHLIP22021V042122"
+    },
+    {
+      "field": "coverMinRs",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/myhealthMedisureSuperTopUp-263217038830.pdf",
+      "fact": "Sum insured and aggregate deductible options table: deductibles 2/3/4/5 lakh, sum insured from 3 lakh up to 20 lakh"
+    },
+    {
+      "field": "coverMaxRs",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/myhealthMedisureSuperTopUp-263217038830.pdf",
+      "fact": "Highest sum insured in the options table is 20 lakh"
+    },
+    {
+      "field": "deductibleRs",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/myhealthMedisureSuperTopUp-263217038830.pdf",
+      "fact": "Lowest aggregate deductible option is Rs 2 lakh (options 2, 3, 4, 5 lakh)"
+    },
+    {
+      "field": "minEntryAge",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/myhealth_medisure_super_top_up_insurance_brochure-202413178658.pdf",
+      "fact": "Insured from 18 to 65 years; children from 91 days to 23 years"
+    },
+    {
+      "field": "maxEntryAge",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/myhealth_medisure_super_top_up_insurance_brochure-202413178658.pdf",
+      "fact": "Entry age till 65 years"
+    },
+    {
+      "field": "maxTermYears",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/myhealth_medisure_super_top_up_insurance_brochure-202413178658.pdf",
+      "fact": "5% and 10% discount for 2 and 3 year policy tenure with single premium"
+    },
+    {
+      "field": "premiumFrequencies",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/myhealth-medisure-super-top-up-insurance-569138917326.pdf",
+      "fact": "Premium payment in instalments: yearly, half yearly, quarterly options listed with grace periods"
+    },
+    {
+      "field": "lifelongRenewal",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/myhealthMedisureSuperTopUp-263217038830.pdf",
+      "fact": "Renewal clause: policy renewable except on grounds of established fraud or non-disclosure"
+    },
+    {
+      "field": "freeLookDays",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/myhealth_medisure_super_top_up_insurance_brochure-202413178658.pdf",
+      "fact": "Free look period of thirty days from date of receipt of the policy document"
+    },
+    {
+      "field": "networkHospitalCount",
+      "url": "https://www.hdfcergo.com/health-insurance/my-health-medisure-super-top-up-insurance",
+      "fact": "Our Cashless Hospital Network 15000+"
+    },
+    {
+      "field": "copayPercent",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/myhealth-medisure-super-top-up-insurance-569138917326.pdf",
+      "fact": "Co-payment of 10% applies only to insured persons above 80 years (age last birthday)"
+    },
+    {
+      "field": "waitingPeriodDays",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/myhealth_medisure_super_top_up_insurance_brochure-202413178658.pdf",
+      "fact": "30-day waiting period (Excl03) except accidents; 24 months specified diseases; 36 months PED"
+    },
+    {
+      "field": "preHospDays",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/myhealth-medisure-super-top-up-insurance-569138917326.pdf",
+      "fact": "Pre-hospitalisation 30 days; post-hospitalisation 60 days"
+    },
+    {
+      "field": "ayushCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/myhealth_medisure_super_top_up_insurance_brochure-202413178658.pdf",
+      "fact": "In-patient AYUSH treatment covered if undertaken in an AYUSH hospital"
+    },
+    {
+      "field": "roomRentLimit",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/myhealth_medisure_super_top_up_insurance_brochure-202413178658.pdf",
+      "fact": "In-patient hospitalisation: room rent/ICU, practitioner, nurse fees covered with no sub-limits"
+    },
+    {
+      "field": "categoryDetails.claimsTatHours",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/myhealth_medisure_super_top_up_insurance_brochure-202413178658.pdf",
+      "fact": "Cashless decision made within 6 hours"
+    },
+    {
+      "field": "maternityCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/myhealth-medisure-super-top-up-insurance-569138917326.pdf",
+      "fact": "Maternity listed under exclusions (Excl18)"
+    },
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "Form NL-20: Name of the Insurer HDFC ERGO General Insurance Company Limited, Registration No. 146 (also printed on all product PDFs)"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.hdfcergo.com/contact-us",
+      "fact": "Contact page lists 022 6158 2020 and care@hdfcergo.com; policy wordings list 022 6234 6234"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "fact": "Level 2: write to the Chief Grievance Officer, cgo@hdfcergo.com; Level 1 C&G cell grievance@hdfcergo.com, 18002677444 (Mon-Sat 9 AM-6 PM)"
+    },
+    {
+      "field": "insurer.incurredClaimRatioPct",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20 analytical ratios, up to quarter ended March 31, 2026 (FY 2025-26), total: Net Incurred Claims to Net Earned Premium 89.47%"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20: Available Solvency Margin Ratio to Required Solvency Margin 2.07 as at March 31, 2026 (2.00 at March 31, 2025)"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Sum insured/deductible grid taken from the official sales literature (same UIN); combinations are restricted by the grid (e.g. Rs 2 lakh deductible pairs with lower sum insured), so check the quote. deductibleRs shows the lowest deductible option. Product page shows 15000+ network hospitals while the Optima Secure brochure (Mar 2026) says ~16,000 healthcare providers; the product-page figure is used. minEntryAge 0 = children from 91 days. Policy wording instalment table lists yearly, half-yearly and quarterly options only. The brochure PDF appears older than the sales literature but carries the same UIN."
+}

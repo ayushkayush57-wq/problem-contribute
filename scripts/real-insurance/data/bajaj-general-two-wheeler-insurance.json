@@ -1,0 +1,212 @@
+{
+  "slug": "bajaj-general-two-wheeler-insurance",
+  "name": "Two Wheeler Package Policy",
+  "category": "two_wheeler_insurance",
+  "policyType": "TWO_WHEELER",
+  "officialUrl": "https://www.bajajgeneralinsurance.com/motor-insurance/two-wheeler-insurance-online.html",
+  "insurer": {
+    "key": "bajaj-general",
+    "displayName": "Bajaj General",
+    "legalName": "Bajaj General Insurance Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.bajajgeneralinsurance.com",
+    "customerCarePhone": "1800 209 5858",
+    "customerCareEmail": "careforyou@bajajgeneral.com",
+    "customerCareUrl": "https://www.bajajgeneralinsurance.com/about-us/customer-service.html",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "ggro@bajajgeneral.com",
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "113",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": null,
+    "sources": [
+      "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "https://www.bajajgeneralinsurance.com/motor-insurance/car-insurance-online.html"
+    ]
+  },
+  "summary": "Bajaj General comprehensive bike policy covering own damage, theft and third-party liability, with owner-driver PA up to Rs 15 lakh and optional add-ons.",
+  "description": "The Two Wheeler Package Policy from Bajaj General Insurance (formerly Bajaj Allianz) covers your bike or scooter against accidental damage, theft, fire, natural calamities and man-made events, together with legal liability for injury or property damage to third parties. From 15 December 2026 it follows the new 4-layer policy wording.\n\nPersonal accident cover for the owner-driver of up to Rs 15 lakh is available, and the No Claim Bonus on own-damage premium grows from 20% to 50% over five claim-free years. The insurer says cashless repairs are available at 10,000+ garages and claims can be filed through its app.\n\nOptional add-ons include Depreciation Shield (zero depreciation), Engine Protector, Consumable Expenses, 24x7 Spot Assistance, Keys & Locks Replacement, Tyre and Rim Safeguard, EV/hybrid system protection and Accident Shield.",
+  "benefits": [
+    "Covers own damage from accident, fire, theft, flood, riots and terrorism, plus third-party liability",
+    "Owner-driver personal accident cover up to Rs 15 lakh",
+    "No Claim Bonus slabs: 20%, 25%, 35%, 45% and 50% for 1-5 claim-free years",
+    "10,000+ cashless network garages, as stated by the insurer",
+    "Add-ons such as Depreciation Shield, Engine Protector, Consumables and 24x7 Spot Assistance",
+    "Claim registration via toll-free number, website or app"
+  ],
+  "documentsRequired": [
+    "Claims: claim form, policy copy and original repair bills",
+    "Claims: ID proof such as Aadhaar and driving licence",
+    "Claims: registration certificate of the bike",
+    "Claims: address proof; previous policy number for NCB when buying"
+  ],
+  "faqs": [
+    {
+      "q": "What is the UIN of this policy?",
+      "a": "The Two Wheeler Package Policy wording effective 15 December 2026 carries UIN IRDAN113RP0026V02200102."
+    },
+    {
+      "q": "How much NCB can I earn?",
+      "a": "20% after one claim-free year, then 25%, 35%, 45% and 50% after five claim-free years."
+    },
+    {
+      "q": "Is personal accident cover included?",
+      "a": "Owner-driver PA cover of up to Rs 15 lakh for accidental death or disability is offered with the policy."
+    },
+    {
+      "q": "Should I repair my bike before the survey?",
+      "a": "No. Bajaj General advises not to start repairs before the surveyor inspects the bike, as this can lead to claim rejection."
+    },
+    {
+      "q": "How long does settlement take?",
+      "a": "The policy wording says the company will offer settlement or reject the claim within 30 days of the last necessary document."
+    }
+  ],
+  "uin": "IRDAN113RP0026V02200102",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": null,
+  "maxTermYears": null,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": 10000,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": 50,
+  "zeroDepAvailable": true,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "The insurer advertises a starting price of Rs 538 (this matches the IRDAI third-party-only premium for the smallest vehicle class, not a comprehensive policy). Your premium depends on the vehicle, IDV, cover and add-ons; get a quote on the insurer's website.",
+  "exclusions": [
+    "Loss or damage outside the geographical area",
+    "Riding without a valid licence or under the influence of alcohol/drugs",
+    "Contractual liability and consequential loss",
+    "Wear and tear and mechanical/electrical breakdown",
+    "War and nuclear perils",
+    "Deductible stated in the schedule"
+  ],
+  "addOns": [
+    {
+      "label": "Depreciation Shield",
+      "description": "No depreciation deduction on replaced parts."
+    },
+    {
+      "label": "Engine Protector",
+      "description": "Covers damage to internal engine parts from water ingress or oil leakage."
+    },
+    {
+      "label": "Consumable Expenses",
+      "description": "Covers consumables used in repairs."
+    },
+    {
+      "label": "24x7 Spot Assistance",
+      "description": "Roadside help for breakdowns, flat tyres, fuel and towing."
+    },
+    {
+      "label": "Keys & Locks Replacement, Tyre Safeguard, Rim Safeguard",
+      "description": "Covers specific parts and keys."
+    },
+    {
+      "label": "Accident Shield, Accidental Hospitalisation, EMI Protect, Conveyance Benefit, EV/Hybrid System Protection",
+      "description": "Other optional covers listed in the add-on wordings."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Report the accident immediately via the toll-free number 1800-209-5858, website or app. A surveyor inspects the bike and approves the repair estimate. Cashless: repair at a network garage and the insurer pays the garage. Reimbursement: repair at any garage, submit claim form, policy copy and original bills; the approved amount is paid to your bank account. The wording commits to a settlement offer or rejection within 30 days of the last necessary document.",
+  "renewalTerms": "Renew before expiry; NCB can be lost if the bike stays uninsured beyond the grace period, and an expired policy may need inspection.",
+  "brochureUrl": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/two-weheeler-insurance/two-wheelers-packages.pdf",
+  "policyWordingUrl": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/motor-policy-wordings/Two-Wheeler-Package-Policy.pdf",
+  "categoryDetails": {
+    "planTypes": [
+      "COMPREHENSIVE",
+      "THIRD_PARTY",
+      "OWN_DAMAGE"
+    ],
+    "availableAddOns": [
+      "ZERO_DEP",
+      "ROADSIDE_ASSISTANCE",
+      "CONSUMABLES"
+    ],
+    "paOwnerDriverIncluded": true,
+    "claimTatDays": 30
+  },
+  "sources": [
+    {
+      "field": "insurer.legalName",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.), IRDAI Reg No. 113, CIN U66010PN2000PLC015329"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Sales 1800 209 0144 / Service 1800 209 5858 (toll free); email careforyou@bajajgeneral.com"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Level 2: write to our Grievance Redressal Officer at ggro@bajajgeneral.com; complaints can be registered at /about-us/customer-service.html"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/motor-policy-wordings/Two-Wheeler-Package-Policy.pdf",
+      "fact": "Two Wheeler Package Policy wording header: UIN IRDAN113RP0026V02200102 (4-tier wording effective 15 Dec 2026 per documents page)"
+    },
+    {
+      "field": "networkGarageCount",
+      "url": "https://www.bajajgeneralinsurance.com/motor-insurance/two-wheeler-insurance-online.html",
+      "fact": "10,000+ network garages for hassle-free service"
+    },
+    {
+      "field": "ncbPct",
+      "url": "https://www.bajajgeneralinsurance.com/motor-insurance/two-wheeler-insurance-online.html",
+      "fact": "NCB table: 20%, 25%, 35%, 45%, 50% for 1st-5th renewal"
+    },
+    {
+      "field": "zeroDepAvailable",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/motor-policy-wordings/Two-Wheeler-Package-Policy-Add-On-Covers.pdf",
+      "fact": "Add-on list: Depreciation Shield IRDAN113RP0026V02200102/A0003V02202021"
+    },
+    {
+      "field": "categoryDetails.availableAddOns",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/motor-policy-wordings/Two-Wheeler-Package-Policy-Add-On-Covers.pdf",
+      "fact": "Add-ons include 24*7 Spot Assistance, Consumable Expenses, Depreciation Shield, Engine Protector"
+    },
+    {
+      "field": "categoryDetails.paOwnerDriverIncluded",
+      "url": "https://www.bajajgeneralinsurance.com/motor-insurance/two-wheeler-insurance-online.html",
+      "fact": "Financial support up to INR 15 lakh for death or disability due to an accident"
+    },
+    {
+      "field": "categoryDetails.claimTatDays",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/motor-policy-wordings/Two-Wheeler-Package-Policy.pdf",
+      "fact": "Company shall within 30 days offer a settlement of the claim or reject it"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "UIN taken from the new 4-tier Two Wheeler Package Policy wording (effective 15 December 2026) on the motor documents page; the older brochure shows IRDAN113RP0026V01200102. A No Claim Bonus protector and pillion PA add-on were not seen in the add-on list, so they were not included. Policy term options, the compulsory deductible amount and insurer-level CSR/ICR/solvency were not verified."
+}

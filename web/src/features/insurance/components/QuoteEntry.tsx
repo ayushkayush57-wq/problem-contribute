@@ -11,6 +11,7 @@ import {
 import { Container } from '@/features/public/components/ui';
 import { VERTICAL_DEFS } from '../verticals';
 import { VERTICALS, type Vertical } from '../types';
+import { useQuoteAvailability } from '../useQuoteAvailability';
 
 /** Maps a catalogue policy type or category key to the quote journey that can price it, if any. */
 export function quoteVerticalFor(
@@ -37,6 +38,10 @@ const ICONS: Record<Vertical, { icon: LucideIcon; tint: string }> = {
 
 /** Entry strip on the insurance listing: get live premiums instead of browsing static plan cards. */
 export function QuoteEntryStrip() {
+  const avail = useQuoteAvailability();
+  // only journeys an insurer can actually quote; none (insurers listed from published details only) = no strip
+  const shown = VERTICALS.filter((v) => avail.available(v));
+  if (!shown.length) return null;
   return (
     <Container className="pt-6">
       <section
@@ -51,7 +56,7 @@ export function QuoteEntryStrip() {
           "Simulated quote" are development samples, not real prices.
         </p>
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {VERTICALS.map((v) => (
+          {shown.map((v) => (
             <li key={v} className="min-w-0">
               <Link
                 to={`/insurance/quote/${v}`}

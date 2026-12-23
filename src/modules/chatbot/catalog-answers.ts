@@ -952,15 +952,26 @@ function resolve(text: string, snap: CatalogSnapshot, strict: boolean): Resolved
   if (!products.length) {
     const byProv = new Map<string, CatProduct[]>();
     for (const p of snap.products) byProv.set(p.provider, [...(byProv.get(p.provider) ?? []), p]);
-    let best: { name: string; hit: number } | null = null;
+    const found: { name: string; hit: number }[] = [];
     for (const name of byProv.keys()) {
       const d = distinctive(name, PROVIDER_GENERIC).filter((w) => w.length >= 4 && !GENERIC.has(w));
       const hit = d.filter((w) => have.has(w)).length;
       const full = lower.includes(` ${words(name).join(' ')} `);
       if (!full && (hit === 0 || hit / d.length < 0.5)) continue;
-      const score = full ? 99 : hit;
-      if (!best || score > best.hit) best = { name, hit: score };
+      found.push({ name, hit: full ? 99 : hit });
     }
+    // one brand, several companies (HDFC Bank / HDFC ERGO / HDFC Life): the one that offers the asked category or
+    // vertical wins, so "HDFC car insurance" is never answered with the bank's loans
+    const offers = (name: string, f: (p: CatProduct) => boolean) => byProv.get(name)!.some(f);
+    const inCat = category
+      ? found.filter((c) => offers(c.name, (p) => p.category.key === category.key))
+      : [];
+    const inVert = vertical
+      ? found.filter((c) => offers(c.name, (p) => p.category.vertical === vertical))
+      : [];
+    const pool = inCat.length ? inCat : inVert.length ? inVert : found;
+    let best: { name: string; hit: number } | null = null;
+    for (const c of pool) if (!best || c.hit > best.hit) best = c;
     if (best) {
       const list = byProv.get(best.name)!;
       const inCat = category ? list.filter((p) => p.category.key === category.key) : list;
@@ -1082,7 +1093,29 @@ export function catalogAnswer(
     'Fincaploan',
     ...snap.products.flatMap((p) => p.loan?.supportedCities ?? []),
   ].join(' ');
-  if (unknownEntity(text, evidence)) return null;
+  const stranger = unknownEntity(text, evidence);
+  if (stranger) {
+    // "Paytm personal loan rate": say plainly that the provider is not listed, and show what is listed in that category
+    // only when the unknown name is used as a provider ("Paytm personal loan"), not a city or anything else
+    const asProvider = new RegExp(
+      `\\b${stranger.replace(/[^A-Za-z0-9]/g, '.')}(?:'s)?\\s+(?:[a-z-]+\\s+){0,2}(?:loans?|insurance|bank|finance|policy|plans?|cover)\\b`,
+      'i',
+    );
+    const cat = asProvider.test(text) ? detectCategory(text, snap.categories) : null;
+    const scope = cat ? snap.products.filter((p) => p.category.key === cat.key) : [];
+    if (!cat || !scope.length) return null;
+    const at = text.indexOf(stranger);
+    const phrase = (
+      /^[A-Z][\w&-]*(?:\s+[A-Z][\w&-]*){0,5}/.exec(text.slice(at))?.[0] ?? stranger
+    ).trim();
+    const listed = listCategory(scope, cat.name, cat, false);
+    return {
+      ...listed,
+      behaviour: 'answer',
+      intent: 'provider_not_listed',
+      text: `I don't have published details for "${phrase}" on Fincaploan, so I can't give its figures. ${listed.text}`,
+    };
+  }
 
   const superlative = SUPERLATIVE.test(t);
   const compare = COMPARE.test(t);

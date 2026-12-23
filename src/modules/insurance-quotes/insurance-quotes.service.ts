@@ -26,6 +26,7 @@ import {
   deriveBands,
   isQuoteVertical,
   parseQuoteInputs,
+  QUOTE_VERTICALS,
   REG_NO,
   VERTICAL_CATEGORY_KEY,
   VERTICAL_POLICY_TYPES,
@@ -153,6 +154,23 @@ export class InsuranceQuotesService {
       throw new NotFoundException('Insurance quotes are not available');
   }
 
+  /**
+   * Which quote journeys can return a quote right now: an insurer with a usable QUOTE integration and at least one
+   * published plan for that vertical. Insurers listed only from their published information have no quote integration,
+   * so the site sends visitors to compare plans instead of collecting details it cannot quote on.
+   */
+  async availability(): Promise<{ verticals: Record<QuoteVertical, boolean> }> {
+    const on = !!(await this.settings.get<boolean>('compliance.insurance_distribution_enabled'));
+    const verticals = Object.fromEntries(QUOTE_VERTICALS.map((v) => [v, false])) as Record<
+      QuoteVertical,
+      boolean
+    >;
+    if (!on) return { verticals };
+    for (const v of QUOTE_VERTICALS)
+      verticals[v] = (await this.eligibleInsurers(v)).some((r) => r.ctx.catalogue.length > 0);
+    return { verticals };
+  }
+
   // ───────────── vehicle lookup ─────────────
   async lookupVehicle(vertical: 'car' | 'two_wheeler', reg: string) {
     await this.requireEnabled();
@@ -186,6 +204,9 @@ export class InsuranceQuotesService {
       });
 
     const insurers = await this.eligibleInsurers(vertical);
+    // nothing could quote: do not store the visitor's details (or a consent) for a request that cannot be answered
+    if (!insurers.some((r) => r.ctx.catalogue.length > 0))
+      throw new NotFoundException('No insurer offers online quotes for this cover right now');
     const now = new Date();
     const id = randomUUID();
     const pid = publicId('qte');

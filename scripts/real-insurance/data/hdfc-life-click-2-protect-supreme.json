@@ -1,0 +1,234 @@
+{
+  "slug": "hdfc-life-click-2-protect-supreme",
+  "name": "HDFC Life Click 2 Protect Supreme",
+  "category": "term_insurance",
+  "policyType": "TERM",
+  "officialUrl": "https://www.hdfclife.com/term-insurance-plans/click-2-protect-supreme",
+  "insurer": {
+    "key": "hdfc-life",
+    "displayName": "HDFC Life",
+    "legalName": "HDFC Life Insurance Company Limited",
+    "kind": "LIFE",
+    "websiteUrl": "https://www.hdfclife.com",
+    "customerCarePhone": "022-68446530",
+    "customerCareEmail": "service@hdfclife.com",
+    "customerCareUrl": null,
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "101",
+    "csrPct": 99.72,
+    "csrFyStart": 2025,
+    "csrSource": "HDFC Life website: individual claim settlement ratio by number of policies as per audited annual statistics, FY 2025-26",
+    "csrUrl": "https://www.hdfclife.com/term-insurance-plans/click-2-protect-supreme",
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": 1.77,
+    "sources": [
+      "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "https://www.hdfclife.com/term-insurance-plans/click-2-protect-supreme",
+      "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/about-us/pdf/investor-relations/financial-information/Quarterly-financial-results/HDFC-Life-12M-FY2026-Press-Release.pdf"
+    ]
+  },
+  "summary": "Pure term plan with Life, Life Plus (extra accidental death cover) and Life Goal (decreasing cover) options, optional return of premium, and cover up to age 85.",
+  "description": "HDFC Life Click 2 Protect Supreme is a non-linked, non-participating individual term insurance plan. You choose one of three options at the start: Life (death cover, with acceleration on terminal illness), Life Plus (Life benefits plus an extra amount on accidental death during the term) or Life Goal (cover that reduces over time according to a chosen level-cover period and amortisation rate, suited to loans).\n\nUnder the Life and Life Plus options you can add Return of Premium, which pays back total premiums on survival to maturity, and choose a death benefit that stays level (A) or increases up to 200% over time (B and C). Other options include spouse cover, death benefit in instalments, waiver of premium on critical illness or disability, and Parent Secure / Parent Protect Care under the Life option.\n\nEntry age is 18 to 65 years (84 for single pay under the Life option) and cover can run to age 85. Premiums can be paid once, for a limited period or regularly, yearly, half-yearly, quarterly or monthly. Salaried buyers get a first-year discount and women get lower base rates.",
+  "benefits": [
+    "Three plan options: Life, Life Plus (extra accidental death benefit) and Life Goal (decreasing cover)",
+    "Optional Return of Premium on survival till maturity (Life and Life Plus)",
+    "Increasing death benefit up to 200% under Life options B and C",
+    "Accelerated death benefit on diagnosis of specified terminal illness",
+    "Optional waiver of premium on critical illness or total and permanent disability",
+    "Spouse cover, instalment payout and Parent Secure / Parent Protect Care options",
+    "10% first-year discount for salaried buyers and 15% lower base rates for women"
+  ],
+  "documentsRequired": [],
+  "faqs": [
+    {
+      "q": "What are the plan options?",
+      "a": "Life, Life Plus and Life Goal. Life Plus adds an extra payout on accidental death; Life Goal reduces the cover over time according to the level cover period and amortisation rate you choose."
+    },
+    {
+      "q": "What are the entry ages and maximum cover age?",
+      "a": "Minimum entry age 18. Maximum entry age 65 (84 under the Life option, where only single pay is allowed above 65). Maximum age at maturity is 85."
+    },
+    {
+      "q": "Can I get my premiums back?",
+      "a": "Yes, by choosing the Return of Premium option under Life or Life Plus, which pays total premiums paid on survival to maturity."
+    },
+    {
+      "q": "How is the death benefit calculated?",
+      "a": "It is the higher of Sum Assured on Death x the SA factor for the year of death and 105% of total premiums paid."
+    },
+    {
+      "q": "What happens in case of suicide?",
+      "a": "If death is due to suicide within 12 months of risk commencement or revival, the nominee gets at least 80% of total premiums paid or the surrender value, whichever is higher, if the policy is in force."
+    },
+    {
+      "q": "Is there a free-look period?",
+      "a": "Yes, 30 days from receipt of the policy document."
+    }
+  ],
+  "uin": "101N183V01",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": 18,
+  "maxEntryAge": 84,
+  "minTermYears": null,
+  "maxTermYears": null,
+  "premiumFrequencies": [
+    "MONTHLY",
+    "QUARTERLY",
+    "HALF_YEARLY",
+    "YEARLY",
+    "SINGLE"
+  ],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [
+    "LUMP_SUM",
+    "MONTHLY_INCOME",
+    "LUMP_SUM_PLUS_INCOME"
+  ],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": 30,
+  "networkHospitalCount": null,
+  "networkGarageCount": null,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on age, smoking status, cover, term and options. Brochure example: Rs 20,892 a year (excl. taxes) for a 35-year-old, Life Option A, Rs 1 crore cover, 40-year term, regular pay. Get a quote from HDFC Life.",
+  "exclusions": [
+    "Suicide within 12 months of risk commencement or revival (at least 80% of premiums paid or surrender value is paid)",
+    "Accidental death benefit: war, invasion and similar perils",
+    "Accidental death benefit: self-injury, attempted suicide, intoxication",
+    "Accidental death benefit: aviation other than as a passenger on a scheduled airline",
+    "Accidental death benefit: breach of law with criminal intent and professional hazardous sports",
+    "Waiver of premium options: disability or critical illness from self-injury or attempted suicide"
+  ],
+  "addOns": [],
+  "riders": [
+    {
+      "key": "income-benefit-on-accidental-disability",
+      "label": "HDFC Life Income Benefit on Accidental Disability Rider - Non Linked (101B041V01)",
+      "description": "Pays 1% of the rider sum assured every month for 10 years on accidental total permanent disability.",
+      "premiumNote": null
+    },
+    {
+      "key": "protect-plus",
+      "label": "HDFC Life Protect Plus Rider - Non Linked (101B040V01)",
+      "description": "Pays a proportion of the rider sum assured on accidental death, accidental partial or total disability, or cancer diagnosis, depending on the option chosen.",
+      "premiumNote": null
+    },
+    {
+      "key": "health-plus",
+      "label": "HDFC Life Health Plus Rider - Non Linked (101B031V02)",
+      "description": "Lump sum on diagnosis of any of 60 covered critical illnesses, or a proportion on early-stage/major cancer, depending on the option.",
+      "premiumNote": null
+    },
+    {
+      "key": "livewell",
+      "label": "HDFC Life LiveWell Rider - Non Linked (101B033V01)",
+      "description": "Lump sum on death, terminal illness, accidental death or hospitalisation, proportionate benefits on accidental disability or listed surgery, or waiver of future premiums, depending on the option.",
+      "premiumNote": null
+    }
+  ],
+  "claimProcess": "Nominee informs HDFC Life (service@hdfclife.com, 022-68446530) and submits the death claim documents listed in the policy document. HDFC Life reports a 99.72% individual claim settlement ratio (by number of policies) for FY 2025-26.",
+  "renewalTerms": null,
+  "brochureUrl": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+  "policyWordingUrl": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/customer-services/policy-documents-pdf/protection-live/HDFC-Life-Click-2-Protect-Supreme-UIN101N183V01-Policy-Bond.pdf",
+  "categoryDetails": {
+    "planVariants": [
+      "LIFE",
+      "LIFE_PLUS",
+      "RETURN_OF_PREMIUM",
+      "INCREASING_COVER",
+      "DECREASING_COVER"
+    ],
+    "premiumPaymentTypes": [
+      "SINGLE",
+      "LIMITED",
+      "REGULAR"
+    ],
+    "taxBenefitNote": "Tax benefits may be available on premiums and benefits as per the Income Tax Act, 1961; tax laws are subject to change."
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "fact": "HDFC Life Click 2 Protect Supreme (UIN:101N183V01), brochure ARN MC/08/25/25783"
+    },
+    {
+      "field": "minEntryAge",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "fact": "Min age at entry 18 years; max age at entry 84 years (Life option, single pay above 65) / 65 years"
+    },
+    {
+      "field": "maxEntryAge",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "fact": "Max. Age at Entry 84 years (Life) and 65 years; max age at maturity 85 years"
+    },
+    {
+      "field": "premiumFrequencies",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "fact": "Non-annual modes: half-yearly 0.5100, quarterly 0.2600, monthly 0.0875; single, limited and regular pay"
+    },
+    {
+      "field": "payoutOptions",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "fact": "Death benefit in instalments over 5-15 years option; Parent Protect Care pays lump sum followed by regular payouts"
+    },
+    {
+      "field": "freeLookDays",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/customer-services/policy-documents-pdf/protection-live/HDFC-Life-Click-2-Protect-Supreme-UIN101N183V01-Policy-Bond.pdf",
+      "fact": "Free look cancellation within 30 days from the date of receipt of the policy"
+    },
+    {
+      "field": "categoryDetails.planVariants",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "fact": "Plan options Life, Life Plus, Life Goal; Return of Premium option; SA factor options B and C increase up to 200%"
+    },
+    {
+      "field": "premiumNote",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "fact": "Mr. Bansal, 35, Option A Life, 40-year term, regular pay, Rs 1,00,00,000 cover for Rs 20,892 annually (excluding taxes)"
+    },
+    {
+      "field": "riders",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "fact": "Riders: Income Benefit on Accidental Disability 101B041V01, Protect Plus 101B040V01, Health Plus 101B031V02, LiveWell 101B033V01"
+    },
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "fact": "HDFC Life Insurance Company Limited, IRDAI Registration No. 101; Email service@hdfclife.com, Tel 022-68446530 (Mon-Sat 10 am-7 pm)"
+    },
+    {
+      "field": "insurer.csrPct",
+      "url": "https://www.hdfclife.com/term-insurance-plans/click-2-protect-supreme",
+      "fact": "99.72% Claim Settlement Ratio for FY 2025-2026 (individual, by number of policies, audited annual statistics)"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/about-us/pdf/investor-relations/financial-information/Quarterly-financial-results/HDFC-Life-12M-FY2026-Press-Release.pdf",
+      "fact": "Press release for twelve months ended March 31, 2026: Solvency Ratio was at 177%"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Brochure is ARN MC/08/25/25783 (Aug 2025) and carries an FY 2024-25 CSR of 99.68%; the product page shows the newer 99.72% for FY 2025-26, which is used. coverMinRs = Rs 10,000 exactly as printed in the brochure eligibility table (\"Min. Basic Sum Assured INR 10,000\"); the brochure also prints INR 50,000 for entry age above 65 - these look unusually low and should be checked with HDFC Life before display. Policy term min/max not set because they differ by option (Max term = 85 minus entry age; min 1 month single pay / 2-3 years). smokerDifferentiated and NRI eligibility not verified. The newer Click 2 Protect Supreme Plus (101N189V04) is a separate product. coverMinRs left null on publication: the printed minimum looks inconsistent and is not shown until confirmed with HDFC Life."
+}

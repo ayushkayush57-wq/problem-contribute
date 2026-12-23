@@ -457,3 +457,37 @@ describe('LLM provider selection and production safety', () => {
     );
   });
 });
+
+describe('topic gate and provider aliases', () => {
+  const { screen } = jest.requireActual<typeof import('../../src/modules/chatbot/guardrails')>(
+    '../../src/modules/chatbot/guardrails',
+  );
+  const { canonicalNames } = jest.requireActual<typeof import('../../src/modules/chatbot/text')>(
+    '../../src/modules/chatbot/text',
+  );
+  it('marks unrelated subjects off-topic unless a loan or insurance term is present', () => {
+    for (const q of [
+      'Bitcoin price today',
+      'Write me a python program',
+      'Who won the IPL?',
+      'What is the capital of France?',
+      'aaj mausam kaisa hai',
+    ])
+      expect(screen(q).offTopic).toBe(true);
+    for (const q of [
+      'Can I get a personal loan to buy a car for my film shoot?',
+      'Does health insurance cover a cricket injury?',
+      'What is the premium of a term plan?',
+      'home loan rate',
+    ])
+      expect(screen(q).offTopic).toBe(false);
+  });
+  it('reads common provider aliases as the listed names', () => {
+    expect(canonicalNames('Bajaj Finserv personal loan fee')).toBe('Bajaj Finance personal loan fee');
+    expect(canonicalNames('State Bank of India home loan')).toBe('SBI home loan');
+    expect(canonicalNames('max life term plan')).toBe('Axis Max Life term plan');
+    expect(canonicalNames('Axis Max Life term plan')).toBe('Axis Max Life term plan');
+    expect(canonicalNames('bajaj allianz car insurance')).toBe('Bajaj car insurance');
+    expect(canonicalNames('Bob is my friend')).toBe('Bob is my friend');
+  });
+});

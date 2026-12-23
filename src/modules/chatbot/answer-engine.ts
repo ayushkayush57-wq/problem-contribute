@@ -16,6 +16,7 @@ import {
 import { Hit } from './retrieval';
 import { ToolResult } from './tools';
 import {
+  canonicalNames,
   hasDomainTerm,
   looksLikeInjection,
   PII_WARNING,
@@ -183,7 +184,8 @@ export class AnswerEngine {
 
   async answer(input: EngineInput): Promise<EngineReply> {
     const red = redactPii(input.text);
-    const text = red.text;
+    // provider aliases ("Bajaj Finserv", "State Bank of India") read as the catalogue's names; the stored text stays as typed
+    const text = canonicalNames(red.text);
     const locale: Locale =
       !this.opts.englishOnly && (input.locale === 'hi' || hasDevanagari(text)) ? 'hi' : 'en';
     const lastUser = [...input.history].reverse().find((h) => h.role === 'user')?.content ?? null;
@@ -196,7 +198,7 @@ export class AnswerEngine {
       simulated: this.llm.isSimulator,
       tokensIn: 0,
       tokensOut: 0,
-      redactedUser: text,
+      redactedUser: red.text,
       piiKinds: red.kinds,
       allowedSources: [text],
     };
@@ -245,6 +247,13 @@ export class AnswerEngine {
       return done('others_data', T[locale].othersData, {
         flags: { refused: true, others_data: true },
         actions: [callbackAction],
+      });
+
+    // crypto prices, sport, weather, coding...: never answered, and never read as a follow-up of the previous question
+    if (s.offTopic)
+      return done('out_of_scope', T[locale].outOfScope, {
+        flags: { out_of_scope: true },
+        quickReplies: QUICK[locale],
       });
 
     if (s.greeting) return done('greeting', T[locale].greeting, { quickReplies: QUICK[locale] });
@@ -339,15 +348,18 @@ export class AnswerEngine {
     const cat = await this.tools.catalogAnswer?.(text, lastUser, { advice: false, locale });
     if (cat) {
       const unpublished = cat.intent === 'product_fact_not_published';
-      return done(unpublished ? 'not_published' : cat.behaviour, cat.text, {
+      // a provider or product we do not list: the reply says so (and shows what is listed), but it is not an answer
+      const unlisted = cat.intent === 'provider_not_listed';
+      return done(unpublished ? 'not_published' : unlisted ? 'unknown' : cat.behaviour, cat.text, {
         citations: cat.citations,
         allowedSources: [cat.text],
         flags: {
           tool: cat.tool,
           intent: cat.intent,
           ...(unpublished ? { not_published: true } : {}),
+          ...(unlisted ? { entity_not_found: true } : {}),
         },
-        actions: unpublished ? [...cat.actions, callbackAction] : cat.actions,
+        actions: unpublished || unlisted ? [...cat.actions, callbackAction] : cat.actions,
         quickReplies: cat.quickReplies,
       });
     }

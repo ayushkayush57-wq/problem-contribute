@@ -383,3 +383,37 @@ export function numbersIn(text: string): string[] {
   }
   return out;
 }
+
+// ───────────────────────────── brand aliases ─────────────────────────────
+
+/**
+ * Other names people use for providers listed on the site, rewritten to the name the catalogue uses so the product is
+ * found ("Bajaj Finserv" is Bajaj Finance; Bajaj Allianz was renamed in 2025). Only well-known, unambiguous aliases.
+ */
+const BRAND_ALIASES: [RegExp, string][] = [
+  [/\bbajaj\s+finserv\b/gi, 'Bajaj Finance'],
+  [/\bstate\s+bank\s+of\s+india\b/gi, 'SBI'],
+  [/\blife\s+insurance\s+corporation(?:\s+of\s+india)?\b/gi, 'LIC'],
+  [/\blic\s*hfl\b/gi, 'LIC Housing Finance'],
+  [/\bbajaj\s+allianz\s+(?:general(?:\s+insurance)?)\b/gi, 'Bajaj General'],
+  [/\bbajaj\s+allianz\s+life(?:\s+insurance)?\b/gi, 'Bajaj Life'],
+  [/\bbajaj\s+allianz\b/gi, 'Bajaj'],
+  [/(?<!axis\s)\bmax\s+life\b/gi, 'Axis Max Life'],
+  [/\bmax\s+bupa\b/gi, 'Niva Bupa'],
+  [/\breligare(?:\s+health)?\b/gi, 'Care Health'],
+  [/\bmanipal\s+cigna\b/gi, 'ManipalCigna'],
+  [/\bgo\s*digit\b/gi, 'Digit'],
+  // ICICI Prudential Life now trades as ICICI Life (icicilife.com)
+  [/\bicici\s+pru(?:dential)?(?:\s+life)?\b/gi, 'ICICI Life'],
+  [/\bbob\b/g, 'Bank of Baroda'],
+  [/\bBOB\b/g, 'Bank of Baroda'],
+  [/\bl\s*&\s*t\s+(?:finance|financial services)?\b|\bltfs\b/gi, 'L&T Finance '],
+  [/\bidfc\s+bank\b/gi, 'IDFC FIRST Bank'],
+  [/\bkotak\s+bank\b/gi, 'Kotak Mahindra Bank'],
+];
+
+export function canonicalNames(text: string): string {
+  let out = text;
+  for (const [rx, name] of BRAND_ALIASES) out = out.replace(rx, name);
+  return out.replace(/\s{2,}/g, ' ');
+}

@@ -156,7 +156,7 @@ const TABS: Tab[] = [
       {
         title: 'Health Insurance for Your Family',
         text: 'Cover hospitalisation and medical expenses for your whole family with one floater plan.',
-        cta: { label: 'Get a Quote', to: '/insurance/quote/health' },
+        cta: { label: 'Compare Plans', to: '/insurance/health_insurance' },
         more: { label: 'Estimate Cover', to: '/calculators/health-cover' },
         img: 'health-insurance.png',
         alt: 'Happy family of four',
@@ -164,7 +164,7 @@ const TABS: Tab[] = [
       {
         title: 'Term Life Insurance',
         text: 'High life cover at an affordable premium to protect your family’s future.',
-        cta: { label: 'Get a Quote', to: '/insurance/quote/term' },
+        cta: { label: 'Compare Plans', to: '/insurance/term_insurance' },
         more: { label: 'Estimate Cover', to: '/calculators/term-cover' },
         img: 'term-insurance.png',
         alt: 'Umbrella protecting a family',
@@ -172,15 +172,15 @@ const TABS: Tab[] = [
       {
         title: 'Car & Two-Wheeler Insurance',
         text: 'Comprehensive and third-party cover for your car or bike, with no-claim bonus benefits.',
-        cta: { label: 'Get a Quote', to: '/insurance/quote/car' },
-        more: { label: 'Two-Wheeler', to: '/insurance/quote/two_wheeler' },
+        cta: { label: 'Compare Plans', to: '/insurance/car_insurance' },
+        more: { label: 'Two-Wheeler', to: '/insurance/two_wheeler_insurance' },
         img: 'motor-insurance.png',
         alt: 'White SUV',
       },
       {
         title: 'Travel Insurance',
         text: 'Cover medical emergencies, trip delays and lost baggage on trips in India and abroad.',
-        cta: { label: 'Get a Quote', to: '/insurance/quote/travel' },
+        cta: { label: 'Compare Plans', to: '/insurance/travel_insurance' },
         img: 'travel-insurance.png',
         alt: 'Travel suitcase',
       },

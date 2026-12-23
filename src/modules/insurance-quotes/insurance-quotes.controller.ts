@@ -31,6 +31,13 @@ export class InsuranceQuotesController {
   }
 
   @Public()
+  @Get('quotes-availability')
+  @Throttle({ default: { limit: readLimit, ttl: 60_000 } })
+  async availability() {
+    return { data: await this.quotes.availability() };
+  }
+
+  @Public()
   @Get('quotes/:publicId')
   @Throttle({ default: { limit: readLimit, ttl: 60_000 } })
   async results(

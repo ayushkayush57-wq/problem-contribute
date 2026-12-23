@@ -1,0 +1,227 @@
+{
+  "slug": "digit-two-wheeler-insurance",
+  "name": "Digit Two-Wheeler Insurance",
+  "category": "two_wheeler_insurance",
+  "policyType": "TWO_WHEELER",
+  "officialUrl": "https://www.godigit.com/motor-insurance/two-wheeler-insurance",
+  "insurer": {
+    "key": "digit",
+    "displayName": "Digit Insurance",
+    "legalName": "Go Digit General Insurance Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.godigit.com",
+    "customerCarePhone": "1800-258-5956",
+    "customerCareEmail": "hello@godigit.com",
+    "customerCareUrl": "https://www.godigit.com/claim/grievance-redressal-procedure",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "grievance@godigit.com",
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "158",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": null,
+    "sources": [
+      "https://www.godigit.com/motor-insurance/car-insurance",
+      "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/cis-of-digit-car-insurance.pdf"
+    ]
+  },
+  "summary": "Go Digit bike policy with mandatory third-party and owner PA cover, optional own damage in three plan levels and 30+ optional covers.",
+  "description": "Digit Two-Wheeler Insurance is Go Digit General Insurance's current product for bikes and scooters. Third-party liability and personal accident cover for the owner are mandatory, while legal liability to pillion riders, PA for pillion riders, own damage and optional covers can be added.\n\nOwn damage cover protects the two-wheeler against accidents, theft, fire, natural calamities and man-made events, and is offered as Comprehensive, Comprehensive Pro (radiator, wiring harness, sensors and ECM treated as metal for depreciation) or Comprehensive Promax (adds consumables and/or partial depreciation waiver). Third-party property damage is covered up to Rs 7.5 lakh.\n\nThe CIS lists optional covers such as zero depreciation, return to invoice, engine and gear box protect, consumables, roadside assistance, tyre protect, NCB protector and scaler, and pay as you drive. Digit says claims can be filed through its app with smartphone self-inspection and that cashless repairs are available at 10,000+ garages.",
+  "benefits": [
+    "Own damage cover for accidents, theft, fire, floods and other calamities",
+    "Three plan levels: Comprehensive, Comprehensive Pro and Comprehensive Promax",
+    "No Claim Bonus up to 50% on own-damage premium",
+    "10,000+ cashless network garages, as stated by the insurer",
+    "Third-party property damage cover up to Rs 7.5 lakh, unlimited for personal injury",
+    "Optional covers including zero depreciation, return to invoice, engine protect, consumables and roadside assistance",
+    "Smartphone-based self-inspection and claim filing in the Digit app"
+  ],
+  "documentsRequired": [
+    "Claims: driving licence, RC and other documents requested by the insurer",
+    "Theft claims: police report and original documents and keys"
+  ],
+  "faqs": [
+    {
+      "q": "What is the UIN of this policy?",
+      "a": "IRDAN158RPMT0045V02202425, as printed on the CIS and policy wording on Digit's downloads page."
+    },
+    {
+      "q": "Is personal accident cover included?",
+      "a": "The owner-insured personal accident cover is a mandatory section; PA cover for pillion riders is optional."
+    },
+    {
+      "q": "How much NCB can I get?",
+      "a": "Digit's bike page shows a No Claim Bonus of up to 50%."
+    },
+    {
+      "q": "What is not covered?",
+      "a": "Riding drunk or without a valid licence, consequential damage, contributory negligence such as riding in floods against the manufacturer's manual, and situations covered only by add-ons you did not buy."
+    },
+    {
+      "q": "Can I file the claim online?",
+      "a": "Yes, through the Digit app with smartphone self-inspection; Digit says this can be done in about 7 minutes."
+    }
+  ],
+  "uin": "IRDAN158RPMT0045V02202425",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": null,
+  "maxTermYears": null,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": 10000,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": 50,
+  "zeroDepAvailable": true,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Digit's bike page shows two different starting figures (Rs 752 and Rs 714) without stating the basis, so no starting premium is shown here. Get a quote from the insurer.",
+  "exclusions": [
+    "Riding under the influence of alcohol or drugs, or without a valid licence (including a learner riding without a licensed pillion)",
+    "Own damage under a third-party-only policy",
+    "Consequential damage not directly caused by the accident",
+    "Contributory negligence, e.g. riding through floods against the manual",
+    "Loss outside the policy period or geographical area",
+    "Contractual liability; war and nuclear perils",
+    "Wear and tear and pre-existing damage",
+    "Fraudulent claims and wilful violation of law"
+  ],
+  "addOns": [
+    {
+      "label": "Zero Depreciation Cover",
+      "description": "Pays without deducting depreciation on replaced parts."
+    },
+    {
+      "label": "Return to Invoice",
+      "description": "Covers the gap between IDV and invoice value, including registration and road tax, on total loss or theft."
+    },
+    {
+      "label": "Engine and Gear Box Protect",
+      "description": "Covers engine and gearbox damage, for example from water ingress."
+    },
+    {
+      "label": "Consumable Cover",
+      "description": "Covers engine oil, screws, nuts and bolts, grease etc. after an accident."
+    },
+    {
+      "label": "Roadside Assistance",
+      "description": "Breakdown support; using it does not count as a claim."
+    },
+    {
+      "label": "Tyre Protect",
+      "description": "Covers accidentally damaged tyres with labour and wheel balancing."
+    },
+    {
+      "label": "Daily Conveyance Benefit",
+      "description": "Fixed allowance for travel while the bike is under repair."
+    },
+    {
+      "label": "NCB Protector / NCB Scaler, Pay as You Drive",
+      "description": "Other optional covers listed in the CIS."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Intimate the claim through the Digit app, 1800-258-5956 or hello@godigit.com. Register the claim, upload documents and complete smartphone self-inspection. Cashless repairs are settled directly with network garages; for other garages, submit bills for reimbursement. Theft must be reported to the police immediately.",
+  "renewalTerms": "Renew before expiry to keep NCB and avoid pre-inspection, per the insurer's website.",
+  "brochureUrl": null,
+  "policyWordingUrl": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/bike/policy-wording-two-wheeler-insurance-irdan158rpmt0045v02202425.pdf",
+  "categoryDetails": {
+    "planTypes": [
+      "COMPREHENSIVE",
+      "THIRD_PARTY",
+      "OWN_DAMAGE"
+    ],
+    "availableAddOns": [
+      "ZERO_DEP",
+      "ROADSIDE_ASSISTANCE",
+      "CONSUMABLES",
+      "NCB_PROTECT",
+      "PILLION_COVER"
+    ],
+    "paOwnerDriverIncluded": true
+  },
+  "sources": [
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://www.godigit.com/motor-insurance/car-insurance",
+      "fact": "Footer: CIN L66010PN2016PLC167410, IRDAI Reg. No. 158; Go Digit General Insurance Limited"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/cis-of-digit-car-insurance.pdf",
+      "fact": "Toll free 1800-258-5956; WhatsApp 7026061234; email hello@godigit.com"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/cis-of-digit-car-insurance.pdf",
+      "fact": "If not satisfied, contact the grievance officer at grievance@godigit.com; details at /claim/grievance-redressal-procedure"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/bike/cis-two-wheeler-insurance-irdan158rpmt0045v02202425.pdf",
+      "fact": "CIS: Product Name DIGIT TWO-WHEELER INSURANCE, UIN IRDAN158RPMT0045V02202425"
+    },
+    {
+      "field": "networkGarageCount",
+      "url": "https://www.godigit.com/motor-insurance/two-wheeler-insurance",
+      "fact": "Cashless repairs available at 10,000+ garages"
+    },
+    {
+      "field": "ncbPct",
+      "url": "https://www.godigit.com/motor-insurance/two-wheeler-insurance",
+      "fact": "No Claim Bonus: Up to 50% Discount"
+    },
+    {
+      "field": "zeroDepAvailable",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/bike/cis-two-wheeler-insurance-irdan158rpmt0045v02202425.pdf",
+      "fact": "Optional Cover 2: Zero Depreciation Cover (New for Old Basis)"
+    },
+    {
+      "field": "categoryDetails.availableAddOns",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/bike/cis-two-wheeler-insurance-irdan158rpmt0045v02202425.pdf",
+      "fact": "Optional covers incl. Consumable Cover, Zero Depreciation, Roadside Assistance, NCB Protector; Section 3.2 PA cover for pillion rider"
+    },
+    {
+      "field": "categoryDetails.paOwnerDriverIncluded",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/bike/cis-two-wheeler-insurance-irdan158rpmt0045v02202425.pdf",
+      "fact": "Section I and owner-insured PA cover are mandatory"
+    },
+    {
+      "field": "categoryDetails.planTypes",
+      "url": "https://www.godigit.com/motor-insurance/two-wheeler-insurance",
+      "fact": "Digit offers third-party, standalone own damage and comprehensive two-wheeler policies"
+    },
+    {
+      "field": "benefits",
+      "url": "https://www.godigit.com/motor-insurance/two-wheeler-insurance",
+      "fact": "Unlimited liability for personal damages, up to 7.5 lakhs for property/vehicle damages"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "The current product is \"Digit Two-Wheeler Insurance\" (UIN IRDAN158RPMT0045V02202425, version 2); the downloads page also holds the V01 version and the older Digit Two Wheeler Package Policy. The CIS says \"6000+ garages\" while the product page says 10,000+; the website figure was used. The bike page shows \"8 add-ons\" in one table while the CIS lists over 30 optional covers. Starting premium figures conflict (Rs 752 vs Rs 714), so premiumFromRs is null. Claim TAT, policy term options and insurer CSR/ICR/solvency were not verified."
+}

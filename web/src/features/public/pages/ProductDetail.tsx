@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ErrorState } from '@/components/feedback/feedback';
 import { quoteVerticalFor } from '@/features/insurance/components/QuoteEntry';
+import { useQuoteAvailability } from '@/features/insurance/useQuoteAvailability';
 import { Badge, Card, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { ApiError, post } from '@/lib/api/client';
 import { formatBps, formatDate, formatPaise } from '@/lib/formatting';
@@ -522,6 +523,7 @@ export default function ProductDetail() {
     retry: false,
   });
   const cats = useQuery({ queryKey: pk.categories, queryFn: getCategories, staleTime: 5 * 60_000 });
+  const quotes = useQuoteAvailability();
   const related = useQuery({
     queryKey: ['public', 'related', q.data?.category.key],
     enabled: !!q.data,
@@ -728,7 +730,7 @@ export default function ProductDetail() {
                   {p.loan ? 'Check eligibility' : 'Enquire'}
                 </Link>
               )}
-              {p.insurance && quoteVerticalFor(p.insurance.policyType, p.category.key) && (
+              {p.insurance && quotes.available(quoteVerticalFor(p.insurance.policyType, p.category.key)) && (
                 <Link
                   to={`/insurance/quote/${quoteVerticalFor(p.insurance.policyType, p.category.key)}`}
                   className="mt-3 flex h-12 items-center justify-center rounded-full border border-brand px-5 font-semibold text-brand transition hover:bg-surface-blue"
@@ -747,7 +749,9 @@ export default function ProductDetail() {
               <p className="mt-3 text-xs text-muted">
                 {canEnquire
                   ? 'Sending an enquiry shares your details with us and the provider. It does not guarantee approval.'
-                  : `You apply on ${p.provider.name}'s official website. Details shown here are taken from its published information; the lender decides on approval and final terms.`}
+                  : p.insurance
+                    ? `You buy on ${p.provider.name}'s official website. Details shown here are taken from its published brochure and policy wording; the insurer decides on acceptance, premium and final terms.`
+                    : `You apply on ${p.provider.name}'s official website. Details shown here are taken from its published information; the lender decides on approval and final terms.`}
               </p>
               {p.lastVerifiedAt && (
                 <p className="mt-3 flex items-center gap-1 text-xs text-muted">

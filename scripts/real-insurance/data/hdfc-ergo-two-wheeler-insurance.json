@@ -1,0 +1,216 @@
+{
+  "slug": "hdfc-ergo-two-wheeler-insurance",
+  "name": "HDFC ERGO Two Wheeler Package Policy - Annual",
+  "category": "two_wheeler_insurance",
+  "policyType": "TWO_WHEELER",
+  "officialUrl": "https://www.hdfcergo.com/two-wheeler-insurance",
+  "insurer": {
+    "key": "hdfc-ergo",
+    "displayName": "HDFC ERGO",
+    "legalName": "HDFC ERGO General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.hdfcergo.com",
+    "customerCarePhone": "022 6158 2020 / 022 6234 6234",
+    "customerCareEmail": "care@hdfcergo.com",
+    "customerCareUrl": "https://www.hdfcergo.com/contact-us",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "cgo@hdfcergo.com",
+    "grievanceOfficerPhone": "1800 2677 444",
+    "irdaiRegNo": "146",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": 89.47,
+    "solvencyRatio": 2.07,
+    "sources": [
+      "https://www.hdfcergo.com/contact-us",
+      "https://www.hdfcergo.com/customer-voice/grievances",
+      "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf"
+    ]
+  },
+  "summary": "Annual comprehensive bike/scooter policy covering own damage and third-party liability, with NCB from 20% to 50% and add-ons like zero depreciation and emergency assistance.",
+  "description": "HDFC ERGO's Two Wheeler Package Policy - Annual is a comprehensive policy for motorcycles and scooters. It pays for loss or damage to your two-wheeler from accidents, fire, theft, natural calamities and similar insured events, and covers your legal liability to third parties, including liability towards a pillion rider, as required by the Motor Vehicles Act.\n\nFor each claim-free year you earn a no claim bonus on the own-damage premium: 20% after one year rising to 50% after five years. The NCB lapses if the policy is not renewed within 90 days of expiry. Mandatory personal accident cover for the individual owner is available for an additional premium.\n\nOptional add-ons on the current wording include zero depreciation, emergency assistance (roadside help), NCB protection, return to invoice, EMI protector, cash allowance, engine protection and emergency medical expenses.",
+  "benefits": [
+    "Own damage cover for accidents, fire, theft and natural calamities",
+    "Third-party liability including legal liability to a pillion rider",
+    "No claim bonus 20%, 25%, 35%, 45% and 50% after 1 to 5 claim-free years",
+    "Cashless repairs at HDFC ERGO network garages",
+    "Optional zero depreciation, emergency assistance, NCB protection and return to invoice add-ons"
+  ],
+  "documentsRequired": [],
+  "faqs": [
+    {
+      "q": "How much NCB do I get?",
+      "a": "20% after 1 claim-free year, 25% after 2, 35% after 3, 45% after 4 and 50% after 5 years."
+    },
+    {
+      "q": "What happens to NCB if my policy expires?",
+      "a": "HDFC ERGO states that the NCB lapses if you do not renew within 90 days of expiry."
+    },
+    {
+      "q": "Is zero depreciation available?",
+      "a": "Yes, as an add-on (Zero Depreciation Claim) for an extra premium."
+    },
+    {
+      "q": "Is the pillion rider covered?",
+      "a": "The policy covers your legal liability for death or injury to a pillion rider not carried for hire."
+    }
+  ],
+  "uin": "IRDAN146RPMT0123V01202627",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": 1,
+  "maxTermYears": 1,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": 2360,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": 50,
+  "zeroDepAvailable": true,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on vehicle, IDV, city, NCB and add-ons. Get a quote from HDFC ERGO.",
+  "exclusions": [
+    "Loss or damage outside the geographical area in the schedule",
+    "Riding without a valid licence or outside permitted use",
+    "Riding under the influence of alcohol or drugs",
+    "Consequential loss, depreciation, wear and tear, mechanical or electrical breakdown",
+    "Contractual liability",
+    "War, invasion, nuclear and radioactive risks",
+    "The deductible stated in the schedule for own-damage claims"
+  ],
+  "addOns": [
+    {
+      "label": "Zero Depreciation Claim",
+      "description": "Claims paid without deducting depreciation on replaced parts."
+    },
+    {
+      "label": "Emergency Assistance Cover",
+      "description": "Roadside help such as towing, minor repairs and battery jump start."
+    },
+    {
+      "label": "No Claim Bonus Protection",
+      "description": "Keeps your NCB after a claim within the add-on limits."
+    },
+    {
+      "label": "Return to Invoice",
+      "description": "Pays the gap between IDV and invoice value on total loss or theft."
+    },
+    {
+      "label": "EMI Protector",
+      "description": "Pays loan EMIs while the vehicle is under repair after an admissible claim."
+    },
+    {
+      "label": "Cash Allowance",
+      "description": "Daily allowance while the vehicle is being repaired (maximum 10 days for partial loss)."
+    },
+    {
+      "label": "Drive Through Protection for Engine",
+      "description": "Engine damage cover as per the add-on terms."
+    },
+    {
+      "label": "Emergency Medical Expenses",
+      "description": "Medical expenses after an accident as per the add-on terms."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Intimate the claim on HDFC ERGO's toll-free number 1800 2677 444 or online, get the vehicle to a network garage for cashless repair (or any garage for reimbursement), and complete the survey. Submit documents as asked by the surveyor.",
+  "renewalTerms": "Annual policy. Renew within 90 days of expiry to keep the NCB.",
+  "brochureUrl": null,
+  "policyWordingUrl": "https://customer-portal-assets.hdfcergo.com//documents/14.PolicyWording-TwoWheelerPackagePolicy-Annual-763032114765.pdf",
+  "categoryDetails": {
+    "planTypes": [
+      "COMPREHENSIVE",
+      "THIRD_PARTY",
+      "OWN_DAMAGE"
+    ],
+    "availableAddOns": [
+      "ZERO_DEP",
+      "ROADSIDE_ASSISTANCE",
+      "NCB_PROTECT"
+    ]
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/14.PolicyWording-TwoWheelerPackagePolicy-Annual-763032114765.pdf",
+      "fact": "Two Wheeler Package Policy-Annual wording carries UIN IRDAN146RPMT0123V01202627"
+    },
+    {
+      "field": "ncbPct",
+      "url": "https://www.hdfcergo.com/two-wheeler-insurance",
+      "fact": "Claim Free Years / No Claim Bonus: after 1 year 20%, 2 years 25%, 3 years 35%, 4 years 45%, 5 years 50%"
+    },
+    {
+      "field": "zeroDepAvailable",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/26.Twowheeler-Addons_NEW-129329404783.pdf",
+      "fact": "Two wheeler add-on wording: 11. ZERO DEPRECIATION CLAIM"
+    },
+    {
+      "field": "networkGarageCount",
+      "url": "https://www.hdfcergo.com/two-wheeler-insurance",
+      "fact": "Footnote: as on 28th Feb 2025 - 12277 active network garages (2360 for Two-wheelers)"
+    },
+    {
+      "field": "categoryDetails.availableAddOns",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/26.Twowheeler-Addons_NEW-129329404783.pdf",
+      "fact": "Add-ons: Emergency Assistance Cover, No Claim Bonus Protection, Zero Depreciation Claim, Return to Invoice, EMI Protector, Cash Allowance"
+    },
+    {
+      "field": "minTermYears",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/14.PolicyWording-TwoWheelerPackagePolicy-Annual-763032114765.pdf",
+      "fact": "Product name \"Two Wheeler Package Policy-Annual\""
+    },
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "Form NL-20: Name of the Insurer HDFC ERGO General Insurance Company Limited, Registration No. 146 (also printed on all product PDFs)"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.hdfcergo.com/contact-us",
+      "fact": "Contact page lists 022 6158 2020 and care@hdfcergo.com; policy wordings list 022 6234 6234"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "fact": "Level 2: write to the Chief Grievance Officer, cgo@hdfcergo.com; Level 1 C&G cell grievance@hdfcergo.com, 18002677444 (Mon-Sat 9 AM-6 PM)"
+    },
+    {
+      "field": "insurer.incurredClaimRatioPct",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20 analytical ratios, up to quarter ended March 31, 2026 (FY 2025-26), total: Net Incurred Claims to Net Earned Premium 89.47%"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20: Available Solvency Margin Ratio to Required Solvency Margin 2.07 as at March 31, 2026 (2.00 at March 31, 2025)"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Annual package wording (UIN IRDAN146RPMT0123V01202627) used; HDFC ERGO also sells long-term (2-3/5 year), bundled, standalone OD and liability-only two-wheeler products with separate UINs. The page shows conflicting garage figures (\"2000+\" and \"8500+\"); the dated footnote figure for two-wheelers (2360, 28 Feb 2025) is used. Pillion personal accident add-on and consumables add-on not found in the current two-wheeler add-on wording, so PILLION_COVER and CONSUMABLES omitted. paOwnerDriverIncluded omitted (owner PA is charged separately). Claim TAT and break-in rules for two-wheelers not verified."
+}

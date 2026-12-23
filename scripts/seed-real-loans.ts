@@ -14,7 +14,7 @@ import { PrismaService } from '../src/infrastructure/database/prisma.service';
 import { loadRealLoans, seedRealLoans } from './real-loans/seed';
 
 /** Staff user recorded as creator; falls back to a non-login system user so the seed works before create-admin. */
-async function seedUserId(prisma: PrismaService): Promise<string> {
+export async function seedUserId(prisma: PrismaService): Promise<string> {
   const staff = await prisma.user.findFirst({
     where: { type: 'STAFF' },
     orderBy: { createdAt: 'asc' },

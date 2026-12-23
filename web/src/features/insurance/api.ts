@@ -29,3 +29,7 @@ export const selectQuote = (id: string, token: string, body: object) =>
 
 export const lookupVehicle = (vertical: 'car' | 'two_wheeler', registrationNumber: string) =>
   post<VehicleLookup>('/insurance/vehicle-lookup', { vertical, registrationNumber });
+
+/** Which quote journeys can return a quote right now (an insurer with a quote integration and a published plan). */
+export const fetchQuoteAvailability = () => get<{ verticals: Record<Vertical, boolean> }>('/insurance/quotes-availability');
+export const quoteAvailabilityKey = ['insurance', 'quote-availability'] as const;

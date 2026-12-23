@@ -1,0 +1,316 @@
+{
+  "slug": "hdfc-ergo-optima-secure",
+  "name": "HDFC ERGO my:Optima Secure",
+  "category": "health_insurance",
+  "policyType": "HEALTH",
+  "officialUrl": "https://www.hdfcergo.com/health-insurance/optima-secure",
+  "insurer": {
+    "key": "hdfc-ergo",
+    "displayName": "HDFC ERGO",
+    "legalName": "HDFC ERGO General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.hdfcergo.com",
+    "customerCarePhone": "022 6158 2020 / 022 6234 6234",
+    "customerCareEmail": "care@hdfcergo.com",
+    "customerCareUrl": "https://www.hdfcergo.com/contact-us",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "cgo@hdfcergo.com",
+    "grievanceOfficerPhone": "1800 2677 444",
+    "irdaiRegNo": "146",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": 89.47,
+    "solvencyRatio": 2.07,
+    "sources": [
+      "https://www.hdfcergo.com/contact-us",
+      "https://www.hdfcergo.com/customer-voice/grievances",
+      "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf"
+    ]
+  },
+  "summary": "Indemnity health plan with base cover of Rs 5 lakh to Rs 2 crore, a built-in Secure Benefit that doubles cover from day one, Plus Benefit, 100% restore and no room-rent cap.",
+  "description": "my:Optima Secure is HDFC ERGO's comprehensive individual and family floater health policy. You choose a base sum insured between Rs 5 lakh and Rs 2 crore. The Secure Benefit adds another 100% of the base cover from the first day, the Plus Benefit raises the base cover by 50% after one year and by 100% after two years regardless of claims, and the Restore Benefit refills 100% of the base cover once a year after a claim. HDFC ERGO calls the combined effect \"4X coverage\".\n\nThe plan pays hospital room rent at actuals, covers 60 days of pre-hospitalisation and 180 days of post-hospitalisation expenses, all day care treatments, AYUSH in-patient care, home healthcare, domiciliary hospitalisation, organ donor expenses and road ambulance up to the sum insured. Its Protect Benefit pays for listed non-medical items (consumables) that are usually deducted from claims.\n\nThe initial waiting period is 30 days (not for accidents), specified illnesses and procedures have a 24-month wait and declared pre-existing diseases a 36-month wait. Policies run for 1, 2 or 3 years (4 or 5 years subject to underwriting), premiums can be paid in instalments and renewal is lifelong.",
+  "benefits": [
+    "Base sum insured options of Rs 5, 10, 15, 20, 25 and 50 lakh, Rs 1 crore and Rs 2 crore",
+    "Secure Benefit: an extra 100% of base cover from day one at no extra cost",
+    "Plus Benefit: base cover rises 50% after the first policy year and 100% after the second, irrespective of claims",
+    "Automatic Restore: 100% of base cover restored once per policy year after a partial or total claim",
+    "Room rent at actuals; no co-payment and no geography-based co-payment",
+    "Pre-hospitalisation 60 days and post-hospitalisation 180 days; all day care treatments covered",
+    "Protect Benefit pays listed non-medical expenses (consumables) during hospitalisation",
+    "Preventive health check-up every policy year and e-opinion for 51 critical illnesses"
+  ],
+  "documentsRequired": [],
+  "faqs": [
+    {
+      "q": "What sum insured can I choose under Optima Secure?",
+      "a": "The base sum insured options are Rs 5, 10, 15, 20, 25 and 50 lakh, Rs 1 crore and Rs 2 crore. Secure, Plus and Restore benefits are added on top of the base cover."
+    },
+    {
+      "q": "Is there a room rent limit?",
+      "a": "No. The brochure schedule of benefits shows room rent covered at actuals."
+    },
+    {
+      "q": "What are the waiting periods?",
+      "a": "30 days for any illness (accidents are covered from day one), 24 months for listed illnesses and surgical procedures, and 36 months for declared pre-existing diseases. Waiting periods reduce by one year for each continuous policy year completed, as per the brochure."
+    },
+    {
+      "q": "Who can be covered and up to what age?",
+      "a": "Adults from 18 years with no upper entry age, and dependent children from 91 days up to 25 years. A floater can include up to 4 adults and 6 children; an individual policy up to 6 adults and 6 children."
+    },
+    {
+      "q": "Can I pay the premium in instalments?",
+      "a": "Yes. Monthly, quarterly and half-yearly instalments are offered, in addition to paying for a 1, 2 or 3 year term (4 or 5 years subject to underwriting)."
+    },
+    {
+      "q": "Does an aggregate deductible reduce the premium?",
+      "a": "Yes. Optional aggregate deductibles from Rs 25,000 upward give premium discounts; for base cover up to Rs 20 lakh the brochure lists 22.5% for a Rs 25,000 deductible and up to 65% for higher deductibles."
+    }
+  ],
+  "uin": "HDFHLIP26058V082526",
+  "coverMinRs": 500000,
+  "coverMaxRs": 20000000,
+  "minEntryAge": 0,
+  "maxEntryAge": null,
+  "minTermYears": 1,
+  "maxTermYears": 5,
+  "premiumFrequencies": [
+    "MONTHLY",
+    "QUARTERLY",
+    "HALF_YEARLY",
+    "YEARLY"
+  ],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": true,
+  "freeLookDays": 30,
+  "networkHospitalCount": 16000,
+  "networkGarageCount": null,
+  "roomRentLimit": "No limit",
+  "roomRentLimitText": "Room rent is covered at actuals (no room-rent capping) as per the brochure schedule of benefits.",
+  "copayPercent": 0,
+  "deductibleRs": null,
+  "waitingPeriodDays": 30,
+  "preHospDays": 60,
+  "postHospDays": 180,
+  "dayCareCount": null,
+  "restorationBenefit": true,
+  "noClaimBonusPct": null,
+  "ayushCovered": true,
+  "opdCovered": false,
+  "maternityCovered": false,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on age, sum insured, city and options chosen. Brochure example: Rs 24,158 for a 2-member family floater (ages 37 and 32), Rs 10 lakh base cover, Delhi, after favourable claims experience discount. Get a quote from HDFC ERGO.",
+  "exclusions": [
+    "Pre-existing diseases until 36 months of continuous cover (Excl01)",
+    "Listed illnesses and surgical procedures until 24 months of continuous cover (Excl02)",
+    "Any illness in the first 30 days except accidents (Excl03)",
+    "Admission only for investigation and evaluation",
+    "Obesity / weight control treatment and cosmetic surgery (except as allowed by the wording)",
+    "Hazardous or adventure sports, breach of law, alcoholism and substance abuse",
+    "Unproven treatments, sterility and infertility",
+    "Maternity expenses (available only through the Parenthood add-on)"
+  ],
+  "addOns": [
+    {
+      "label": "Unlimited Restore",
+      "description": "Unlimited restorations of the base sum insured in a policy year."
+    },
+    {
+      "label": "Parenthood",
+      "description": "Covers maternity expenses, embryo storage and IVF treatment after its waiting period."
+    },
+    {
+      "label": "ABCD Chronic Care",
+      "description": "Covers hospitalisation for asthma, blood pressure, cholesterol and diabetes from the 31st day."
+    },
+    {
+      "label": "Optima Wellbeing",
+      "description": "Covers various outpatient benefits."
+    },
+    {
+      "label": "my:health Hospital Cash Benefit",
+      "description": "Fixed daily cash for each completed day of hospitalisation."
+    },
+    {
+      "label": "my:health Critical Illness",
+      "description": "Lump sum on diagnosis of a listed critical illness."
+    },
+    {
+      "label": "Serious Illness Booster",
+      "description": "Indemnity cover with double sum insured for listed critical illnesses."
+    },
+    {
+      "label": "Limitless",
+      "description": "Pays a specified number of claims without an upper value limit during the policy lifetime (India claims only)."
+    },
+    {
+      "label": "Individual Personal Accident Rider",
+      "description": "Lump sum on accidental death or permanent disability of the proposer."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Cashless: at a network hospital fill the pre-authorisation form; HDFC ERGO approves or rejects the request, and an approval is valid for 15 days. If cashless is denied, you can pay and claim reimbursement. Reimbursement: register the claim on hdfcergo.com (Help > Claim Registration) or email healthclaims@hdfcergo.com and send documents to the Noida claims office. Claims helpline 022-6234 6234 / 0120-6234 6234. The policy wording commits to settling or rejecting claims within 15 days of intimation and pays interest at 2% above bank rate for delays.",
+  "renewalTerms": "Lifelong renewal except for fraud or misrepresentation. No loading on renewal based on individual claims. Waiting periods reduce by one year for every continuous policy year.",
+  "brochureUrl": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+  "policyWordingUrl": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+  "categoryDetails": {
+    "planVariant": "FAMILY_FLOATER",
+    "initialWaitingDays": 30,
+    "pedWaitingMonths": 36,
+    "specificDiseaseWaitingMonths": 24,
+    "subLimits": "No room-rent capping, no disease-wise sub-limits and no co-payment. Air ambulance up to Rs 5 lakh; daily cash for shared room Rs 800/day up to Rs 4,800.",
+    "healthCheckups": true,
+    "domiciliary": true,
+    "organDonorCovered": true,
+    "consumablesCovered": true
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Brochure (printing code APR2026) and policy wording carry UIN: my: Optima Secure - HDFHLIP26058V082526"
+    },
+    {
+      "field": "coverMinRs",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Wide range of base coverage from INR 5 lakhs to INR 2 crores; base SI 5/10/15/20/25/50/100/200 lakh"
+    },
+    {
+      "field": "coverMaxRs",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Base Sum Insured options up to 200 lakh (Rs 2 crore)"
+    },
+    {
+      "field": "minEntryAge",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "fact": "Eligibility clause 1.27: dependent child minimum entry age 91 days; adult minimum 18 years with no maximum entry age"
+    },
+    {
+      "field": "minTermYears",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Policy tenure 1/2/3/4/5 years (4 and 5 years subject to underwriting)"
+    },
+    {
+      "field": "premiumFrequencies",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Premium payment in instalments: monthly, quarterly, half-yearly"
+    },
+    {
+      "field": "lifelongRenewal",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Lifelong renewal regardless of health status or previous claims, except fraud or misrepresentation"
+    },
+    {
+      "field": "freeLookDays",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "fact": "Free look period of thirty days from date of receipt of the policy document"
+    },
+    {
+      "field": "networkHospitalCount",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "~16,000 cashless healthcare provider network (network hospitals and diagnostic centres, data as of 1 March 2026)"
+    },
+    {
+      "field": "roomRentLimit",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Schedule of benefits: Room Rent - At Actuals"
+    },
+    {
+      "field": "copayPercent",
+      "url": "https://www.hdfcergo.com/health-insurance/optima-secure",
+      "fact": "No room rent capping | No disease-based capping | No co-payments"
+    },
+    {
+      "field": "waitingPeriodDays",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "30 days initial waiting period | 24 months specific illnesses | 36 months pre-existing diseases"
+    },
+    {
+      "field": "preHospDays",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Covers medical expenses for 60 days pre and 180 days post hospitalisation"
+    },
+    {
+      "field": "restorationBenefit",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Restore Benefit: 100% of base cover restored once in a policy year after any partial or total claim"
+    },
+    {
+      "field": "ayushCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Covers in-patient AYUSH treatment up to sum insured"
+    },
+    {
+      "field": "opdCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Outpatient benefits are offered only through the Optima Wellbeing add-on"
+    },
+    {
+      "field": "maternityCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Maternity listed under standard exclusions; Parenthood add-on covers maternity expenses"
+    },
+    {
+      "field": "categoryDetails.healthCheckups",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Preventive health check-up after every policy year irrespective of claims"
+    },
+    {
+      "field": "categoryDetails.domiciliary",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Domiciliary hospitalisation covered"
+    },
+    {
+      "field": "categoryDetails.organDonorCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Organ donor expenses covered"
+    },
+    {
+      "field": "categoryDetails.consumablesCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Protect Benefit pays listed non-medical expenses such as gloves, masks, nebulizer kits"
+    },
+    {
+      "field": "categoryDetails.subLimits",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/OptimaSecure-BR(2)-330324466592.pdf",
+      "fact": "Emergency ambulance: road up to SI, air up to 5,00,000; daily cash for shared accommodation 800/day max 4,800"
+    },
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "Form NL-20: Name of the Insurer HDFC ERGO General Insurance Company Limited, Registration No. 146 (also printed on all product PDFs)"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.hdfcergo.com/contact-us",
+      "fact": "Contact page lists 022 6158 2020 and care@hdfcergo.com; policy wordings list 022 6234 6234"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "fact": "Level 2: write to the Chief Grievance Officer, cgo@hdfcergo.com; Level 1 C&G cell grievance@hdfcergo.com, 18002677444 (Mon-Sat 9 AM-6 PM)"
+    },
+    {
+      "field": "insurer.incurredClaimRatioPct",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20 analytical ratios, up to quarter ended March 31, 2026 (FY 2025-26), total: Net Incurred Claims to Net Earned Premium 89.47%"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20: Available Solvency Margin Ratio to Required Solvency Margin 2.07 as at March 31, 2026 (2.00 at March 31, 2025)"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "All core facts from the April 2026 brochure and the current policy wording (both UIN HDFHLIP26058V082526). minEntryAge 0 = children from 91 days. maxTermYears 5 applies only subject to underwriting (1-3 years standard). planVariant set to FAMILY_FLOATER but the plan is also sold on an individual sum insured basis. The same policy wording also covers other Optima variants (Optima Lite, Optima Suraksha, global covers); only Optima Secure features are listed. Day care count not published (all day care treatments covered). Cashless TAT in hours not published for this plan. Network count of ~16,000 includes diagnostic centres."
+}

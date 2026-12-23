@@ -1,0 +1,242 @@
+{
+  "slug": "bajaj-general-car-insurance",
+  "name": "Private Car Package Policy",
+  "category": "car_insurance",
+  "policyType": "CAR",
+  "officialUrl": "https://www.bajajgeneralinsurance.com/motor-insurance/car-insurance-online.html",
+  "insurer": {
+    "key": "bajaj-general",
+    "displayName": "Bajaj General",
+    "legalName": "Bajaj General Insurance Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.bajajgeneralinsurance.com",
+    "customerCarePhone": "1800 209 5858",
+    "customerCareEmail": "careforyou@bajajgeneral.com",
+    "customerCareUrl": "https://www.bajajgeneralinsurance.com/about-us/customer-service.html",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "ggro@bajajgeneral.com",
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "113",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": null,
+    "sources": [
+      "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "https://www.bajajgeneralinsurance.com/motor-insurance/car-insurance-online.html"
+    ]
+  },
+  "summary": "Bajaj General comprehensive car policy covering third-party liability, own damage and optional owner-driver PA, with 30+ optional add-on covers.",
+  "description": "The Private Car Package Policy from Bajaj General Insurance (formerly Bajaj Allianz) combines legal liability to third parties with cover for loss of or damage to your own car from fire, theft, riots, natural calamities, accidents, malicious acts, terrorism and transit. From 15 December 2026 it uses the new 4-layer policy structure, with liability to third parties as Section I and own damage as Section IV.\n\nThe insured declared value (IDV) is set from the manufacturer's listed price less age-based depreciation, and a car is a constructive total loss when repair costs exceed 75% of the IDV. Personal accident cover for the owner-driver (from Rs 15 lakh) and cover for occupants can be added.\n\nBajaj General lists more than 30 add-ons for this policy, including Depreciation Shield (zero depreciation), Engine Protector, Consumable Expenses, Keys & Locks Replacement, No Claim Bonus Protector, 24x7 Spot Assistance and Tyre/Rim Safeguard. It says cashless repairs are available at 10,000+ network garages.",
+  "benefits": [
+    "Covers own damage from accidents, fire, theft, flood, earthquake, riots, terrorism and transit, plus third-party liability",
+    "Owner-driver personal accident cover from Rs 15 lakh can be included",
+    "No Claim Bonus of up to 50% on own-damage premium after five claim-free years",
+    "10,000+ cashless network garages, as stated by the insurer",
+    "30+ optional add-ons including Depreciation Shield, Engine Protector, Consumables, NCB Protector and 24x7 Spot Assistance",
+    "Motor On-the-Spot claim through the Bajaj General app: upload photos and documents and accept the offered amount",
+    "Discounts for claim-free record, voluntary excess, approved anti-theft devices and automobile association membership"
+  ],
+  "documentsRequired": [
+    "Claims: duly filled and signed claim form with NEFT mandate",
+    "Claims: copy of RC and driving licence of the driver at the time of accident",
+    "Claims: copy of policy and an officially valid ID (Aadhaar/PAN) for KYC",
+    "Claims: FIR/police report for theft or third-party injury/death",
+    "Claims: garage estimate and original repair invoice; cancelled cheque for reimbursement"
+  ],
+  "faqs": [
+    {
+      "q": "What is the UIN of this policy?",
+      "a": "The policy wording effective from 15 December 2026 carries UIN IRDAN113RP0025V02200102. The older brochure shows IRDAN113RP0025V01200102."
+    },
+    {
+      "q": "How much No Claim Bonus can I get?",
+      "a": "Up to 50% discount on own-damage premium after five consecutive claim-free years, per Bajaj General's car insurance page."
+    },
+    {
+      "q": "How quickly will my claim be settled?",
+      "a": "The policy wording says the company will offer a settlement within 30 days of receiving the last necessary document, or reject within that period; you are told which documents are needed within 7 days of intimation."
+    },
+    {
+      "q": "Can I claim through the app?",
+      "a": "Yes. Motor On-the-Spot in the Bajaj General app lets you register the claim, upload photos, RC and licence, and accept the proposed amount by SMS link."
+    },
+    {
+      "q": "When is my car treated as a total loss?",
+      "a": "When the cost of retrieval and repair exceeds 75% of the IDV, it is a constructive total loss and the IDV is paid."
+    }
+  ],
+  "uin": "IRDAN113RP0025V02200102",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": 1,
+  "maxTermYears": 1,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": 10000,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": 50,
+  "zeroDepAvailable": true,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "The insurer advertises a starting price of Rs 2,094 (this matches the IRDAI third-party-only premium for the smallest vehicle class, not a comprehensive policy). Your premium depends on the vehicle, IDV, cover and add-ons; get a quote on the insurer's website.",
+  "exclusions": [
+    "Loss or damage outside the geographical area",
+    "Use not in line with the limitations as to use, or driving without a valid licence",
+    "Driving under the influence of alcohol or drugs",
+    "Contractual liability",
+    "Consequential loss",
+    "Wear and tear and mechanical/electrical breakdown",
+    "War and nuclear perils",
+    "Deductible stated in the policy schedule"
+  ],
+  "addOns": [
+    {
+      "label": "Depreciation Shield",
+      "description": "Zero depreciation on replaced parts in own-damage claims."
+    },
+    {
+      "label": "Engine Protector",
+      "description": "Covers consequential damage to engine internal parts, such as from water ingress or oil leakage."
+    },
+    {
+      "label": "Consumable Expenses",
+      "description": "Covers consumables such as engine oil, nuts and bolts used in repairs."
+    },
+    {
+      "label": "Keys & Locks Replacement Cover",
+      "description": "Covers replacing lost or stolen car keys and locks."
+    },
+    {
+      "label": "No Claim Bonus Protector",
+      "description": "Protects your NCB even after a claim."
+    },
+    {
+      "label": "24x7 Spot Assistance",
+      "description": "Roadside help for breakdowns, flat tyres, fuel and towing."
+    },
+    {
+      "label": "Tyre Safeguard / Rim Safeguard",
+      "description": "Covers damage to tyres and rims."
+    },
+    {
+      "label": "Vehicle Replacement Advantage, Conveyance Benefit, EMI Protect, Rodent Damage Cover, Personal Baggage Cover and others",
+      "description": "Further optional covers listed in the add-on wordings."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Register the claim by calling 1800-209-5858, on the website or in the Bajaj General app (Motor On-the-Spot). You receive a claim number by SMS. For cashless claims take the car to a network garage; a surveyor inspects and the insurer confirms liability and pays the garage. For reimbursement, repair at any garage and submit bills. The wording commits to a settlement offer (or rejection) within 30 days of the last necessary document.",
+  "renewalTerms": "Renew before expiry to keep NCB; a lapsed policy may need a vehicle inspection, according to the insurer's page.",
+  "brochureUrl": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/car-insurance/private-car-package-policy.pdf",
+  "policyWordingUrl": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/motor-policy-wordings/Private-Car-Package-Policy.pdf",
+  "categoryDetails": {
+    "planTypes": [
+      "COMPREHENSIVE",
+      "THIRD_PARTY",
+      "OWN_DAMAGE"
+    ],
+    "availableAddOns": [
+      "ENGINE_PROTECT",
+      "CONSUMABLES",
+      "ROADSIDE_ASSISTANCE",
+      "KEY_REPLACEMENT",
+      "NCB_PROTECT"
+    ],
+    "paOwnerDriverIncluded": true,
+    "claimTatDays": 30,
+    "inspectionNote": "A surveyor inspects the damage before repairs; a lapsed policy may require a vehicle inspection before renewal."
+  },
+  "sources": [
+    {
+      "field": "insurer.legalName",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.), IRDAI Reg No. 113, CIN U66010PN2000PLC015329"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Sales 1800 209 0144 / Service 1800 209 5858 (toll free); email careforyou@bajajgeneral.com"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Level 2: write to our Grievance Redressal Officer at ggro@bajajgeneral.com; complaints can be registered at /about-us/customer-service.html"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/motor-policy-wordings/Private-Car-Package-Policy.pdf",
+      "fact": "Policy wording (4-layer structure) header: UIN IRDAN113RP0025V02200102"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.bajajgeneralinsurance.com/motor-insurance/motor-insurance-documents.html",
+      "fact": "Motor 4 Tier New Policy Wording (Effective from 15th Dec 2026)"
+    },
+    {
+      "field": "networkGarageCount",
+      "url": "https://www.bajajgeneralinsurance.com/motor-insurance/car-insurance-online.html",
+      "fact": "Access 10,000+ network garages for smooth repairs"
+    },
+    {
+      "field": "ncbPct",
+      "url": "https://www.bajajgeneralinsurance.com/motor-insurance/car-insurance-online.html",
+      "fact": "up to 50% discount on your own damage premium after five consecutive claim-free years"
+    },
+    {
+      "field": "maxTermYears",
+      "url": "https://www.bajajgeneralinsurance.com/motor-insurance/car-insurance-online.html",
+      "fact": "Policy period table: package policy 1 year (standalone OD 1 or 2 years, TP 1 or 3 years)"
+    },
+    {
+      "field": "zeroDepAvailable",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/motor-policy-wordings/Private-Car-Package-Policy-Add-On-Covers.pdf",
+      "fact": "Add-on list: Depreciation Shield IRDAN113RP0025V02200102/A0001V02200910"
+    },
+    {
+      "field": "categoryDetails.availableAddOns",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/motor-policy-wordings/Private-Car-Package-Policy-Add-On-Covers.pdf",
+      "fact": "Add-ons include 24*7 Spot Assistance, Consumable Expenses, Engine Protector, Keys & Locks Replacement Cover, No Claim Bonus Protector"
+    },
+    {
+      "field": "categoryDetails.paOwnerDriverIncluded",
+      "url": "https://www.bajajgeneralinsurance.com/motor-insurance/car-insurance-online.html",
+      "fact": "Personal accident cover for owner-driver; sum insured starts from Rs 15 lakh"
+    },
+    {
+      "field": "categoryDetails.claimTatDays",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/motor-policy-wordings/Private-Car-Package-Policy.pdf",
+      "fact": "Company shall within 30 days offer a settlement of the claim, or reject within 30 days of last necessary document"
+    },
+    {
+      "field": "exclusions",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/motor-insurance/car-insurance/private-car-package-policy.pdf",
+      "fact": "Main exclusions: outside geographical area, use not as per limitations, contractual liability, consequential loss"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Bajaj General introduced new \"4 tier\" motor policy wordings effective 15 December 2026; the current private car wording carries UIN IRDAN113RP0025V02200102 and was used for the UIN. The brochure on the site is dated 11-7-2025 and still shows UIN IRDAN113RP0025V01200102. The 1-year term refers to the annual package policy (a separate 3-year package policy exists). RETURN_TO_INVOICE was not listed because no return-to-invoice add-on appears in the add-on list (Vehicle Replacement Advantage is the nearest cover). Compulsory deductible amount and insurer CSR/ICR/solvency were not verified."
+}

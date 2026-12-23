@@ -1,0 +1,231 @@
+{
+  "slug": "icici-lombard-car-insurance",
+  "name": "ICICI Lombard Private Car Package Policy (Car Insurance)",
+  "category": "car_insurance",
+  "policyType": "CAR",
+  "officialUrl": "https://www.icicilombard.com/motor-insurance/car-insurance",
+  "insurer": {
+    "key": "icici-lombard",
+    "displayName": "ICICI Lombard",
+    "legalName": "ICICI Lombard General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.icicilombard.com",
+    "customerCarePhone": "1800 2666",
+    "customerCareEmail": "customersupport@icicilombard.com",
+    "customerCareUrl": "https://www.icicilombard.com/grievance-redressal",
+    "grievanceOfficerName": "Pooja R",
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "115",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": 71.1,
+    "solvencyRatio": 2.67,
+    "sources": [
+      "https://www.icicilombard.com/grievance-redressal",
+      "https://www.icicilombard.com/docs/default-source/public-disclosures/2025-2026/q4-2026/nl-20.pdf",
+      "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf"
+    ]
+  },
+  "summary": "ICICI Lombard car insurance: third-party, own-damage and comprehensive cover with up to 50% NCB, 7200+ network garages and add-ons like zero depreciation and engine protect.",
+  "description": "ICICI Lombard's car insurance is issued under its Private Car Package Policy. A comprehensive policy covers damage to your own car from accidents, theft, fire, natural calamities and man-made events such as riots, together with legal liability to third parties. Third-party-only and stand-alone own damage covers are also sold.\n\nThe no claim bonus on the own damage premium rises from 20% after one claim-free year to 50% after five claim-free years. ICICI Lombard lists 7,200+ network garages for cashless repairs and lets customers complete the damage survey by video through its IL TakeCare app.\n\nThe policy wording lists a range of paid add-ons, including zero depreciation, consumables, NCB protect, return to invoice, engine protect plus, roadside assistance, key protect, tyre protect and a usage-based telematics option.",
+  "benefits": [
+    "Covers accidental damage, theft, fire, natural calamities and riots/malicious acts to your car (comprehensive)",
+    "Third-party liability for injury, death or property damage as required by the Motor Vehicles Act",
+    "No claim bonus of 20% to 50% on the own damage premium for claim-free years",
+    "7,200+ network garages for cashless repairs (as on 2 December 2026, per ICICI Lombard)",
+    "Video survey of damage through the IL TakeCare app (InstaSpect)",
+    "Owner-driver personal accident cover of up to ₹15 lakh as per policy provisions",
+    "Usage-based telematics add-on (Pay As You Use plans of 2,500 to 15,000 km/year, or Pay How You Use)"
+  ],
+  "documentsRequired": [
+    "Claims: registration certificate (RC)",
+    "Claims: driving licence",
+    "Claims: filled claim form",
+    "Claims: FIR (for theft cases)"
+  ],
+  "faqs": [
+    {
+      "q": "How much no claim bonus can I earn?",
+      "a": "NCB applies to the own damage premium: 20% after one claim-free year, 25% after two, 35% after three, 45% after four and 50% after five consecutive claim-free years."
+    },
+    {
+      "q": "What is the starting premium?",
+      "a": "ICICI Lombard says car insurance starts from ₹2,094 per year, which is the third-party premium for a car below 1000 cc."
+    },
+    {
+      "q": "Can I renew an expired car policy?",
+      "a": "Yes. ICICI Lombard says an expired policy can be renewed, but you may need a physical or online inspection of the car."
+    },
+    {
+      "q": "How do I file a claim?",
+      "a": "Inform ICICI Lombard via the website, the IL TakeCare app, toll-free 1800 2666 or WhatsApp 7738282666, complete the video survey in the app, upload documents and track the claim online."
+    },
+    {
+      "q": "Which add-ons are available?",
+      "a": "The policy wording lists add-ons such as zero depreciation, consumable items, NCB protect, return to invoice, engine protect plus, roadside assistance, key protect, tyre protect, EMI protect, battery protect and telematics."
+    }
+  ],
+  "uin": "IRDAN115RP0017V03200102",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": null,
+  "maxTermYears": null,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": 7200,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": 50,
+  "zeroDepAvailable": true,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "The insurer advertises a starting price of Rs 2,094 (this matches the IRDAI third-party-only premium for the smallest vehicle class, not a comprehensive policy). Your premium depends on the vehicle, IDV, cover and add-ons; get a quote on the insurer's website.",
+  "exclusions": [
+    "Loss or damage outside India",
+    "Normal wear and tear and depreciation",
+    "Consequential loss",
+    "War, invasion, nuclear risks",
+    "Driving under the influence of alcohol or drugs",
+    "Driving without a valid driving licence",
+    "Mechanical or electrical breakdown unless covered by an add-on"
+  ],
+  "addOns": [
+    {
+      "label": "Zero Depreciation",
+      "description": "Claims paid without deducting depreciation on parts (limits on number of claims per policy apply)."
+    },
+    {
+      "label": "Consumable Items",
+      "description": "Pays for consumables such as nuts, bolts, screws and oils used in repairs."
+    },
+    {
+      "label": "NCB Protect",
+      "description": "Helps retain the no claim bonus after a claim."
+    },
+    {
+      "label": "Return to Invoice",
+      "description": "Pays the gap between IDV and invoice value on total loss or theft."
+    },
+    {
+      "label": "Engine Protect Plus",
+      "description": "Covers engine damage, e.g. from water ingress."
+    },
+    {
+      "label": "Road Side Assistance",
+      "description": "Towing, battery jump-start, flat tyre help and minor repairs."
+    },
+    {
+      "label": "Key Protect",
+      "description": "Replacement of lost or stolen keys and locks."
+    },
+    {
+      "label": "Tyre Protect",
+      "description": "Covers accidental damage to tyres and tubes."
+    },
+    {
+      "label": "Telematics (Pay As You Use / Pay How You Use)",
+      "description": "Usage- or behaviour-based premium on the own damage part."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Intimate the damage, theft or loss as soon as possible via icicilombard.com, the IL TakeCare app, toll-free 1800 2666 or WhatsApp 7738282666. Complete the video survey in the IL TakeCare app (InstaSpect), submit RC, driving licence, claim form and FIR (for theft), and track the claim on the website, WhatsApp or app. Cashless repairs at network garages.",
+  "renewalTerms": "Renew before expiry to keep NCB; an expired policy can be renewed after a physical or online inspection.",
+  "brochureUrl": null,
+  "policyWordingUrl": "https://www.icicilombard.com/docs/default-source/default-document-library/private-car-package-policy-wording.pdf",
+  "categoryDetails": {
+    "planTypes": [
+      "COMPREHENSIVE",
+      "THIRD_PARTY",
+      "OWN_DAMAGE"
+    ],
+    "availableAddOns": [
+      "CONSUMABLES",
+      "NCB_PROTECT",
+      "RETURN_TO_INVOICE",
+      "ENGINE_PROTECT",
+      "ROADSIDE_ASSISTANCE",
+      "KEY_REPLACEMENT",
+      "PASSENGER_COVER"
+    ],
+    "breakInPolicy": true,
+    "inspectionNote": "An expired car policy can be renewed after a physical or online inspection of the car (ICICI Lombard car insurance page)."
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/private-car-package-policy-wording.pdf",
+      "fact": "Private Car Package Policy Wording, Product Code: 3001 UIN: IRDAN115RP0017V03200102"
+    },
+    {
+      "field": "networkGarageCount",
+      "url": "https://www.icicilombard.com/motor-insurance/car-insurance",
+      "fact": "7200+ Network garages, as on 2nd Dec 2026"
+    },
+    {
+      "field": "ncbPct",
+      "url": "https://www.icicilombard.com/motor-insurance/car-insurance",
+      "fact": "NCB slabs 20%, 25%, 35%, 45%, 50% for 1-5 claim-free years; also in policy wording NCB table"
+    },
+    {
+      "field": "zeroDepAvailable",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/private-car-package-policy-wording.pdf",
+      "fact": "Chapter 7 add-ons: 1. Zero depreciation"
+    },
+    {
+      "field": "categoryDetails.planTypes",
+      "url": "https://www.icicilombard.com/motor-insurance/car-insurance",
+      "fact": "Choose the type of coverage: Third-Party Liability, Own Damage, or a Comprehensive policy"
+    },
+    {
+      "field": "categoryDetails.availableAddOns",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/private-car-package-policy-wording.pdf",
+      "fact": "Add-ons with UINs: Consumable Items, NCB Protect, Return to Invoice, Engine Protect Plus, Road Side Assistance, Key Protect; Section III PA cover for occupants (optional)"
+    },
+    {
+      "field": "categoryDetails.breakInPolicy",
+      "url": "https://www.icicilombard.com/motor-insurance/car-insurance",
+      "fact": "A car with an expired policy can also be renewed; may require physical or online inspection"
+    },
+    {
+      "field": "benefits",
+      "url": "https://www.icicilombard.com/motor-insurance/car-insurance",
+      "fact": "Owner-drivers covered for accidental death or permanent disability with compensation of up to ₹15 lakh"
+    },
+    {
+      "field": "insurer.incurredClaimRatioPct",
+      "url": "https://www.icicilombard.com/docs/default-source/public-disclosures/2025-2026/q4-2026/nl-20.pdf",
+      "fact": "NL-20: Net Incurred Claims to Net Earned Premium, year ended March 31, 2026: 71.1%"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://www.icicilombard.com/docs/default-source/public-disclosures/2025-2026/q4-2026/nl-20.pdf",
+      "fact": "NL-20: Solvency ratio at March 31, 2026: 2.67"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "UIN is from the latest Private Car Package Policy wording found on icicilombard.com (V03); the stand-alone own damage product has a separate UIN (IRDAN115RP0001V01201920). The product page links policy wording/prospectus/CIS through a JavaScript downloads page I could not render, so policyWordingUrl is the wording PDF found via site search. paOwnerDriverIncluded not set: the wording offers owner-driver PA 'on payment of additional premium' under Section III, so I could not confirm it is always included. Claim TAT days, IDV range and free-look not published for motor. ICICI Lombard publishes no insurer-wide claim settlement ratio."
+}

@@ -1,0 +1,281 @@
+{
+  "slug": "manipalcigna-prohealth-prime",
+  "name": "ManipalCigna ProHealth Prime (Protect Plan)",
+  "category": "health_insurance",
+  "policyType": "HEALTH",
+  "officialUrl": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+  "insurer": {
+    "key": "manipalcigna",
+    "displayName": "ManipalCigna Health Insurance",
+    "legalName": "ManipalCigna Health Insurance Company Limited",
+    "kind": "HEALTH",
+    "websiteUrl": "https://www.manipalcigna.com",
+    "customerCarePhone": "1800-102-4462",
+    "customerCareEmail": "customercare@manipalcigna.com",
+    "customerCareUrl": "https://www.manipalcigna.com/grievance-redressal",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "151",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": null,
+    "sources": [
+      "https://www.manipalcigna.com/",
+      "https://www.manipalcigna.com/documents/d/rewamp/prohealthprime-p-a-plan-tnc"
+    ]
+  },
+  "summary": "ManipalCigna's ProHealth Prime Protect: Rs 3 lakh-1 crore cover, no entry-age cap, 60/180-day pre/post cover, unlimited restoration and 25% yearly bonus up to 200%.",
+  "description": "ProHealth Prime is ManipalCigna Health Insurance's customisable indemnity health plan; this record covers its Protect plan, sold on an individual, multi-individual or family floater basis. Adults can join from 18 years and children from 91 days, with no maximum entry age, and the policy is ordinarily renewable for life. Sum insured is available from Rs 3 lakh to Rs 1 crore for one, two or three years, with single, half-yearly, quarterly or monthly premium payment.\n\nThe plan pays in-patient hospitalisation, 60 days of pre-hospitalisation and 180 days of post-hospitalisation expenses, domiciliary hospitalisation up to 10% of the sum insured, air ambulance up to Rs 10 lakh and bariatric surgery up to Rs 5 lakh. The sum insured is restored an unlimited number of times for related or unrelated illnesses, and a guaranteed cumulative bonus of 25% a year builds up to 200% of the sum insured.\n\nOther built-in features include an annual health check-up from the first year, a domestic second opinion for 36 listed critical illnesses, a waiver of the next year's renewal premium on accidental death or diagnosis of listed critical illnesses, the option to switch off cover while abroad for up to 30 days, and a wellness programme that can earn up to 20% of base premium. Pre-existing diseases are covered after 36 months for sum insured up to Rs 5 lakh and after 24 months for Rs 7 lakh and above.",
+  "benefits": [
+    "Sum insured from Rs 3 lakh to Rs 1 crore",
+    "No maximum entry age; ordinarily renewable for life",
+    "Pre-hospitalisation 60 days and post-hospitalisation 180 days",
+    "Unlimited restoration of sum insured for related or unrelated illnesses",
+    "Guaranteed cumulative bonus of 25% every year up to 200% of sum insured",
+    "Air ambulance up to Rs 10 lakh; bariatric surgery up to Rs 5 lakh; domiciliary hospitalisation up to 10% of sum insured",
+    "Annual health check-up from year 1 and domestic second opinion for 36 listed critical illnesses",
+    "Renewal premium waiver for one year on accidental death or listed critical illness diagnosis"
+  ],
+  "documentsRequired": [
+    "Policy/health card and photo ID at the network hospital for cashless",
+    "Claim form, discharge summary, bills and investigation reports for reimbursement"
+  ],
+  "faqs": [
+    {
+      "q": "Is there an upper age limit to buy ProHealth Prime?",
+      "a": "No. Adults can buy from 18 years and children from 91 days with no maximum entry age; children up to 25 can be on a family floater."
+    },
+    {
+      "q": "What is the waiting period for pre-existing diseases?",
+      "a": "36 months for sum insured up to Rs 5 lakh and 24 months for sum insured of Rs 7 lakh and above. Listed conditions have a 24-month waiting period and there is a 30-day initial waiting period except for accidents."
+    },
+    {
+      "q": "How does restoration work?",
+      "a": "The sum insured is restored an unlimited number of times in a policy year for related or unrelated illnesses or injuries."
+    },
+    {
+      "q": "What room is covered?",
+      "a": "The policy wording covers up to a single private AC room in the base plan; the optional Enhance Plus package upgrades this to any room category, and the Assure package limits it to 1% of sum insured per day for a lower premium."
+    },
+    {
+      "q": "What is the cumulative bonus?",
+      "a": "A guaranteed bonus of 25% of sum insured each year, up to a maximum of 200%. Optional Cumulative Bonus Booster and Supreme Bonus can increase this further."
+    }
+  ],
+  "uin": "MCIHLIP27045V032627",
+  "coverMinRs": 300000,
+  "coverMaxRs": 10000000,
+  "minEntryAge": 0,
+  "maxEntryAge": null,
+  "minTermYears": 1,
+  "maxTermYears": 3,
+  "premiumFrequencies": [
+    "MONTHLY",
+    "QUARTERLY",
+    "HALF_YEARLY",
+    "YEARLY"
+  ],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": true,
+  "freeLookDays": 30,
+  "networkHospitalCount": 18500,
+  "networkGarageCount": null,
+  "roomRentLimit": "Single private AC room",
+  "roomRentLimitText": "Base cover up to a single private AC room (ICU up to sum insured). The optional Enhance Plus package upgrades to any room category; the Assure package limits room rent to 1% of sum insured per day and ICU to 2%.",
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": 30,
+  "preHospDays": 60,
+  "postHospDays": 180,
+  "dayCareCount": null,
+  "restorationBenefit": true,
+  "noClaimBonusPct": 200,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on age, zone, cover type, sum insured and tenure; 7.5% discount for 2-year and 10% for 3-year single-premium policies. Get a quote from ManipalCigna.",
+  "exclusions": [
+    "Pre-existing diseases until 36 months (SI up to Rs 5 lakh) or 24 months (SI Rs 7 lakh and above)",
+    "Listed conditions/surgeries until 24 months of continuous coverage, except accidents",
+    "Any illness in the first 30 days of the first policy, except accidents",
+    "Admission only for investigation and evaluation; rest cure and custodial care",
+    "Cosmetic or plastic surgery (except reconstruction), change-of-gender treatment",
+    "Alcohol and substance abuse; hazardous or adventure sports",
+    "Non-medical items unless the optional non-medical expenses cover is chosen"
+  ],
+  "addOns": [
+    {
+      "label": "Enhance Plus Package",
+      "description": "Upgrade to any room category, Rs 3,000 health maintenance (OPD) benefit, maternity and new-born cover up to 10% of SI (max Rs 1 lakh), among others."
+    },
+    {
+      "label": "Freedom Package",
+      "description": "Worldwide emergency hospitalisation and OPD cover, among others."
+    },
+    {
+      "label": "Assure Package",
+      "description": "Lower-premium option with room rent up to 1% of SI/day, ICU 2%/day and modern treatments up to 10% of SI."
+    },
+    {
+      "label": "Non-medical expenses cover",
+      "description": "Covers otherwise non-payable items during hospitalisation."
+    },
+    {
+      "label": "Personal Accident",
+      "description": "2 times sum insured, maximum Rs 50 lakh."
+    },
+    {
+      "label": "Cumulative Bonus Booster / Supreme Bonus",
+      "description": "50% bonus a year irrespective of claims (up to 200%), or 100% a year up to 800% over and above base bonus (SI Rs 5 lakh+)."
+    },
+    {
+      "label": "Deductible",
+      "description": "Aggregate deductible options from Rs 50,000 to Rs 5 lakh."
+    },
+    {
+      "label": "Critical Illness add-on",
+      "description": "Covers 11 listed critical illnesses for extra premium."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "For a planned hospitalisation, intimate ManipalCigna at least 48 hours before admission; for an emergency, within 24 hours of admission. Cashless is available at network providers on pre-authorisation. For reimbursement, submit the claim form and documents to ManipalCigna. Toll-free 1800-102-4462; customercare@manipalcigna.com.",
+  "renewalTerms": "Ordinarily renewable for life on payment of renewal premium; 30-day free look on new policies.",
+  "brochureUrl": null,
+  "policyWordingUrl": null,
+  "categoryDetails": {
+    "planVariant": "FAMILY_FLOATER",
+    "initialWaitingDays": 30,
+    "pedWaitingMonths": 36,
+    "specificDiseaseWaitingMonths": 24,
+    "healthCheckups": true,
+    "domiciliary": true,
+    "zonePricing": true
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "UIN: MCIHLIP27045V032627, Launch Date: 06-10-2026"
+    },
+    {
+      "field": "coverMinRs",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "Choice of sum insured from Rs 3 Lacs to Rs 1 Crore"
+    },
+    {
+      "field": "coverMaxRs",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "Sum insured up to Rs 1 Crore"
+    },
+    {
+      "field": "minEntryAge",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "Min entry age child 91 days, adult 18 years; max entry age no limit"
+    },
+    {
+      "field": "maxTermYears",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "Policy term 1, 2 and 3 years"
+    },
+    {
+      "field": "premiumFrequencies",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "Premium payment modes: single, half yearly, quarterly, monthly"
+    },
+    {
+      "field": "preHospDays",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "Pre & post hospitalisation expenses of 60 and 180 days respectively"
+    },
+    {
+      "field": "restorationBenefit",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "Unlimited restoration of sum insured for related / unrelated illnesses"
+    },
+    {
+      "field": "noClaimBonusPct",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "Guaranteed cumulative bonus of 25% each year up to maximum of 200% of sum insured"
+    },
+    {
+      "field": "categoryDetails.pedWaitingMonths",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "PED waiting period: SI up to 5 Lacs - 36 months; SI 7 Lacs and above - 24 months"
+    },
+    {
+      "field": "categoryDetails.specificDiseaseWaitingMonths",
+      "url": "https://www.manipalcigna.com/documents/d/rewamp/prohealthprime-p-a-plan-tnc",
+      "fact": "Listed conditions excluded until 24 months of continuous coverage"
+    },
+    {
+      "field": "waitingPeriodDays",
+      "url": "https://www.manipalcigna.com/documents/d/rewamp/prohealthprime-p-a-plan-tnc",
+      "fact": "Illness within 30 days of first policy commencement excluded except accidents"
+    },
+    {
+      "field": "roomRentLimit",
+      "url": "https://www.manipalcigna.com/documents/d/rewamp/prohealthprime-p-a-plan-tnc",
+      "fact": "Room category coverage up to Single Private AC Room or as specified in the policy schedule; Enhance Plus upgrades to Any Room Category"
+    },
+    {
+      "field": "lifelongRenewal",
+      "url": "https://www.manipalcigna.com/documents/d/rewamp/prohealthprime-p-a-plan-tnc",
+      "fact": "Policy is ordinarily renewable on mutual consent for life"
+    },
+    {
+      "field": "freeLookDays",
+      "url": "https://www.manipalcigna.com/documents/d/rewamp/prohealthprime-p-a-plan-tnc",
+      "fact": "Free look period of 30 days from receipt of policy document"
+    },
+    {
+      "field": "categoryDetails.healthCheckups",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "Annual health check-up from 1st year onwards"
+    },
+    {
+      "field": "categoryDetails.domiciliary",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "Domiciliary hospitalisation up to 10% of sum insured"
+    },
+    {
+      "field": "categoryDetails.zonePricing",
+      "url": "https://www.manipalcigna.com/hospitalization-cover/prohealth-insurance/prohealthprime-protect",
+      "fact": "Indicative premium profile mentions Zone 1"
+    },
+    {
+      "field": "networkHospitalCount",
+      "url": "https://www.manipalcigna.com/",
+      "fact": "Homepage: 18,500+ network hospitals"
+    },
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://www.manipalcigna.com/documents/d/rewamp/prohealthprime-p-a-plan-tnc",
+      "fact": "ManipalCigna Health Insurance Company Limited (formerly CignaTTK) ... IRDAI Registration No. 151"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.manipalcigna.com/documents/d/rewamp/prohealthprime-p-a-plan-tnc",
+      "fact": "Toll free 1800-102-4462; customercare@manipalcigna.com; grievance details at manipalcigna.com/grievance-redressal"
+    },
+    {
+      "field": "claimProcess",
+      "url": "https://www.manipalcigna.com/documents/d/rewamp/prohealthprime-p-a-plan-tnc",
+      "fact": "Planned hospitalisation intimate at least 48 hours prior; emergency within 24 hours of admission"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "The live Protect plan page shows the current UIN MCIHLIP27045V032627 (launched 06-10-2026), but its policy wording link returned 404 and the latest wording found on the site is the earlier version (UIN MCIHLIP26036V022526); facts taken only from that wording (room category, specific/initial waiting, free look, renewal, claim intimation, insurer reg no) may differ slightly in the new version, so brochureUrl/policyWordingUrl are null. All headline features (SI range, ages, pre/post days, restoration, bonus, PED waits, air ambulance, bariatric, domiciliary) are from the current product page. pedWaitingMonths is 36 for SI up to Rs 5 lakh (24 months for Rs 7 lakh+). The homepage '96% Claim Settlement Ratio' has no financial year stated, so CSR is left null. Child entry 91 days (minEntryAge 0). AYUSH cover not confirmed on the current page."
+}

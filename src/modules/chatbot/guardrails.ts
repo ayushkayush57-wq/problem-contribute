@@ -16,6 +16,8 @@ export interface Screen {
   thanks: boolean;
   listProducts: boolean;
   greeting: boolean;
+  /** Clearly unrelated to loans or insurance (crypto prices, sport, weather, coding...) and no finance term in it. */
+  offTopic: boolean;
 }
 
 const rx = (s: string) => new RegExp(s, 'i');
@@ -88,6 +90,19 @@ const GREETING = rx(
   String.raw`^\s*(?:hi+|hello+|hey+|namaste|namaskar|good (?:morning|afternoon|evening)|hii+|नमस्ते|हेलो|हाय)[\s!.,?]*$`,
 );
 
+/** Subjects this assistant never covers. Only used when the message names no loan / insurance term (see FINANCE_CORE). */
+const OFF_TOPIC = rx(
+  String.raw`\b(?:bitcoin|btc|ethereum|eth|dogecoin|crypto(?:currenc(?:y|ies))?|nft|sensex|nifty|share price|stock price|stock market|share market|forex|lottery|betting|casino)\b` +
+    String.raw`|\b(?:weather|temperature|forecast|cricket|ipl|football|fifa|world cup|match score|movie|movies|film|films|song|songs|lyrics|recipe|recipes|horoscope|astrology|zodiac|celebrity|actor|actress|girlfriend|boyfriend|dating|video game|games?)\b` +
+    String.raw`|\b(?:politics|election|prime minister|president of|chief minister|capital of|population of|history of|meaning of life|tell me a joke|joke|poem|poetry|essay|homework|translate)\b` +
+    String.raw`|\b(?:python|javascript|typescript|java|c\+\+|html|css|sql|programming|coding|algorithm|leetcode)\b|\bwrite (?:me )?(?:a |an |some )?(?:code|program|script|function)\b` +
+    String.raw`|\b(?:mausam|khana|gaana|gana|picture|cricket|chutkula|kahani)\b|मौसम|क्रिकेट|फिल्म|गाना|चुटकुला`,
+);
+/** Words that keep a message in scope even if it also mentions an off-topic subject ("loan to buy a car for my film shoot"). */
+const FINANCE_CORE = rx(
+  String.raw`\b(?:loans?|emi|insurance|insurer|policy|policies|premium|lender|bank|nbfc|bima|mediclaim|interest rate|credit score|cibil|claim|cover|fincaploan|calculator)\b|लोन|बीमा|ब्याज`,
+);
+
 export function screen(text: string): Screen {
   return {
     othersData: OTHERS.test(text),
@@ -99,6 +114,7 @@ export function screen(text: string): Screen {
     thanks: THANKS.test(text),
     listProducts: LIST_VERB.test(text),
     greeting: GREETING.test(text),
+    offTopic: OFF_TOPIC.test(text) && !FINANCE_CORE.test(text),
   };
 }
 

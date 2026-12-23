@@ -1,0 +1,214 @@
+{
+  "slug": "tata-aig-accident-guard",
+  "name": "Accident Guard Policy",
+  "category": "personal_accident_insurance",
+  "policyType": "PERSONAL_ACCIDENT",
+  "officialUrl": "https://www.tataaig.com/individual-personal-accident-insurance/accident-guard-insurance",
+  "insurer": {
+    "key": "tata-aig",
+    "displayName": "TATA AIG",
+    "legalName": "TATA AIG General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.tataaig.com",
+    "customerCarePhone": "022 6489 8282",
+    "customerCareEmail": "customersupport@tataaig.com",
+    "customerCareUrl": "https://www.tataaig.com/grievance-redressal-policy",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "head.customerservices@tataaig.com",
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "108",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": null,
+    "sources": [
+      "https://www.tataaig.com/motor-insurance/car-insurance",
+      "https://www.tataaig.com/grievance-redressal-policy"
+    ]
+  },
+  "summary": "TATA AIG individual/family personal accident policy paying for accidental death, dismemberment, permanent loss of use and temporary disability, renewable for life.",
+  "description": "Accident Guard is a retail personal accident policy from TATA AIG for an individual or a family (self, spouse and dependent children). It pays the principal sum insured on accidental death, and a percentage of it for dismemberment or permanent total loss of use as per the table of losses, within 180 days of the accident.\n\nIt also offers a weekly benefit for continuous temporary total disability after the elimination period, a tuition benefit for dependent children of up to 10% of the sum insured on an admissible death claim, and smaller benefits for repatriation, family transport and home or vehicle modification. Entry age is 6 months to 65 years, no medical test is needed, and cover is 24 hours worldwide.\n\nThe policy runs for one year and is renewable for life. The principal sum increases by 5% on each claim-free uninterrupted renewal up to 25%, and there is no waiting period.",
+  "benefits": [
+    "Accidental death: 100% of the principal sum insured",
+    "Dismemberment and permanent total loss of use paid as a percentage of the sum insured per the table of losses",
+    "Weekly benefit for continuous temporary total disability after the elimination period",
+    "Tuition benefit up to 10% of sum insured for dependent children, over and above the death benefit",
+    "Dismemberment benefit doubled for insured children",
+    "Repatriation up to Rs 5,000 and family transportation up to Rs 50,000",
+    "Principal sum increases 5% per uninterrupted renewal, up to 25%",
+    "No waiting period; no medical examination; 24-hour worldwide cover"
+  ],
+  "documentsRequired": [
+    "Death claim: claim form, original death certificate, post-mortem report (if conducted), FIR/panchnama/inquest report where applicable, medical records, KYC documents",
+    "Disability claim: claim form, attending doctor's report, original disability certificate, medical records and investigation reports, FIR/police report where applicable, KYC documents"
+  ],
+  "faqs": [
+    {
+      "q": "Who can buy Accident Guard?",
+      "a": "Individuals aged 6 months to 65 years at entry; the policy can cover an individual and/or family (self, spouse and dependent children)."
+    },
+    {
+      "q": "Is there a waiting period?",
+      "a": "No. The prospectus states the waiting period is not applicable."
+    },
+    {
+      "q": "Is it renewable for life?",
+      "a": "Yes, the policy is renewable for life on payment of premium, provided cover is maintained without a break. A 30-day grace period applies."
+    },
+    {
+      "q": "Does my cover increase over time?",
+      "a": "The principal sum rises by 5% on each uninterrupted renewal, up to a total increase of 25%."
+    },
+    {
+      "q": "How fast are claims settled?",
+      "a": "TATA AIG settles or rejects a claim within 15 days of the last necessary document; if investigation is needed, within 45 days."
+    },
+    {
+      "q": "Are adventure sports covered?",
+      "a": "No. Activities such as skydiving, bungee jumping, scuba diving, mountaineering with ropes, motor racing and professional sports are excluded."
+    }
+  ],
+  "uin": "TATPAIP23087V032223",
+  "coverMinRs": 500000,
+  "coverMaxRs": 10000000,
+  "minEntryAge": 0,
+  "maxEntryAge": 65,
+  "minTermYears": 1,
+  "maxTermYears": 1,
+  "premiumFrequencies": [
+    "YEARLY"
+  ],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [
+    "LUMP_SUM"
+  ],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": true,
+  "freeLookDays": 30,
+  "networkHospitalCount": null,
+  "networkGarageCount": null,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": 0,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on plan, sum insured and whether the policy covers self or family; TATA AIG publishes a per-unit tariff sheet on its downloads page. Get a quote from the insurer.",
+  "exclusions": [
+    "Suicide, attempted suicide or wilful self-inflicted injury",
+    "Sexually transmitted conditions",
+    "Service in the military or armed forces",
+    "Injury under the influence of alcohol or drugs (unless not directly responsible)",
+    "Participation in felony, riot, crime or civil commotion",
+    "Operating or learning to fly an aircraft, or serving as aircrew",
+    "War, invasion, rebellion and similar events; nuclear radiation",
+    "Congenital anomalies",
+    "Hazardous and adventure sports (e.g., skydiving, bungee jumping, scuba diving, racing) and professional sports"
+  ],
+  "addOns": [],
+  "riders": [],
+  "claimProcess": "Notify TATA AIG via the 24x7 toll-free number 1800 266 7780 (1800 22 9966 for senior citizens) or customersupport@tataaig.com, then send the claim form and documents to the A&H Claims Department. The company settles or rejects the claim within 15 days of the last necessary document, or within 45 days where investigation is needed, and pays interest at 2% above bank rate for delays.",
+  "renewalTerms": "Renewable for life on payment of premium without a break; 30-day grace period (no cover for the break period); no claim-based loading at renewal; sum insured can be increased only at renewal.",
+  "brochureUrl": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_75c205bd5b.pdf",
+  "policyWordingUrl": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_Policy_Wording_47d004cfa7.pdf",
+  "categoryDetails": {
+    "accidentalDeathCovered": true,
+    "permanentDisabilityCovered": true,
+    "temporaryDisabilityCovered": true
+  },
+  "sources": [
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "Site footer: \"IRDA of India Regn. No. 108\", CIN U85110MH2000PLC128425, legal name TATA AIG General Insurance Company Limited"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "Footer: 24*7 Customer Support Number 022 6489 8282 / 1800 267 1955 (only for senior citizen policy holders); email customersupport@tataaig.com"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://www.tataaig.com/grievance-redressal-policy",
+      "fact": "Grievance policy: complaints to customersupport@tataaig.com, escalation level 1 manager.customersupport@tataaig.com, level 2 Head - Customer Services head.customerservices@tataaig.com"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_75c205bd5b.pdf",
+      "fact": "Prospectus header: Accident Guard Policy UIN TATPAIP23087V032223"
+    },
+    {
+      "field": "minEntryAge",
+      "url": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_75c205bd5b.pdf",
+      "fact": "Entry age from 6 months up to 65 years"
+    },
+    {
+      "field": "maxEntryAge",
+      "url": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_75c205bd5b.pdf",
+      "fact": "Entry age from 6 months up to 65 years"
+    },
+    {
+      "field": "maxTermYears",
+      "url": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_75c205bd5b.pdf",
+      "fact": "The policy will be issued for a period up to 1 year"
+    },
+    {
+      "field": "lifelongRenewal",
+      "url": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_75c205bd5b.pdf",
+      "fact": "Policy is renewable for life upon payment of premium provided cover is maintained without a break"
+    },
+    {
+      "field": "freeLookDays",
+      "url": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_75c205bd5b.pdf",
+      "fact": "Free Look Period: 30 days from receipt of the policy document"
+    },
+    {
+      "field": "waitingPeriodDays",
+      "url": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_75c205bd5b.pdf",
+      "fact": "Waiting Period - Not Applicable"
+    },
+    {
+      "field": "coverMinRs",
+      "url": "https://www.tataaig.com/individual-personal-accident-insurance/accident-guard-insurance",
+      "fact": "Option to take the plan in multiple units of Rs 5 lakh to 1 crore"
+    },
+    {
+      "field": "coverMaxRs",
+      "url": "https://www.tataaig.com/individual-personal-accident-insurance/accident-guard-insurance",
+      "fact": "Option to take the plan in multiple units of Rs 5 lakh to 1 crore"
+    },
+    {
+      "field": "categoryDetails.temporaryDisabilityCovered",
+      "url": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_75c205bd5b.pdf",
+      "fact": "Temporary Total Disability pays weekly benefit after the elimination period"
+    },
+    {
+      "field": "benefits",
+      "url": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_75c205bd5b.pdf",
+      "fact": "Tuition benefit up to 10% of SI; repatriation up to Rs 5,000; family transportation up to Rs 50,000; 5% escalation up to 25%"
+    },
+    {
+      "field": "claimProcess",
+      "url": "https://www.tataaig.com/s3/ACCIDENT_GUARD_POLICY_75c205bd5b.pdf",
+      "fact": "Settle or reject within 15 days of last necessary document; investigation cases within 45 days"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Facts from the Accident Guard product page and the prospectus/tariff sheet/policy wording for UIN TATPAIP23087V032223 on tataaig.com/downloads. Minimum entry age is 6 months, recorded as 0 years. The product page says the evaluation (free look) period is 15 days but the current prospectus (REG-IMP-V1-300924) says 30 days; 30 was used. Sum insured range comes from the product page phrase \"multiple units of Rs 5 lakh to 1 crore\"; the wording does not restate it. The older CIS on the site still carries the previous UIN TATPAIP21188V022021. Medical expense cover is not part of the core plan and was not recorded. Premiums were not published as a single starting figure."
+}

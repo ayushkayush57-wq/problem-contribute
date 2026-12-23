@@ -12,6 +12,7 @@ import { createQuote, fetchConsent, qk } from './api';
 import { StepFields } from './components/StepFields';
 import { clearDraft, loadDraft, saveContact, saveDraft, saveToken } from './storage';
 import { isVertical } from './types';
+import { useQuoteAvailability } from './useQuoteAvailability';
 import { VERTICAL_DEFS, contactSchema, validateStep, type Values } from './verticals';
 
 export const SOLICITATION = 'Insurance is the subject matter of solicitation.';
@@ -48,8 +49,60 @@ function Progress({ titles, index }: { titles: string[]; index: number }) {
 
 export default function QuotePage() {
   const { vertical } = useParams();
+  const avail = useQuoteAvailability();
   if (!isVertical(vertical)) return <Navigate to="/insurance" replace />;
+  if (!avail.settled)
+    return (
+      <Container className="py-10">
+        <Skeleton className="h-64 rounded-3xl" />
+      </Container>
+    );
+  if (!avail.available(vertical)) return <QuoteUnavailable vertical={vertical} />;
   return <QuoteForm key={vertical} vertical={vertical} />;
+}
+
+/** No insurer can quote this cover here: no form (we would collect details we cannot act on); compare plans instead. */
+function QuoteUnavailable({ vertical }: { vertical: keyof typeof VERTICAL_DEFS }) {
+  const def = VERTICAL_DEFS[vertical];
+  const plural = def.title.toLowerCase();
+  return (
+    <Container className="max-w-2xl py-10">
+      <Seo title={`${def.title} quote`} robots="noindex, follow" />
+      <Breadcrumbs
+        items={[
+          { name: 'Home', to: '/' },
+          { name: 'Insurance', to: '/insurance' },
+          { name: def.title },
+        ]}
+      />
+      <Card className="mt-4 rounded-3xl p-6 shadow-pop sm:p-8">
+        <h1 className="text-xl font-bold sm:text-2xl">
+          Online quotes for {plural} are not available yet
+        </h1>
+        <p className="mt-3 text-sm text-muted">
+          Fincaploan does not have a quote connection with any insurer for {plural} yet, so we do
+          not ask for your details here. You can compare plans using the details each insurer
+          publishes (cover, waiting periods, exclusions and claim process), then get your exact
+          premium and buy on the insurer&apos;s own website.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link
+            to={`/insurance/${def.category}`}
+            className="inline-flex h-11 items-center rounded-full bg-grad-brand px-5 font-semibold text-white shadow-card"
+          >
+            Compare {plural} plans
+          </Link>
+          <Link
+            to="/insurance"
+            className="inline-flex h-11 items-center rounded-full border border-line px-5 font-semibold text-navy"
+          >
+            All insurance
+          </Link>
+        </div>
+        <p className="mt-4 text-xs text-muted">{SOLICITATION}</p>
+      </Card>
+    </Container>
+  );
 }
 
 function QuoteForm({ vertical }: { vertical: keyof typeof VERTICAL_DEFS }) {

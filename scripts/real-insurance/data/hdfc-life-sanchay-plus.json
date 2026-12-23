@@ -1,0 +1,244 @@
+{
+  "slug": "hdfc-life-sanchay-plus",
+  "name": "HDFC Life Sanchay Plus",
+  "category": "savings_insurance",
+  "policyType": "SAVINGS",
+  "officialUrl": "https://www.hdfclife.com/savings-plans/sanchay-plus",
+  "insurer": {
+    "key": "hdfc-life",
+    "displayName": "HDFC Life",
+    "legalName": "HDFC Life Insurance Company Limited",
+    "kind": "LIFE",
+    "websiteUrl": "https://www.hdfclife.com",
+    "customerCarePhone": "022-68446530",
+    "customerCareEmail": "service@hdfclife.com",
+    "customerCareUrl": null,
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "101",
+    "csrPct": 99.72,
+    "csrFyStart": 2025,
+    "csrSource": "HDFC Life website: individual claim settlement ratio by number of policies as per audited annual statistics, FY 2025-26",
+    "csrUrl": "https://www.hdfclife.com/term-insurance-plans/click-2-protect-supreme",
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": 1.77,
+    "sources": [
+      "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "https://www.hdfclife.com/term-insurance-plans/click-2-protect-supreme",
+      "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/about-us/pdf/investor-relations/financial-information/Quarterly-financial-results/HDFC-Life-12M-FY2026-Press-Release.pdf"
+    ]
+  },
+  "summary": "Non-linked, non-participating guaranteed savings plan with four options: lump sum at maturity, income for 10/12 years, income for 25/30 years, or income till age 99.",
+  "description": "HDFC Life Sanchay Plus is a non-participating, non-linked individual savings life insurance plan whose benefits are guaranteed at the start, provided all due premiums are paid. It offers four options that cannot be changed later: Guaranteed Maturity (lump sum at the end of the policy term), Guaranteed Income (income for 10 or 12 years after the term), Long Term Income (income for 25 or 30 years plus return of premiums) and Life Long Income (income till age 99 plus return of premiums).\n\nPremiums can be paid once (single pay) or over a limited term, with a minimum of Rs 30,000 a year (or Rs 2,500 a month). Life cover runs during the policy term, with the death benefit based on the highest of several amounts such as 10 times the annualised premium or 105% of premiums paid.\n\nThe policy acquires a surrender value after the first policy year (one full year's premium) for limited/regular pay, loans of up to 80% of the surrender value are available, and a 30-day free-look period applies. Riders can be added for extra protection.",
+  "benefits": [
+    "Guaranteed benefits fixed at inception (if all premiums are paid)",
+    "Four options: Guaranteed Maturity, Guaranteed Income, Long Term Income and Life Long Income (till age 99)",
+    "Single pay or limited pay; minimum premium Rs 30,000 a year",
+    "Life cover during the policy term",
+    "Policy loan up to 80% of surrender value",
+    "Enhanced benefits for annual or single premium above Rs 1.5 lakh",
+    "Optional riders for accidental disability, critical illness and waiver of premium"
+  ],
+  "documentsRequired": [],
+  "faqs": [
+    {
+      "q": "Are the returns guaranteed?",
+      "a": "Yes. Benefits are fixed when you buy the policy, provided all due premiums are paid and the policy is in force."
+    },
+    {
+      "q": "What payout options are there?",
+      "a": "Lump sum at maturity (Guaranteed Maturity), income for 10 or 12 years (Guaranteed Income), income for 25 or 30 years plus return of premiums (Long Term Income), or income till age 99 plus return of premiums (Life Long Income)."
+    },
+    {
+      "q": "What is the minimum premium?",
+      "a": "Rs 30,000 for single or annual pay, Rs 15,000 half-yearly, Rs 7,500 quarterly or Rs 2,500 monthly, excluding taxes. There is no maximum, subject to underwriting."
+    },
+    {
+      "q": "Can I surrender or take a loan?",
+      "a": "Limited/regular pay policies acquire a surrender value after the first year with one full year's premium paid; loans of up to 80% of the surrender value are allowed."
+    },
+    {
+      "q": "What does the insurer's sample illustration show?",
+      "a": "For a healthy 30-year-old paying Rs 1 lakh a year for 10 years, Guaranteed Maturity pays Rs 26,57,500 at the end of a 20-year term (brochure sample illustration)."
+    },
+    {
+      "q": "Is there a free-look period?",
+      "a": "Yes, 30 days from receipt of the policy."
+    }
+  ],
+  "uin": "101N134V30",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": 0,
+  "maxEntryAge": 65,
+  "minTermYears": null,
+  "maxTermYears": null,
+  "premiumFrequencies": [
+    "MONTHLY",
+    "QUARTERLY",
+    "HALF_YEARLY",
+    "YEARLY",
+    "SINGLE"
+  ],
+  "premiumPaymentTerms": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    15,
+    20
+  ],
+  "payoutOptions": [
+    "LUMP_SUM",
+    "MONTHLY_INCOME",
+    "LUMP_SUM_PLUS_INCOME"
+  ],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": 30,
+  "networkHospitalCount": null,
+  "networkGarageCount": null,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": 30000,
+  "premiumNote": "Minimum premium Rs 30,000 (single or annual), Rs 15,000 half-yearly, Rs 7,500 quarterly, Rs 2,500 monthly, excluding taxes (HDFC Life brochure).",
+  "exclusions": [
+    "Suicide within 12 months of risk commencement or revival: nominee gets at least 80% of premiums paid or the surrender value, whichever is higher",
+    "Lapse: a limited/regular pay policy without surrender value lapses if a premium is unpaid after the grace period, and nothing is payable",
+    "Reduced benefits if the policy becomes paid-up",
+    "Plan option cannot be changed after inception"
+  ],
+  "addOns": [],
+  "riders": [
+    {
+      "key": "income-benefit-on-accidental-disability",
+      "label": "HDFC Life Income Benefit on Accidental Disability Rider - Non Linked (101B041V01)",
+      "description": "Monthly income on accidental total permanent disability.",
+      "premiumNote": null
+    },
+    {
+      "key": "protect-plus",
+      "label": "HDFC Life Protect Plus Rider - Non Linked (101B040V01)",
+      "description": "Benefit on accidental death, accidental disability or cancer, depending on option.",
+      "premiumNote": null
+    },
+    {
+      "key": "health-plus",
+      "label": "HDFC Life Health Plus Rider - Non Linked (101B031V02)",
+      "description": "Benefit on diagnosis of covered critical illnesses or cancer, depending on option.",
+      "premiumNote": null
+    },
+    {
+      "key": "waiver-of-premium",
+      "label": "HDFC Life Waiver of Premium Rider - Non Linked (101B032V02)",
+      "description": "Waives future premiums of the base policy and riders on death, disability or listed critical illness of the rider life assured.",
+      "premiumNote": null
+    },
+    {
+      "key": "livewell",
+      "label": "HDFC Life LiveWell Rider - Non Linked (101B033V01)",
+      "description": "Covers death, accidental disability, hospitalisation and surgeries with wellness benefits.",
+      "premiumNote": null
+    }
+  ],
+  "claimProcess": "Contact HDFC Life (service@hdfclife.com, 022-68446530) to intimate a death claim; maturity and income payouts are made as per the chosen option.",
+  "renewalTerms": "Grace period of 15 days for monthly mode and 30 days for other modes (not applicable to single premium). Lapsed policies can be revived within 5 years of the first unpaid premium.",
+  "brochureUrl": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/Sanchay-Plus-brochure.pdf",
+  "policyWordingUrl": null,
+  "categoryDetails": {
+    "returnType": "GUARANTEED",
+    "surrenderValueNote": "Surrender value after the first policy year (one full year's premium) for limited/regular pay; Guaranteed Surrender Value immediately for single pay and after two years' premiums for limited/regular pay. Surrender benefit is the higher of GSV and Special Surrender Value.",
+    "taxTreatmentNote": "Tax benefits may be available as per prevailing tax laws; consult a tax advisor.",
+    "illustrationNote": "Brochure sample (healthy male aged 30, 50 for Life Long Income; Rs 1 lakh a year plus taxes): Guaranteed Maturity, 10-year pay, 20-year term: Rs 26,57,500 lump sum. Guaranteed Income, 12-year pay, 13-year term: Rs 2,01,750 a year for 12 years. Long Term Income, 10-year pay, 11-year term: Rs 1,05,000 a year for 25 years plus Rs 10,00,000. Life Long Income, 10-year pay, 11-year term: Rs 79,750 a year till age 99 plus Rs 10,00,000."
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://www.hdfclife.com/savings-plans/sanchay-plus",
+      "fact": "Product page lists UIN 101N134V30; current brochure (ARN PP/09/26/39527) carries 101N134V30"
+    },
+    {
+      "field": "minEntryAge",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/Sanchay-Plus-brochure.pdf",
+      "fact": "Eligibility: minimum age at entry 30 days (Guaranteed Income and Guaranteed Maturity); maximum age at entry up to 65 years"
+    },
+    {
+      "field": "maxEntryAge",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/Sanchay-Plus-brochure.pdf",
+      "fact": "Eligibility table: maximum age at entry is 65 years at most, varying by option (60 for some options)"
+    },
+    {
+      "field": "premiumFromRs",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/Sanchay-Plus-brochure.pdf",
+      "fact": "Minimum instalment premium: Single Pay 30,000; Annual 30,000; Half yearly 15,000; Quarterly 7,500; Monthly 2,500"
+    },
+    {
+      "field": "premiumFrequencies",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/Sanchay-Plus-brochure.pdf",
+      "fact": "Modal conversion factors half-yearly 0.5100, quarterly 0.2600, monthly 0.0875; single pay option"
+    },
+    {
+      "field": "premiumPaymentTerms",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/Sanchay-Plus-brochure.pdf",
+      "fact": "Premium paying term: single pay, 5, 6, 7, 8, 9, 10 years and 12, 15, 20 years (Guaranteed Maturity)"
+    },
+    {
+      "field": "freeLookDays",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/Sanchay-Plus-brochure.pdf",
+      "fact": "Free-look: return the policy within 30 days from receipt"
+    },
+    {
+      "field": "payoutOptions",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/Sanchay-Plus-brochure.pdf",
+      "fact": "Lump sum (Guaranteed Maturity), guaranteed income for 10/12 years, long term income plus return of premiums, life long income till 99"
+    },
+    {
+      "field": "categoryDetails.illustrationNote",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/Sanchay-Plus-brochure.pdf",
+      "fact": "Sample illustration table in V30 brochure for healthy male aged 30 (50 for Life Long Income) paying Rs 1 lakh + taxes per annum"
+    },
+    {
+      "field": "categoryDetails.surrenderValueNote",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/Sanchay-Plus-brochure.pdf",
+      "fact": "Lapse, paid-up and surrender section; policy loan up to 80% of surrender value"
+    },
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/products-page/brochure-pdf/HDFC-Life-click-2-protect-supreme.pdf",
+      "fact": "HDFC Life Insurance Company Limited, IRDAI Registration No. 101; Email service@hdfclife.com, Tel 022-68446530 (Mon-Sat 10 am-7 pm)"
+    },
+    {
+      "field": "insurer.csrPct",
+      "url": "https://www.hdfclife.com/term-insurance-plans/click-2-protect-supreme",
+      "fact": "99.72% Claim Settlement Ratio for FY 2025-2026 (individual, by number of policies, audited annual statistics)"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/about-us/pdf/investor-relations/financial-information/Quarterly-financial-results/HDFC-Life-12M-FY2026-Press-Release.pdf",
+      "fact": "Press release for twelve months ended March 31, 2026: Solvency Ratio was at 177%"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Uses the current brochure (V30, ARN PP/09/26/39527). The eligibility table extracted poorly: minimum entry 30 days applies to Guaranteed Income/Maturity; minimum entry ages for Life Long Income and Long Term Income could not be read reliably, and maturity ages (max 85) are option-specific, so policy term min/max are left null. premiumPaymentTerms listed are those shown for Guaranteed Maturity; other options may allow fewer PPTs. Payout option MONTHLY_INCOME reflects that income can be taken monthly (96% of annual income / 12). A separate policy document PDF for V30 was not located, so policyWordingUrl is null. The leaflet (V27) shows older illustration numbers and was not used for figures."
+}

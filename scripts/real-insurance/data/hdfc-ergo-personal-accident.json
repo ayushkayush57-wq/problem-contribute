@@ -1,0 +1,216 @@
+{
+  "slug": "hdfc-ergo-personal-accident",
+  "name": "HDFC ERGO Individual Personal Accident",
+  "category": "personal_accident_insurance",
+  "policyType": "PERSONAL_ACCIDENT",
+  "officialUrl": "https://www.hdfcergo.com/health-insurance/personal-accident-insurance-policy",
+  "insurer": {
+    "key": "hdfc-ergo",
+    "displayName": "HDFC ERGO",
+    "legalName": "HDFC ERGO General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.hdfcergo.com",
+    "customerCarePhone": "022 6158 2020 / 022 6234 6234",
+    "customerCareEmail": "care@hdfcergo.com",
+    "customerCareUrl": "https://www.hdfcergo.com/contact-us",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "cgo@hdfcergo.com",
+    "grievanceOfficerPhone": "1800 2677 444",
+    "irdaiRegNo": "146",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": 89.47,
+    "solvencyRatio": 2.07,
+    "sources": [
+      "https://www.hdfcergo.com/contact-us",
+      "https://www.hdfcergo.com/customer-voice/grievances",
+      "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf"
+    ]
+  },
+  "summary": "Accident-only cover paying for accidental death and disability, with optional income support and accident hospitalisation; plans from Rs 20 lakh to Rs 10 crore.",
+  "description": "HDFC ERGO Individual Personal Accident pays a lump sum if an insured person dies or becomes permanently disabled due to an accident, and adds a range of supporting benefits depending on the plan chosen.\n\nThe brochure lists three plans. Essential (accidental death cover of Rs 20 lakh to Rs 1 crore) includes death and disability cover, mortal remains transport, cremation, ambulance, education fund, blood, prosthetics, accident OPD and hospital cash. Advanced (Rs 1 crore to Rs 2.5 crore) and Elite (Rs 2.5 crore to Rs 10 crore) add benefits such as broken bones, burns, adventure sports, air ambulance and, in Elite, coma, elderly care and pet care. Temporary total disablement (income support), accident in-patient hospitalisation with restore and loan secure are optional.\n\nThe policyholder and adult dependents can join between 18 and 69 years and children from 91 days to 25 years. There is no waiting period. Cover is limited to a multiple of income (20x annual income for salaried people, 25x for self-employed).",
+  "benefits": [
+    "Accidental death: 100% of the chosen sum insured",
+    "Permanent total and permanent partial disablement up to the accidental death sum insured",
+    "Plans: Essential Rs 20 lakh-1 crore, Advanced Rs 1-2.5 crore, Elite Rs 2.5-10 crore",
+    "Education fund, cremation and mortal remains transport, road ambulance and accident hospital cash",
+    "Optional temporary total disablement (weekly income), accident hospitalisation with restore and loan secure",
+    "No waiting period; 10% family discount for 2+ members and 7.5% / 10% discount for 2 / 3 year policies"
+  ],
+  "documentsRequired": [],
+  "faqs": [
+    {
+      "q": "What does the policy cover?",
+      "a": "Accidental death and permanent total or partial disability as a lump sum, plus plan-wise benefits such as ambulance, hospital cash, education fund, burns and broken bones."
+    },
+    {
+      "q": "How much cover can I take?",
+      "a": "Plans range from Rs 20 lakh (Essential) to Rs 10 crore (Elite), limited to 20 times annual income for salaried people and 25 times for self-employed people."
+    },
+    {
+      "q": "Who can be covered?",
+      "a": "Policyholder and adult dependents aged 18 to 69 at entry and dependent children from 91 days to 25 years (children under 5 only with a parent covered)."
+    },
+    {
+      "q": "Is there a waiting period?",
+      "a": "No. The brochure states there is no waiting period in the Individual Personal Accident policy."
+    },
+    {
+      "q": "Is there a free-look period?",
+      "a": "Yes, 30 days from receipt of the policy document for new policies."
+    }
+  ],
+  "uin": "HDHHLIP21346V042021",
+  "coverMinRs": 2000000,
+  "coverMaxRs": 100000000,
+  "minEntryAge": 0,
+  "maxEntryAge": 69,
+  "minTermYears": 1,
+  "maxTermYears": 3,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": 30,
+  "networkHospitalCount": null,
+  "networkGarageCount": null,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": 0,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on plan, sum insured, occupation and members covered. Get a quote from HDFC ERGO.",
+  "exclusions": [
+    "Self-inflicted injury, suicide or attempted suicide",
+    "Injury under the influence of alcohol, drugs or intoxicants",
+    "Diseases spread through insect bites",
+    "Adventure sports unless the Adventure Sports benefit is opted",
+    "Breach of law with criminal intent",
+    "War, rebellion, nuclear, chemical or radioactive contamination",
+    "Pregnancy, childbirth and external congenital diseases; sexually transmitted diseases"
+  ],
+  "addOns": [
+    {
+      "label": "Temporary Total Disablement",
+      "description": "Weekly payout for loss of income when an accident stops the insured from working."
+    },
+    {
+      "label": "Accident In-patient Hospitalisation with Restore",
+      "description": "Reimburses accident hospitalisation (with 30/60 days pre/post) and restores the hospitalisation sum insured once used."
+    },
+    {
+      "label": "Loan Secure",
+      "description": "Pays the outstanding principal of a loan on accidental death or permanent total disability."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Inform HDFC ERGO of the accident and submit the claim form with supporting documents. The plan wording commits to settling or rejecting a claim within 15 days from the date of intimation, with interest payable for delays. Helpline 022 6234 6234 / 022 6158 2020.",
+  "renewalTerms": "Renewable; policy terms of 1, 2 or 3 years.",
+  "brochureUrl": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/ipa-brochure-203444970132.pdf",
+  "policyWordingUrl": "https://customer-portal-assets.hdfcergo.com/documents/individual-personal-accident---essential--sep-2021-229434268364.pdf",
+  "categoryDetails": {
+    "accidentalDeathCovered": true,
+    "permanentDisabilityCovered": true,
+    "temporaryDisabilityCovered": true,
+    "medicalExpensesCovered": true,
+    "occupationNote": "Change of occupation must be notified within 30 days; if not, liability is limited to what the premium paid would buy for the new occupation."
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/ipa-brochure-203444970132.pdf",
+      "fact": "UIN: Individual Personal Accident - HDHHLIP21346V042021 (brochure printing code IPA/BR/253/OCT2024; same UIN on plan wordings)"
+    },
+    {
+      "field": "coverMinRs",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/ipa-brochure-203444970132.pdf",
+      "fact": "Essential plan sum insured options from 20L to 1cr"
+    },
+    {
+      "field": "coverMaxRs",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/ipa-brochure-203444970132.pdf",
+      "fact": "Elite plan sum insured options from 2.5cr to 10cr"
+    },
+    {
+      "field": "minEntryAge",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/ipa-brochure-203444970132.pdf",
+      "fact": "Policy holder 18-69; adult dependent 18-69; child dependent 91 days to 25 years"
+    },
+    {
+      "field": "maxTermYears",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/ipa-brochure-203444970132.pdf",
+      "fact": "7.5% discount on 2-year and 10% on 3-year policy; free look applies to policy periods of 1, 2 and 3 years"
+    },
+    {
+      "field": "freeLookDays",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/ipa-brochure-203444970132.pdf",
+      "fact": "Free look period of 30 days from receipt of policy document"
+    },
+    {
+      "field": "waitingPeriodDays",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/ipa-brochure-203444970132.pdf",
+      "fact": "There is no waiting period in the Individual Personal Accident policy"
+    },
+    {
+      "field": "categoryDetails.temporaryDisabilityCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/ipa-brochure-203444970132.pdf",
+      "fact": "Total Temporary Disablement (TTD) offered as an optional benefit in all three plans"
+    },
+    {
+      "field": "categoryDetails.medicalExpensesCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/ipa-brochure-203444970132.pdf",
+      "fact": "Accidental out-patient expenses included in all plans; accident in-patient hospitalisation with restore optional"
+    },
+    {
+      "field": "categoryDetails.occupationNote",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/individual-personal-accident---essential--sep-2021-229434268364.pdf",
+      "fact": "Change of occupation: notify within 30 days; liability limited otherwise"
+    },
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "Form NL-20: Name of the Insurer HDFC ERGO General Insurance Company Limited, Registration No. 146 (also printed on all product PDFs)"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.hdfcergo.com/contact-us",
+      "fact": "Contact page lists 022 6158 2020 and care@hdfcergo.com; policy wordings list 022 6234 6234"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "fact": "Level 2: write to the Chief Grievance Officer, cgo@hdfcergo.com; Level 1 C&G cell grievance@hdfcergo.com, 18002677444 (Mon-Sat 9 AM-6 PM)"
+    },
+    {
+      "field": "insurer.incurredClaimRatioPct",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20 analytical ratios, up to quarter ended March 31, 2026 (FY 2025-26), total: Net Incurred Claims to Net Earned Premium 89.47%"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20: Available Solvency Margin Ratio to Required Solvency Margin 2.07 as at March 31, 2026 (2.00 at March 31, 2025)"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Conflict on the official site: the product page (health-insurance/personal-accident-insurance-policy) describes sum insured of Rs 2.5-15 lakh with four plans and entry 18-65 (parents to 70), which does not match the current IPA brochure (OCT2024, UIN HDHHLIP21346V042021: Essential/Advanced/Elite, Rs 20 lakh-10 crore, entry 18-69). Brochure figures are used; the product page may describe an older PA product or a different online variant - verify before showing. temporaryDisabilityCovered and medicalExpensesCovered are true only as optional/plan-dependent benefits. minEntryAge 0 = children from 91 days. Policy wording linked is the Essential plan wording; Standard, Advance, Premium and Elite plan wordings are separate PDFs on the downloads page. A separate Essential Personal Accident add-on (HDFHLIA27064V012627) exists for health policies but is not standalone."
+}

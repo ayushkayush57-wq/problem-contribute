@@ -35,6 +35,7 @@
     "seed:showcase": "ts-node scripts/seed-showcase.ts",
     "seed:showcase-logos": "ts-node scripts/seed-showcase-logos.ts",
     "seed:real-loans": "ts-node scripts/seed-real-loans.ts",
+    "seed:real-insurance": "ts-node scripts/seed-real-insurance.ts",
     "dev:bootstrap": "ts-node scripts/dev-bootstrap.ts"
   },
   "dependencies": {

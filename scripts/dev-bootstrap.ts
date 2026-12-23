@@ -2,7 +2,8 @@
  * Runs before `pnpm start:dev` so a fresh clone / `git pull` shows the full showcase catalogue with no manual steps:
  *   1. applies pending migrations (`prisma migrate deploy`)
  *   2. seeds the 50 showcase products when any are missing (`pnpm seed:showcase`)
- *   3. loads the real-lender loan catalogue when scripts/real-loans/data changed (`pnpm seed:real-loans`)
+ *   3. loads the real-lender loan catalogue when scripts/real-loans/data changed (`pnpm seed:real-loans`), and the
+ *      real-insurer catalogue when scripts/real-insurance/data changed (`pnpm seed:real-insurance`)
  *   4. generates provider logos when a showcase provider has none (`pnpm seed:showcase-logos`; logos live in the
  *      gitignored .storage/ folder, so every machine needs its own)
  * The chatbot index rebuilds itself on API start-up, so it needs no step here.
@@ -59,8 +60,14 @@ async function main(): Promise<void> {
   const { loadRealLoans, REAL_LOANS_HASH_KEY } = await import('./real-loans/seed');
   const real = loadRealLoans();
   const needReal = real.items.length > 0 && (await settingValue(url, REAL_LOANS_HASH_KEY)) !== real.hash;
-  if (!needShowcase && !needReal) {
-    console.log(`[dev-bootstrap] up to date: ${before.products} showcase products, ${real.items.length} real loans.`);
+  const { loadRealInsurance, REAL_INSURANCE_HASH_KEY } = await import('./real-insurance/seed');
+  const realIns = loadRealInsurance();
+  const needRealIns =
+    realIns.items.length > 0 && (await settingValue(url, REAL_INSURANCE_HASH_KEY)) !== realIns.hash;
+  if (!needShowcase && !needReal && !needRealIns) {
+    console.log(
+      `[dev-bootstrap] up to date: ${before.products} showcase products, ${real.items.length} real loans, ${realIns.items.length} real insurance plans.`,
+    );
     return;
   }
 
@@ -70,12 +77,15 @@ async function main(): Promise<void> {
   const { runShowcaseSeed } = await import('./seed-showcase');
   const { seedShowcaseLogos } = await import('./seed-showcase-logos');
   const { runRealLoansSeed } = await import('./seed-real-loans');
+  const { runRealInsuranceSeed } = await import('./seed-real-insurance');
   const app = await NestFactory.createApplicationContext(AppModule, { logger: ['error'] });
   try {
     if (needProducts) console.log(`[dev-bootstrap] ${await runShowcaseSeed(app)}`);
     if (needShowcase) console.log(`[dev-bootstrap] ${await seedShowcaseLogos(app)}`);
     // after the showcase step, so the fictional loans it may have created are hidden behind the real ones
     if (needReal || needProducts) console.log(`[dev-bootstrap] ${await runRealLoansSeed(app)}`);
+    if (realIns.items.length && (needRealIns || needProducts))
+      console.log(`[dev-bootstrap] ${await runRealInsuranceSeed(app)}`);
   } finally {
     await app.close();
   }

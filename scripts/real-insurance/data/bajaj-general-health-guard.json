@@ -1,0 +1,303 @@
+{
+  "slug": "bajaj-general-health-guard",
+  "name": "Health Guard",
+  "category": "health_insurance",
+  "policyType": "HEALTH",
+  "officialUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/health-guard-insurance-policy.html",
+  "insurer": {
+    "key": "bajaj-general",
+    "displayName": "Bajaj General",
+    "legalName": "Bajaj General Insurance Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.bajajgeneralinsurance.com",
+    "customerCarePhone": "1800 209 5858",
+    "customerCareEmail": "careforyou@bajajgeneral.com",
+    "customerCareUrl": "https://www.bajajgeneralinsurance.com/about-us/customer-service.html",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "ggro@bajajgeneral.com",
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "113",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": null,
+    "sources": [
+      "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "https://www.bajajgeneralinsurance.com/motor-insurance/car-insurance-online.html"
+    ]
+  },
+  "summary": "Bajaj General indemnity health plan in Silver, Gold and Platinum variants, Rs 1.5 lakh to Rs 1 crore cover, on individual or floater basis.",
+  "description": "Health Guard is an indemnity health insurance plan from Bajaj General Insurance (formerly Bajaj Allianz). It pays for in-patient hospitalisation, day care procedures, 60 days of pre-hospitalisation and 90 days of post-hospitalisation expenses, road ambulance, AYUSH treatment, organ donor expenses and bariatric surgery, with a one-time reinstatement of the base sum insured if it is used up.\n\nIt comes in three plans: Silver (Rs 1.5 or 2 lakh), Gold (Rs 3 lakh to Rs 50 lakh) and Platinum (Rs 5 lakh to Rs 1 crore). Gold and Platinum add maternity and newborn cover, and Platinum adds a recharge benefit and a super cumulative bonus. Room rent is capped at 1% of sum insured per day on Silver and a single private AC room for Gold/Platinum up to Rs 7.5 lakh; from Rs 10 lakh there is no room category limit.\n\nThe policy can be taken for 1, 2 or 3 years on an individual or floater basis. Waiting periods are 30 days initially, 24 or 36 months for listed conditions, 36 months for pre-existing diseases and 72 months for maternity. Premiums are priced by zone, and a zone co-payment applies if you pay a lower-zone premium but get treated in a higher-cost zone.",
+  "benefits": [
+    "In-patient hospitalisation, day care procedures and AYUSH hospitalisation",
+    "Pre-hospitalisation 60 days and post-hospitalisation 90 days",
+    "Road ambulance up to Rs 20,000 per policy year",
+    "Sum insured reinstatement once a year if the sum insured and bonus are exhausted",
+    "Cumulative bonus of 10% per claim-free year up to 100% (Silver/Gold); super cumulative bonus up to 150% (Platinum)",
+    "Free preventive health check-up (every 3 years on Silver/Gold, every 2 years on Platinum)",
+    "Maternity and newborn cover on Gold and Platinum after 72 months",
+    "Accessible at 18,400+ network hospitals for cashless treatment, as stated by the insurer"
+  ],
+  "documentsRequired": [],
+  "faqs": [
+    {
+      "q": "What sum insured options are available?",
+      "a": "Silver: Rs 1.5 or 2 lakh; Gold: Rs 3 lakh to Rs 50 lakh; Platinum: Rs 5 lakh to Rs 1 crore, per the brochure."
+    },
+    {
+      "q": "Who can be covered?",
+      "a": "Proposer, spouse, parents, siblings, parents-in-law, aunt and uncle from age 18, and dependent children/grandchildren from 3 months to 30 years. Self, spouse and dependent children can be covered on a floater; parents need a separate floater."
+    },
+    {
+      "q": "What are the waiting periods?",
+      "a": "30 days for illnesses (except accidents), 24 or 36 months for listed procedures, 36 months for pre-existing diseases, and 72 months for maternity (Gold/Platinum)."
+    },
+    {
+      "q": "Is there a room rent limit?",
+      "a": "Silver: 1% of sum insured per day. Gold/Platinum with Rs 3-7.5 lakh cover: single private AC room. Gold/Platinum with Rs 10 lakh or more: any room category."
+    },
+    {
+      "q": "How fast are cashless approvals?",
+      "a": "The CIS states pre-authorisation within 60 minutes, final bill authorisation within 180 minutes and claim settlement within 15 working days."
+    },
+    {
+      "q": "Can I pay premiums in instalments?",
+      "a": "Bajaj General's product page says premiums can be paid annually, half-yearly, quarterly or monthly."
+    }
+  ],
+  "uin": "BAJHLIP26073V082526",
+  "coverMinRs": 150000,
+  "coverMaxRs": 10000000,
+  "minEntryAge": 0,
+  "maxEntryAge": null,
+  "minTermYears": 1,
+  "maxTermYears": 3,
+  "premiumFrequencies": [
+    "MONTHLY",
+    "QUARTERLY",
+    "HALF_YEARLY",
+    "YEARLY"
+  ],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": true,
+  "freeLookDays": 30,
+  "networkHospitalCount": 18400,
+  "networkGarageCount": null,
+  "roomRentLimit": "Depends on plan and sum insured",
+  "roomRentLimitText": "Silver: 1% of sum insured per day. Gold and Platinum (Rs 3-7.5 lakh): single private AC room. Gold and Platinum (Rs 10 lakh and above): no room category limit. Proportionate deduction applies if a higher room is taken.",
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": 30,
+  "preHospDays": 60,
+  "postHospDays": 90,
+  "dayCareCount": null,
+  "restorationBenefit": true,
+  "noClaimBonusPct": 10,
+  "ayushCovered": true,
+  "opdCovered": null,
+  "maternityCovered": true,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on age, plan, sum insured and zone. The insurer's CIS illustration shows Rs 17,653 for a 45-year-old with Rs 3 lakh cover (Zone A, individual). Get a quote from the insurer.",
+  "exclusions": [
+    "Pre-existing diseases for 36 months and listed conditions for 24/36 months",
+    "Admission primarily for investigation or diagnosis, or enforced bed rest",
+    "Cosmetic or plastic surgery unless for reconstruction after accident or burns",
+    "Obesity/weight control (except covered bariatric surgery) and change-of-gender treatment",
+    "Alcoholism and drug or substance abuse",
+    "Sterility and infertility; pregnancy on Silver plan",
+    "Treatment outside India",
+    "War, intentional self-injury, vaccination and non-medical items listed in the policy"
+  ],
+  "addOns": [
+    {
+      "label": "Air Ambulance",
+      "description": "Optional cover for emergency air ambulance; available for sum insured of Rs 5 lakh and above."
+    },
+    {
+      "label": "Voluntary Aggregate Deductible",
+      "description": "Choose a Rs 50,000 / 1 lakh / 2 lakh / 3 lakh annual deductible for a lower premium."
+    },
+    {
+      "label": "Voluntary Co-payment",
+      "description": "Opt for 10% or 20% co-payment on admissible claims."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Cashless: available only at network hospitals; intimate Bajaj General 48 hours before planned admission or within 24 hours of emergency admission and request pre-authorisation. Reimbursement: intimate within 48 hours of emergency admission and submit documents within 30 days of discharge. CIS turnaround: pre-authorisation within 60 minutes, final bill authorisation within 180 minutes, claim settlement within 15 working days. Health claims helpline 1800-103-2529.",
+  "renewalTerms": "Renewal is not denied except for fraud, moral hazard, misrepresentation or non-cooperation. Sum insured can be changed only at renewal. Migration and portability are available as per IRDAI rules.",
+  "brochureUrl": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-Brochure-print.pdf",
+  "policyWordingUrl": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-Policy-Wordings-print.pdf",
+  "categoryDetails": {
+    "planVariant": "FAMILY_FLOATER",
+    "initialWaitingDays": 30,
+    "pedWaitingMonths": 36,
+    "specificDiseaseWaitingMonths": 24,
+    "maternityWaitingMonths": 72,
+    "subLimits": "Cataract 20% of SI per eye; bariatric surgery Rs 1,00,000; road ambulance Rs 20,000 per year; maternity Rs 15,000/25,000 (normal/C-section) for SI Rs 3-7.5 lakh and Rs 25,000/35,000 above Rs 7.5 lakh.",
+    "cumulativeBonusMaxPct": 100,
+    "healthCheckups": true,
+    "ambulanceCover": 20000,
+    "zonePricing": true,
+    "organDonorCovered": true,
+    "mentalHealthCovered": true
+  },
+  "sources": [
+    {
+      "field": "insurer.legalName",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.), IRDAI Reg No. 113, CIN U66010PN2000PLC015329"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Sales 1800 209 0144 / Service 1800 209 5858 (toll free); email careforyou@bajajgeneral.com"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Level 2: write to our Grievance Redressal Officer at ggro@bajajgeneral.com; complaints can be registered at /about-us/customer-service.html"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "CIS header: UIN BAJHLIP26073V082526, Health Guard"
+    },
+    {
+      "field": "coverMinRs",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-Brochure-print.pdf",
+      "fact": "Silver Plan Rs 1.5 / 2 lacs; Gold Rs 3-50 lacs; Platinum Rs 5 lacs - 1 Crore"
+    },
+    {
+      "field": "coverMaxRs",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-Brochure-print.pdf",
+      "fact": "Platinum Plan sum insured up to Rs 1 Crore"
+    },
+    {
+      "field": "minEntryAge",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-Brochure-print.pdf",
+      "fact": "Dependent Children/Grandchildren: 3 months - 30 yrs; adults 18 yrs to Lifelong"
+    },
+    {
+      "field": "maxTermYears",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-Brochure-print.pdf",
+      "fact": "Policy can be taken for 1 year / 2 years or 3 years"
+    },
+    {
+      "field": "premiumFrequencies",
+      "url": "https://www.bajajgeneralinsurance.com/health-insurance-plans/health-guard-insurance-policy.html",
+      "fact": "Pay your premium annually, half-yearly, quarterly, or monthly"
+    },
+    {
+      "field": "networkHospitalCount",
+      "url": "https://www.bajajgeneralinsurance.com/health-insurance-plans/health-guard-insurance-policy.html",
+      "fact": "Policy is accepted at 18400+ network hospitals across India"
+    },
+    {
+      "field": "preHospDays",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Pre-Hospitalization up to 60 days prior to admission"
+    },
+    {
+      "field": "postHospDays",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Post-Hospitalization up to 90 days from discharge"
+    },
+    {
+      "field": "waitingPeriodDays",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Initial Waiting period - 30 days for all illnesses"
+    },
+    {
+      "field": "categoryDetails.pedWaitingMonths",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Pre-existing diseases waiting period - 36 months"
+    },
+    {
+      "field": "categoryDetails.specificDiseaseWaitingMonths",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Specific disease/procedure waiting period 24 months for listed conditions (36 months for joint replacement etc.)"
+    },
+    {
+      "field": "categoryDetails.maternityWaitingMonths",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "72 months waiting for maternity (Gold and Platinum only)"
+    },
+    {
+      "field": "restorationBenefit",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Sum Insured Reinstatement Benefit: base SI restored one time if exhausted"
+    },
+    {
+      "field": "noClaimBonusPct",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Silver and Gold: 10% increase in base SI per claim-free year, max 100%; Platinum super cumulative bonus max 150%"
+    },
+    {
+      "field": "categoryDetails.cumulativeBonusMaxPct",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Cumulative bonus limited to 100% of base SI (Silver/Gold)"
+    },
+    {
+      "field": "categoryDetails.ambulanceCover",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Road Ambulance max up to 20,000 per Policy Year"
+    },
+    {
+      "field": "ayushCovered",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "AYUSH Hospitalization Expenses covered (24 hours+ in recognised AYUSH hospital)"
+    },
+    {
+      "field": "maternityCovered",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Maternity Expenses applicable for Gold and Platinum Plan only"
+    },
+    {
+      "field": "categoryDetails.organDonorCovered",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Organ Donor Expenses covered"
+    },
+    {
+      "field": "categoryDetails.mentalHealthCovered",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Mental Illness listed under 24-month specific waiting period (i.e., covered after waiting)"
+    },
+    {
+      "field": "categoryDetails.zonePricing",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Zone co-payment 15%/20%/5% when lower-zone premium paid but treated in higher zone"
+    },
+    {
+      "field": "categoryDetails.healthCheckups",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Free preventive health check-up at end of every 3 continuous policy years (2 years on Platinum)"
+    },
+    {
+      "field": "freeLookDays",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Free Look Cancellation up to 30 days from receipt of policy document"
+    },
+    {
+      "field": "lifelongRenewal",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Renewal shall not be denied except on grounds of fraud, moral hazard, misrepresentation or non-co-operation"
+    },
+    {
+      "field": "roomRentLimitText",
+      "url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/health-guard/Health-Guard-CIS-print.pdf",
+      "fact": "Room rent: Silver 1% of SI per day; Gold & Platinum (SI 3-7.5L) single private AC room; Gold & Platinum (SI 10L & above) at actuals"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Facts from the Health Guard CIS and brochure for UIN BAJHLIP26073V082526 and the product page. The policy wording PDF linked on the site still carries the earlier UIN BAJHLIP25035V072425, so it may be an older version. The product page mentions sum insured \"INR 3 lacs to INR 1 crore\" in one place and \"1.5/2 lakhs to 1 crore\" in another; the brochure's Silver plan (Rs 1.5/2 lakh) was used for the minimum. Adults can enter from 18 with no stated maximum entry age (\"18 yrs to Lifelong\"), so maxEntryAge is null; the minimum entry age for children is 3 months, recorded as 0. The plan is offered on both individual and floater basis; planVariant FAMILY_FLOATER was chosen, but individual cover is also available. noClaimBonusPct is the yearly cumulative bonus step (10%); Platinum has a 50%-per-year super cumulative bonus up to 150%. Day care procedure count, OPD cover and claim documents list were not verified."
+}

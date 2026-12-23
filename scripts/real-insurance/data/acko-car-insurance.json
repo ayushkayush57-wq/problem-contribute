@@ -1,0 +1,222 @@
+{
+  "slug": "acko-car-insurance",
+  "name": "Acko Car Package Policy",
+  "category": "car_insurance",
+  "policyType": "CAR",
+  "officialUrl": "https://www.acko.com/car-insurance/",
+  "insurer": {
+    "key": "acko",
+    "displayName": "ACKO",
+    "legalName": "Acko General Insurance Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.acko.com",
+    "customerCarePhone": "1800 266 2256",
+    "customerCareEmail": "hello@acko.com",
+    "customerCareUrl": "https://www.acko.com/gi/customer-service/turn-around-time/",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "gro@acko.com",
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "157",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": null,
+    "sources": [
+      "https://acko-cms.ackoassets.com/CIS_Acko_Car_Package_Policy_9ce26d5501.pdf"
+    ]
+  },
+  "summary": "ACKO car policy combining third-party liability, owner PA and optional own damage, sold online with 4,000+ cashless garages and optional add-ons.",
+  "description": "Acko Car Package Policy is the private car insurance product of Acko General Insurance. Third-party liability is mandatory for a new private car (optional otherwise if third-party cover is already in force), owner personal accident cover is mandatory unless you already hold one, and own damage, occupant liability and occupant PA cover can be added. Third-party property damage is covered up to Rs 7.5 lakh.\n\nOwn damage covers accidents, calamities, fire, theft and rat bites. The IDV is based on the manufacturer's listed price less depreciation, and a car is a constructive total loss when repair costs exceed 75% of the IDV; ACKO lets you take a cash-loss settlement and keep the wreck.\n\nOptional covers include zero depreciation, invoice cover, engine protect (flood), key protect, NCB protect, roadside assistance, outstation emergency cover, tyre protect, small repair claim and personal belongings covers. ACKO says it offers free pick-up and drop for repairs and 4,000+ cashless garages.",
+  "benefits": [
+    "Own damage for accidents, calamities, fire, theft and rat bites, plus third-party liability",
+    "Owner-driver personal accident cover included unless you already have one",
+    "No Claim Bonus up to 50% on renewal",
+    "4,000+ cashless garages with free pick-up and drop, as stated by ACKO",
+    "Optional covers including zero depreciation, invoice cover, engine protect, key protect, NCB protect and roadside assistance",
+    "No limit on the number of claims during the policy period, per ACKO's website",
+    "Cash-loss option on total loss lets you keep the wreck"
+  ],
+  "documentsRequired": [
+    "To buy: car registration number, make, model, year and previous policy details",
+    "Claims: driving licence, RC copy, police FIR copy where applicable and other documents asked for"
+  ],
+  "faqs": [
+    {
+      "q": "What is the UIN of this policy?",
+      "a": "The Acko Car Package Policy CIS and wording show UIN IRDAN157RPMT00013V02202627. ACKO's downloads page keeps the previous version for policies bought until 14 December 2026."
+    },
+    {
+      "q": "Is personal accident cover compulsory?",
+      "a": "Yes for the owner, unless you already hold a personal accident cover with another insurer."
+    },
+    {
+      "q": "How much third-party property damage is covered?",
+      "a": "Up to Rs 7.5 lakh; death or injury to third parties is covered as per applicable law."
+    },
+    {
+      "q": "How do I make a claim?",
+      "a": "Call 1800 266 2256 or email hello@acko.com with your policy details, then submit documents such as driving licence, RC and FIR copy."
+    },
+    {
+      "q": "When is a car a total loss?",
+      "a": "When the total cost of retrieval or repair exceeds 75% of the IDV."
+    }
+  ],
+  "uin": "IRDAN157RPMT00013V02202627",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": null,
+  "maxTermYears": null,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": 4000,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": 50,
+  "zeroDepAvailable": true,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "The insurer advertises a starting price of Rs 2,094 (this matches the IRDAI third-party-only premium for the smallest vehicle class, not a comprehensive policy). Your premium depends on the vehicle, IDV, cover and add-ons; get a quote on the insurer's website.",
+  "exclusions": [
+    "Loss, damage or liability outside the geographical area",
+    "Contractual liability",
+    "Use outside the limitations as to use (hire, racing, speed testing), or driving without a valid licence",
+    "Driving under the influence of alcohol or drugs",
+    "Consequential loss",
+    "Nuclear and war perils",
+    "Pre-existing damage, wear and tear, and mechanical/electrical breakdown",
+    "PA claims from intentional self-injury or suicide"
+  ],
+  "addOns": [
+    {
+      "label": "Zero Depreciation",
+      "description": "Pays full cost of replaced parts without depreciation."
+    },
+    {
+      "label": "Invoice Cover",
+      "description": "Pays the original invoice value on theft or total loss."
+    },
+    {
+      "label": "Engine Protect - Flood",
+      "description": "Covers engine damage from water ingress/flood."
+    },
+    {
+      "label": "Key Protect",
+      "description": "Covers replacing lost, stolen or damaged keys."
+    },
+    {
+      "label": "NCB Protect",
+      "description": "Keeps your NCB after a claim."
+    },
+    {
+      "label": "Roadside Assistance",
+      "description": "24x7 breakdown help including towing."
+    },
+    {
+      "label": "Outstation Emergency Cover, Tyre Protect, Small Repair Claim, Personal Belongings, Loss of License/RC",
+      "description": "Other optional covers listed in the CIS."
+    },
+    {
+      "label": "PA cover for occupants",
+      "description": "Personal accident cover for passengers and drivers other than the owner."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Step 1: intimate the claim by calling 1800 266 2256, emailing hello@acko.com or writing to ACKO's Bengaluru office with your policy details. Step 2: submit documents such as driving licence, RC copy and police FIR. For cashless repairs ACKO picks up the car and settles with the network garage; minor claims can be settled instantly. Third-party claims follow the legal process. Turnaround times are published on ACKO's customer-service TAT page.",
+  "renewalTerms": "Renewable online; NCB grows with claim-free years up to 50%.",
+  "brochureUrl": null,
+  "policyWordingUrl": "https://acko-cms.ackoassets.com/Policy_Wordings_Acko_Car_Package_Policy_83872d7d78.pdf",
+  "categoryDetails": {
+    "planTypes": [
+      "COMPREHENSIVE",
+      "THIRD_PARTY",
+      "OWN_DAMAGE"
+    ],
+    "availableAddOns": [
+      "ENGINE_PROTECT",
+      "RETURN_TO_INVOICE",
+      "ROADSIDE_ASSISTANCE",
+      "KEY_REPLACEMENT",
+      "NCB_PROTECT",
+      "PASSENGER_COVER"
+    ],
+    "paOwnerDriverIncluded": true
+  },
+  "sources": [
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://acko-cms.ackoassets.com/CIS_Acko_Car_Package_Policy_9ce26d5501.pdf",
+      "fact": "CIS footer: Acko General Insurance Limited, IRDAI Reg No: 157, toll-free 1800 266 2256, hello@acko.com"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://acko-cms.ackoassets.com/CIS_Acko_Car_Package_Policy_9ce26d5501.pdf",
+      "fact": "Grievance helpline 1800 210 4990; grievance@acko.com; escalate to Grievance Redressal Officer gro@acko.com"
+    },
+    {
+      "field": "uin",
+      "url": "https://acko-cms.ackoassets.com/CIS_Acko_Car_Package_Policy_9ce26d5501.pdf",
+      "fact": "CIS: Product Name Acko Car Package Policy, UIN IRDAN157RPMT00013V02202627"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.acko.com/download/",
+      "fact": "Downloads page lists the Acko Car Package Policy documents, with an older set marked \"(Policy purchased till 14th Dec 2026)\""
+    },
+    {
+      "field": "networkGarageCount",
+      "url": "https://www.acko.com/car-insurance/",
+      "fact": "Access to our network of 4000+ cashless garages across India"
+    },
+    {
+      "field": "ncbPct",
+      "url": "https://www.acko.com/car-insurance/",
+      "fact": "No Claim Bonus can help you save up to 50% on your car insurance premium at renewal"
+    },
+    {
+      "field": "zeroDepAvailable",
+      "url": "https://acko-cms.ackoassets.com/CIS_Acko_Car_Package_Policy_9ce26d5501.pdf",
+      "fact": "Optional cover 11: Zero Depreciation"
+    },
+    {
+      "field": "categoryDetails.availableAddOns",
+      "url": "https://acko-cms.ackoassets.com/CIS_Acko_Car_Package_Policy_9ce26d5501.pdf",
+      "fact": "Optional covers: Engine Protect - Flood, Invoice Cover, Key Protect, NCB Protect, Roadside Assistance; Section 3.2 PA for occupants"
+    },
+    {
+      "field": "categoryDetails.paOwnerDriverIncluded",
+      "url": "https://acko-cms.ackoassets.com/CIS_Acko_Car_Package_Policy_9ce26d5501.pdf",
+      "fact": "Section 3.1 PA cover for Owner-Insured is mandatory; opt out only if you already hold PA cover"
+    },
+    {
+      "field": "exclusions",
+      "url": "https://acko-cms.ackoassets.com/CIS_Acko_Car_Package_Policy_9ce26d5501.pdf",
+      "fact": "General exclusions: outside geographical area, contractual liability, limitations as to use, DUI, consequential loss, nuclear, war"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "ACKO's current private car product is \"Acko Car Package Policy\" (UIN printed as IRDAN157RPMT00013V02202627 on the CIS, wording and prospectus); the earlier version IRDAN157RPMT0013V01202526 applies to policies bought until 14 December 2026, and the older \"Private Car Package Policy\" (IRDAN157RP0007V02201718) is also still listed. The UIN is reproduced exactly as printed. CONSUMABLES was not listed as an add-on because the new CIS does not include it, although the website describes a consumables cover. Policy term, deductible amount, claim TAT (published on a separate TAT page) and insurer CSR/ICR/solvency were not verified. No brochure PDF was found."
+}

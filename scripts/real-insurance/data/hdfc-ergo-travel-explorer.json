@@ -1,0 +1,250 @@
+{
+  "slug": "hdfc-ergo-travel-explorer",
+  "name": "HDFC ERGO Explorer",
+  "category": "travel_insurance",
+  "policyType": "TRAVEL",
+  "officialUrl": "https://www.hdfcergo.com/travel-insurance/travel-explorer",
+  "insurer": {
+    "key": "hdfc-ergo",
+    "displayName": "HDFC ERGO",
+    "legalName": "HDFC ERGO General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.hdfcergo.com",
+    "customerCarePhone": "022 6158 2020 / 022 6234 6234",
+    "customerCareEmail": "care@hdfcergo.com",
+    "customerCareUrl": "https://www.hdfcergo.com/contact-us",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "cgo@hdfcergo.com",
+    "grievanceOfficerPhone": "1800 2677 444",
+    "irdaiRegNo": "146",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": 89.47,
+    "solvencyRatio": 2.07,
+    "sources": [
+      "https://www.hdfcergo.com/contact-us",
+      "https://www.hdfcergo.com/customer-voice/grievances",
+      "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf"
+    ]
+  },
+  "summary": "International travel insurance (Gold / Platinum) with sum insured of USD 40,000 to USD 10 lakh, single-trip or annual multi-trip, covering medical emergencies, baggage, passport and flight problems.",
+  "description": "HDFC ERGO Explorer is an international travel insurance policy for holidays, business trips and short study trips. It is sold in Gold and Platinum variants with sum insured options from USD 40,000 to USD 10,00,000, either for a single trip or as an annual multi-trip policy with a per-trip limit of 15 to 120 days.\n\nCore covers include emergency medical expenses for accident and illness (including evacuation, repatriation and dental emergencies), personal accident, hospital cash, theft or loss of baggage, delayed checked-in baggage, loss of passport or international driving licence, emergency cash assistance, flight delay, flight cancellation, missed connections, trip delay, cancellation and curtailment, hijack distress allowance and personal liability. Exact covers depend on the plan variant.\n\nYou can choose a geography such as Asia (excluding Japan), Worldwide, Worldwide excluding USA and Canada, or Europe including Schengen. HDFC ERGO states the plan is Schengen-approved. Extensions for adventure sports and pre-existing diseases may be available as optional covers.",
+  "benefits": [
+    "Sum insured options of USD 40,000, 50,000, 1 lakh, 2 lakh, 5 lakh and 10 lakh",
+    "Emergency medical expenses with cashless treatment abroad through the assistance partner",
+    "Baggage loss/delay, passport and international driving licence loss covered",
+    "Flight delay, flight cancellation, missed connection, trip delay, cancellation and curtailment covers",
+    "Single trip or annual multi-trip with maximum trip duration options of 15-120 days",
+    "10% no claim discount on renewal of Gold/Platinum annual multi-trip policies above USD 50,000",
+    "Schengen-approved travel insurance"
+  ],
+  "documentsRequired": [
+    "Claim form signed by the insured",
+    "NEFT form and cancelled cheque of the insured/nominee",
+    "Aadhaar and PAN copies as per IRDAI guidelines",
+    "Benefit-specific documents listed in the policy wording (e.g. airline letters for delay/cancellation)"
+  ],
+  "faqs": [
+    {
+      "q": "What sum insured options are available?",
+      "a": "USD 40,000, 50,000, 1,00,000, 2,00,000, 5,00,000 and 10,00,000."
+    },
+    {
+      "q": "Which regions can I choose?",
+      "a": "Asia (excluding Japan), Worldwide, Worldwide excluding USA and Canada, and Europe including Schengen. India is excluded from the geographical scope."
+    },
+    {
+      "q": "Who can buy it?",
+      "a": "Proposers aged 18 and above; children from 91 days and adults from 18 years, with no maximum entry age stated in the brochure."
+    },
+    {
+      "q": "How do I claim while abroad?",
+      "a": "Call the 24-hour helpline within 24 hours of an emergency: toll-free +800 08250825 (add the country's international access code) or +91-120-4507250 (chargeable); email travelclaims@hdfcergo.com. For cashless medical help abroad call +91-120-6740895."
+    },
+    {
+      "q": "Are pre-existing diseases covered?",
+      "a": "Not by default. An optional Extension of Pre-Existing Disease coverage exists for declared and accepted conditions, subject to limits in the schedule."
+    }
+  ],
+  "uin": "HDFTIOP24042V022425",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": 0,
+  "maxEntryAge": null,
+  "minTermYears": null,
+  "maxTermYears": 1,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": null,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": "SINGLE",
+  "geography": [
+    "Asia (excluding Japan)",
+    "Worldwide",
+    "Worldwide excluding USA/Canada",
+    "Europe including Schengen"
+  ],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on age, destination, trip length, sum insured (USD 40,000 to USD 10,00,000) and plan. Get a quote from HDFC ERGO.",
+  "exclusions": [
+    "Pre-existing diseases (unless the optional PED extension is opted and accepted)",
+    "War or act of war, breach of law",
+    "Alcoholism, drug or substance abuse",
+    "Congenital external diseases, defects or anomalies",
+    "Treatment that is not medically necessary or unproven",
+    "Obesity / weight control and cosmetic surgery",
+    "Hazardous or adventure sports (unless extension opted)",
+    "Sterility, infertility and maternity"
+  ],
+  "addOns": [
+    {
+      "label": "Extension of coverage for adventure sports",
+      "description": "Removes the adventure sports exclusion for listed medical and accident benefits."
+    },
+    {
+      "label": "Extension of pre-existing disease coverage",
+      "description": "Covers declared and accepted pre-existing conditions up to the limit in the schedule."
+    },
+    {
+      "label": "Automatic extension",
+      "description": "Extends cover for up to 7 days in specified situations."
+    },
+    {
+      "label": "Back at home cover",
+      "description": "Burglary and fire cover for home contents while you travel."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Call the 24-hour helpline within 24 hours of an emergency, quoting name, policy number and passport number: +800 08250825 (toll-free from abroad) or +91-120-4507250; email travelclaims@hdfcergo.com. Cashless medical treatment abroad via +91-120-6740895. Give written notice within 30 days of the event and submit the claim form, bank details, KYC and benefit-specific documents. The wording commits to settling or rejecting within 30 days of the last document (45 days if investigation is needed).",
+  "renewalTerms": "Renewal applies only to annual multi-trip policies; lifetime renewal for children and adults per the brochure.",
+  "brochureUrl": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/hdfc-ergo-explorer-brochure_gold-and-platinum-plan_with-ped-909363694896.pdf",
+  "policyWordingUrl": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/travel/hdfc-ergo-explorer-pw/hdfc-ergo-explorer-pw-579200442539.pdf",
+  "categoryDetails": {
+    "tripDelayCovered": true,
+    "tripCancellationCovered": true,
+    "baggageLossCovered": true,
+    "passportLossCovered": true,
+    "adventureSportsCovered": false,
+    "preExistingCovered": false,
+    "studentPlan": false,
+    "claimHelpline": "+800 08250825 (toll-free from abroad, add international access code); +91-120-4507250 (chargeable); travelclaims@hdfcergo.com"
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/hdfc-ergo-explorer-brochure_gold-and-platinum-plan_with-ped-909363694896.pdf",
+      "fact": "UIN: HDFC ERGO Explorer - HDFTIOP24042V022425 (also on the product page and policy wording)"
+    },
+    {
+      "field": "geography",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/hdfc-ergo-explorer-brochure_gold-and-platinum-plan_with-ped-909363694896.pdf",
+      "fact": "Geographical scope (excluding India): Asia (excluding Japan), Worldwide, Worldwide excluding US and Canada, Europe including Schengen"
+    },
+    {
+      "field": "minEntryAge",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/hdfc-ergo-explorer-brochure_gold-and-platinum-plan_with-ped-909363694896.pdf",
+      "fact": "Entry age minimum: proposer 18 years, child 91 days, adult 18 years; maximum lifetime"
+    },
+    {
+      "field": "maxTermYears",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/hdfc-ergo-explorer-brochure_gold-and-platinum-plan_with-ped-909363694896.pdf",
+      "fact": "Policy period: single trip minimum 1 day; annual multi-trip 1 year"
+    },
+    {
+      "field": "tripType",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/hdfc-ergo-explorer-brochure_gold-and-platinum-plan_with-ped-909363694896.pdf",
+      "fact": "Trip type: annual multi-trip, single trip"
+    },
+    {
+      "field": "premiumNote",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/hdfc-ergo-explorer-brochure_gold-and-platinum-plan_with-ped-909363694896.pdf",
+      "fact": "Sum insured options in USD 40,000; 50,000; 1,00,000; 2,00,000; 5,00,000; 10,00,000"
+    },
+    {
+      "field": "categoryDetails.tripDelayCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/hdfc-ergo-explorer-brochure_gold-and-platinum-plan_with-ped-909363694896.pdf",
+      "fact": "Base covers include flight delay, trip delay, trip cancellation, trip curtailment"
+    },
+    {
+      "field": "categoryDetails.baggageLossCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/hdfc-ergo-explorer-brochure_gold-and-platinum-plan_with-ped-909363694896.pdf",
+      "fact": "Loss of checked-in baggage and theft of baggage covered"
+    },
+    {
+      "field": "categoryDetails.passportLossCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/hdfc-ergo-explorer-brochure_gold-and-platinum-plan_with-ped-909363694896.pdf",
+      "fact": "Loss of passport: reimbursement for new/duplicate passport"
+    },
+    {
+      "field": "categoryDetails.adventureSportsCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/travel/hdfc-ergo-explorer-pw/hdfc-ergo-explorer-pw-579200442539.pdf",
+      "fact": "Adventure sports excluded (Excl09) unless optional Extension of Coverage for Adventure Sports is in the schedule"
+    },
+    {
+      "field": "categoryDetails.preExistingCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/travel/hdfc-ergo-explorer-pw/hdfc-ergo-explorer-pw-579200442539.pdf",
+      "fact": "Pre-existing disease claims excluded unless optional Extension of PED coverage is opted"
+    },
+    {
+      "field": "categoryDetails.claimHelpline",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/travel/hdfc-ergo-explorer-pw/hdfc-ergo-explorer-pw-579200442539.pdf",
+      "fact": "Contact details to register claim: +91-120-4507250, travelclaims@hdfcergo.com, +80008250825"
+    },
+    {
+      "field": "benefits",
+      "url": "https://www.hdfcergo.com/travel-insurance/travel-explorer",
+      "fact": "Product page: Travel insurance for Schengen visa; no claim discount for Gold and Platinum above USD 50,000"
+    },
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "Form NL-20: Name of the Insurer HDFC ERGO General Insurance Company Limited, Registration No. 146 (also printed on all product PDFs)"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.hdfcergo.com/contact-us",
+      "fact": "Contact page lists 022 6158 2020 and care@hdfcergo.com; policy wordings list 022 6234 6234"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "fact": "Level 2: write to the Chief Grievance Officer, cgo@hdfcergo.com; Level 1 C&G cell grievance@hdfcergo.com, 18002677444 (Mon-Sat 9 AM-6 PM)"
+    },
+    {
+      "field": "insurer.incurredClaimRatioPct",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20 analytical ratios, up to quarter ended March 31, 2026 (FY 2025-26), total: Net Incurred Claims to Net Earned Premium 89.47%"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20: Available Solvency Margin Ratio to Required Solvency Margin 2.07 as at March 31, 2026 (2.00 at March 31, 2025)"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Explorer is sold both as single trip and annual multi-trip; tripType set to SINGLE (MULTI_TRIP_ANNUAL also available). The brochure version used is the \"with PED\" Gold & Platinum brochure. Optional covers are \"allowed to be opted at channel level only\", so retail buyers may not get adventure sports or PED extension; those flags are set false for the base plan. Medical cover is in USD; the insurer does not state a rupee value, so medicalCoverMax is omitted. maxEntryAge null because the brochure states \"lifetime\" (no upper limit). minEntryAge 0 = children from 91 days. visaCompliantLetter not verified."
+}

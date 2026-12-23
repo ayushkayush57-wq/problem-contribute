@@ -1,0 +1,307 @@
+{
+  "slug": "icici-lombard-elevate",
+  "name": "ICICI Lombard Elevate",
+  "category": "health_insurance",
+  "policyType": "HEALTH",
+  "officialUrl": "https://www.icicilombard.com/health-insurance/elevate-health-policy",
+  "insurer": {
+    "key": "icici-lombard",
+    "displayName": "ICICI Lombard",
+    "legalName": "ICICI Lombard General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.icicilombard.com",
+    "customerCarePhone": "1800 2666",
+    "customerCareEmail": "customersupport@icicilombard.com",
+    "customerCareUrl": "https://www.icicilombard.com/grievance-redressal",
+    "grievanceOfficerName": "Pooja R",
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "115",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": 71.1,
+    "solvencyRatio": 2.67,
+    "sources": [
+      "https://www.icicilombard.com/grievance-redressal",
+      "https://www.icicilombard.com/docs/default-source/public-disclosures/2025-2026/q4-2026/nl-20.pdf",
+      "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf"
+    ]
+  },
+  "summary": "Indemnity health plan from ICICI Lombard with sum insured from ₹5 lakh to unlimited, unlimited reset, 90/180-day pre/post hospitalisation cover and 1-5 year tenures.",
+  "description": "ICICI Lombard Elevate is an indemnity health insurance policy that pays hospitalisation bills for illness or injury. It can be bought for an individual or as a family floater, with a policy period of one to five years. The minimum sum insured is ₹5 lakh and the prospectus lists the maximum as unlimited.\n\nThe base cover includes in-patient treatment with room rent up to a single private AC room, day care treatment, 90 days of pre-hospitalisation and 180 days of post-hospitalisation expenses, AYUSH hospitalisation, domestic road ambulance, organ donor expenses and domiciliary hospitalisation. A loyalty bonus of 20% of the base sum insured is added each policy year regardless of claims, and the reset benefit restores up to 100% of the sum insured an unlimited number of times in a year (not for the first claim and not on the unlimited sum insured option).\n\nMany covers are optional add-ons at extra premium, such as Infinite Care, Power Booster, Jumpstart (30-day waiting period for declared asthma, diabetes and hypertension), maternity, worldwide cover and room modifier. Premium depends on age, sum insured, add-ons and the zone of residence.",
+  "benefits": [
+    "Sum insured from ₹5 lakh up to an unlimited option",
+    "Pre-hospitalisation cover for 90 days and post-hospitalisation cover for 180 days, up to the sum insured",
+    "Reset benefit restores up to 100% of the sum insured unlimited times in a policy year (from the second claim, within India)",
+    "Loyalty bonus of 20% of base sum insured each year, regardless of claims (not on unlimited sum insured)",
+    "AYUSH in-patient treatment at government-recognised AYUSH hospitals and day care centres",
+    "Domestic road ambulance, organ donor expenses and domiciliary hospitalisation (3+ days) covered",
+    "Lifelong renewability with no maximum renewal age",
+    "Optional worldwide cover up to ₹3 crore (2-year waiting period, reducible with an add-on)",
+    "No practical upper entry age: the insurer allows entry up to 125 years."
+  ],
+  "documentsRequired": [
+    "Cashless: health card and photo ID proof at the hospital TPA desk",
+    "Cashless: pre-authorisation form, investigation reports and past consultation papers (sent by the hospital)"
+  ],
+  "faqs": [
+    {
+      "q": "Who can buy ICICI Lombard Elevate?",
+      "a": "Individuals from 6 years of age can be insured, with no maximum entry age up to 125 years; the proposer must be at least 18. Children aged 91 days to 5 years can be covered only under a floater policy."
+    },
+    {
+      "q": "What are the waiting periods?",
+      "a": "There is a 30-day initial waiting period for illnesses (not accidents), 24 months for specified diseases/procedures, and 36 months for declared pre-existing diseases. Optional add-ons can reduce some of these."
+    },
+    {
+      "q": "Is there a room rent limit?",
+      "a": "Under the base cover, room rent is covered up to a single private AC room. The optional Room Modifier add-on can change this, for example to any room category."
+    },
+    {
+      "q": "How long can the policy period be?",
+      "a": "You can choose a policy period of 1, 2, 3, 4 or 5 years."
+    },
+    {
+      "q": "Can I pay the premium in instalments?",
+      "a": "Yes. The prospectus allows monthly, quarterly and half-yearly instalments; the grace period is 15 days for monthly instalments and 30 days otherwise."
+    },
+    {
+      "q": "How fast is cashless approval?",
+      "a": "ICICI Lombard says a complete pre-authorisation request from a network hospital is processed within 1 hour, and final approval is given within 3 hours of the hospital's discharge request."
+    }
+  ],
+  "uin": "ICIHLIP27062V072627",
+  "coverMinRs": 500000,
+  "coverMaxRs": null,
+  "minEntryAge": 0,
+  "maxEntryAge": null,
+  "minTermYears": 1,
+  "maxTermYears": 5,
+  "premiumFrequencies": [
+    "MONTHLY",
+    "QUARTERLY",
+    "HALF_YEARLY",
+    "YEARLY"
+  ],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": true,
+  "freeLookDays": 30,
+  "networkHospitalCount": null,
+  "networkGarageCount": null,
+  "roomRentLimit": "Single private AC room",
+  "roomRentLimitText": "Base cover pays room rent up to a single private AC room; a higher room category leads to proportionate deduction of associated expenses (not on ICU charges). The optional Room Modifier add-on can change the eligibility.",
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": 30,
+  "preHospDays": 90,
+  "postHospDays": 180,
+  "dayCareCount": null,
+  "restorationBenefit": true,
+  "noClaimBonusPct": null,
+  "ayushCovered": true,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on age, sum insured, policy period, add-ons and zone (A-D) of residence; get a quote from ICICI Lombard. The product page advertises health cover 'starting at ₹11/day' without stating the basis.",
+  "exclusions": [
+    "Pre-existing diseases until 36 months of continuous coverage (unless reduced by add-on)",
+    "Specified diseases/procedures (e.g. cataract, hernia, joint replacement) for 24 months",
+    "Illness treated within the first 30 days, except accidents",
+    "Investigation and evaluation only, rest cure and rehabilitation",
+    "Cosmetic or plastic surgery unless medically necessary after accident, burns or cancer",
+    "Injury from professional hazardous or adventure sports",
+    "Alcoholism, drug or substance abuse",
+    "Refractive error correction below 7.5 dioptres",
+    "Sterility and infertility treatment (unless the Elevate HER add-on applies)",
+    "Maternity expenses unless the maternity add-on is opted"
+  ],
+  "addOns": [
+    {
+      "label": "Infinite Care",
+      "description": "Unlimited cover for any one claim of your choice during the policy lifetime."
+    },
+    {
+      "label": "Power Booster (Super Loyalty Bonus)",
+      "description": "Loyalty bonus of 100% of the base sum insured each policy year."
+    },
+    {
+      "label": "Jumpstart",
+      "description": "Reduces the waiting period to 30 days for declared conditions such as asthma, diabetes and hypertension."
+    },
+    {
+      "label": "Maternity Benefit",
+      "description": "Maternity expenses with a 24-month waiting period, for female insured persons aged 18-50."
+    },
+    {
+      "label": "Worldwide Cover",
+      "description": "Hospitalisation abroad up to ₹3 crore, for insured persons up to 65 years; 2-year waiting period."
+    },
+    {
+      "label": "Room Modifier",
+      "description": "Changes room rent eligibility (any room, twin sharing, or a 1%/2% of sum insured cap)."
+    },
+    {
+      "label": "Voluntary Co-payment / Voluntary Deductible",
+      "description": "Lower premium in exchange for sharing part of each claim."
+    },
+    {
+      "label": "OPD+",
+      "description": "Cashless outpatient cover (consultations, diagnostics, pharmacy, dental, vision) through the IL TakeCare app."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Cashless: get treated at a network hospital, show the health card and photo ID at the TPA desk; the hospital sends the pre-authorisation request. Intimate 48 hours before a planned admission or within 24 hours of an emergency admission. A complete pre-authorisation is decided within 1 hour and final approval within 3 hours of the discharge request. Reimbursement: intimate through the IL TakeCare app, the website, toll-free 1800 2666 or ihealthcare@icicilombard.com. Track claims on the app or WhatsApp 7738282666.",
+  "renewalTerms": "Lifelong renewability with no maximum renewal age. Grace period of 30 days (15 days for monthly instalments); claims during the grace period are not covered unless premium is paid in instalments.",
+  "brochureUrl": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+  "policyWordingUrl": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate.pdf",
+  "categoryDetails": {
+    "planVariant": "INDIVIDUAL",
+    "initialWaitingDays": 30,
+    "pedWaitingMonths": 36,
+    "specificDiseaseWaitingMonths": 24,
+    "maternityWaitingMonths": 24,
+    "subLimits": "Base room rent up to a single private AC room; no zone-based co-payment.",
+    "domiciliary": true,
+    "zonePricing": true,
+    "organDonorCovered": true
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Prospectus footer: UIN: ICIHLIP27062V072627 Elevate; same UIN on the policy wording elevate.pdf"
+    },
+    {
+      "field": "coverMinRs",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Minimum Sum Insured: 5,00,000; Maximum Sum Insured: Unlimited"
+    },
+    {
+      "field": "minEntryAge",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Minimum age 6 years; children 91 days to 5 years only under floater"
+    },
+    {
+      "field": "maxEntryAge",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Maximum entry age is up to 125 years"
+    },
+    {
+      "field": "lifelongRenewal",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Lifetime renewability: There is no maximum age limit for Renewal"
+    },
+    {
+      "field": "minTermYears",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Policy period of one / two / three / four / five years"
+    },
+    {
+      "field": "maxTermYears",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Policy period of one / two / three / four / five years"
+    },
+    {
+      "field": "premiumFrequencies",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Premium payment in instalments: quarterly, half-yearly, or monthly"
+    },
+    {
+      "field": "freeLookDays",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Free look period of 30 days from receipt of policy document"
+    },
+    {
+      "field": "roomRentLimit",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "In-patient treatment: room rent up to a Single Private AC room"
+    },
+    {
+      "field": "waitingPeriodDays",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Excl03: treatment of any illness within 30 days from first policy start date, except accidents"
+    },
+    {
+      "field": "categoryDetails.pedWaitingMonths",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Excl01: pre-existing disease until expiry of 36 months of continuous coverage"
+    },
+    {
+      "field": "categoryDetails.specificDiseaseWaitingMonths",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Excl02: listed conditions until expiry of 24 months of continuous coverage"
+    },
+    {
+      "field": "categoryDetails.maternityWaitingMonths",
+      "url": "https://www.icicilombard.com/health-insurance/elevate-health-policy",
+      "fact": "Maternity: waiting period of 24 months from the time this cover is opted"
+    },
+    {
+      "field": "preHospDays",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Pre-hospitalisation: 90 days before hospitalisation up to the sum insured"
+    },
+    {
+      "field": "postHospDays",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Post-hospitalisation: 180 days after hospitalisation up to the sum insured"
+    },
+    {
+      "field": "restorationBenefit",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Reset benefit: reset up to 100% of sum insured unlimited times in a policy year; not for first claim; not with unlimited SI"
+    },
+    {
+      "field": "ayushCovered",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "In-Patient AYUSH Hospitalisation covered at government-recognised AYUSH hospital/day care centre"
+    },
+    {
+      "field": "categoryDetails.domiciliary",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Domiciliary hospitalisation covered up to SI if it continues for at least 3 consecutive days"
+    },
+    {
+      "field": "categoryDetails.organDonorCovered",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Donor expenses covered up to the sum insured"
+    },
+    {
+      "field": "categoryDetails.zonePricing",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf",
+      "fact": "Zone based premium (Zones A-D); no zone based co-payment"
+    },
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://www.icicilombard.com/grievance-redressal",
+      "fact": "Footer: ICICI Lombard General Insurance Company Limited, Reg. No.115, Contact 1800 2666, customersupport@icicilombard.com"
+    },
+    {
+      "field": "insurer.grievanceOfficerName",
+      "url": "https://www.icicilombard.com/grievance-redressal",
+      "fact": "Step 3: Pooja R, Grievance Redressal Officer"
+    },
+    {
+      "field": "insurer.incurredClaimRatioPct",
+      "url": "https://www.icicilombard.com/docs/default-source/public-disclosures/2025-2026/q4-2026/nl-20.pdf",
+      "fact": "NL-20: Net Incurred Claims to Net Earned Premium, up to year ended March 31, 2026: 71.1%"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://www.icicilombard.com/docs/default-source/public-disclosures/2025-2026/q4-2026/nl-20.pdf",
+      "fact": "NL-20: Available Solvency Margin to Required Solvency Margin ratio at March 31, 2026: 2.67"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Facts from the current prospectus and policy wording (UIN ICIHLIP27062V072627), product page. The CIS PDF linked on the site still shows an older UIN (ICIHLIP27057V062627). Network hospital count not set: the product page states both '15,000+' (banner) and '9500+' (FAQ). Entry age stored as 0 because children from 91 days can be covered under a floater; individual minimum is 6 years. Maternity and OPD are add-ons only, so maternityCovered/opdCovered left null. planVariant set to INDIVIDUAL but the policy is also sold as a family floater. Day care procedure count not published in what I read. ICICI Lombard publishes no insurer-wide claim settlement ratio, so CSR is null. maxEntryAge left null: the insurer states entry up to 125 years, i.e. no practical upper limit."
+}

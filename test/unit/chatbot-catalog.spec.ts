@@ -156,7 +156,11 @@ describe('catalogue answers (structured, from the public catalogue)', () => {
   it('steps aside for definitions, unknown names and non-catalogue questions', () => {
     expect(ask('What is a waiting period?')).toBeNull();
     expect(ask('What does NCB mean in health insurance?')).toBeNull();
-    expect(ask('What is the interest rate of the HDFC Platinum Personal Loan?')).toBeNull();
+    // a provider we do not list: said plainly, with only the listed products of that category (never its figures)
+    const unlisted = ask('What is the interest rate of the HDFC Platinum Personal Loan?')!;
+    expect(unlisted.intent).toBe('provider_not_listed');
+    expect(unlisted.text).toMatch(/^I don't have published details for "HDFC Platinum Personal Loan" on Fincaploan/);
+    expect(ask('Home loan rates in Mumbai')?.intent).not.toBe('provider_not_listed');
     expect(ask('How do callbacks work?')).toBeNull();
   });
 

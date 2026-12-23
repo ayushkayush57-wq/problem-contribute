@@ -1,0 +1,233 @@
+{
+  "slug": "icici-lombard-two-wheeler-insurance",
+  "name": "ICICI Lombard Two Wheeler Vehicle Package Policy (Bike Insurance)",
+  "category": "two_wheeler_insurance",
+  "policyType": "TWO_WHEELER",
+  "officialUrl": "https://www.icicilombard.com/motor-insurance/two-wheeler-insurance",
+  "insurer": {
+    "key": "icici-lombard",
+    "displayName": "ICICI Lombard",
+    "legalName": "ICICI Lombard General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.icicilombard.com",
+    "customerCarePhone": "1800 2666",
+    "customerCareEmail": "customersupport@icicilombard.com",
+    "customerCareUrl": "https://www.icicilombard.com/grievance-redressal",
+    "grievanceOfficerName": "Pooja R",
+    "grievanceOfficerEmail": null,
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "115",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": 71.1,
+    "solvencyRatio": 2.67,
+    "sources": [
+      "https://www.icicilombard.com/grievance-redressal",
+      "https://www.icicilombard.com/docs/default-source/public-disclosures/2025-2026/q4-2026/nl-20.pdf",
+      "https://www.icicilombard.com/docs/default-source/default-document-library/elevate-prospectus_.pdf"
+    ]
+  },
+  "summary": "ICICI Lombard bike insurance with third-party, own-damage and comprehensive options, NCB up to 50%, 7100+ network garages and add-ons such as zero depreciation and roadside assistance.",
+  "description": "ICICI Lombard insures motorcycles and scooters under its Two Wheeler Vehicle Package Policy, which can be issued for 1, 2 or 3 years. Comprehensive cover protects the bike against accidents, theft, fire and natural or man-made calamities, together with third-party liability. Third-party-only and stand-alone own damage covers are also offered.\n\nThe owner-driver personal accident cover pays up to ₹15 lakh for accidental death or permanent disability as per policy terms, and cover for a pillion rider can be added for extra premium. The no claim bonus on the own damage premium can reach 50%.\n\nOptional add-ons listed in the policy wording include zero depreciation, roadside assistance, consumables, NCB protect, return to invoice, engine protect plus, key protect and garage cash. ICICI Lombard lists 7,100+ network garages for cashless repairs.",
+  "benefits": [
+    "Covers accidental damage, theft, fire and natural/man-made calamities to your bike (comprehensive)",
+    "Third-party liability cover as required by the Motor Vehicles Act",
+    "Owner-driver personal accident cover of up to ₹15 lakh as per policy terms",
+    "No claim bonus discount of up to 50% on the own damage premium",
+    "7,100+ network garages for cashless repairs (as on 2 December 2026)",
+    "Digital claims with video survey through the IL TakeCare app",
+    "Optional personal accident cover for the pillion rider"
+  ],
+  "documentsRequired": [
+    "Claims: copy of the active policy",
+    "Claims: officially valid ID document and PAN card/Form 60",
+    "Claims: signed claim form with NEFT mandate/cancelled cheque",
+    "Claims: registration certificate (RC)",
+    "Claims: driving licence of the rider",
+    "Claims: FIR/police report for theft or third-party cases",
+    "Claims: garage estimate and final repair bills",
+    "Claims: Form 28/29/30 for total loss; NOC if the bike is financed"
+  ],
+  "faqs": [
+    {
+      "q": "What is the starting price?",
+      "a": "ICICI Lombard says bike insurance starts at ₹538 per year, which is the one-year third-party premium for bikes below 75 cc."
+    },
+    {
+      "q": "How much NCB can I get?",
+      "a": "The NCB discount on the own damage premium can go up to 50% for consecutive claim-free years."
+    },
+    {
+      "q": "Is pillion rider cover available?",
+      "a": "Yes. Personal accident cover for occupants/pillion rider is available as an optional cover for additional premium."
+    },
+    {
+      "q": "Which documents are needed for a claim?",
+      "a": "Policy copy, ID proof and PAN/Form 60, signed claim form with NEFT details, RC, driving licence, FIR for theft or third-party cases, repair estimate and bills, and Form 28/29/30 or NOC where applicable."
+    },
+    {
+      "q": "Can I renew a lapsed bike policy?",
+      "a": "Yes, a lapsed or expired policy can be renewed online, but an inspection may be required because of the break in cover."
+    }
+  ],
+  "uin": "IRDAN115RP0015V07201415",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": 1,
+  "maxTermYears": null,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": 7100,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": 50,
+  "zeroDepAvailable": true,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "The insurer advertises a starting price of Rs 538 (this matches the IRDAI third-party-only premium for the smallest vehicle class, not a comprehensive policy). Your premium depends on the vehicle, IDV, cover and add-ons; get a quote on the insurer's website.",
+  "exclusions": [
+    "Loss or damage outside India",
+    "Normal wear and tear and depreciation",
+    "Consequential loss",
+    "War and nuclear risks",
+    "Riding under the influence of alcohol or drugs",
+    "Riding without a valid driving licence",
+    "Mechanical or electrical breakdown unless covered by an add-on"
+  ],
+  "addOns": [
+    {
+      "label": "Zero Depreciation",
+      "description": "No depreciation deduction on parts for own damage claims."
+    },
+    {
+      "label": "Road Side Assistance",
+      "description": "24/7 help with towing, battery jump-start, flat tyre and minor repairs."
+    },
+    {
+      "label": "Consumables Cover",
+      "description": "Pays for consumables like engine oil, nuts, bolts and filters used in repairs."
+    },
+    {
+      "label": "NCB Protect",
+      "description": "Retains a significant part of the NCB after a claim (all NCB lost if more than three claims in a year)."
+    },
+    {
+      "label": "Return to Invoice",
+      "description": "Pays the gap between IDV and the cost of a new bike of the same make and model on total loss."
+    },
+    {
+      "label": "Engine Protect Plus",
+      "description": "Covers engine and gearbox damage from water ingress or oil leakage."
+    },
+    {
+      "label": "Key Protect",
+      "description": "Covers repair or replacement of keys and locks."
+    },
+    {
+      "label": "Garage Cash",
+      "description": "Daily allowance while the bike is under repair."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Intimate ICICI Lombard as soon as possible via the website, IL TakeCare app, toll-free 1800 2666 or WhatsApp 7738282666. Complete the video survey in the app (InstaSpect), upload RC, driving licence, claim form and FIR (for theft), then track the claim online.",
+  "renewalTerms": "Renew before expiry to keep NCB; lapsed policies can be renewed online subject to inspection.",
+  "brochureUrl": null,
+  "policyWordingUrl": "https://www.icicilombard.com/docs/default-source/default-document-library/two-wheeler-vehicle-package-policy8c0007ff45fd68ff8a0df0055fa6f6b4.pdf",
+  "categoryDetails": {
+    "planTypes": [
+      "COMPREHENSIVE",
+      "THIRD_PARTY",
+      "OWN_DAMAGE"
+    ],
+    "availableAddOns": [
+      "ZERO_DEP",
+      "ROADSIDE_ASSISTANCE",
+      "CONSUMABLES",
+      "NCB_PROTECT",
+      "PILLION_COVER"
+    ],
+    "breakInPolicy": true
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/two-wheeler-vehicle-package-policy8c0007ff45fd68ff8a0df0055fa6f6b4.pdf",
+      "fact": "Two Wheeler Vehicle Package Policy (Tenure 1, 2 and 3 years) Policy Wording, Product Code 3005, UIN IRDAN115RP0015V07201415"
+    },
+    {
+      "field": "minTermYears",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/two-wheeler-vehicle-package-policy8c0007ff45fd68ff8a0df0055fa6f6b4.pdf",
+      "fact": "Package policy tenure 1, 2 and 3 years"
+    },
+    {
+      "field": "networkGarageCount",
+      "url": "https://www.icicilombard.com/motor-insurance/two-wheeler-insurance",
+      "fact": "7100+ Network garages, as on 2nd Dec 2026"
+    },
+    {
+      "field": "ncbPct",
+      "url": "https://www.icicilombard.com/motor-insurance/two-wheeler-insurance",
+      "fact": "The NCB discount can go up to 50%"
+    },
+    {
+      "field": "zeroDepAvailable",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/two-wheeler-vehicle-package-policy8c0007ff45fd68ff8a0df0055fa6f6b4.pdf",
+      "fact": "Add-on 4. Zero Depreciation, UIN IRDAN115RP0015V07201415/A0020V01200910"
+    },
+    {
+      "field": "categoryDetails.availableAddOns",
+      "url": "https://www.icicilombard.com/docs/default-source/default-document-library/two-wheeler-vehicle-package-policy8c0007ff45fd68ff8a0df0055fa6f6b4.pdf",
+      "fact": "Add-ons: Garage Cash, NCB Protect, Return to Invoice, Zero Depreciation, Road Side Assistance, Key Protect, Consumables Cover; Section III PA cover for occupants/pillion rider (optional)"
+    },
+    {
+      "field": "categoryDetails.planTypes",
+      "url": "https://www.icicilombard.com/motor-insurance/two-wheeler-insurance",
+      "fact": "Choose your coverage: Third-party, own damage, or comprehensive cover"
+    },
+    {
+      "field": "categoryDetails.breakInPolicy",
+      "url": "https://www.icicilombard.com/motor-insurance/two-wheeler-insurance",
+      "fact": "You can also renew your lapsed/expired two-wheeler insurance policy online; inspection may be needed"
+    },
+    {
+      "field": "benefits",
+      "url": "https://www.icicilombard.com/motor-insurance/two-wheeler-insurance",
+      "fact": "Personal Accident Cover for Owner-Driver provides compensation of up to ₹15 lakh"
+    },
+    {
+      "field": "insurer.incurredClaimRatioPct",
+      "url": "https://www.icicilombard.com/docs/default-source/public-disclosures/2025-2026/q4-2026/nl-20.pdf",
+      "fact": "NL-20: Net Incurred Claims to Net Earned Premium, year ended March 31, 2026: 71.1%"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://www.icicilombard.com/docs/default-source/public-disclosures/2025-2026/q4-2026/nl-20.pdf",
+      "fact": "NL-20: Solvency ratio at March 31, 2026: 2.67"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "UIN from the latest package policy wording found (V07, tenure 1/2/3 years). maxTermYears left null: the package wording covers 1-3 years while the product page says terms 'from one year up to five years' (5 years applies to third-party long-term cover). paOwnerDriverIncluded not set because the wording offers owner PA under Section III against additional premium. Claim TAT days, IDV range and free-look not published. No insurer-wide CSR published by ICICI Lombard."
+}

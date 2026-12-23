@@ -1,0 +1,230 @@
+{
+  "slug": "hdfc-ergo-home-insurance",
+  "name": "HDFC ERGO Home Shield Insurance",
+  "category": "home_insurance",
+  "policyType": "HOME",
+  "officialUrl": "https://www.hdfcergo.com/home-insurance",
+  "insurer": {
+    "key": "hdfc-ergo",
+    "displayName": "HDFC ERGO",
+    "legalName": "HDFC ERGO General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.hdfcergo.com",
+    "customerCarePhone": "022 6158 2020 / 022 6234 6234",
+    "customerCareEmail": "care@hdfcergo.com",
+    "customerCareUrl": "https://www.hdfcergo.com/contact-us",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "cgo@hdfcergo.com",
+    "grievanceOfficerPhone": "1800 2677 444",
+    "irdaiRegNo": "146",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": 89.47,
+    "solvencyRatio": 2.07,
+    "sources": [
+      "https://www.hdfcergo.com/contact-us",
+      "https://www.hdfcergo.com/customer-voice/grievances",
+      "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf"
+    ]
+  },
+  "summary": "All-risk home policy for the building and/or contents of a flat or independent house, for owners and tenants (contents only), with policy terms up to 5 years.",
+  "description": "HDFC ERGO Home Shield Insurance covers your home's building structure, its contents, or both, against loss or damage from any accidental cause that is not specifically excluded, such as fire, natural calamities, burglary and theft. Jewellery and valuables, works of art and portable electronic equipment can be insured if specifically covered.\n\nOwner-occupiers of a flat or independent building can insure the structure and contents; tenants and other non-owners can insure contents and valuables. A building must be legally constructed, non-kutcha and generally not older than 30 years (40 years for a flat on agreed-value basis). Buildings can be insured on agreed value, reinstatement or indemnity basis.\n\nOptional covers include rent for alternative accommodation, hotel stay, loss of rent, shifting expenses, emergency purchases, key and lock replacement, public liability, brokerage for alternate accommodation and pedal cycles. An excess of Rs 5,000 applies to each claim.",
+  "benefits": [
+    "Insure building, contents or both on an all-risk basis",
+    "Tenants can insure contents, jewellery, valuables and portable electronics",
+    "Building valuation on agreed value, reinstatement value or indemnity basis",
+    "Optional covers: alternative accommodation rent, hotel stay, loss of rent, shifting expenses, emergency purchases, keys and locks, public liability",
+    "Policy terms up to 5 years",
+    "Terrorism damage cover available by endorsement"
+  ],
+  "documentsRequired": [],
+  "faqs": [
+    {
+      "q": "Can tenants buy Home Shield?",
+      "a": "Yes. Tenants and other non-owners can insure contents, jewellery and valuables, works of art and portable electronic equipment, but not the building."
+    },
+    {
+      "q": "What is covered?",
+      "a": "Loss or damage to the insured building and/or contents from any fortuitous cause not specifically excluded, such as fire, flood, earthquake, burglary and theft."
+    },
+    {
+      "q": "How long can the policy run?",
+      "a": "HDFC ERGO states a maximum duration of 5 years."
+    },
+    {
+      "q": "Is there an excess?",
+      "a": "Yes, Rs 5,000 for each and every claim."
+    },
+    {
+      "q": "How do I make a claim?",
+      "a": "Notify HDFC ERGO within 7 days of the event (022 6158 2020 / 022 6234 6234), send supporting documents within 7 days, and cooperate with the surveyor."
+    }
+  ],
+  "uin": "IRDAN146RPMS0071V01202526",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": 1,
+  "maxTermYears": 5,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": null,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": 5000,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": null,
+  "zeroDepAvailable": null,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on property value, construction, location, contents value and covers chosen. Get a quote from HDFC ERGO.",
+  "exclusions": [
+    "Excess of Rs 5,000 for each and every claim",
+    "War, invasion, civil war and similar perils",
+    "Nuclear radiation and radioactive contamination",
+    "Structural or latent defects, poor maintenance, termites and gradual deterioration",
+    "Wear and tear, moth, vermin, mildew and gradually operating causes for contents",
+    "Manufacturing defects covered by the manufacturer and items under maintenance agreements",
+    "Breakage of brittle articles unless caused by fire or accidental external means",
+    "Money, securities, documents, cards and portable equipment unless specifically covered",
+    "Consequential loss, loss of earnings or market"
+  ],
+  "addOns": [
+    {
+      "label": "Rent for alternative accommodation",
+      "description": "Rent after a total loss, up to the limit and period in the schedule."
+    },
+    {
+      "label": "Hotel stay",
+      "description": "Hotel expenses after an insured loss."
+    },
+    {
+      "label": "Loss of rent",
+      "description": "Rent lost by an owner who has let out the insured home."
+    },
+    {
+      "label": "Shifting expenses",
+      "description": "Packing, unpacking and transport of contents to alternative accommodation."
+    },
+    {
+      "label": "Emergency purchases",
+      "description": "Essential purchases after an insured event."
+    },
+    {
+      "label": "Keys and locks replacement",
+      "description": "Cost of replacing locks of similar quality."
+    },
+    {
+      "label": "Public liability",
+      "description": "Legal liability to third parties including litigation costs."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Give immediate notice by fax, email or registered post within 7 days of the event (phone 022 6158 2020 / 022 6234 6234), forward all supporting documents within 7 days unless otherwise agreed, and cooperate with the surveyor HDFC ERGO appoints.",
+  "renewalTerms": null,
+  "brochureUrl": null,
+  "policyWordingUrl": "https://customer-portal-assets.hdfcergo.com/documents/9.Home-shield-insurance-889790569875.pdf",
+  "categoryDetails": {
+    "structureCover": true,
+    "contentsCover": true,
+    "naturalCalamityCovered": true,
+    "theftCovered": true,
+    "tenantPlan": true,
+    "locationsNote": "Building must be legally constructed, non-kutcha, have an occupancy/completion certificate, and be no older than 30 years (40 years for a flat insured on agreed value)."
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/9.Home-shield-insurance-889790569875.pdf",
+      "fact": "Product Name: Home Shield Insurance - UIN: IRDAN146RPMS0071V01202526"
+    },
+    {
+      "field": "deductibleRs",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/9.Home-shield-insurance-889790569875.pdf",
+      "fact": "General Exclusions: 1. excess of Rs. 5000/- for each and every claim"
+    },
+    {
+      "field": "maxTermYears",
+      "url": "https://www.hdfcergo.com/home-insurance",
+      "fact": "FAQ: The maximum duration for home shield insurance is 5 years"
+    },
+    {
+      "field": "categoryDetails.tenantPlan",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/brochures/home-shield_brochure_ctc-270656589112.pdf",
+      "fact": "A tenant and other non-owners can purchase this policy for contents, jewellery and valuables, curios, paintings and portable electronics"
+    },
+    {
+      "field": "categoryDetails.structureCover",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/9.Home-shield-insurance-889790569875.pdf",
+      "fact": "Scope: Building and/or Contents ... lost, destroyed or damaged by any fortuitous cause other than those specifically excluded"
+    },
+    {
+      "field": "categoryDetails.naturalCalamityCovered",
+      "url": "https://www.hdfcergo.com/home-insurance",
+      "fact": "Home insurance covers damages caused by floods, earthquakes, theft, fire etc."
+    },
+    {
+      "field": "categoryDetails.theftCovered",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/9.Home-shield-insurance-889790569875.pdf",
+      "fact": "All-risk scope; burglary defined in policy; theft not excluded"
+    },
+    {
+      "field": "categoryDetails.locationsNote",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/9.Home-shield-insurance-889790569875.pdf",
+      "fact": "Building definition: legally constructed, not kutcha, not more than 40 years old for agreed value and 30 years in other cases, valid occupancy certificate"
+    },
+    {
+      "field": "claimProcess",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/9.Home-shield-insurance-889790569875.pdf",
+      "fact": "Notice within seven days of occurrence; contact 022 6158 2020 / 022 6234 6234; documents within 7 days"
+    },
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "Form NL-20: Name of the Insurer HDFC ERGO General Insurance Company Limited, Registration No. 146 (also printed on all product PDFs)"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.hdfcergo.com/contact-us",
+      "fact": "Contact page lists 022 6158 2020 and care@hdfcergo.com; policy wordings list 022 6234 6234"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "fact": "Level 2: write to the Chief Grievance Officer, cgo@hdfcergo.com; Level 1 C&G cell grievance@hdfcergo.com, 18002677444 (Mon-Sat 9 AM-6 PM)"
+    },
+    {
+      "field": "insurer.incurredClaimRatioPct",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20 analytical ratios, up to quarter ended March 31, 2026 (FY 2025-26), total: Net Incurred Claims to Net Earned Premium 89.47%"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20: Available Solvency Margin Ratio to Required Solvency Margin 2.07 as at March 31, 2026 (2.00 at March 31, 2025)"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Home Shield chosen over Bharat Griha Raksha (BGR is the IRDAI standard fire policy for homes; also sold by HDFC ERGO). The downloadable Home Shield brochure carries an older UIN (IRDAN125RP0001V01201718) while the current policy wording carries IRDAN146RPMS0071V01202526, so brochureUrl is left null; brochure facts used only where they match the wording (tenant eligibility). Sum insured limits and add-on caps in the old brochure were not repeated. The home-insurance landing page is a category page (no product UIN shown). Sum insured range not published."
+}

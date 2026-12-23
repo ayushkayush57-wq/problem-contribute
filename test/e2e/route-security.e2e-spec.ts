@@ -59,6 +59,7 @@ describe('route security inventory (e2e)', () => {
         'GET /api/v1/files/:token',
         'GET /api/v1/lenders/:lender/reviews',
         'GET /api/v1/insurance/quotes/:publicId',
+        'GET /api/v1/insurance/quotes-availability',
         'POST /api/v1/insurance/quotes',
         'POST /api/v1/insurance/quotes/:publicId/select',
         'POST /api/v1/insurance/vehicle-lookup',

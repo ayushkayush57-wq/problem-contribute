@@ -1,0 +1,238 @@
+{
+  "slug": "tata-aig-two-wheeler-insurance",
+  "name": "Auto Secure - Two Wheeler Package Policy",
+  "category": "two_wheeler_insurance",
+  "policyType": "TWO_WHEELER",
+  "officialUrl": "https://www.tataaig.com/motor-insurance/two-wheeler-insurance",
+  "insurer": {
+    "key": "tata-aig",
+    "displayName": "TATA AIG",
+    "legalName": "TATA AIG General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.tataaig.com",
+    "customerCarePhone": "022 6489 8282",
+    "customerCareEmail": "customersupport@tataaig.com",
+    "customerCareUrl": "https://www.tataaig.com/grievance-redressal-policy",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "head.customerservices@tataaig.com",
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "108",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": null,
+    "sources": [
+      "https://www.tataaig.com/motor-insurance/car-insurance",
+      "https://www.tataaig.com/grievance-redressal-policy"
+    ]
+  },
+  "summary": "TATA AIG comprehensive bike policy covering own damage, theft and third-party liability, with owner-driver PA cover and 12 optional add-ons.",
+  "description": "Auto Secure - Two Wheeler Package Policy is TATA AIG's comprehensive bike insurance. It covers damage to your two-wheeler from accidents, fire, theft, natural calamities, riots, terrorism and transit, together with legal liability for injury, death or property damage to third parties.\n\nThe IDV is based on the manufacturer's listed price less age-based depreciation, and the bike is treated as a constructive total loss if repair costs exceed 75% of the IDV. Owner-driver personal accident cover of up to Rs 15 lakh can be included. A compulsory deductible of Rs 100 applies to own-damage claims.\n\nThe Customer Information Sheet lists 12 add-ons, including depreciation allowance (zero depreciation), return to invoice, consumables, engine secure, tyre and rim secure, roadside assistance, EV covers and extra PA cover for the rider and unnamed pillion passengers.",
+  "benefits": [
+    "Covers own damage from accident, fire, theft, flood, earthquake, riots, terrorism and transit, plus third-party liability",
+    "Owner-driver personal accident cover up to Rs 15 lakh (if opted)",
+    "No Claim Bonus from 20% after one claim-free year up to 50% after five",
+    "5,300+ network garages for cashless repairs, as stated by the insurer",
+    "12 optional add-ons including zero depreciation, return to invoice, consumables, engine secure and roadside assistance",
+    "Low compulsory deductible of Rs 100 on own-damage claims",
+    "Claims settled within 7 working days of receiving all documents (per the CIS)"
+  ],
+  "documentsRequired": [
+    "Claims: duly filled and signed claim form",
+    "Claims: registration certificate and driving licence of the rider (self-attested)",
+    "Claims: FIR for third-party injury, property damage, major losses or theft",
+    "Claims: original repair invoice and cancelled cheque for reimbursement claims"
+  ],
+  "faqs": [
+    {
+      "q": "What is the UIN of this policy?",
+      "a": "The latest policy wording carries UIN IRDAN108RPMT0076V04201819; the Customer Information Sheet still shows the previous version IRDAN108RPMT0076V03201819."
+    },
+    {
+      "q": "What is the compulsory deductible?",
+      "a": "Rs 100 under the own-damage section."
+    },
+    {
+      "q": "How much No Claim Bonus can I earn?",
+      "a": "TATA AIG says NCB starts at 20% for a claim-free year and goes up to 50% after five consecutive claim-free years."
+    },
+    {
+      "q": "Can I cover my pillion rider?",
+      "a": "Yes, an add-on gives additional PA cover for unnamed passengers of Rs 1 lakh to Rs 5 lakh in multiples of Rs 50,000."
+    },
+    {
+      "q": "What if my bike is stolen?",
+      "a": "Report it to the police and TATA AIG within 48 hours and obtain an FIR or written police acknowledgement; the IDV is paid for a total theft."
+    }
+  ],
+  "uin": "IRDAN108RPMT0076V04201819",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": null,
+  "maxTermYears": null,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": 5300,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": 100,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": 50,
+  "zeroDepAvailable": true,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "The insurer advertises a starting price of Rs 538 (this matches the IRDAI third-party-only premium for the smallest vehicle class, not a comprehensive policy). Your premium depends on the vehicle, IDV, cover and add-ons; get a quote on the insurer's website.",
+  "exclusions": [
+    "Loss, damage or liability outside India",
+    "Riding without a valid driving licence or beyond the limitations as to use",
+    "Riding under the influence of alcohol or drugs",
+    "Consequential loss, wear and tear and mechanical breakdown",
+    "Use for racing, speed tests or reliability trials",
+    "Contractual liability",
+    "War, nuclear perils",
+    "Compulsory deductible of Rs 100 per own-damage claim"
+  ],
+  "addOns": [
+    {
+      "label": "Depreciation Allowance (Zero Depreciation)",
+      "description": "Pays without deducting depreciation on replaced parts."
+    },
+    {
+      "label": "Return to Invoice",
+      "description": "Pays the difference between IDV and on-road price on total loss or theft."
+    },
+    {
+      "label": "Consumable Expenses",
+      "description": "Covers engine oil, lubricants, nuts and bolts etc. used in repairs."
+    },
+    {
+      "label": "Engine Secure",
+      "description": "Covers engine and gearbox damage from water ingress or oil leakage; deductible options apply."
+    },
+    {
+      "label": "Tyre and Rim Secure",
+      "description": "Covers accidental damage to tyres and rims."
+    },
+    {
+      "label": "Roadside Assistance",
+      "description": "Breakdown help with continuation/return journey and hotel limits."
+    },
+    {
+      "label": "Emergency Medical Expenses",
+      "description": "Rs 25,000 for emergency medical and ambulance costs after an accident."
+    },
+    {
+      "label": "Additional PA cover for owner-driver and unnamed passengers",
+      "description": "Rs 1 lakh to Rs 5 lakh in multiples of Rs 50,000."
+    },
+    {
+      "label": "Electric Surge Secure and Depreciation Allowance - Battery",
+      "description": "EV-specific covers for battery and charging equipment."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Intimate the claim immediately through the TATA AIG website, app, WhatsApp (\"Hi\" to 9136160375) or general.claims@tataaig.com. A surveyor is appointed and repair approval is shared once documents are verified. In cashless claims the delivery order is sent to the garage after the repair invoice is submitted; for reimbursement submit the original invoice and a cancelled cheque. Claims are paid by NEFT within 7 working days of receiving all documents. For theft, inform police and insurer within 48 hours.",
+  "renewalTerms": "Renew before expiry to keep cover and NCB continuous.",
+  "brochureUrl": "https://www.tataaig.com/s3/auto_secure_two_wheeler_package_policy_brochure_549dcd2c22.pdf",
+  "policyWordingUrl": "https://www.tataaig.com/s3/Policy_Wordings_auto-secure-two-wheeler-package-policy.pdf_bf0c3ddeb3.pdf",
+  "categoryDetails": {
+    "planTypes": [
+      "COMPREHENSIVE",
+      "THIRD_PARTY",
+      "OWN_DAMAGE"
+    ],
+    "availableAddOns": [
+      "ZERO_DEP",
+      "ROADSIDE_ASSISTANCE",
+      "CONSUMABLES",
+      "PILLION_COVER"
+    ],
+    "paOwnerDriverIncluded": true,
+    "claimTatDays": 7
+  },
+  "sources": [
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "Site footer: \"IRDA of India Regn. No. 108\", CIN U85110MH2000PLC128425, legal name TATA AIG General Insurance Company Limited"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.tataaig.com/motor-insurance/car-insurance",
+      "fact": "Footer: 24*7 Customer Support Number 022 6489 8282 / 1800 267 1955 (only for senior citizen policy holders); email customersupport@tataaig.com"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://www.tataaig.com/grievance-redressal-policy",
+      "fact": "Grievance policy: complaints to customersupport@tataaig.com, escalation level 1 manager.customersupport@tataaig.com, level 2 Head - Customer Services head.customerservices@tataaig.com"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.tataaig.com/s3/Policy_Wordings_auto-secure-two-wheeler-package-policy.pdf_bf0c3ddeb3.pdf",
+      "fact": "Latest policy wording, UIN IRDAN108RPMT0076V04201819; downloads page lists it as Auto Secure- Two Wheeler Package Policy (IRDAN108RPMT0076V04201819)"
+    },
+    {
+      "field": "deductibleRs",
+      "url": "https://www.tataaig.com/s3/auto_secure_two_wheeler_package_policy_cis_31eb30028d.pdf",
+      "fact": "Compulsory deductible under Loss of or Damage to the Vehicle Insured: 100"
+    },
+    {
+      "field": "networkGarageCount",
+      "url": "https://www.tataaig.com/motor-insurance/two-wheeler-insurance",
+      "fact": "5,300+ cashless garages across India"
+    },
+    {
+      "field": "ncbPct",
+      "url": "https://www.tataaig.com/motor-insurance/two-wheeler-insurance",
+      "fact": "NCB discount starting at 20%; up to 50% for 5 consecutive claim-free years"
+    },
+    {
+      "field": "zeroDepAvailable",
+      "url": "https://www.tataaig.com/s3/auto_secure_two_wheeler_package_policy_cis_31eb30028d.pdf",
+      "fact": "Add-on: Depreciation Allowance (limit IDV)"
+    },
+    {
+      "field": "categoryDetails.availableAddOns",
+      "url": "https://www.tataaig.com/s3/auto_secure_two_wheeler_package_policy_cis_31eb30028d.pdf",
+      "fact": "Add-ons: Road Side Assistance, Depreciation Allowance, Consumable Expenses, Return to Invoice, Electric Surge Secure, Tyre and Rim Secure, Additional TP Property Damage, Engine Secure, Emergency Medical Expenses, Depreciation Allowance-Battery, Additional PA Owner-Driver, Additional PA Unnamed Passengers"
+    },
+    {
+      "field": "categoryDetails.paOwnerDriverIncluded",
+      "url": "https://www.tataaig.com/s3/auto_secure_two_wheeler_package_policy_cis_31eb30028d.pdf",
+      "fact": "Section III PA cover for owner-driver up to 15 lakhs if opted"
+    },
+    {
+      "field": "categoryDetails.claimTatDays",
+      "url": "https://www.tataaig.com/s3/auto_secure_two_wheeler_package_policy_cis_31eb30028d.pdf",
+      "fact": "All claims settled within 7 working days of receipt of all relevant documents"
+    },
+    {
+      "field": "categoryDetails.planTypes",
+      "url": "https://www.tataaig.com/motor-insurance/two-wheeler-insurance",
+      "fact": "Comprehensive, standalone own damage and third-party bike policies offered"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Facts from the TATA AIG bike insurance page, the Customer Information Sheet (UIN IRDAN108RPMT0076V03201819) and the latest policy wording (UIN IRDAN108RPMT0076V04201819), which was used as the current UIN. Add-on limits and the Rs 100 deductible come from the V03 CIS and may have been revised. The linked brochure on the downloads page is older and talks about long-term cover for new vehicles; the CIS was used for current add-ons and limits. The site mentions both \"8\" and \"12\" add-ons in different places; the 12 in the CIS were used. Policy term options, break-in rules and insurer-level CSR/ICR/solvency were not verified."
+}

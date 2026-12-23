@@ -1,0 +1,261 @@
+{
+  "slug": "hdfc-ergo-car-insurance",
+  "name": "HDFC ERGO Private Car Policy - Package",
+  "category": "car_insurance",
+  "policyType": "CAR",
+  "officialUrl": "https://www.hdfcergo.com/car-insurance",
+  "insurer": {
+    "key": "hdfc-ergo",
+    "displayName": "HDFC ERGO",
+    "legalName": "HDFC ERGO General Insurance Company Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.hdfcergo.com",
+    "customerCarePhone": "022 6158 2020 / 022 6234 6234",
+    "customerCareEmail": "care@hdfcergo.com",
+    "customerCareUrl": "https://www.hdfcergo.com/contact-us",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "cgo@hdfcergo.com",
+    "grievanceOfficerPhone": "1800 2677 444",
+    "irdaiRegNo": "146",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": 89.47,
+    "solvencyRatio": 2.07,
+    "sources": [
+      "https://www.hdfcergo.com/contact-us",
+      "https://www.hdfcergo.com/customer-voice/grievances",
+      "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf"
+    ]
+  },
+  "summary": "Comprehensive (package) private car policy covering own damage and third-party liability, with NCB up to 50%, cashless garages and add-ons such as zero depreciation and RTI.",
+  "description": "HDFC ERGO's Private Car Policy - Package is a comprehensive annual motor policy. Section I pays for loss or damage to the insured car and its accessories from fire, explosion, theft, riot and strike, earthquake, flood, storm and other natural events, accidents and malicious acts. Section II covers your legal liability to third parties for death, injury or property damage as required under the Motor Vehicles Act.\n\nThe car's sum insured is its Insured Declared Value (IDV), fixed from the manufacturer's listed price less age-based depreciation. A no claim bonus of up to 50% on the own-damage premium is earned over consecutive claim-free years. Mandatory personal accident cover for the individual owner can be added for an extra premium.\n\nAdd-ons on the current wording include zero depreciation, return to invoice, engine and gearbox protector, cost of consumables, emergency (roadside) assistance, NCB protection, tyre secure, loss of use, EMI protector and pay-as-you-drive.",
+  "benefits": [
+    "Own damage cover for fire, theft, natural calamities, riot, malicious acts and accidents",
+    "Third-party liability for death, injury and property damage as per the Motor Vehicles Act",
+    "No claim bonus up to 50% on own-damage premium after 5 claim-free years",
+    "Cashless repairs at HDFC ERGO network garages",
+    "Optional add-ons: zero depreciation, return to invoice, engine & gearbox protector, consumables, emergency assistance, NCB protection",
+    "Surveyor appointed within 24 hours of claim intimation as per the policy wording"
+  ],
+  "documentsRequired": [
+    "Claim form",
+    "Registration certificate",
+    "Driving licence",
+    "Policy copy",
+    "Estimate of repairs",
+    "AML documents (if required)",
+    "Job card copy (if loss-of-use add-on taken)"
+  ],
+  "faqs": [
+    {
+      "q": "What does the package policy cover?",
+      "a": "Damage to your own car (accident, fire, theft, natural and man-made calamities) and your legal liability to third parties."
+    },
+    {
+      "q": "How much no claim bonus can I get?",
+      "a": "HDFC ERGO states NCB of up to 50% on the own-damage premium for consecutive claim-free years."
+    },
+    {
+      "q": "Is zero depreciation available?",
+      "a": "Yes, as the Zero Depreciation Claim add-on on payment of extra premium."
+    },
+    {
+      "q": "How is a claim handled?",
+      "a": "Intimate the claim through the call centre (1800 2677 444); a claim reference is issued, a surveyor is assigned within 24 hours and visits the workshop, and the surveyor lists required documents within 7 days."
+    },
+    {
+      "q": "Is owner-driver personal accident cover included?",
+      "a": "It is offered under Section III for an additional premium and only for an individual registered owner. HDFC ERGO's site notes a minimum cover of Rs 15 lakh as per IRDAI."
+    }
+  ],
+  "uin": "IRDAN146RPMT0118V01202627",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": 1,
+  "maxTermYears": 1,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": 9274,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": 50,
+  "zeroDepAvailable": true,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Premium depends on car make/model, IDV, city, NCB and add-ons. Get a quote from HDFC ERGO.",
+  "exclusions": [
+    "Loss or damage outside the geographical area in the schedule",
+    "Use outside the \"limitations as to use\" or driving by a person without a valid licence",
+    "Driving under the influence of alcohol or drugs",
+    "Consequential loss, depreciation, wear and tear, mechanical or electrical breakdown",
+    "Damage to tyres and tubes unless the vehicle is damaged at the same time (then 50% of replacement cost)",
+    "Contractual liability",
+    "War, invasion, civil war, nuclear weapons and radioactive contamination",
+    "The deductible stated in the schedule for own-damage claims"
+  ],
+  "addOns": [
+    {
+      "label": "Zero Depreciation Claim",
+      "description": "Claims paid without deducting depreciation on replaced parts."
+    },
+    {
+      "label": "Return to Invoice",
+      "description": "Pays the gap between IDV and invoice value on total loss or theft."
+    },
+    {
+      "label": "Engine & Gear Box Protector",
+      "description": "Covers loss or damage to engine and gearbox parts as per the add-on terms."
+    },
+    {
+      "label": "Cost of Consumable Items",
+      "description": "Pays for consumables such as oils and nuts/bolts used in an admissible repair."
+    },
+    {
+      "label": "Emergency Assistance Cover",
+      "description": "Roadside services such as towing, minor repairs, battery jump start and lost-key assistance."
+    },
+    {
+      "label": "No Claim Bonus Protection",
+      "description": "Keeps your NCB after a claim within the add-on limits."
+    },
+    {
+      "label": "Tyre Secure",
+      "description": "Covers accidental damage to tyres."
+    },
+    {
+      "label": "Loss of Use - Down Time Protection",
+      "description": "Daily allowance while the car is being repaired after an admissible claim."
+    },
+    {
+      "label": "EMI Protector / EMI Protector Plus",
+      "description": "Pays vehicle loan EMIs while the car is under repair after an admissible claim."
+    },
+    {
+      "label": "Pay As You Drive - Kilometer Benefit",
+      "description": "Benefit linked to low annual kilometres driven."
+    },
+    {
+      "label": "Loss of Personal Belongings",
+      "description": "Covers personal belongings in the car."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Call 1800 2677 444 to intimate the claim; a unique claim reference is generated. A surveyor is appointed within 24 hours, visits the workshop within 4 working hours (and within 48 hours of appointment) and tells you within 7 days which documents are needed. The surveyor reports within 15 days and HDFC ERGO settles once the final report and documents are in. Cashless repair is available at network garages; otherwise pay and claim reimbursement.",
+  "renewalTerms": "Annual policy. If the policy has expired, renewal (break-in) needs a vehicle inspection, which can be done as a self-inspection online.",
+  "brochureUrl": null,
+  "policyWordingUrl": "https://customer-portal-assets.hdfcergo.com//documents/13.PolicyWordings-Privatecarpolicy-Package_-435511167967.pdf",
+  "categoryDetails": {
+    "planTypes": [
+      "COMPREHENSIVE",
+      "THIRD_PARTY",
+      "OWN_DAMAGE"
+    ],
+    "availableAddOns": [
+      "ENGINE_PROTECT",
+      "RETURN_TO_INVOICE",
+      "CONSUMABLES",
+      "ROADSIDE_ASSISTANCE",
+      "NCB_PROTECT"
+    ],
+    "breakInPolicy": true,
+    "inspectionNote": "If the policy expires and is not renewed in time, HDFC ERGO may inspect the car before renewal; a self-inspection can be done online."
+  },
+  "sources": [
+    {
+      "field": "uin",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/13.PolicyWordings-Privatecarpolicy-Package_-435511167967.pdf",
+      "fact": "Product Name: Private car Policy-package - UIN: IRDAN146RPMT0118V01202627"
+    },
+    {
+      "field": "ncbPct",
+      "url": "https://www.hdfcergo.com/car-insurance",
+      "fact": "Four Wheeler Insurance with NCB upto 50%"
+    },
+    {
+      "field": "zeroDepAvailable",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/25.private-car-Addons_New-204440568153.pdf",
+      "fact": "Add-on wording lists 11. ZERO DEPRECIATION CLAIM for Private Car Policy - Package"
+    },
+    {
+      "field": "networkGarageCount",
+      "url": "https://www.hdfcergo.com/car-insurance",
+      "fact": "Footnote: as on 28th Feb 2025 - 12277 active network garages (9274 for Pvt. Car); page also shows \"12200+ cashless garages\""
+    },
+    {
+      "field": "minTermYears",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/13.PolicyWordings-Privatecarpolicy-Package_-435511167967.pdf",
+      "fact": "Package policy: policy period beyond 12 months requires additional premium (annual policy)"
+    },
+    {
+      "field": "categoryDetails.availableAddOns",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/25.private-car-Addons_New-204440568153.pdf",
+      "fact": "Add-ons: Emergency Assistance, NCB Protection, Return to Invoice, Cost of Consumable Items, Engine & Gear Box Protector, Zero Depreciation, Tyre Secure, EMI Protector"
+    },
+    {
+      "field": "categoryDetails.breakInPolicy",
+      "url": "https://www.hdfcergo.com/car-insurance",
+      "fact": "Break-in: if a policy expires, the insurer may inspect the car; renew via self-inspection online"
+    },
+    {
+      "field": "categoryDetails.planTypes",
+      "url": "https://www.hdfcergo.com/car-insurance",
+      "fact": "Page compares third-party, standalone own damage and comprehensive car insurance"
+    },
+    {
+      "field": "claimProcess",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/13.PolicyWordings-Privatecarpolicy-Package_-435511167967.pdf",
+      "fact": "Surveyor assigned within 24 hours; visit within 4 working hours; documents list within 7 days; report within 15 days; contact 18002677444"
+    },
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "Form NL-20: Name of the Insurer HDFC ERGO General Insurance Company Limited, Registration No. 146 (also printed on all product PDFs)"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.hdfcergo.com/contact-us",
+      "fact": "Contact page lists 022 6158 2020 and care@hdfcergo.com; policy wordings list 022 6234 6234"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "fact": "Level 2: write to the Chief Grievance Officer, cgo@hdfcergo.com; Level 1 C&G cell grievance@hdfcergo.com, 18002677444 (Mon-Sat 9 AM-6 PM)"
+    },
+    {
+      "field": "insurer.incurredClaimRatioPct",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20 analytical ratios, up to quarter ended March 31, 2026 (FY 2025-26), total: Net Incurred Claims to Net Earned Premium 89.47%"
+    },
+    {
+      "field": "insurer.solvencyRatio",
+      "url": "https://customer-portal-assets.hdfcergo.com//documents/NL-20-ANALYTICALRATIOSSCHEDULE-952201057505.pdf",
+      "fact": "NL-20: Available Solvency Margin Ratio to Required Solvency Margin 2.07 as at March 31, 2026 (2.00 at March 31, 2025)"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Uses the current Private Car Policy - Package wording (UIN IRDAN146RPMT0118V01202627, FY 2026-27 filing). Third-party-only and standalone OD are separate products/UINs (planTypes lists what HDFC ERGO sells under car insurance). The garage count is from a dated footnote (28 Feb 2025); the page headline says 12200+ total garages for all vehicle types, other parts of the page say 8000+/9000+, so treat as approximate. paOwnerDriverIncluded left out because PA owner cover is charged separately. IDV range, claim TAT in days and a key-replacement add-on (only lost-key assistance inside Emergency Assistance) were not verifiable. No separate car brochure PDF found."
+}

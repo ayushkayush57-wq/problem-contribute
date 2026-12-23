@@ -1,0 +1,239 @@
+{
+  "slug": "digit-car-insurance",
+  "name": "Digit Car Insurance",
+  "category": "car_insurance",
+  "policyType": "CAR",
+  "officialUrl": "https://www.godigit.com/motor-insurance/car-insurance",
+  "insurer": {
+    "key": "digit",
+    "displayName": "Digit Insurance",
+    "legalName": "Go Digit General Insurance Limited",
+    "kind": "GENERAL",
+    "websiteUrl": "https://www.godigit.com",
+    "customerCarePhone": "1800-258-5956",
+    "customerCareEmail": "hello@godigit.com",
+    "customerCareUrl": "https://www.godigit.com/claim/grievance-redressal-procedure",
+    "grievanceOfficerName": null,
+    "grievanceOfficerEmail": "grievance@godigit.com",
+    "grievanceOfficerPhone": null,
+    "irdaiRegNo": "158",
+    "csrPct": null,
+    "csrFyStart": null,
+    "csrSource": null,
+    "csrUrl": null,
+    "incurredClaimRatioPct": null,
+    "solvencyRatio": null,
+    "sources": [
+      "https://www.godigit.com/motor-insurance/car-insurance",
+      "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/cis-of-digit-car-insurance.pdf"
+    ]
+  },
+  "summary": "Go Digit car policy with mandatory third-party and owner PA cover, optional own damage in three plan levels, and 30+ optional covers.",
+  "description": "Digit Car Insurance is the private car product of Go Digit General Insurance. Third-party liability (Section I) and personal accident cover for the owner (Section III) are mandatory, while legal liability to occupants, own damage and the optional covers are chosen by you and shown in the schedule.\n\nOwn damage cover protects the car against fire, theft, riots, earthquake, flood and storms, accidents, malicious acts, terrorism, transit and landslides, and comes in three levels: Comprehensive, Comprehensive Pro (some plastic and electronic parts treated as metal for depreciation) and Comprehensive Promax (adds consumables and/or partial depreciation waiver). The product can also include a guaranteed buyback cover and an extended warranty cover.\n\nThe CIS lists 33 optional covers, including zero depreciation, return to invoice, engine and gear box protect, consumables, roadside assistance, key and lock protect, tyre protect, NCB protector, NCB scaler and pay as you drive. Claims can be filed in the Digit app with smartphone self-inspection.",
+  "benefits": [
+    "Own damage cover against accidents, fire, theft, flood, earthquake, riots, terrorism and transit",
+    "Three own-damage plan levels: Comprehensive, Comprehensive Pro and Comprehensive Promax",
+    "No Claim Bonus up to 50% on own-damage premium; up to 90% with the optional NCB Scaler cover",
+    "10,000+ cashless garages, as stated on the insurer's website",
+    "33 optional covers including zero depreciation, return to invoice, engine protect, consumables and roadside assistance",
+    "Claim registration and self-inspection through the Digit app"
+  ],
+  "documentsRequired": [
+    "For theft claims: original RC, Form 35, NOC from financier, subrogation letter, indemnity bond, all original keys and police non-traceable report",
+    "Claims generally: driving licence, RC and other documents requested by the insurer"
+  ],
+  "faqs": [
+    {
+      "q": "What is the UIN of Digit Car Insurance?",
+      "a": "IRDAN158RPMT0003V02202627, as printed on the policy wording and CIS."
+    },
+    {
+      "q": "Which parts of the policy are compulsory?",
+      "a": "Section I (third-party liability) and the owner-insured personal accident cover are mandatory; the other sections and optional covers are chosen by you."
+    },
+    {
+      "q": "What is the maximum NCB?",
+      "a": "Up to 50% on the standard scale; with the optional NCB Scaler cover it can reach 90% after nine or more consecutive claim-free years, according to Digit's website."
+    },
+    {
+      "q": "How do I file a claim?",
+      "a": "Use \"File Motor Claim\" in the Digit app, call 1800-258-5956 or email hello@godigit.com. After registration you upload documents, pick a garage and complete self-inspection."
+    },
+    {
+      "q": "What happens if my car is stolen?",
+      "a": "Inform Digit and the police immediately. After the police issue a non-traceable report and you submit the RC, Form 35, financier NOC, keys and other documents, Digit pays the IDV."
+    }
+  ],
+  "uin": "IRDAN158RPMT0003V02202627",
+  "coverMinRs": null,
+  "coverMaxRs": null,
+  "minEntryAge": null,
+  "maxEntryAge": null,
+  "minTermYears": null,
+  "maxTermYears": null,
+  "premiumFrequencies": [],
+  "premiumPaymentTerms": [],
+  "payoutOptions": [],
+  "smokerDifferentiated": null,
+  "lifelongRenewal": null,
+  "freeLookDays": null,
+  "networkHospitalCount": null,
+  "networkGarageCount": 10000,
+  "roomRentLimit": null,
+  "roomRentLimitText": null,
+  "copayPercent": null,
+  "deductibleRs": null,
+  "waitingPeriodDays": null,
+  "preHospDays": null,
+  "postHospDays": null,
+  "dayCareCount": null,
+  "restorationBenefit": null,
+  "noClaimBonusPct": null,
+  "ayushCovered": null,
+  "opdCovered": null,
+  "maternityCovered": null,
+  "ncbPct": 50,
+  "zeroDepAvailable": true,
+  "idvMinRs": null,
+  "idvMaxRs": null,
+  "tripType": null,
+  "geography": [],
+  "premiumFromRs": null,
+  "premiumNote": "Digit's car page shows several \"starting\" figures in a comparison table (Rs 2,499, Rs 699 and Rs 2,094) without clear labels, so no starting premium is shown here. Premium depends on the car, IDV, plan and add-ons; get a quote from the insurer.",
+  "exclusions": [
+    "Loss or liability outside the policy period or the geographical area",
+    "Use outside the limitations as to use, or driving by an unlicensed or unauthorised driver",
+    "Driving under the influence of alcohol or drugs",
+    "Contractual liability and consequential loss",
+    "War and nuclear perils (war risk can be bought as an optional cover)",
+    "Fraudulent claims and wilful violation of law",
+    "Loss or damage before the policy started, and wear and tear",
+    "Unexplained losses"
+  ],
+  "addOns": [
+    {
+      "label": "Zero Depreciation Cover",
+      "description": "Pays without deducting depreciation on replaced parts."
+    },
+    {
+      "label": "Return to Invoice",
+      "description": "Covers the gap between IDV and invoice value, including registration and road tax, on total loss or theft."
+    },
+    {
+      "label": "Engine and Gear Box Protect",
+      "description": "Covers engine and gearbox damage not otherwise covered, such as from water ingress."
+    },
+    {
+      "label": "Consumable Cover",
+      "description": "Covers consumables such as engine oil, nuts and bolts used in repairs."
+    },
+    {
+      "label": "Roadside Assistance",
+      "description": "Breakdown help, towing and related services."
+    },
+    {
+      "label": "Key & Lock Protect",
+      "description": "Covers replacement of lost or stolen keys and locks."
+    },
+    {
+      "label": "Tyre Protect",
+      "description": "Covers accidental tyre damage."
+    },
+    {
+      "label": "NCB Protector / NCB Scaler",
+      "description": "Keeps your NCB after a claim, or earns NCB faster up to 90%."
+    },
+    {
+      "label": "Pay as You Drive, Preferred Garage Discount, Good Driver Benefit",
+      "description": "Usage and behaviour based premium options."
+    }
+  ],
+  "riders": [],
+  "claimProcess": "Intimate the claim immediately through the Digit app (\"File Motor Claim\"), toll-free 1800-258-5956, WhatsApp 7026061234 or hello@godigit.com. A claim number is generated; upload documents, choose a garage and complete smartphone self-inspection. Cashless claims are settled directly with network garages; for other garages, pay and submit bills for reimbursement. The CIS says settlement time depends on the nature of the claim and parts availability, and interest is payable for delays beyond regulatory timelines. Theft must also be reported to the police immediately.",
+  "renewalTerms": "Renew before expiry; NCB is lost if not renewed within 90 days of expiry and a lapsed policy may need inspection, per the insurer's website.",
+  "brochureUrl": null,
+  "policyWordingUrl": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/policy-wording-digit-car-insurance.pdf",
+  "categoryDetails": {
+    "planTypes": [
+      "COMPREHENSIVE",
+      "THIRD_PARTY",
+      "OWN_DAMAGE"
+    ],
+    "availableAddOns": [
+      "ENGINE_PROTECT",
+      "RETURN_TO_INVOICE",
+      "CONSUMABLES",
+      "ROADSIDE_ASSISTANCE",
+      "KEY_REPLACEMENT",
+      "NCB_PROTECT",
+      "PASSENGER_COVER"
+    ],
+    "paOwnerDriverIncluded": true,
+    "breakInPolicy": true,
+    "inspectionNote": "Claims use smartphone self-inspection in the Digit app; a lapsed policy may need a vehicle inspection before renewal. If a policy follows a break-in, losses before the start date are not covered."
+  },
+  "sources": [
+    {
+      "field": "insurer.irdaiRegNo",
+      "url": "https://www.godigit.com/motor-insurance/car-insurance",
+      "fact": "Footer: CIN L66010PN2016PLC167410, IRDAI Reg. No. 158; Go Digit General Insurance Limited"
+    },
+    {
+      "field": "insurer.customerCarePhone",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/cis-of-digit-car-insurance.pdf",
+      "fact": "Toll free 1800-258-5956; WhatsApp 7026061234; email hello@godigit.com"
+    },
+    {
+      "field": "insurer.grievanceOfficerEmail",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/cis-of-digit-car-insurance.pdf",
+      "fact": "If not satisfied, contact the grievance officer at grievance@godigit.com; details at /claim/grievance-redressal-procedure"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/cis-of-digit-car-insurance.pdf",
+      "fact": "CIS: Product Name DIGIT CAR INSURANCE (Vehicle Class: Private Car), UIN IRDAN158RPMT0003V02202627"
+    },
+    {
+      "field": "uin",
+      "url": "https://www.godigit.com/downloads",
+      "fact": "Downloads page: Policy Wording / Prospectus / CIS - Digit Car Insurance - IRDAN158RPMT0003V02202627"
+    },
+    {
+      "field": "networkGarageCount",
+      "url": "https://www.godigit.com/motor-insurance/car-insurance",
+      "fact": "Quick Claims & Cashless Repairs at 10000+ Garages"
+    },
+    {
+      "field": "ncbPct",
+      "url": "https://www.godigit.com/motor-insurance/car-insurance",
+      "fact": "No Claim Bonus of up to 50% on the own damage premium, or up to 90% after nine or more claim-free years with the optional NCB Scaler add-on"
+    },
+    {
+      "field": "zeroDepAvailable",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/cis-of-digit-car-insurance.pdf",
+      "fact": "Optional Cover 2: Zero Depreciation Cover"
+    },
+    {
+      "field": "categoryDetails.availableAddOns",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/cis-of-digit-car-insurance.pdf",
+      "fact": "Optional covers: Consumable Cover, Zero Depreciation, Engine and Gear Box Protect, Roadside Assistance, Return to Invoice, Key & Lock Protect, NCB Protector; Section III.2 PA for occupants"
+    },
+    {
+      "field": "categoryDetails.paOwnerDriverIncluded",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/cis-of-digit-car-insurance.pdf",
+      "fact": "Section I and Section III(i) Personal Accident Cover for the Owner-Insured are mandatory"
+    },
+    {
+      "field": "categoryDetails.breakInPolicy",
+      "url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/car/cis-of-digit-car-insurance.pdf",
+      "fact": "If this policy is preceded by break-in insurance, no liability for loss before commencement date"
+    },
+    {
+      "field": "categoryDetails.planTypes",
+      "url": "https://www.godigit.com/motor-insurance/car-insurance",
+      "fact": "Comprehensive, own damage and third-party car insurance described on the product page"
+    }
+  ],
+  "verifiedOn": "2026-12-23",
+  "researchNotes": "Digit now sells a new product \"Digit Car Insurance\" (UIN IRDAN158RPMT0003V02202627, FY 2026-27 filing) in place of the older Digit Private Car Policy (IRDAN158RP0005V01201718); the slug was kept because it is the same insurer's current private car policy. The CIS says \"6000+ garages\" while the product page says \"10,000+ cashless garages\"; the website figure was used. The compulsory deductible is left blank in the CIS (shown in the policy schedule); the sample claim calculation uses Rs 2,000. Starting premium figures on the page are unlabeled, so premiumFromRs is null. Claim TAT is not committed to a fixed number of days. Insurer CSR/ICR/solvency were not verified, and no separate brochure PDF was found."
+}
