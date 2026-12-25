@@ -96,8 +96,11 @@ describe('catalogue answers on the real catalogue', () => {
       'care-health-care-supreme',
       'niva-bupa-reassure-2',
     ]);
-    expect(slugs('exclusions of Tata AIG travel guard plus')).not.toContain(
-      'bajaj-general-health-guard',
+    expect(slugs('exclusions of Tata AIG travel guard plus')).toEqual([
+      'tata-aig-travel-insurance-international-plus',
+    ]);
+    expect(ask('Does Digit car insurance offer zero depreciation?')!.text).toMatch(
+      /Zero depreciation: available/,
     );
   });
 

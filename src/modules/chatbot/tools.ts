@@ -35,6 +35,15 @@ const LAKH = 100_000;
 const CRORE = 10_000_000;
 
 /** Parses an amount, a yearly rate and a tenure from free text ("5 lakh at 10.5% for 3 years"). Money in paise. */
+/** Category words that appear in many product names; on their own they never name one product. */
+const GENERIC_NAME_WORDS = new Set(
+  (
+    'health insurance policy plan plans loan loans personal home car bike two wheeler term life travel motor ' +
+    'accident accidental critical illness savings gold business education property cover family senior citizen ' +
+    'citizens individual floater top up super the a an my our in on of for with'
+  ).split(' '),
+);
+
 export function parseEmiInput(text: string): EmiInput {
   const t = text.normalize('NFKC').toLowerCase();
   const out: EmiInput = {};
@@ -261,8 +270,16 @@ export class ChatTools {
    */
   async productFact(message: string, locale: Locale): Promise<ToolResult | null> {
     if (locale !== 'en') return null;
+    // "what is co-payment in health insurance?" is a definition (glossary), not a fact of the one plan named "... Health
+    // Insurance Policy"; and a run of category words never names a product
+    if (
+      /^\s*(?:what(?:'s| is| are| does)|whats|define|explain)\b/i.test(message) &&
+      !/\b(?:of|for|in|on|under|with|from|by)\s+(?:the\s+|my\s+|a\s+)?[A-Z]/.test(message)
+    )
+      return null;
     const words = nameWords(message);
     if (words.length < 2 || !pickFact(message, null)) return null;
+    if (words.every((w) => GENERIC_NAME_WORDS.has(w))) return null;
     // try the longest run of name words first, then shorter ones, so "instant personal loan" beats "loan"
     let found: { name: string; slug: string }[] = [];
     for (let n = Math.min(words.length, 5); n >= 2 && found.length === 0; n--)

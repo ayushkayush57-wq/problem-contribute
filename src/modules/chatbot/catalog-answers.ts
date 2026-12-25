@@ -774,6 +774,23 @@ const ASPECTS: Aspect[] = [
     },
   },
   {
+    key: 'zerodep',
+    label: 'Zero depreciation',
+    v: 'INSURANCE',
+    rx: /zero[- ]?dep(?:reciation)?|nil[- ]?dep(?:reciation)?|bumper[- ]to[- ]bumper/,
+    value: (p) => {
+      const i = I(p);
+      if (!i) return null;
+      const addOn = [...i.addOns.map((a) => a.label), ...p.riders.map((r) => r.label)].find((l) =>
+        /zero[- ]?dep|nil[- ]?dep|depreciation/i.test(l),
+      );
+      if (addOn) return `available as an optional add-on (${addOn})`;
+      if (i.zeroDepAvailable === true) return 'available';
+      if (i.zeroDepAvailable === false) return 'not available';
+      return null;
+    },
+  },
+  {
     key: 'maternity',
     label: 'Maternity cover',
     v: 'INSURANCE',
@@ -942,8 +959,10 @@ function detectAspects(text: string, vertical: Vertical | null): Aspect[] {
       continue;
     out.push(a);
   }
+  // "zero depreciation add-on": the specific add-on, not the whole add-on list
+  const zd = out.some((x) => x.key === 'zerodep');
   // a bare superlative about cost means rate (loans) or premium (insurance)
-  return out.slice(0, 3);
+  return out.filter((x) => !(zd && x.key === 'riders')).slice(0, 3);
 }
 
 const LOW =
@@ -962,6 +981,9 @@ interface Resolved {
   vertical: Vertical | null;
 }
 
+const FILLER = new Set(
+  'insurance plan policy loan the of and for a an with by to in on bank finance financial'.split(' '),
+);
 /** Ordinary English words that are also brand names: they name the brand only when written capitalised. */
 const COMMON_BRAND_WORDS = new Set(['care', 'star', 'digit', 'max', 'first', 'aditya']);
 function brandNamed(provider: string, text: string, have: Set<string>): boolean {
@@ -1029,6 +1051,16 @@ function resolve(text: string, snap: CatalogSnapshot, strict: boolean): Resolved
         )
         .sort((a, z) => z.hit - a.hit || z.share - a.share || a.p.slug.localeCompare(z.p.slug))
         .map((c) => c.p);
+      // equally good name matches ("Tata AIG travel guard plus": Accident Guard vs Travel ... Plus): the plan whose
+      // category words (travel, accident, health...) the question also uses wins
+      if (products.length > 1 && !COMPARE.test(text.toLowerCase())) {
+        const ctx = (p: CatProduct) =>
+          words(p.name)
+            .map(sing)
+            .filter((w) => GENERIC.has(w) && !FILLER.has(w) && have.has(w)).length;
+        const top = Math.max(...products.map(ctx));
+        if (top > 0) products = products.filter((p) => ctx(p) === top);
+      }
     }
   }
 
