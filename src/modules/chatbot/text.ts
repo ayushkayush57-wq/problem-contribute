@@ -248,12 +248,30 @@ const DOMAIN = new Set(
   ).split(/\s+/),
 );
 
+/** Ordinary words that often start a question ("Best home loan", "Cheapest car insurance"); never a provider. */
+const LEADING_WORDS = new Set(
+  (
+    'best cheapest cheap lowest low highest high top good great affordable instant quick quickest fast urgent easy new ' +
+    'online compare show list find suggest recommend apply buy renew calculate explain define which latest current ' +
+    'minimum maximum min max average typical standard basic comprehensive family individual senior'
+  ).split(' '),
+);
+
 /** Capitalised names in the question (not the first word) that are neither finance vocabulary nor present in `evidence`. */
 export function unknownEntity(question: string, evidence: string): string | null {
   const have = new Set(rawWords(evidence).flatMap((w) => [w, stem(w)]));
   const words = question.normalize('NFKC').match(/[A-Za-z][A-Za-z0-9&-]*/g) ?? [];
   for (const [i, w] of words.entries()) {
-    if (i === 0 || w.length < 3 || !/^[A-Z]/.test(w)) continue;
+    // the first word is usually just capitalised ("Show", "Tell"); it counts only when a finance word follows it, as in
+    // "Paytm personal loan rate"
+    const next = words[i + 1]?.toLowerCase();
+    if (
+      i === 0 &&
+      (LEADING_WORDS.has(w.toLowerCase()) ||
+        !(next && (DOMAIN.has(next) || DOMAIN.has(stem(next)))))
+    )
+      continue;
+    if (w.length < 3 || !/^[A-Z]/.test(w)) continue;
     const lw = w.toLowerCase();
     if (DOMAIN.has(stem(lw)) || DOMAIN.has(lw) || CONCEPTS[lw] || STOP.has(lw)) continue;
     if (have.has(lw) || have.has(stem(lw))) continue;

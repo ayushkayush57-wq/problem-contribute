@@ -136,5 +136,13 @@ describe('catalogue answers on the real catalogue', () => {
       /Axis Bank Personal Loan/,
     );
     expect(ask('What is the rate of Paytm personal loan?')!.intent).toBe('provider_not_listed');
+    expect(ask('Paytm personal loan interest rate')!.intent).toBe('provider_not_listed');
+    for (const q of [
+      'Best home loan rates',
+      'Cheapest car insurance',
+      'Instant personal loan options',
+      'Top health insurance plans',
+    ])
+      expect(ask(q)?.intent).not.toBe('provider_not_listed');
   });
 });
