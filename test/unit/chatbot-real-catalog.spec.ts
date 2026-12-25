@@ -119,6 +119,12 @@ describe('catalogue answers on the real catalogue', () => {
         'What is the PED waiting period of Star Family Health Optima?',
       )!.text,
     ).toMatch(/PNB MetLife/);
+    expect(
+      ask('Which insurer has the highest claim settlement ratio?', 'Cheapest car insurance')!.text,
+    ).toMatch(/PNB MetLife/);
+    expect(ask('Which one has the lowest interest rate?', 'Show me personal loans')!.text).toMatch(
+      /Axis Bank/,
+    );
     const mat = ask('Does ICICI Lombard Elevate cover maternity?')!;
     expect(mat.text).toMatch(/Maternity cover/i);
     const add = ask('HDFC ERGO car insurance add-ons')!;

@@ -1186,6 +1186,8 @@ const LIST =
   /\b(?:show|list|find|display|options?|offers?|available|what (?:are the )?(?:loans|plans|policies|products|options)|which (?:loans|plans|policies|products|cards)|all (?:the )?(?:loans|plans|policies|products)|tell me about|do you (?:have|offer)|what do you (?:have|offer)|types? of)\b/;
 const FOLLOW_UP =
   /^\s*(?:and|what about|how about|also|its|their|it|this|that|those|these|them|same for|for that|for it|ok(?:ay)?,?)\b/i;
+const REFERS_BACK =
+  /\bwhich one\b|\b(?:of|among|from) (?:these|them|those|the above)\b|\bout of (?:these|them|those)\b/i;
 const FOR_X = /\bfor (?:an? |the |my |our )?((?:[a-z0-9-]+ ){0,3}[a-z0-9-]+)\s*\??\s*$/i;
 
 interface Ctx {
@@ -1246,11 +1248,14 @@ export function catalogAnswer(
   const nothingNamed = !r.products.length && !r.provider && !r.category;
   if (nothingNamed && ctx.previousUser && (aspectsHere.length || FOLLOW_UP.test(text) || compare)) {
     const prev = resolve(ctx.previousUser, snap, false);
-    // "which insurer has the highest CSR?" after a question about one plan asks across the catalogue, not about that
-    // plan: a superlative only carries a previous category, never a previous product or provider
+    // "which insurer has the highest CSR?" asks across the catalogue, whatever was asked before; a superlative carries
+    // a previous category only when it plainly refers back ("which one is cheapest?", "and the lowest among these?")
     if (
       superlative
-        ? !prev.products.length && !prev.provider && !!prev.category
+        ? !prev.products.length &&
+          !prev.provider &&
+          !!prev.category &&
+          (FOLLOW_UP.test(text) || REFERS_BACK.test(text))
         : prev.products.length || prev.provider || prev.category
     ) {
       r = prev;
