@@ -982,7 +982,9 @@ interface Resolved {
 }
 
 const FILLER = new Set(
-  'insurance plan policy loan the of and for a an with by to in on bank finance financial'.split(' '),
+  'insurance plan policy loan the of and for a an with by to in on bank finance financial'.split(
+    ' ',
+  ),
 );
 /** Ordinary English words that are also brand names: they name the brand only when written capitalised. */
 const COMMON_BRAND_WORDS = new Set(['care', 'star', 'digit', 'max', 'first', 'aditya']);
@@ -1244,7 +1246,13 @@ export function catalogAnswer(
   const nothingNamed = !r.products.length && !r.provider && !r.category;
   if (nothingNamed && ctx.previousUser && (aspectsHere.length || FOLLOW_UP.test(text) || compare)) {
     const prev = resolve(ctx.previousUser, snap, false);
-    if (prev.products.length || prev.provider || prev.category) {
+    // "which insurer has the highest CSR?" after a question about one plan asks across the catalogue, not about that
+    // plan: a superlative only carries a previous category, never a previous product or provider
+    if (
+      superlative
+        ? !prev.products.length && !prev.provider && !!prev.category
+        : prev.products.length || prev.provider || prev.category
+    ) {
       r = prev;
     }
   }

@@ -109,6 +109,16 @@ describe('catalogue answers on the real catalogue', () => {
       'What is the waiting period for pre-existing diseases in Star Health Comprehensive?',
     )!;
     expect(ped.text).toMatch(/months for pre-existing diseases/);
+    expect(ask('What is the PED waiting period of Star Family Health Optima?')!.text).toMatch(
+      /months for pre-existing diseases/,
+    );
+    // a superlative after a plan question ranks the catalogue instead of answering about the previous plan
+    expect(
+      ask(
+        'Which insurer has the highest claim settlement ratio?',
+        'What is the PED waiting period of Star Family Health Optima?',
+      )!.text,
+    ).toMatch(/PNB MetLife/);
     const mat = ask('Does ICICI Lombard Elevate cover maternity?')!;
     expect(mat.text).toMatch(/Maternity cover/i);
     const add = ask('HDFC ERGO car insurance add-ons')!;

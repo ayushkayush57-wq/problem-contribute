@@ -243,7 +243,8 @@ const DOMAIN = new Set(
     'salary income foir apr principal outstanding balance sanction disburse disbursal application approve approval reject ' +
     'moratorium guarantor borrower borrow finance financial invest investment mutual fund tax deduction gst money amount ' +
     'callback complaint grievance product compare comparison calculator glossary kfs sponsor commission partner affiliate ' +
-    'nominee maturity sum assured annuity pension ulip endowment vehicle two-wheeler bike mudra'
+    'nominee maturity sum assured annuity pension ulip endowment vehicle two-wheeler bike mudra ' +
+    'ped csr icr uin opd icu roi lap dep depreciation maternity copayment co-payment sublimit restoration bonus'
   ).split(/\s+/),
 );
 
